@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta.">
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -12,7 +14,7 @@
     --text:#e8edf7; --muted:#93a0bb; --blue:#3b82f6; --violet:#6366f1;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
   body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:var(--bg);color:var(--text);line-height:1.65}
   a{color:inherit;text-decoration:none}
@@ -21,7 +23,7 @@
 
   /* Navbar */
   header{position:sticky;top:0;z-index:10;background:rgba(10,16,32,.85);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-weight:800;font-size:1.25rem}
   .logo span{color:var(--blue)}
@@ -31,21 +33,21 @@
     padding:8px 14px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 
   /* Hero */
-  .hero{text-align:center;padding:72px 0 56px}
+  .hero{text-align:center;padding:72px 20px 56px}
   .avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 22px;
     border:3px solid var(--line);background:linear-gradient(135deg,var(--blue),var(--violet));
     display:grid;place-items:center;font-size:3rem;font-weight:800;overflow:hidden;position:relative}
-  .avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0}
   .name{font-size:1.25rem;font-weight:700}
   .status{display:inline-block;border:1px solid var(--line);background:var(--card);
     border-radius:999px;padding:5px 14px;font-size:.8rem;color:var(--muted);margin:14px 0 22px}
   h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
   .grad{background:linear-gradient(90deg,var(--blue),var(--violet));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .lead{max-width:620px;margin:18px auto 28px;color:var(--muted);font-size:1.05rem}
   .lead b{color:var(--text)}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{padding:12px 24px;border-radius:10px;font-weight:700;font-size:.9rem;border:1px solid var(--line)}
+  .btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;font-size:.9rem;border:1px solid var(--line)}
   .btn.main{background:linear-gradient(90deg,#1d4ed8,var(--violet));border-color:transparent}
   .btn:hover{filter:brightness(1.15)}
 
@@ -71,14 +73,15 @@
 
   @media (max-width:640px){nav ul{display:none}.hero{padding-top:48px}}
   @media print{header,.cta,.contact{display:none}body{background:#fff;color:#000}
-    .box,.card{border-color:#ccc;background:#fff}.lead,.sub,.card p{color:#333}}
+    .box,.card{border-color:#ccc;background:#fff}.lead,.sub,.card p{color:#333}
+    .grad{-webkit-text-fill-color:#1d4ed8;color:#1d4ed8;background:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <nav>
+    <nav aria-label="Navigasi utama">
       <a class="logo" href="#top">Soffin<span>.</span></a>
       <ul>
         <li><a href="#tentang">Tentang</a></li>
@@ -86,21 +89,20 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
-      <button class="btn-print" onclick="window.print()">Cetak / PDF</button>
+      <button class="btn-print" type="button" onclick="window.print()">Cetak / PDF</button>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap hero">
-    <!-- Untuk foto: upload foto.jpg ke repo, lalu hapus tanda komentar pada baris <img> di bawah -->
+  <div class="hero wrap">
     <div class="avatar">
       SA
-      <!-- <img src="foto.jpg" alt="Foto Soffin"> -->
+      <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="150" height="150"
+           onerror="this.style.display='none'">
     </div>
     <p class="name">Soffin Izzul Muslimin Alfatah</p>
-    <!-- UBAH: isi nama kampus dan jurusanmu -->
-    <p class="status">Mahasiswa Informatika &middot; Semester 3</p>
+    <p class="status">Teknik Informatika &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
     <h1>Hi, I’m <span class="grad">Soffin</span></h1>
     <p class="lead">Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>web dasar (HTML &amp; CSS)</b>,
       sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
@@ -115,7 +117,7 @@
       <h2>Sekilas tentang saya</h2>
       <p class="sub">Siapa saya dan apa yang sedang saya pelajari.</p>
       <div class="box">
-        <p>Saya mahasiswa informatika yang sedang membangun dasar-dasar pemrograman dan
+        <p>Saya mahasiswa Teknik Informatika yang sedang membangun dasar-dasar pemrograman dan
           sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
           praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
         <p>Di luar kuliah, saya belajar Git dan GitHub untuk menyimpan serta mempublikasikan
@@ -130,13 +132,13 @@
       <p class="sub">Yang sedang saya pakai di kuliah dan latihan mandiri.</p>
       <div class="grid">
         <div class="card"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small>
-          <p>Membuat program berorientasi objek: class, objek, dan pengelolaan tipe data.</p></div>
+          <p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
         <div class="card"><h3>HTML &amp; CSS</h3><small>Web dasar</small>
           <p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
         <div class="card"><h3>Git &amp; GitHub</h3><small>Version control</small>
           <p>Membuat repository, commit, dan hosting website gratis.</p></div>
-        <div class="card"><h3>Sistem Operasi</h3><small>Command line Windows</small>
-          <p>Praktikum perintah cmd dan struktur boot pada lab sistem operasi.</p></div>
+        <div class="card"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small>
+          <p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div>
         <div class="card"><h3>Komunikasi Data</h3><small>Jaringan komputer</small>
           <p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
         <div class="card"><h3>Desain poster</h3><small>Desain grafis dasar</small>
@@ -148,15 +150,14 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">Karya yang sudah saya buat. Ganti isi kartu ini dengan projekmu.</p>
+      <p class="sub">Karya yang sudah saya buat.</p>
       <div class="grid">
         <div class="card"><h3>Website portofolio</h3><small>HTML &amp; CSS</small>
           <p>Halaman ini sendiri, dipublikasikan lewat GitHub Pages.</p>
           <span class="tag">GitHub Pages</span></div>
-        <!-- UBAH: ganti judul, deskripsi, dan link projekmu -->
-        <div class="card"><h3>Nama projek kamu</h3><small>Teknologi yang dipakai</small>
-          <p>Tulis satu atau dua kalimat tentang apa yang dilakukan projek ini.</p>
-          <a class="tag" href="#">Lihat projek</a></div>
+        <div class="card"><h3>CustomerData (Java)</h3><small>Java OOP &middot; NetBeans</small>
+          <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
+          <span class="tag">Praktikum Java</span></div>
       </div>
     </div>
   </section>
@@ -167,7 +168,7 @@
       <p class="sub">Terbuka untuk belajar bersama dan kolaborasi.</p>
       <div class="contact">
         <a class="btn main" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">GitHub</a>
-        <!-- UBAH: ganti dengan email dan akun media sosialmu -->
+        <!-- GANTI emailkamu@gmail.com dengan alamat emailmu yang asli -->
         <a class="btn" href="mailto:emailkamu@gmail.com">Email</a>
       </div>
     </div>
