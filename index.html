@@ -113,7 +113,8 @@
   .card h3{font-size:1.05rem}
   .card small{display:block;color:var(--cyan);margin:2px 0 10px;font-weight:500}
   .card p{color:var(--muted);font-size:.92rem}
-  .card .tag{display:inline-block;margin-top:12px;font-size:.78rem;color:var(--muted);
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .card .tag{display:inline-block;font-size:.78rem;color:var(--muted);
     font-family:"JetBrains Mono",ui-monospace,monospace;
     border:1px solid var(--line);border-radius:6px;padding:2px 8px}
 
@@ -180,7 +181,7 @@
     <p class="name">Soffin Izzul Muslimin Alfatah</p>
     <p class="status">Informatic Enggenering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
     <h1>Hi, I’m <span class="grad">Soffin</span></h1>
-    <p class="lead">Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>web dasar (HTML &amp; CSS)</b>,
+    <p class="lead">Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>Python Computer Vision</b>, <b>web dasar (HTML &amp; CSS)</b>,
       sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
     <div class="cta">
       <a class="btn main" href="#projects">Lihat projects</a>
@@ -201,7 +202,7 @@
         <p>Saya mahasiswa Informatic Enggenering yang sedang membangun dasar-dasar pemrograman dan
           sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
           praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
-        <p>Di luar kuliah, saya belajar Git dan GitHub untuk menyimpan serta mempublikasikan
+        <p>Di luar kuliah, saya mengeksplorasi Python dengan OpenCV dan MediaPipe, belajar Git dan GitHub untuk menyimpan serta mempublikasikan
           karya, dan tertarik pada desain grafis, terutama poster iklan.</p>
       </div>
     </div>
@@ -214,6 +215,8 @@
       <div class="grid">
         <div class="card"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small>
           <p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
+        <div class="card"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small>
+          <p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div>
         <div class="card"><h3>HTML &amp; CSS</h3><small>Web dasar</small>
           <p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
         <div class="card"><h3>Git &amp; GitHub</h3><small>Version control</small>
@@ -233,12 +236,22 @@
       <h2>Projects</h2>
       <p class="sub">Karya yang sudah saya buat.</p>
       <div class="grid">
+        <a class="card" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
+          <h3>Hand Effects (Gesture AR)</h3>
+          <small>Python &middot; OpenCV &middot; MediaPipe</small>
+          <p>Aplikasi kamera interaktif berbasis deteksi gestur tangan real-time: gestur <i>Finger Heart</i> memunculkan partikel love, <i>Jempol Bawah</i> memicu hujan dan petir, serta gestur <i>Metal</i> mengaktifkan efek disko dan laser di belakang tubuh.</p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">MediaPipe</span>
+          </div>
+        </a>
         <div class="card"><h3>Website portofolio</h3><small>HTML &amp; CSS</small>
           <p>Halaman ini sendiri, dipublikasikan lewat GitHub Pages.</p>
-          <span class="tag">GitHub Pages</span></div>
+          <div class="tags"><span class="tag">GitHub Pages</span></div></div>
         <div class="card"><h3>CustomerData (Java)</h3><small>Java OOP &middot; NetBeans</small>
           <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
-          <span class="tag">Praktikum Java</span></div>
+          <div class="tags"><span class="tag">Praktikum Java</span></div></div>
       </div>
     </div>
   </section>
@@ -339,6 +352,7 @@
 (function(){
   var d="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
   var items=[["Java","java/java-original.svg"],["Python","python/python-original.svg"],
+    ["OpenCV","opencv/opencv-original.svg"],["NumPy","numpy/numpy-original.svg"],
     ["HTML5","html5/html5-original.svg"],["CSS3","css3/css3-original.svg"],
     ["Git","git/git-original.svg"],["GitHub","github/github-original.svg"],
     ["Linux","linux/linux-original.svg"],["Ubuntu","ubuntu/ubuntu-plain.svg"],
