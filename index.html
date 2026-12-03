@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta.">
+<meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Informatic Enggenering Universitas Muhammadiyah Surakarta.">
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,7 @@
   .box{padding:24px;max-width:70ch}
   .box p+p{margin-top:14px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .card{padding:20px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;
+  .card{display:block;padding:20px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;
     transform-style:preserve-3d;will-change:transform}
   .card::before{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;pointer-events:none;opacity:0;
     background:linear-gradient(135deg,var(--cyan),var(--violet));transition:opacity .25s;
@@ -116,6 +116,14 @@
   .card .tag{display:inline-block;margin-top:12px;font-size:.78rem;color:var(--muted);
     font-family:"JetBrains Mono",ui-monospace,monospace;
     border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+
+  /* Kartu Social Media */
+  .social-card{cursor:pointer}
+  .social-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .social-top svg{width:22px;height:22px;color:var(--cyan);flex-shrink:0}
+  .social-stats{display:flex;gap:16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .stat-item strong{display:block;font-size:1rem;color:var(--text);font-weight:700}
+  .stat-item span{font-size:.75rem;color:var(--muted)}
 
   /* Muncul saat scroll */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
@@ -152,6 +160,7 @@
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#keahlian">Keahlian</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#social-media">Social Media</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
       <button class="btn-print" type="button" onclick="window.print()">Cetak / PDF</button>
@@ -169,12 +178,13 @@
       </div>
     </div>
     <p class="name">Soffin Izzul Muslimin Alfatah</p>
-    <p class="status">Teknik Informatika &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
+    <p class="status">Informatic Enggenering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
     <h1>Hi, I’m <span class="grad">Soffin</span></h1>
     <p class="lead">Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>web dasar (HTML &amp; CSS)</b>,
       sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
     <div class="cta">
       <a class="btn main" href="#projects">Lihat projects</a>
+      <a class="btn" href="#social-media">Social Media</a>
       <a class="btn" href="#kontak">Hubungi saya</a>
     </div>
 
@@ -188,7 +198,7 @@
       <h2>Sekilas tentang saya</h2>
       <p class="sub">Siapa saya dan apa yang sedang saya pelajari.</p>
       <div class="box">
-        <p>Saya mahasiswa Teknik Informatika yang sedang membangun dasar-dasar pemrograman dan
+        <p>Saya mahasiswa Informatic Enggenering yang sedang membangun dasar-dasar pemrograman dan
           sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
           praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
         <p>Di luar kuliah, saya belajar Git dan GitHub untuk menyimpan serta mempublikasikan
@@ -229,6 +239,80 @@
         <div class="card"><h3>CustomerData (Java)</h3><small>Java OOP &middot; NetBeans</small>
           <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
           <span class="tag">Praktikum Java</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="social-media">
+    <div class="wrap reveal">
+      <h2>Social Media</h2>
+      <p class="sub">Klik kartu untuk mengunjungi profil media sosial saya.</p>
+      <div class="grid">
+        <!-- Instagram -->
+        <a class="card social-card" href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+          <div class="social-top">
+            <h3>Instagram</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <small>@soppinpen_</small>
+          <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
+          <div class="social-stats">
+            <div class="stat-item"><strong>673</strong><span>Followers</span></div>
+            <div class="stat-item"><strong>9</strong><span>Posts</span></div>
+          </div>
+        </a>
+
+        <!-- TikTok Pendakian -->
+        <a class="card social-card" href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">
+          <div class="social-top">
+            <h3>TikTok Pendakian</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </div>
+          <small>@ezpenmount</small>
+          <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
+          <div class="social-stats">
+            <div class="stat-item"><strong>945</strong><span>Followers</span></div>
+            <div class="stat-item"><strong>98,9K</strong><span>Likes</span></div>
+          </div>
+        </a>
+
+        <!-- TikTok Konser -->
+        <a class="card social-card" href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">
+          <div class="social-top">
+            <h3>TikTok Konser</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </div>
+          <small>@lionelpen_</small>
+          <p>Momen keseruan konser musik dan live performance.</p>
+          <div class="social-stats">
+            <div class="stat-item"><strong>6.175</strong><span>Followers</span></div>
+            <div class="stat-item"><strong>720,9K</strong><span>Likes</span></div>
+          </div>
+        </a>
+
+        <!-- TikTok Gaming -->
+        <a class="card social-card" href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">
+          <div class="social-top">
+            <h3>TikTok Gaming</h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </div>
+          <small>@ezpenbaik</small>
+          <p>Klip gameplay, hiburan, dan konten seputar dunia gaming.</p>
+          <div class="social-stats">
+            <div class="stat-item"><strong>2.080</strong><span>Followers</span></div>
+            <div class="stat-item"><strong>91,6K</strong><span>Likes</span></div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
