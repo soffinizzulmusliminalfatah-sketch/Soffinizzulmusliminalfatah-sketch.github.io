@@ -67,7 +67,6 @@
     will-change:transform;
   }
 
-  /* Cincin Orbit Radar di Sekitar Pet Robot */
   .pet-orbit{
     position:absolute;left:50%;top:50%;
     width:196px;height:196px;
@@ -82,7 +81,6 @@
     opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);
   }
 
-  /* Tombol Utama Berbentuk Pet Robot Lucu */
   .pet-bot{
     position:relative;z-index:4;
     width:68px;height:68px;border-radius:50%;
@@ -115,7 +113,6 @@
     box-shadow:0 22px 44px rgba(0,0,0,.65), 0 0 32px rgba(250,204,21,.5);
   }
 
-  /* Antena Robot */
   .bot-antenna{
     position:absolute;top:-11px;left:50%;transform:translateX(-50%);
     width:3px;height:11px;background:linear-gradient(180deg, var(--cyan), #93c5fd);
@@ -151,7 +148,6 @@
     100%{transform:translateX(-50%) rotate(24deg)}
   }
 
-  /* Telinga / Headphone Samping Robot */
   .bot-ear{
     position:absolute;top:50%;transform:translateY(-50%);
     width:7px;height:20px;border-radius:6px;
@@ -162,7 +158,6 @@
   .bot-ear.l{left:-5px}
   .bot-ear.r{right:-5px}
 
-  /* Layar Wajah OLED Robot */
   .bot-screen{
     position:relative;width:48px;height:36px;border-radius:14px;
     background:radial-gradient(circle at 50% 30%, #0f254a 0%, #040916 100%);
@@ -176,7 +171,6 @@
     border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none;
   }
 
-  /* Mata & Mulut Robot */
   .bot-face{
     display:flex;flex-direction:column;align-items:center;gap:3px;
     transition:transform .18s ease-out;
@@ -194,7 +188,6 @@
     96%{transform:scaleY(.12)}
   }
 
-  /* Pipi Merona */
   .bot-cheeks{
     position:absolute;left:5px;right:5px;bottom:8px;
     display:flex;justify-content:space-between;pointer-events:none;
@@ -205,7 +198,6 @@
     background:#fb7185;filter:blur(.5px);
   }
 
-  /* Mulut Lucu */
   .bot-mouth{
     width:8px;height:4px;
     border-bottom:2px solid var(--cyan);
@@ -250,7 +242,6 @@
   }
   .pet-radial-hub.is-dragging .bot-cheeks{opacity:.8}
 
-  /* Balon Ucapan Pancingan & Reaksi */
   .pet-bubble{
     position:absolute;top:-42px;left:50%;transform:translateX(-50%) scale(.85);
     padding:5px 12px;border-radius:999px;
@@ -302,7 +293,6 @@
     50%{margin-top:-3px}
   }
 
-  /* Item Menu Radial (4 Ikon yang Mekar Melingkar) */
   .radial-item{
     position:absolute;left:11px;top:11px;z-index:3;
     width:46px;height:46px;border-radius:50%;
@@ -407,14 +397,14 @@
   }
 
   /* =====================================================================
-     3D INTERACTIVE LANYARD & ID CARD (KOKARD GANTUNG DI HOME)
+     3D INTERACTIVE LANYARD & ID CARD (KOKARD GANTUNG - HOME KIRI & ABOUT)
      ===================================================================== */
   .lanyard-stage{
     position:absolute;
     top:0;
-    right:clamp(24px, 7vw, 110px);
-    width:270px;
-    height:560px;
+    left:clamp(24px, 7vw, 110px);
+    width:240px;
+    height:490px;
     z-index:6;
     perspective:1100px;
     pointer-events:none;
@@ -422,23 +412,24 @@
   }
   .lanyard-pivot{
     position:absolute;
-    top:-16px;
+    top:-12px;
     left:50%;
     width:0;
     height:0;
     transform-origin:0 0;
     will-change:transform;
   }
+  /* Tali kokard lebih kecil & ramping */
   .lanyard-strap{
     position:absolute;
     top:0;
-    left:-14px;
-    width:28px;
-    height:185px;
+    left:-8px;
+    width:16px;
+    height:125px;
     background:linear-gradient(90deg, #090e1c 0%, #172554 50%, #090e1c 100%);
-    border-left:1px solid rgba(96,165,250,.35);
-    border-right:1px solid rgba(96,165,250,.35);
-    box-shadow:0 10px 24px rgba(0,0,0,.6);
+    border-left:1px solid rgba(96,165,250,.38);
+    border-right:1px solid rgba(96,165,250,.38);
+    box-shadow:0 8px 18px rgba(0,0,0,.6);
     display:flex;
     align-items:center;
     justify-content:center;
@@ -449,41 +440,41 @@
     content:"INFORMATICS • UMS";
     writing-mode:vertical-rl;
     text-orientation:mixed;
-    font-size:8.5px;
+    font-size:6.5px;
     font-weight:800;
-    letter-spacing:2.4px;
+    letter-spacing:1.8px;
     color:rgba(224,242,254,.85);
     white-space:nowrap;
   }
   .lanyard-buckle{
     position:absolute;
-    top:176px;
-    left:-17px;
-    width:34px;
-    height:24px;
-    border-radius:6px;
+    top:119px;
+    left:-11px;
+    width:22px;
+    height:16px;
+    border-radius:4px;
     background:linear-gradient(180deg, #334155, #0f172a);
     border:1px solid rgba(255,255,255,.32);
-    box-shadow:0 4px 10px rgba(0,0,0,.6);
+    box-shadow:0 4px 8px rgba(0,0,0,.6);
   }
   .lanyard-hook{
     position:absolute;
-    top:198px;
-    left:-8px;
-    width:16px;
-    height:22px;
-    border:3px solid #cbd5e1;
-    border-radius:8px;
+    top:133px;
+    left:-6px;
+    width:12px;
+    height:16px;
+    border:2.5px solid #cbd5e1;
+    border-radius:6px;
     background:linear-gradient(135deg, #f8fafc, #64748b);
-    box-shadow:0 3px 8px rgba(0,0,0,.5);
+    box-shadow:0 3px 6px rgba(0,0,0,.5);
   }
 
   .id-card-rig{
     position:absolute;
-    top:214px;
-    left:-112px;
-    width:224px;
-    height:328px;
+    top:145px;
+    left:-104px;
+    width:208px;
+    height:304px;
     pointer-events:auto;
     cursor:grab;
     user-select:none;
@@ -497,26 +488,26 @@
   .id-card-face{
     position:absolute;
     inset:0;
-    border-radius:18px;
+    border-radius:16px;
     backface-visibility:hidden;
     -webkit-backface-visibility:hidden;
     overflow:hidden;
     background:linear-gradient(160deg, #0f172a 0%, #091124 55%, #172554 100%);
     border:1.5px solid rgba(96,165,250,.45);
     box-shadow:
-      0 22px 46px rgba(0,0,0,.7),
-      0 0 28px rgba(37,99,235,.28),
+      0 20px 42px rgba(0,0,0,.68),
+      0 0 26px rgba(37,99,235,.28),
       inset 0 1px 1px rgba(255,255,255,.35);
     display:flex;
     flex-direction:column;
   }
   .id-slot{
-    width:44px;
-    height:7px;
+    width:38px;
+    height:6px;
     border-radius:999px;
     background:#04070f;
     border:1px solid rgba(255,255,255,.28);
-    margin:11px auto 6px;
+    margin:10px auto 5px;
     flex-shrink:0;
   }
   .id-holo{
@@ -530,21 +521,21 @@
   }
 
   .id-front-head{
-    padding:2px 14px 6px;
+    padding:2px 13px 5px;
     display:flex;
     justify-content:space-between;
     align-items:center;
   }
   .id-badge-tag{
-    font-size:.6rem;
+    font-size:.58rem;
     font-weight:800;
     letter-spacing:.12em;
     color:var(--cyan);
     text-transform:uppercase;
   }
   .id-role-big{
-    padding:0 14px;
-    font-size:1.28rem;
+    padding:0 13px;
+    font-size:1.18rem;
     font-weight:800;
     letter-spacing:-.02em;
     line-height:1.05;
@@ -555,8 +546,8 @@
   .id-photo-area{
     position:relative;
     flex:1;
-    margin:8px 12px 0;
-    border-radius:12px 12px 4px 4px;
+    margin:7px 11px 0;
+    border-radius:11px 11px 4px 4px;
     overflow:hidden;
     background:linear-gradient(180deg, rgba(37,99,235,.28), rgba(4,7,15,.85));
     border:1px solid rgba(255,255,255,.16);
@@ -571,56 +562,56 @@
   .id-side-strip{
     position:absolute;
     right:5px;
-    top:8px;
-    bottom:8px;
+    top:7px;
+    bottom:7px;
     writing-mode:vertical-rl;
-    font-size:.58rem;
+    font-size:.55rem;
     font-weight:800;
     letter-spacing:.14em;
     color:rgba(255,255,255,.88);
     background:rgba(4,7,15,.62);
-    padding:6px 3px;
-    border-radius:6px;
+    padding:5px 3px;
+    border-radius:5px;
     border:1px solid rgba(56,189,248,.35);
     text-transform:uppercase;
   }
   .id-name-plate{
     position:absolute;
-    left:8px;
-    right:26px;
-    bottom:8px;
+    left:7px;
+    right:24px;
+    bottom:7px;
     background:rgba(4,7,15,.86);
     border:1px solid rgba(56,189,248,.45);
-    border-radius:8px;
-    padding:5px 8px;
+    border-radius:7px;
+    padding:4px 7px;
     backdrop-filter:blur(6px);
   }
   .id-name-plate strong{
     display:block;
-    font-size:.66rem;
+    font-size:.62rem;
     font-weight:800;
     color:#fff;
     line-height:1.2;
   }
   .id-name-plate span{
     display:block;
-    font-size:.56rem;
+    font-size:.53rem;
     color:var(--cyan);
     font-weight:600;
   }
   .id-front-foot{
-    padding:7px 14px 10px;
+    padding:6px 13px 9px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    font-size:.66rem;
+    font-size:.62rem;
     font-weight:800;
     letter-spacing:.08em;
     color:#cbd5e1;
   }
   .id-front-foot i{
     font-style:normal;
-    font-size:.55rem;
+    font-size:.52rem;
     padding:2px 6px;
     border-radius:999px;
     background:rgba(37,99,235,.45);
@@ -631,23 +622,23 @@
   .id-card-back{
     transform:rotateY(180deg);
     background:linear-gradient(160deg, #0b132b 0%, #1e293b 55%, #0f172a 100%);
-    padding:0 16px 14px;
+    padding:0 14px 12px;
     justify-content:space-between;
     text-align:center;
   }
   .id-back-title{
-    font-size:.74rem;
+    font-size:.7rem;
     font-weight:800;
     letter-spacing:.1em;
     color:var(--cyan);
-    margin-top:4px;
+    margin-top:3px;
   }
   .id-qr-box{
-    width:118px;
-    height:118px;
-    margin:6px auto;
-    padding:8px;
-    border-radius:12px;
+    width:108px;
+    height:108px;
+    margin:4px auto;
+    padding:7px;
+    border-radius:11px;
     background:#fff;
     box-shadow:0 8px 20px rgba(0,0,0,.45);
     display:grid;
@@ -655,18 +646,81 @@
   }
   .id-qr-box svg{width:100%;height:100%}
   .id-back-info{
-    font-size:.68rem;
+    font-size:.64rem;
     color:#cbd5e1;
-    line-height:1.4;
+    line-height:1.38;
   }
-  .id-back-info b{display:block;color:#fff;font-size:.76rem;margin-bottom:2px}
+  .id-back-info b{display:block;color:#fff;font-size:.72rem;margin-bottom:2px}
   .id-back-hint{
-    font-size:.58rem;
+    font-size:.55rem;
     color:var(--blue-soft);
     background:rgba(37,99,235,.22);
     border:1px solid rgba(96,165,250,.3);
-    padding:4px 8px;
+    padding:3px 8px;
     border-radius:999px;
+  }
+
+  /* Kokard di Menu About (Menggantikan Foto Diam) */
+  .about-lanyard-wrap{
+    position:relative;
+    width:240px;
+    height:445px;
+    margin:0 auto;
+    perspective:1100px;
+    display:flex;
+    justify-content:center;
+  }
+  .about-lanyard-bar{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:54px;
+    height:10px;
+    border-radius:999px;
+    background:linear-gradient(180deg, #334155, #0f172a);
+    border:1px solid rgba(96,165,250,.45);
+    box-shadow:0 4px 12px rgba(0,0,0,.6);
+    z-index:5;
+  }
+  .about-lanyard-wrap .lanyard-pivot{
+    top:6px;
+  }
+  .about-lanyard-wrap .lanyard-strap{
+    height:105px;
+  }
+  .about-lanyard-wrap .lanyard-buckle{
+    top:99px;
+  }
+  .about-lanyard-wrap .lanyard-hook{
+    top:113px;
+  }
+  .about-lanyard-wrap .id-card-rig{
+    top:125px;
+  }
+  .about-lanyard-wrap::before{
+    content:"";
+    position:absolute;
+    top:135px;
+    left:50%;
+    transform:translateX(-50%);
+    width:210px;
+    height:290px;
+    border-radius:26px;
+    pointer-events:none;
+    opacity:0;
+    background:conic-gradient(from 0deg, var(--spidey-red), var(--spidey-blue), var(--spidey-red));
+    filter:blur(18px);
+    transition:opacity .35s ease;
+    z-index:0;
+  }
+  #about.spidey-active .about-lanyard-wrap::before{
+    opacity:.55;
+    animation:spideyPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes spideyPulse{
+    0%,100%{transform:translateX(-50%) scale(.98);opacity:.45}
+    50%{transform:translateX(-50%) scale(1.03);opacity:.75}
   }
 
   .hero-text{
@@ -711,7 +765,7 @@
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
   /* ---------- About + Efek Spider-Man ---------- */
-  #about{position:relative;background:var(--night);padding:130px 0 90px;overflow:hidden;z-index:10}
+  #about{position:relative;background:var(--night);padding:115px 0 90px;overflow:hidden;z-index:10}
   #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none;z-index:0}
   #spiderCanvas{
     position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
@@ -720,29 +774,11 @@
   #about.spidey-active #spiderCanvas{opacity:1}
   #about .wrap{position:relative;z-index:3}
 
-  .section-title{text-align:center;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:56px}
-  .about-grid{display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:28px;align-items:end}
+  .section-title{text-align:center;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:48px}
+  .about-grid{display:grid;grid-template-columns:1.1fr .95fr 1.1fr;gap:28px;align-items:center}
   .about-name .hi{font-size:clamp(2.4rem,5.4vw,3.6rem);font-weight:800;line-height:1.05;color:var(--blue-soft)}
   .about-name h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:2px 0 22px}
 
-  .portrait{position:relative;aspect-ratio:3/4;max-width:300px;margin:0 auto;width:100%;transition:transform .35s ease}
-  .portrait .frame{
-    position:absolute;inset:0;border-radius:22px;overflow:hidden;
-    background:linear-gradient(160deg,#1d4ed8,#0b1b3d);display:grid;place-items:center;font-size:3.4rem;font-weight:800;
-    -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent);
-    transition:box-shadow .35s ease;
-  }
-  .portrait::before{
-    content:"";position:absolute;inset:-8px;border-radius:26px;pointer-events:none;opacity:0;
-    background:conic-gradient(from 0deg, var(--spidey-red), var(--spidey-blue), var(--spidey-red));
-    filter:blur(14px);transition:opacity .35s ease;z-index:-1;
-  }
-  #about.spidey-active .portrait::before{opacity:.55;animation:spideyPulse 2.2s ease-in-out infinite}
-  @keyframes spideyPulse{
-    0%,100%{transform:scale(.98);opacity:.45}
-    50%{transform:scale(1.03);opacity:.75}
-  }
-  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
   .about-copy p{color:var(--muted);font-size:1rem;max-width:38ch}
   .about-copy p+p{margin-top:12px}
 
@@ -765,7 +801,7 @@
   .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
   /* ---------- Timelines Scrollable ---------- */
-  .timelines{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:84px}
+  .timelines{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:78px}
   .timeline-card{
     background:rgba(255,255,255,.035);
     border:1px solid rgba(255,255,255,.12);
@@ -1082,8 +1118,18 @@
     border-color:rgba(255,255,255,.14);
     transform:translateX(3px);
   }
-  .find .ico{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex-shrink:0}
-  .find .ico.gh{background:#111}.find .ico.ig{background:linear-gradient(45deg,#f9a03f,#dd2a7b,#8134af)}.find .ico.tt{background:#000}
+  .find .ico{
+    width:40px;height:40px;border-radius:11px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22);
+    color:#fff;display:grid;place-items:center;
+    flex-shrink:0;
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .find .ico svg{width:20px;height:20px;display:block}
+  .find .ico.gh{background:#161b22}
+  .find .ico.ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)}
+  .find .ico.tt{background:#09090b;border-color:rgba(56,189,248,.35)}
   .find .ico.em{background:linear-gradient(135deg,#2563eb,#38bdf8)}
   .find b{display:block;font-size:.95rem;color:#fff}
   .find span{font-size:.8rem;color:var(--muted);word-break:break-all}
@@ -1095,7 +1141,7 @@
   }
 
   @media (max-width:860px){
-    .about-grid{grid-template-columns:1fr;text-align:center;gap:34px}
+    .about-grid{grid-template-columns:1fr;text-align:center;gap:28px}
     .about-copy p{margin-left:auto;margin-right:auto}
     .about-name .btn-row,.about-copy .btn-row{justify-content:center}
     .timelines,.contact-grid{grid-template-columns:1fr}
@@ -1105,7 +1151,7 @@
     .tree-left{left:-42px}
     .tree-right{right:-42px}
     .tl-scroll{max-height:310px}
-    .lanyard-stage{right:8px;transform:scale(.76);transform-origin:top right}
+    .lanyard-stage{left:8px;transform:scale(.76);transform-origin:top left}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1158,7 +1204,7 @@
 </aside>
 
 <main>
-  <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK + KOKARD GANTUNG 3D) -->
+  <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK + KOKARD GANTUNG 3D DI SEBELAH KIRI) -->
   <section id="home">
     <div class="home-sticky">
       <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
@@ -1196,17 +1242,16 @@
         </div>
       </div>
 
-      <!-- KARTU KOKARD GANTUNG 3D INTERAKTIF (FOTO MENU ABOUT) -->
+      <!-- KARTU KOKARD GANTUNG 3D INTERAKTIF DI SEBELAH KIRI (TALI LEBIH KECIL) -->
       <div class="lanyard-stage" id="lanyardStage" aria-label="Kartu Kokard Interaktif - Tarik atau klik untuk memutar">
-        <div class="lanyard-pivot" id="lanyardPivot">
-          <div class="lanyard-strap" id="lanyardStrap"></div>
+        <div class="lanyard-pivot" id="homeLanyardPivot">
+          <div class="lanyard-strap" id="homeLanyardStrap"></div>
           <div class="lanyard-buckle"></div>
           <div class="lanyard-hook"></div>
 
-          <div class="id-card-rig" id="idCardRig" title="Tarik untuk mengayun, klik untuk membalik kartu">
-            <!-- Sisi Depan -->
+          <div class="id-card-rig" id="homeIdCardRig" title="Tarik untuk mengayun, klik untuk membalik kartu">
             <div class="id-card-face id-card-front">
-              <div class="id-holo" id="idHoloFront"></div>
+              <div class="id-holo"></div>
               <div class="id-slot"></div>
               <div class="id-front-head">
                 <span class="id-badge-tag">STUDENT PASS</span>
@@ -1227,9 +1272,8 @@
               </div>
             </div>
 
-            <!-- Sisi Belakang -->
             <div class="id-card-face id-card-back">
-              <div class="id-holo" id="idHoloBack"></div>
+              <div class="id-holo"></div>
               <div class="id-slot"></div>
               <div class="id-back-title">SCAN HERE</div>
               <div class="id-qr-box" aria-hidden="true">
@@ -1269,7 +1313,7 @@
     </div>
   </section>
 
-  <!-- ABOUT (DENGAN EFEK JARING SPIDER-MAN SAAT KURSOR MELINTAS) -->
+  <!-- ABOUT (DENGAN KOKARD 3D MENGGANTIKAN FOTO DIAM + EFEK JARING SPIDER-MAN) -->
   <section id="about" class="reveal-section">
     <svg id="topo" aria-hidden="true"></svg>
     <canvas id="spiderCanvas" aria-hidden="true"></canvas>
@@ -1289,10 +1333,65 @@
           </div>
         </div>
 
-        <div class="portrait">
-          <div class="frame">
-            SA
-            <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.onerror=null;this.src='foto-soffin.jpg';">
+        <!-- KARTU KOKARD GANTUNG 3D MENGGANTIKAN FOTO DIAM DI ABOUT -->
+        <div class="about-lanyard-wrap" aria-label="Kartu Kokard Interaktif About - Tarik atau klik untuk memutar">
+          <div class="about-lanyard-bar" aria-hidden="true"></div>
+          <div class="lanyard-pivot" id="aboutLanyardPivot">
+            <div class="lanyard-strap" id="aboutLanyardStrap"></div>
+            <div class="lanyard-buckle"></div>
+            <div class="lanyard-hook"></div>
+
+            <div class="id-card-rig" id="aboutIdCardRig" title="Tarik untuk mengayun, klik untuk membalik kartu">
+              <div class="id-card-face id-card-front">
+                <div class="id-holo"></div>
+                <div class="id-slot"></div>
+                <div class="id-front-head">
+                  <span class="id-badge-tag">ABOUT PASS</span>
+                  <span class="id-badge-tag">UMS</span>
+                </div>
+                <div class="id-role-big">INFORMATICS</div>
+                <div class="id-photo-area">
+                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.onerror=null;this.src='foto-soffin.jpg';">
+                  <div class="id-side-strip">ENGINEERING</div>
+                  <div class="id-name-plate">
+                    <strong>Soffin Izzul Muslimin Alfatah</strong>
+                    <span>Semester 3 &middot; Surakarta</span>
+                  </div>
+                </div>
+                <div class="id-front-foot">
+                  <span>DEVELOPER</span>
+                  <i>2026</i>
+                </div>
+              </div>
+
+              <div class="id-card-face id-card-back">
+                <div class="id-holo"></div>
+                <div class="id-slot"></div>
+                <div class="id-back-title">PROFILE ID</div>
+                <div class="id-qr-box" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" fill="#0f172a">
+                    <rect x="6" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
+                    <rect x="14" y="14" width="12" height="12"/>
+                    <rect x="66" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
+                    <rect x="74" y="14" width="12" height="12"/>
+                    <rect x="6" y="66" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
+                    <rect x="14" y="74" width="12" height="12"/>
+                    <rect x="42" y="8" width="6" height="6"/><rect x="54" y="14" width="6" height="12"/>
+                    <rect x="42" y="26" width="12" height="6"/><rect x="8" y="44" width="14" height="6"/>
+                    <rect x="28" y="42" width="6" height="14"/><rect x="42" y="42" width="16" height="16"/>
+                    <rect x="66" y="44" width="10" height="6"/><rect x="82" y="42" width="12" height="12"/>
+                    <rect x="44" y="66" width="8" height="12"/><rect x="58" y="64" width="12" height="6"/>
+                    <rect x="76" y="68" width="16" height="8"/><rect x="46" y="84" width="18" height="8"/>
+                    <rect x="72" y="82" width="8" height="12"/><rect x="86" y="84" width="8" height="10"/>
+                  </svg>
+                </div>
+                <div class="id-back-info">
+                  <b>Universitas Muhammadiyah Surakarta</b>
+                  Informatics Engineering<br>Java OOP &middot; Python CV &middot; Web
+                </div>
+                <div class="id-back-hint">Klik untuk membalik kartu</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1640,7 +1739,7 @@
     </div>
   </section>
 
-  <!-- CONTACT (LIQUID GLASS DARK THEME) -->
+  <!-- CONTACT (LIQUID GLASS DARK THEME + LOGO APLIKASI DI FIND ME) -->
   <section id="contact" class="reveal-section">
     <div class="wrap">
       <h2 class="section-title">Hubungi saya</h2>
@@ -1658,18 +1757,54 @@
         <div class="panelbox find">
           <h3>Find Me</h3>
           <p>Temukan saya di platform berikut.</p>
+
+          <!-- Logo GitHub -->
           <a href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
-            <span class="ico gh">GH</span><div><b>GitHub</b><span>soffinizzulmusliminalfatah-sketch</span></div><span class="ext">↗</span></a>
+            <span class="ico gh" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </span>
+            <div><b>GitHub</b><span>soffinizzulmusliminalfatah-sketch</span></div><span class="ext">↗</span>
+          </a>
+
+          <!-- Logo Instagram -->
           <a href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
-            <span class="ico ig">IG</span><div><b>Instagram</b><span>@soppinpen_</span></div><span class="ext">↗</span></a>
+            <span class="ico ig" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <div><b>Instagram</b><span>@soppinpen_</span></div><span class="ext">↗</span>
+          </a>
+
+          <!-- Logo TikTok Pendakian -->
           <a href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">
-            <span class="ico tt">TT</span><div><b>TikTok Pendakian</b><span>@ezpenmount</span></div><span class="ext">↗</span></a>
+            <span class="ico tt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <div><b>TikTok Pendakian</b><span>@ezpenmount</span></div><span class="ext">↗</span>
+          </a>
+
+          <!-- Logo TikTok Konser -->
           <a href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">
-            <span class="ico tt">TT</span><div><b>TikTok Konser</b><span>@lionelpen_</span></div><span class="ext">↗</span></a>
+            <span class="ico tt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <div><b>TikTok Konser</b><span>@lionelpen_</span></div><span class="ext">↗</span>
+          </a>
+
+          <!-- Logo TikTok Gaming -->
           <a href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">
-            <span class="ico tt">TT</span><div><b>TikTok Gaming</b><span>@ezpenbaik</span></div><span class="ext">↗</span></a>
+            <span class="ico tt" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <div><b>TikTok Gaming</b><span>@ezpenbaik</span></div><span class="ext">↗</span>
+          </a>
+
+          <!-- Logo Email / Gmail -->
           <a href="mailto:soffinizzulmusliminalfatah@gmail.com">
-            <span class="ico em">@</span><div><b>Email</b><span>soffinizzulmusliminalfatah@gmail.com</span></div><span class="ext">↗</span></a>
+            <span class="ico em" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <div><b>Email</b><span>soffinizzulmusliminalfatah@gmail.com</span></div><span class="ext">↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1753,116 +1888,119 @@
   measure();
 })();
 
-/* 1B. Fisika Pegas Tali Kokard & Kartu ID 3D (Tarik & Balik Bolak-Balik) */
+/* 1B. Fisika Pegas Kokard 3D (Berfungsi untuk Kokard Home & Kokard About) */
 (function(){
-  var pivot = document.getElementById("lanyardPivot");
-  var strap = document.getElementById("lanyardStrap");
-  var card = document.getElementById("idCardRig");
-  var holoFront = document.getElementById("idHoloFront");
-  var holoBack = document.getElementById("idHoloBack");
-  if (!pivot || !card) return;
+  function initLanyardCard(pivotId, strapId, cardId, initialAngle, phaseOffset){
+    var pivot = document.getElementById(pivotId);
+    var strap = document.getElementById(strapId);
+    var card = document.getElementById(cardId);
+    if (!pivot || !card) return;
 
-  var angle = -4, velAngle = 0.6;
-  var stretchY = 0, velStretch = 0;
-  var rotY = 0, targetRotY = 0, velRotY = 0;
-  var tiltX = 0, targetTiltX = 0;
+    var holos = [].slice.call(card.querySelectorAll(".id-holo"));
+    var angle = initialAngle, velAngle = 0.5;
+    var stretchY = 0, velStretch = 0;
+    var rotY = 0, targetRotY = 0, velRotY = 0;
+    var tiltX = 0, targetTiltX = 0;
 
-  var isDragging = false;
-  var hasDragged = false;
-  var startX = 0, startY = 0;
-  var baseAngle = 0, baseStretch = 0;
-  var windPhase = 0;
+    var isDragging = false;
+    var hasDragged = false;
+    var startX = 0, startY = 0;
+    var baseAngle = 0, baseStretch = 0;
+    var windPhase = phaseOffset;
 
-  card.addEventListener("pointerdown", function(e){
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    isDragging = true;
-    hasDragged = false;
-    startX = e.clientX;
-    startY = e.clientY;
-    baseAngle = angle;
-    baseStretch = stretchY;
-    card.setPointerCapture(e.pointerId);
-  });
+    card.addEventListener("pointerdown", function(e){
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      isDragging = true;
+      hasDragged = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseAngle = angle;
+      baseStretch = stretchY;
+      card.setPointerCapture(e.pointerId);
+    });
 
-  card.addEventListener("pointermove", function(e){
-    var rect = card.getBoundingClientRect();
-    var relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-    var relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    card.addEventListener("pointermove", function(e){
+      var rect = card.getBoundingClientRect();
+      var relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      var relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
 
-    if (isDragging) {
-      var dx = e.clientX - startX;
-      var dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 5) hasDragged = true;
+      if (isDragging) {
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 5) hasDragged = true;
 
-      angle = Math.max(-34, Math.min(34, baseAngle - dx * 0.14));
-      stretchY = Math.max(-18, Math.min(55, baseStretch + dy * 0.35));
-      velAngle = 0;
-      velStretch = 0;
-    } else {
-      targetTiltX = -relY * 14;
-      velRotY += relX * 0.8;
+        angle = Math.max(-34, Math.min(34, baseAngle - dx * 0.14));
+        stretchY = Math.max(-16, Math.min(48, baseStretch + dy * 0.32));
+        velAngle = 0;
+        velStretch = 0;
+      } else {
+        targetTiltX = -relY * 14;
+        velRotY += relX * 0.8;
+      }
+
+      var hPos = (50 + relX * 60).toFixed(1) + "% " + (50 + relY * 60).toFixed(1) + "%";
+      holos.forEach(function(h){ h.style.backgroundPosition = hPos; });
+    });
+
+    function releaseCard(e){
+      if (!isDragging) return;
+      isDragging = false;
+      try { card.releasePointerCapture(e.pointerId); } catch(err){}
+
+      if (!hasDragged) {
+        targetRotY += 180;
+        velAngle += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+      }
     }
 
-    var hPos = (50 + relX * 60).toFixed(1) + "% " + (50 + relY * 60).toFixed(1) + "%";
-    if (holoFront) holoFront.style.backgroundPosition = hPos;
-    if (holoBack) holoBack.style.backgroundPosition = hPos;
-  });
+    card.addEventListener("pointerup", releaseCard);
+    card.addEventListener("pointercancel", releaseCard);
+    card.addEventListener("pointerleave", function(){
+      targetTiltX = 0;
+    });
 
-  function releaseCard(e){
-    if (!isDragging) return;
-    isDragging = false;
-    try { card.releasePointerCapture(e.pointerId); } catch(err){}
+    function stepPhysics(){
+      windPhase += 0.032;
 
-    if (!hasDragged) {
-      targetRotY += 180;
-      velAngle += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+      if (!isDragging) {
+        var naturalSway = Math.sin(windPhase) * 2.3;
+        var springK = 0.045;
+        var damping = 0.92;
+
+        var forceAngle = (naturalSway - angle) * springK;
+        velAngle = (velAngle + forceAngle) * damping;
+        angle += velAngle;
+
+        var forceStretch = (0 - stretchY) * 0.09;
+        velStretch = (velStretch + forceStretch) * 0.84;
+        stretchY += velStretch;
+      }
+
+      var forceRot = (targetRotY - rotY) * 0.085;
+      velRotY = (velRotY + forceRot) * 0.86;
+      rotY += velRotY;
+
+      tiltX += (targetTiltX - tiltX) * 0.14;
+
+      pivot.style.transform = "translate3d(0," + (stretchY * 0.45).toFixed(2) + "px,0) rotate(" + angle.toFixed(2) + "deg)";
+      if (strap) {
+        var scaleStrap = 1 + (stretchY / 210);
+        strap.style.transform = "scaleY(" + scaleStrap.toFixed(3) + ")";
+      }
+      card.style.transform =
+        "translate3d(0," + (stretchY * 0.55).toFixed(2) + "px,0) " +
+        "rotateX(" + tiltX.toFixed(2) + "deg) " +
+        "rotateY(" + rotY.toFixed(2) + "deg) " +
+        "rotateZ(" + (angle * 0.25).toFixed(2) + "deg)";
+
+      requestAnimationFrame(stepPhysics);
     }
-  }
-
-  card.addEventListener("pointerup", releaseCard);
-  card.addEventListener("pointercancel", releaseCard);
-  card.addEventListener("pointerleave", function(){
-    targetTiltX = 0;
-  });
-
-  function stepPhysics(){
-    windPhase += 0.032;
-
-    if (!isDragging) {
-      var naturalSway = Math.sin(windPhase) * 2.4;
-      var springK = 0.045;
-      var damping = 0.92;
-
-      var forceAngle = (naturalSway - angle) * springK;
-      velAngle = (velAngle + forceAngle) * damping;
-      angle += velAngle;
-
-      var forceStretch = (0 - stretchY) * 0.09;
-      velStretch = (velStretch + forceStretch) * 0.84;
-      stretchY += velStretch;
-    }
-
-    var forceRot = (targetRotY - rotY) * 0.085;
-    velRotY = (velRotY + forceRot) * 0.86;
-    rotY += velRotY;
-
-    tiltX += (targetTiltX - tiltX) * 0.14;
-
-    pivot.style.transform = "translate3d(0," + (stretchY * 0.45).toFixed(2) + "px,0) rotate(" + angle.toFixed(2) + "deg)";
-    if (strap) {
-      var scaleStrap = 1 + (stretchY / 260);
-      strap.style.transform = "scaleY(" + scaleStrap.toFixed(3) + ")";
-    }
-    card.style.transform =
-      "translate3d(0," + (stretchY * 0.55).toFixed(2) + "px,0) " +
-      "rotateX(" + tiltX.toFixed(2) + "deg) " +
-      "rotateY(" + rotY.toFixed(2) + "deg) " +
-      "rotateZ(" + (angle * 0.25).toFixed(2) + "deg)";
 
     requestAnimationFrame(stepPhysics);
   }
 
-  requestAnimationFrame(stepPhysics);
+  initLanyardCard("homeLanyardPivot", "homeLanyardStrap", "homeIdCardRig", 4, 0);
+  initLanyardCard("aboutLanyardPivot", "aboutLanyardStrap", "aboutIdCardRig", -3.5, 1.8);
 })();
 
 /* 2. Efek Jaring Spider-Man Interaktif di Menu About */
@@ -2032,7 +2170,7 @@
   var MARGIN = 24;
 
   var pos = {
-    x: 32,
+    x: Math.max(MARGIN, window.innerWidth - BOT_SIZE - 36),
     y: Math.max(MARGIN, window.innerHeight - BOT_SIZE - 42)
   };
   var target = { x: pos.x, y: pos.y };
@@ -2393,4 +2531,3 @@ document.getElementById("form").addEventListener("submit",function(e){
 </script>
 </body>
 </html>
-```[cite: 3]
