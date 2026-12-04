@@ -7,480 +7,563 @@
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#060913;
-    --glass-bg:rgba(255, 255, 255, 0.045);
-    --glass-bg-hover:rgba(255, 255, 255, 0.085);
-    --glass-border:rgba(255, 255, 255, 0.16);
-    --glass-highlight:rgba(255, 255, 255, 0.35);
-    --glass-shadow:0 8px 32px 0 rgba(0, 0, 0, 0.38);
+    --night:#04070f;
+    --navy:#0a1226;
+    --blue:#2563eb;
+    --blue-soft:#60a5fa;
+    --ink:#0f172a;
+    --paper:#f4f6fb;
     --text:#f4f7fb;
-    --muted:#a6b5cc;
-    --blue:#38bdf8;
-    --violet:#818cf8;
-    --cyan:#22d3ee;
+    --muted:#9db0cc;
+    --muted-dark:#5b6b85;
+    --line:rgba(255,255,255,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:85px}
+  html{scroll-behavior:smooth}
   body{
     font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:radial-gradient(circle at 20% 20%, #0d162c 0%, var(--bg) 65%);
-    color:var(--text);
-    line-height:1.65;
-    overflow-x:hidden;
-    min-height:100vh;
+    background:var(--night);color:var(--text);line-height:1.65;overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-  /* Latar Liquid & Partikel */
-  #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-3;opacity:.75}
-  .aurora{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-  .aurora i{
-    position:absolute;
-    filter:blur(75px);
-    opacity:.48;
-    animation:liquidMorph 16s ease-in-out infinite alternate;
+  /* ---------- Navbar pill + maskot ---------- */
+  header{position:fixed;top:22px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+  nav{
+    position:relative;pointer-events:auto;
+    background:rgba(255,255,255,.08);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:6px;
+    transition:background .4s,border-color .4s,box-shadow .4s;
   }
-  .aurora i:nth-child(1){
-    width:460px;height:460px;
-    background:radial-gradient(circle at 30% 30%, #38bdf8, #1d4ed8);
-    top:-110px;left:-90px;
+  nav ul{display:flex;list-style:none;gap:2px}
+  nav a{
+    display:block;padding:9px 22px;border-radius:999px;font-size:.88rem;font-weight:700;color:#fff;
+    transition:background .3s,color .3s;
   }
-  .aurora i:nth-child(2){
-    width:430px;height:430px;
-    background:radial-gradient(circle at 70% 30%, #a855f7, #4f46e5);
-    top:30%;right:-110px;animation-duration:20s;
+  nav a:hover{background:rgba(255,255,255,.14)}
+  nav a.active{background:var(--blue);color:#fff}
+  body.light nav{background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.08);box-shadow:0 10px 30px rgba(15,23,42,.12)}
+  body.light nav a{color:var(--ink)}
+  body.light nav a:hover{background:rgba(15,23,42,.06)}
+  body.light nav a.active{background:var(--blue);color:#fff}
+  .mascot{
+    position:absolute;top:-22px;left:0;width:30px;height:30px;border-radius:50%;
+    background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35);
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none;
   }
-  .aurora i:nth-child(3){
-    width:400px;height:400px;
-    background:radial-gradient(circle at 50% 50%, #22d3ee, #0284c7);
-    bottom:-110px;left:22%;animation-duration:24s;
-  }
-  @keyframes liquidMorph{
-    0%{transform:translate(0,0) scale(1);border-radius:42% 58% 65% 35% / 45% 45% 55% 55%}
-    50%{transform:translate(45px,35px) scale(1.1);border-radius:60% 40% 35% 65% / 55% 60% 40% 45%}
-    100%{transform:translate(-25px,55px) scale(1.16);border-radius:35% 65% 55% 45% / 40% 50% 50% 60%}
-  }
-  .glow{
-    position:fixed;width:400px;height:400px;border-radius:50%;pointer-events:none;z-index:-1;
-    background:radial-gradient(circle,rgba(255,255,255,.11),rgba(56,189,248,.08) 40%,transparent 70%);
-    transform:translate(-50%,-50%);left:-999px;top:-999px;
-  }
-  .progress{
-    position:fixed;top:0;left:0;height:3px;width:0;z-index:30;
-    background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));
-    box-shadow:0 0 12px var(--cyan);
-  }
+  .mascot::after{content:"";position:absolute;bottom:-5px;left:50%;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+  .mascot i{width:6px;height:8px;border-radius:50%;background:#111;animation:blink 4.5s infinite;transform-origin:center}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 
-  /* Liquid Glass Navbar (Floating Pill) */
-  header{
-    position:sticky;top:14px;z-index:20;
-    padding:0 16px;
-  }
-  header .wrap{
-    background:rgba(255, 255, 255, 0.05);
-    -webkit-backdrop-filter:blur(24px) saturate(180%);
-    backdrop-filter:blur(24px) saturate(180%);
-    border:1px solid var(--glass-border);
-    border-top-color:var(--glass-highlight);
-    border-radius:999px;
-    box-shadow:0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  }
-  nav{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 8px}
-  .logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
-  .logo span{color:var(--cyan)}
-  nav ul{display:flex;gap:24px;list-style:none;font-size:.9rem;font-weight:500;color:var(--muted)}
-  nav ul a{position:relative;padding:6px 10px;border-radius:999px;transition:color .25s,background .25s}
-  nav ul a:hover,nav ul a.active{
-    color:var(--text);
-    background:rgba(255,255,255,0.08);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.2);
-  }
+  /* ---------- Home ---------- */
+  #home{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#07111f}
+  #home svg.scene{position:absolute;inset:0;width:100%;height:100%}
+  #home .photo-bg{position:absolute;inset:0;background:url("hero.jpg") center/cover no-repeat}
+  #home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,15,.25) 0%,rgba(4,7,15,0) 35%,rgba(4,7,15,.82) 100%)}
+  .hero-text{position:absolute;left:0;right:0;bottom:11vh;z-index:2;text-align:center;padding:0 20px}
+  .hero-text p.hi{font-size:1.05rem;color:#cfe0f7;font-weight:600}
+  .hero-text h1{font-size:clamp(2rem,6.4vw,4.2rem);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:6px 0 14px}
+  .hero-text .role{display:inline-block;padding:7px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.85rem}
+  .scroll-hint{position:absolute;z-index:2;bottom:3.5vh;left:50%;transform:translateX(-50%);width:22px;height:36px;border:2px solid rgba(255,255,255,.55);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheel 1.8s infinite}
+  @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
-  /* Hero */
-  .hero{text-align:center;padding:64px 20px 44px}
-  .avatar-ring{
-    width:170px;height:170px;margin:0 auto 22px;border-radius:50%;padding:5px;position:relative;
-    background:linear-gradient(135deg, rgba(255,255,255,0.6), rgba(34,211,238,0.4), rgba(129,140,248,0.5), rgba(255,255,255,0.2));
-    animation:spin 8s linear infinite;
-    box-shadow:0 12px 40px rgba(34,211,238,0.25), inset 0 0 15px rgba(255,255,255,0.4);
-  }
-  .avatar{
-    width:100%;height:100%;border-radius:50%;
-    background:linear-gradient(135deg,rgba(56,189,248,0.4),rgba(129,140,248,0.4));
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    display:grid;place-items:center;font-size:3rem;font-weight:800;overflow:hidden;position:relative;
-    animation:spin 8s linear infinite reverse;
-  }
-  .avatar img{width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .name{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
-  .status{
-    display:inline-block;
-    background:var(--glass-bg);
-    border:1px solid var(--glass-border);
-    border-top-color:var(--glass-highlight);
-    -webkit-backdrop-filter:blur(18px) saturate(160%);
-    backdrop-filter:blur(18px) saturate(160%);
-    box-shadow:0 4px 20px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.25);
-    border-radius:999px;padding:6px 16px;font-size:.82rem;color:var(--text);margin:14px 0 22px;
-  }
-  h1{font-size:clamp(2.1rem,6vw,3.5rem);line-height:1.15;font-weight:800;letter-spacing:-.025em}
-  .grad{
-    background:linear-gradient(90deg,#ffffff,var(--cyan),var(--violet),#ffffff);
-    background-size:250% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-    animation:shine 6s linear infinite;
-  }
-  @keyframes shine{to{background-position:250% 0}}
-  .lead{max-width:620px;margin:18px auto 30px;color:var(--muted);font-size:1.05rem}
-  .lead b{color:var(--text)}
+  /* ---------- About (gelap, garis kontur) ---------- */
+  #about{position:relative;background:var(--night);padding:130px 0 90px;overflow:hidden}
+  #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+  #about .wrap{position:relative}
+  .section-title{text-align:center;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:56px}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:28px;align-items:end}
+  .about-name .hi{font-size:clamp(2.4rem,5.4vw,3.6rem);font-weight:800;line-height:1.05;color:var(--blue)}
+  .about-name h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:2px 0 22px}
+  .portrait{position:relative;aspect-ratio:3/4;max-width:300px;margin:0 auto;width:100%}
+  .portrait .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;
+    background:linear-gradient(160deg,#1d4ed8,#0b1b3d);display:grid;place-items:center;font-size:3.4rem;font-weight:800;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+  .about-copy p{color:var(--muted);font-size:1rem;max-width:38ch}
+  .about-copy p+p{margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;font-weight:700;font-size:.88rem;background:var(--blue);color:#fff;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.4);background:#1d4ed8}
+  .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+  .btn svg{width:16px;height:16px}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
-  /* Liquid Glass Buttons */
-  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{
-    display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.9rem;
-    background:var(--glass-bg);
-    border:1px solid var(--glass-border);
-    border-top-color:var(--glass-highlight);
-    -webkit-backdrop-filter:blur(18px) saturate(170%);
-    backdrop-filter:blur(18px) saturate(170%);
-    box-shadow:0 8px 24px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.28);
-    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
-  }
-  .btn.main{
-    background:linear-gradient(135deg, rgba(56,189,248,0.38), rgba(129,140,248,0.42));
-    border-color:rgba(255,255,255,0.3);
-    border-top-color:rgba(255,255,255,0.6);
-  }
-  .btn:hover{
-    transform:translateY(-3px);
-    background:var(--glass-bg-hover);
-    box-shadow:0 12px 30px rgba(56,189,248,0.28), inset 0 1px 2px rgba(255,255,255,0.45);
-  }
-  .btn.main:hover{
-    background:linear-gradient(135deg, rgba(56,189,248,0.52), rgba(129,140,248,0.56));
-  }
+  .timelines{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:84px}
+  .timelines h3{font-size:1.15rem;font-weight:700;margin-bottom:22px}
+  .tl{list-style:none;position:relative;padding-left:44px}
+  .tl::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(37,99,235,.1))}
+  .tl li{position:relative;padding-bottom:26px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:-44px;top:0;width:28px;height:28px;border-radius:50%;background:#0b1633;border:2px solid var(--blue);display:grid;place-items:center;font-size:.72rem;font-weight:800}
+  .tl li:first-child .dot{background:#fff;color:var(--ink);border-color:#fff}
+  .tl .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .tl .org{font-weight:700;font-size:.95rem}
+  .tl .when{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.07);padding:2px 10px;border-radius:999px;white-space:nowrap}
+  .tl .role{font-weight:700;font-size:1.02rem;margin-top:2px}
+  .tl .meta{font-size:.8rem;color:var(--muted)}
+  .tl p{font-size:.85rem;color:var(--muted);margin-top:4px;max-width:46ch}
 
-  /* Chip bahasa melayang Liquid Glass */
-  .chips{
-    margin:38px auto 0;max-width:860px;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
-  }
-  .track{display:flex;gap:14px;width:max-content;animation:marquee 32s linear infinite;padding:14px 0}
+  .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:84px}
+  .folder{position:relative;display:block;padding:26px 22px 20px;border-radius:18px;min-height:150px;
+    background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .3s,border-color .3s}
+  .folder::before{content:"";position:absolute;left:18px;top:-11px;width:84px;height:16px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);border:1px solid var(--line);border-bottom:0}
+  .folder:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.6)}
+  .folder strong{display:block;font-size:2rem;font-weight:800;line-height:1}
+  .folder span{font-size:.92rem;color:var(--muted)}
+  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .3s}
+  .folder:hover .go{background:var(--blue)}
+  .folder .go svg{width:16px;height:16px}
+
+  .chips{margin-top:70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .chips .track{display:flex;gap:12px;width:max-content;animation:marquee 34s linear infinite;padding:6px 0}
   .chips:hover .track{animation-play-state:paused}
   @keyframes marquee{to{transform:translateX(-50%)}}
-  .chip{
-    display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:600;
-    background:var(--glass-bg);
-    border:1px solid var(--glass-border);
-    border-top-color:var(--glass-highlight);
-    -webkit-backdrop-filter:blur(16px) saturate(160%);
-    backdrop-filter:blur(16px) saturate(160%);
-    box-shadow:0 8px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
-    animation:bob 3.4s ease-in-out infinite;white-space:nowrap;
-  }
-  .chip:nth-child(2n){animation-delay:-1.1s}
-  .chip:nth-child(3n){animation-delay:-2.2s}
+  .chip{display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;font-size:.84rem;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
   .chip img{width:20px;height:20px}
-  @keyframes bob{50%{transform:translateY(-8px)}}
 
-  /* Sections & Liquid Glass Cards */
-  section{padding:60px 0;border-top:1px solid rgba(255,255,255,0.08)}
-  h2{font-size:1.95rem;font-weight:800;margin-bottom:8px;letter-spacing:-.015em}
-  .sub{color:var(--muted);margin-bottom:28px}
+  /* ---------- Portfolio (terang) ---------- */
+  #portfolio{position:relative;background:var(--paper);color:var(--ink);padding:0 0 100px;overflow:hidden}
+  .big-word{font-size:clamp(3.6rem,15vw,12rem);font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1;padding:90px 0 20px;color:var(--ink)}
+  #portfolio .sub{text-align:center;color:var(--muted-dark);margin-bottom:34px}
+  .tabs{display:flex;max-width:560px;margin:0 auto 40px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:.86rem;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+  .tabs button svg{width:18px;height:18px}
+  .tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+  .panel[hidden]{display:none}
+  .car{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
+  .car .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 8px 30px;scrollbar-width:none}
+  .car .rail::-webkit-scrollbar{display:none}
+  .arrow{position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.4);transition:transform .2s}
+  .arrow:hover{transform:translateY(-60%) scale(1.08)}
+  .arrow.l{left:0}.arrow.r{right:0}
+  .arrow svg{width:18px;height:18px}
+  .pcard{flex:0 0 min(330px,82%);scroll-snap-align:center;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(15,23,42,.1);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+  .pcard:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(37,99,235,.18)}
+  .pthumb{height:170px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;letter-spacing:-.01em;padding:16px;text-align:center}
+  .pbody{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .pbody h3{font-size:1.15rem;font-weight:800}
+  .pbody small{color:var(--blue);font-weight:700;font-size:.8rem}
+  .pbody p{color:var(--muted-dark);font-size:.9rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:.74rem;font-weight:600;background:#eaf0ff;color:#1e40af;border-radius:999px;padding:3px 11px}
+  .pbody .btn{align-self:flex-start;margin-top:12px;padding:9px 18px}
+  .g1{background:linear-gradient(135deg,#1e3a8a,#7c3aed)}
+  .g2{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+  .g3{background:linear-gradient(135deg,#0f766e,#22d3ee)}
+  .g4{background:linear-gradient(135deg,#7c2d12,#f97316)}
+  .g5{background:linear-gradient(135deg,#334155,#64748b)}
+  .g6{background:linear-gradient(135deg,#be185d,#f472b6)}
+  .g7{background:linear-gradient(135deg,#4338ca,#818cf8)}
+  .social-stats{display:flex;gap:22px;margin-top:12px;padding-top:12px;border-top:1px solid #e5eaf3}
+  .social-stats strong{display:block;font-size:1.05rem}
+  .social-stats span{font-size:.75rem;color:var(--muted-dark)}
 
-  .box,.card{
-    background:linear-gradient(145deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.02) 100%);
-    border:1px solid var(--glass-border);
-    border-top-color:var(--glass-highlight);
-    border-left-color:rgba(255,255,255,0.22);
-    border-radius:22px;
-    -webkit-backdrop-filter:blur(22px) saturate(180%);
-    backdrop-filter:blur(22px) saturate(180%);
-    box-shadow:var(--glass-shadow), inset 0 1px 1px rgba(255,255,255,0.3);
-    position:relative;
-    overflow:hidden;
-  }
-  .box{padding:28px;max-width:70ch}
-  .box p+p{margin-top:14px}
+  /* ---------- Contact ---------- */
+  #contact{background:#fff;color:var(--ink);padding:100px 0;border-top:1px solid #e5eaf3}
+  #contact .section-title{margin-bottom:40px;color:var(--ink)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .panelbox{background:#fff;border-radius:20px;padding:28px;box-shadow:0 14px 34px rgba(15,23,42,.1);border:1px solid #edf1f8}
+  .panelbox h3{font-size:1.5rem;font-weight:800;color:var(--blue)}
+  .panelbox>p{color:var(--muted-dark);font-size:.92rem;margin:4px 0 18px}
+  .field{display:block;margin-bottom:12px}
+  .field input,.field textarea{width:100%;font:inherit;font-size:.92rem;padding:12px 14px;border-radius:10px;border:1px solid #dbe3f0;background:#f7f9fd;color:var(--ink)}
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--blue);background:#fff}
+  .panelbox .btn{width:100%;justify-content:center}
+  .find a{display:flex;align-items:center;gap:14px;padding:12px 8px;border-radius:12px;transition:background .2s}
+  .find a:hover{background:#f1f5fc}
+  .find .ico{width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;flex-shrink:0}
+  .find .ico.gh{background:#111}.find .ico.ig{background:linear-gradient(45deg,#f9a03f,#dd2a7b,#8134af)}.find .ico.tt{background:#000}
+  .find b{display:block;font-size:.95rem}
+  .find span{font-size:.8rem;color:var(--muted-dark)}
+  .find .ext{margin-left:auto;color:#9aa8bf}
+  footer{background:var(--night);text-align:center;padding:28px 0;color:var(--muted);font-size:.85rem}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .card{
-    display:block;padding:22px;
-    transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
-    transform-style:preserve-3d;will-change:transform;
-  }
-  /* Kilau specular kaca di bagian atas kartu */
-  .card::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:45%;
-    background:linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 100%);
-    pointer-events:none;border-radius:22px 22px 0 0;
-  }
-  .card::before{
-    content:"";position:absolute;inset:0;border-radius:22px;padding:1.5px;pointer-events:none;opacity:0;
-    background:linear-gradient(135deg, rgba(255,255,255,0.75), var(--cyan), var(--violet));
-    transition:opacity .3s;
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;mask-composite:exclude;
-  }
-  .card:hover{
-    background:linear-gradient(145deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.035) 100%);
-    box-shadow:0 18px 40px rgba(0,0,0,0.45), 0 0 24px rgba(56,189,248,0.18), inset 0 1px 2px rgba(255,255,255,0.45);
-  }
-  .card:hover::before{opacity:1}
-  .card h3{font-size:1.08rem;font-weight:700}
-  .card small{display:block;color:var(--cyan);margin:3px 0 10px;font-weight:600}
-  .card p{color:var(--muted);font-size:.92rem}
-  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .card .tag{
-    display:inline-block;font-size:.76rem;color:var(--text);
-    font-family:"JetBrains Mono",ui-monospace,monospace;
-    background:rgba(255,255,255,0.06);
-    border:1px solid rgba(255,255,255,0.16);
-    border-radius:999px;padding:3px 10px;
-  }
-
-  /* Kartu Social Media */
-  .social-card{cursor:pointer}
-  .social-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-  .social-top svg{width:22px;height:22px;color:var(--cyan);flex-shrink:0}
-  .social-stats{display:flex;gap:18px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12)}
-  .stat-item strong{display:block;font-size:1.02rem;color:var(--text);font-weight:700}
-  .stat-item span{font-size:.75rem;color:var(--muted)}
-
-  /* Muncul saat scroll */
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-
-  /* Kontak & Footer */
-  .contact{display:flex;flex-wrap:wrap;gap:12px}
-  footer{
-    border-top:1px solid rgba(255,255,255,0.08);
-    padding:28px 0;text-align:center;
-    color:var(--muted);font-size:.85rem;
-    background:rgba(255,255,255,0.015);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  }
-
-  @media (max-width:640px){
-    nav ul{display:none}
-    nav{justify-content:center}
-    .hero{padding-top:48px}
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;text-align:center;gap:34px}
+    .about-copy p{margin-left:auto;margin-right:auto}
+    .about-name .btn-row,.about-copy .btn-row{justify-content:center}
+    .timelines,.contact-grid{grid-template-columns:1fr}
+    .folders{grid-template-columns:1fr}
+    nav a{padding:8px 14px;font-size:.8rem}
+    .arrow{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
 <body>
 
-<canvas id="bg" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="glow" id="glow" aria-hidden="true"></div>
-<div class="progress" id="progress"></div>
-
 <header>
-  <div class="wrap">
-    <nav aria-label="Navigasi utama">
-      <a class="logo" href="#top">Soffin<span>.</span></a>
-      <ul>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#keahlian">Keahlian</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#social-media">Social Media</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
-    </nav>
-  </div>
+  <nav aria-label="Navigasi utama">
+    <div class="mascot" id="mascot" aria-hidden="true"><i></i><i></i></div>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main id="top">
-  <div class="hero wrap">
-    <div class="avatar-ring">
-      <div class="avatar">
-        SA
-        <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="150" height="150"
-             onerror="this.style.display='none'">
+<main>
+  <!-- HOME -->
+  <section id="home" data-theme="dark">
+    <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#050b16"/><stop offset=".55" stop-color="#16324a"/><stop offset="1" stop-color="#3b6b86"/>
+        </linearGradient>
+        <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#cfe6ff" stop-opacity=".35"/><stop offset="1" stop-color="#9ec9ff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dfe9f2"/><stop offset=".35" stop-color="#8ea6ba"/><stop offset="1" stop-color="#2a4155"/>
+        </linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9fc4de" stop-opacity="0"/><stop offset="1" stop-color="#9fc4de" stop-opacity=".35"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="800" fill="url(#sky)"/>
+      <g id="stars"></g>
+      <circle cx="760" cy="300" r="190" fill="url(#moon)"/>
+      <path d="M180 690 L430 470 L560 520 L760 262 L900 400 L1010 360 L1290 690 Z" fill="url(#rock)"/>
+      <path d="M760 262 L700 360 L735 345 L760 400 L800 340 L835 365 L900 400 L850 330 Z" fill="#fff" opacity=".7"/>
+      <path d="M0 640 C250 560 450 600 700 640 C950 560 1200 590 1440 620 L1440 800 L0 800 Z" fill="#0c1d2b"/>
+      <rect x="0" y="560" width="1440" height="140" fill="url(#mist)"/>
+      <!-- pendaki -->
+      <g transform="translate(715 520)" fill="#050a12">
+        <circle cx="0" cy="-58" r="12"/>
+        <path d="M-17 -44 Q0 -52 17 -44 L21 18 L-21 18 Z"/>
+        <rect x="-15" y="18" width="12" height="42" rx="3"/><rect x="3" y="18" width="12" height="42" rx="3"/>
+        <rect x="-26" y="-40" width="12" height="40" rx="5"/>
+      </g>
+      <!-- pohon kiri & kanan -->
+      <g fill="#04100d">
+        <path d="M0 0 L120 0 C150 120 70 180 110 300 C140 400 60 470 100 800 L0 800 Z"/>
+        <path d="M1440 0 L1300 0 C1260 140 1360 200 1320 320 C1290 430 1380 520 1340 800 L1440 800 Z"/>
+        <path d="M0 800 L0 590 C60 560 100 640 170 610 C220 660 280 700 340 800 Z"/>
+        <path d="M1440 800 L1440 570 C1380 560 1330 640 1260 620 C1200 670 1160 720 1110 800 Z"/>
+      </g>
+    </svg>
+    <div class="photo-bg" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="hi">Hi, I’m</p>
+      <h1>Soffin Izzul Muslimin Alfatah</h1>
+      <p class="role">Informatic Enggenering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-theme="dark">
+    <svg id="topo" aria-hidden="true"></svg>
+    <div class="wrap">
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about-grid">
+        <div class="about-name">
+          <p class="hi">Hi, I’m</p>
+          <h2>Soffin Izzul Muslimin Alfatah</h2>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <div class="frame">
+            SA
+            <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p>Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>Python Computer Vision</b>, <b>web dasar (HTML &amp; CSS)</b>,
+            sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
+          <p>Saya mahasiswa Informatic Enggenering yang sedang membangun dasar-dasar pemrograman dan
+            sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
+            praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
+          <p>Di luar kuliah, saya mengeksplorasi Python dengan OpenCV dan MediaPipe, belajar Git dan GitHub untuk menyimpan serta mempublikasikan
+            karya, dan tertarik pada desain grafis, terutama poster iklan.</p>
+          <div class="btn-row" style="margin-top:20px">
+            <a class="btn" href="#portfolio" data-tab="projects">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Lihat projects
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="timelines">
+        <div>
+          <h3>Education</h3>
+          <ul class="tl">
+            <li>
+              <span class="dot">1</span>
+              <div class="head"><span class="org">Universitas Muhammadiyah Surakarta</span><span class="when">Semester 3</span></div>
+              <div class="role">Informatic Enggenering</div>
+              <div class="meta">Mahasiswa S1</div>
+              <p>Mata kuliah semester ini: Pemrograman Berorientasi Objek (Java), Sistem Operasi, Teori Bahasa dan Automata, Komunikasi Data, Pendidikan Pancasila, serta materi aljabar linear.</p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Yang sedang saya pelajari</h3>
+          <ul class="tl">
+            <li>
+              <span class="dot">1</span>
+              <div class="head"><span class="org">Java OOP</span><span class="when">Kuliah PBO</span></div>
+              <div class="role">Apache NetBeans IDE</div>
+              <p>Class, objek, constructor, dan array of object.</p>
+            </li>
+            <li>
+              <span class="dot">2</span>
+              <div class="head"><span class="org">Python &amp; Computer Vision</span><span class="when">Mandiri</span></div>
+              <div class="role">OpenCV &middot; MediaPipe &middot; NumPy</div>
+              <p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam.</p>
+            </li>
+            <li>
+              <span class="dot">3</span>
+              <div class="head"><span class="org">Git &amp; GitHub</span><span class="when">Mandiri</span></div>
+              <div class="role">Version control</div>
+              <p>Membuat repository, commit, dan hosting website lewat GitHub Pages.</p>
+            </li>
+            <li>
+              <span class="dot">4</span>
+              <div class="head"><span class="org">Teori Bahasa dan Automata</span><span class="when">Kuliah TBA</span></div>
+              <div class="role">NFA &middot; DFA &middot; ε-NFA</div>
+              <p>Latihan konversi NFA ke DFA dan automata hingga ε-NFA.</p>
+            </li>
+            <li>
+              <span class="dot">5</span>
+              <div class="head"><span class="org">Aljabar Linear</span><span class="when">Kuliah</span></div>
+              <div class="role">Eliminasi Gauss &middot; Dekomposisi LU &middot; Invers Matriks</div>
+              <p>Menyelesaikan sistem persamaan linear dan menghitung invers matriks dengan Sarrus serta kofaktor.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="folders">
+        <a class="folder" href="#portfolio" data-tab="projects">
+          <strong>3</strong><span>Projects</span>
+          <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+        </a>
+        <a class="folder" href="#portfolio" data-tab="skills">
+          <strong>7</strong><span>Keahlian</span>
+          <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+        </a>
+        <a class="folder" href="#portfolio" data-tab="social">
+          <strong>4</strong><span>Social Media</span>
+          <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+        </a>
+      </div>
+
+      <div class="chips" aria-hidden="true"><div class="track" id="track"></div></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" data-theme="light">
+    <div class="big-word">PORTOFOLIO</div>
+    <p class="sub">Karya yang sudah saya buat, yang sedang saya pelajari, dan akun media sosial saya.</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-panel="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Projects</button>
+      <button role="tab" aria-selected="false" data-panel="skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>Keahlian</button>
+      <button role="tab" aria-selected="false" data-panel="social">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
+    </div>
+
+    <!-- Projects -->
+    <div class="panel" id="panel-projects">
+      <div class="car">
+        <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g1">Hand Effects</div>
+            <div class="pbody">
+              <h3>Hand Effects (Gesture AR)</h3>
+              <small>Python &middot; OpenCV &middot; MediaPipe</small>
+              <p>Aplikasi kamera interaktif berbasis deteksi gestur tangan real-time: gestur <i>Finger Heart</i> memunculkan partikel love, <i>Jempol Bawah</i> memicu hujan dan petir, serta gestur <i>Metal</i> mengaktifkan efek disko dan laser di belakang tubuh.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></div>
+              <a class="btn" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">Details</a>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g2">Website portofolio</div>
+            <div class="pbody">
+              <h3>Website portofolio</h3>
+              <small>HTML &amp; CSS</small>
+              <p>Halaman ini sendiri, dipublikasikan lewat GitHub Pages.</p>
+              <div class="tags"><span class="tag">GitHub Pages</span></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g3">CustomerData</div>
+            <div class="pbody">
+              <h3>CustomerData (Java)</h3>
+              <small>Java OOP &middot; NetBeans</small>
+              <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
+              <div class="tags"><span class="tag">Praktikum Java</span></div>
+            </div>
+          </article>
+        </div>
+        <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
-    <p class="name">Soffin Izzul Muslimin Alfatah</p>
-    <p class="status">Informatic Enggenering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
-    <h1>Hi, I’m <span class="grad">Soffin</span></h1>
-    <p class="lead">Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>Python Computer Vision</b>, <b>web dasar (HTML &amp; CSS)</b>,
-      sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
-    <div class="cta">
-      <a class="btn main" href="#projects">Lihat projects</a>
-      <a class="btn" href="#social-media">Social Media</a>
-      <a class="btn" href="#kontak">Hubungi saya</a>
+
+    <!-- Keahlian -->
+    <div class="panel" id="panel-skills" hidden>
+      <div class="car">
+        <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="rail">
+          <article class="pcard"><div class="pthumb g4">Java (OOP)</div><div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div></article>
+          <article class="pcard"><div class="pthumb g1">Python &amp; Computer Vision</div><div class="pbody"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small><p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div></article>
+          <article class="pcard"><div class="pthumb g2">HTML &amp; CSS</div><div class="pbody"><h3>HTML &amp; CSS</h3><small>Web dasar</small><p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div></article>
+          <article class="pcard"><div class="pthumb g5">Git &amp; GitHub</div><div class="pbody"><h3>Git &amp; GitHub</h3><small>Version control</small><p>Membuat repository, commit, dan hosting website gratis.</p></div></article>
+          <article class="pcard"><div class="pthumb g7">Sistem Operasi</div><div class="pbody"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small><p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div></article>
+          <article class="pcard"><div class="pthumb g3">Komunikasi Data</div><div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div></article>
+          <article class="pcard"><div class="pthumb g6">Desain poster</div><div class="pbody"><h3>Desain poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div></article>
+        </div>
+        <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
     </div>
 
-    <div class="chips" aria-hidden="true">
-      <div class="track" id="track"></div>
-    </div>
-  </div>
-
-  <section id="tentang">
-    <div class="wrap reveal">
-      <h2>Sekilas tentang saya</h2>
-      <p class="sub">Siapa saya dan apa yang sedang saya pelajari.</p>
-      <div class="box">
-        <p>Saya mahasiswa Informatic Enggenering yang sedang membangun dasar-dasar pemrograman dan
-          sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
-          praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
-        <p>Di luar kuliah, saya mengeksplorasi Python dengan OpenCV dan MediaPipe, belajar Git dan GitHub untuk menyimpan serta mempublikasikan
-          karya, dan tertarik pada desain grafis, terutama poster iklan.</p>
+    <!-- Social Media -->
+    <div class="panel" id="panel-social" hidden>
+      <div class="car">
+        <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g6">Instagram</div>
+            <div class="pbody">
+              <h3>Instagram</h3><small>@soppinpen_</small>
+              <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
+              <div class="social-stats"><div><strong>673</strong><span>Followers</span></div><div><strong>9</strong><span>Posts</span></div></div>
+              <a class="btn" href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g3">TikTok Pendakian</div>
+            <div class="pbody">
+              <h3>TikTok Pendakian</h3><small>@ezpenmount</small>
+              <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
+              <div class="social-stats"><div><strong>945</strong><span>Followers</span></div><div><strong>98,9K</strong><span>Likes</span></div></div>
+              <a class="btn" href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g1">TikTok Konser</div>
+            <div class="pbody">
+              <h3>TikTok Konser</h3><small>@lionelpen_</small>
+              <p>Momen keseruan konser musik dan live performance.</p>
+              <div class="social-stats"><div><strong>6.175</strong><span>Followers</span></div><div><strong>720,9K</strong><span>Likes</span></div></div>
+              <a class="btn" href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g7">TikTok Gaming</div>
+            <div class="pbody">
+              <h3>TikTok Gaming</h3><small>@ezpenbaik</small>
+              <p>Klip gameplay, hiburan, dan konten seputar dunia gaming.</p>
+              <div class="social-stats"><div><strong>2.080</strong><span>Followers</span></div><div><strong>91,6K</strong><span>Likes</span></div></div>
+              <a class="btn" href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+        </div>
+        <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
   </section>
 
-  <section id="keahlian">
-    <div class="wrap reveal">
-      <h2>Bahasa &amp; alat yang saya pelajari</h2>
-      <p class="sub">Yang sedang saya pakai di kuliah dan latihan mandiri.</p>
-      <div class="grid">
-        <div class="card"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small>
-          <p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
-        <div class="card"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small>
-          <p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div>
-        <div class="card"><h3>HTML &amp; CSS</h3><small>Web dasar</small>
-          <p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
-        <div class="card"><h3>Git &amp; GitHub</h3><small>Version control</small>
-          <p>Membuat repository, commit, dan hosting website gratis.</p></div>
-        <div class="card"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small>
-          <p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div>
-        <div class="card"><h3>Komunikasi Data</h3><small>Jaringan komputer</small>
-          <p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
-        <div class="card"><h3>Desain poster</h3><small>Desain grafis dasar</small>
-          <p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap reveal">
-      <h2>Projects</h2>
-      <p class="sub">Karya yang sudah saya buat.</p>
-      <div class="grid">
-        <a class="card" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
-          <h3>Hand Effects (Gesture AR)</h3>
-          <small>Python &middot; OpenCV &middot; MediaPipe</small>
-          <p>Aplikasi kamera interaktif berbasis deteksi gestur tangan real-time: gestur <i>Finger Heart</i> memunculkan partikel love, <i>Jempol Bawah</i> memicu hujan dan petir, serta gestur <i>Metal</i> mengaktifkan efek disko dan laser di belakang tubuh.</p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">OpenCV</span>
-            <span class="tag">MediaPipe</span>
-          </div>
-        </a>
-        <div class="card"><h3>Website portofolio</h3><small>HTML &amp; CSS</small>
-          <p>Halaman ini sendiri, dipublikasikan lewat GitHub Pages.</p>
-          <div class="tags"><span class="tag">GitHub Pages</span></div></div>
-        <div class="card"><h3>CustomerData (Java)</h3><small>Java OOP &middot; NetBeans</small>
-          <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
-          <div class="tags"><span class="tag">Praktikum Java</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="social-media">
-    <div class="wrap reveal">
-      <h2>Social Media</h2>
-      <p class="sub">Klik kartu untuk mengunjungi profil media sosial saya.</p>
-      <div class="grid">
-        <!-- Instagram -->
-        <a class="card social-card" href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
-          <div class="social-top">
-            <h3>Instagram</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </div>
-          <small>@soppinpen_</small>
-          <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
-          <div class="social-stats">
-            <div class="stat-item"><strong>673</strong><span>Followers</span></div>
-            <div class="stat-item"><strong>9</strong><span>Posts</span></div>
-          </div>
-        </a>
-
-        <!-- TikTok Pendakian -->
-        <a class="card social-card" href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">
-          <div class="social-top">
-            <h3>TikTok Pendakian</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-            </svg>
-          </div>
-          <small>@ezpenmount</small>
-          <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
-          <div class="social-stats">
-            <div class="stat-item"><strong>945</strong><span>Followers</span></div>
-            <div class="stat-item"><strong>98,9K</strong><span>Likes</span></div>
-          </div>
-        </a>
-
-        <!-- TikTok Konser -->
-        <a class="card social-card" href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">
-          <div class="social-top">
-            <h3>TikTok Konser</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-            </svg>
-          </div>
-          <small>@lionelpen_</small>
-          <p>Momen keseruan konser musik dan live performance.</p>
-          <div class="social-stats">
-            <div class="stat-item"><strong>6.175</strong><span>Followers</span></div>
-            <div class="stat-item"><strong>720,9K</strong><span>Likes</span></div>
-          </div>
-        </a>
-
-        <!-- TikTok Gaming -->
-        <a class="card social-card" href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">
-          <div class="social-top">
-            <h3>TikTok Gaming</h3>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-            </svg>
-          </div>
-          <small>@ezpenbaik</small>
-          <p>Klip gameplay, hiburan, dan konten seputar dunia gaming.</p>
-          <div class="social-stats">
-            <div class="stat-item"><strong>2.080</strong><span>Followers</span></div>
-            <div class="stat-item"><strong>91,6K</strong><span>Likes</span></div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="kontak">
-    <div class="wrap reveal">
-      <h2>Hubungi saya</h2>
-      <p class="sub">Terbuka untuk belajar bersama dan kolaborasi.</p>
-      <div class="contact">
-        <a class="btn main" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">GitHub</a>
-        <!-- GANTI emailkamu@gmail.com dengan alamat emailmu yang asli -->
-        <a class="btn" href="mailto:emailkamu@gmail.com">Email</a>
+  <!-- CONTACT -->
+  <section id="contact" data-theme="light">
+    <div class="wrap">
+      <h2 class="section-title">Hubungi saya</h2>
+      <div class="contact-grid">
+        <div class="panelbox">
+          <h3>Kirim pesan</h3>
+          <p>Terbuka untuk belajar bersama dan kolaborasi. Tulis pesanmu, lalu aplikasi email akan terbuka.</p>
+          <form id="form">
+            <label class="field"><input type="text" id="f-name" placeholder="Nama Anda" required></label>
+            <label class="field"><input type="email" id="f-mail" placeholder="Email Anda" required></label>
+            <label class="field"><textarea id="f-msg" placeholder="Pesan Anda" required></textarea></label>
+            <button class="btn" type="submit">Kirim pesan</button>
+          </form>
+        </div>
+        <div class="panelbox find">
+          <h3>Find Me</h3>
+          <p>Temukan saya di platform berikut.</p>
+          <a href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
+            <span class="ico gh">GH</span><div><b>GitHub</b><span>soffinizzulmusliminalfatah-sketch</span></div><span class="ext">↗</span></a>
+          <a href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
+            <span class="ico ig">IG</span><div><b>Instagram</b><span>@soppinpen_</span></div><span class="ext">↗</span></a>
+          <a href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">
+            <span class="ico tt">TT</span><div><b>TikTok Pendakian</b><span>@ezpenmount</span></div><span class="ext">↗</span></a>
+          <a href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">
+            <span class="ico tt">TT</span><div><b>TikTok Konser</b><span>@lionelpen_</span></div><span class="ext">↗</span></a>
+          <a href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">
+            <span class="ico tt">TT</span><div><b>TikTok Gaming</b><span>@ezpenbaik</span></div><span class="ext">↗</span></a>
+          <!-- GANTI emailkamu@gmail.com dengan alamat emailmu yang asli -->
+          <a href="mailto:emailkamu@gmail.com">
+            <span class="ico">@</span><div><b>Email</b><span>emailkamu@gmail.com</span></div><span class="ext">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div>
-</footer>
+<footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
 
 <script>
-/* Chip bahasa & alat (ikon dari devicon via CDN) */
+/* Bintang di langit hero */
+(function(){
+  var g=document.getElementById("stars"),s="";
+  for(var i=0;i<90;i++){
+    s+='<circle cx="'+(Math.random()*1440).toFixed(0)+'" cy="'+(Math.random()*380).toFixed(0)+'" r="'+(Math.random()*1.3+.3).toFixed(1)+'" fill="#fff" opacity="'+(Math.random()*.7+.2).toFixed(2)+'"/>';
+  }
+  g.innerHTML=s;
+})();
+
+/* Garis kontur topografi di latar About */
+(function(){
+  var svg=document.getElementById("topo"),W=1440,H=1900;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  var centers=[[260,380,9],[1180,760,10],[420,1350,8],[1100,1600,8]],out="";
+  centers.forEach(function(c,ci){
+    for(var k=1;k<=c[2];k++){
+      var r=k*46,pts=[];
+      for(var a=0;a<=64;a++){
+        var t=a/64*Math.PI*2;
+        var wob=1+.16*Math.sin(t*3+ci+k*.35)+.09*Math.sin(t*5-ci*2+k*.2);
+        pts.push([c[0]+Math.cos(t)*r*wob*1.25,c[1]+Math.sin(t)*r*wob]);
+      }
+      out+='<path d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join("L")+'Z" fill="none" stroke="rgba(120,160,230,'+(0.1-k*0.006).toFixed(3)+')" stroke-width="1.2"/>';
+    }
+  });
+  svg.innerHTML=out;
+})();
+
+/* Chip bahasa & alat (ikon devicon via CDN) */
 (function(){
   var d="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
   var items=[["Java","java/java-original.svg"],["Python","python/python-original.svg"],
@@ -495,75 +578,52 @@
   document.getElementById("track").innerHTML=html+html;
 })();
 
-/* Latar partikel dengan garis penghubung */
+/* Navbar: menu aktif, maskot, tema terang/gelap mengikuti section */
 (function(){
-  var c=document.getElementById("bg"),x=c.getContext("2d"),W,H,P=[],m={x:-999,y:-999};
-  var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function size(){
-    var r=window.devicePixelRatio||1;
-    W=c.width=innerWidth*r;H=c.height=innerHeight*r;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
-    x.setTransform(r,0,0,r,0,0);
-    var n=Math.min(70,Math.floor(innerWidth*innerHeight/16000));P=[];
-    for(var i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6});
+  var links=[].slice.call(document.querySelectorAll("nav ul a")),
+      mascot=document.getElementById("mascot"),nav=document.querySelector("nav");
+  function place(){
+    var a=document.querySelector("nav ul a.active");if(!a)return;
+    var n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
+    mascot.style.transform="translateX("+(r.left-n.left+r.width/2-15)+"px)";
   }
-  function draw(){
-    x.clearRect(0,0,innerWidth,innerHeight);
-    for(var i=0;i<P.length;i++){
-      var p=P[i];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;
-      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="rgba(255,255,255,.55)";x.fill();
-      for(var j=i+1;j<P.length;j++){
-        var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;
-        if(dd<14000){x.strokeStyle="rgba(56,189,248,"+(.18*(1-dd/14000))+")";x.lineWidth=1;
-          x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}
-      }
-      var mx=p.x-m.x,my=p.y-m.y,md=mx*mx+my*my;
-      if(md<20000){x.strokeStyle="rgba(255,255,255,"+(.35*(1-md/20000))+")";
-        x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke();}
-    }
-    if(!calm)requestAnimationFrame(draw);
-  }
-  addEventListener("resize",size);
-  addEventListener("pointermove",function(e){m.x=e.clientX;m.y=e.clientY;});
-  size();draw();
-})();
-
-/* Cahaya mengikuti kursor, progress scroll, menu aktif */
-(function(){
-  var g=document.getElementById("glow"),pr=document.getElementById("progress");
-  addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";});
-  addEventListener("scroll",function(){
-    var h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
-  },{passive:true});
-  var links=document.querySelectorAll("nav ul a");
-  var so=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});
+    document.body.classList.toggle("light",e.target.dataset.theme==="light");
+    place();
   });},{rootMargin:"-45% 0px -50% 0px"});
-  document.querySelectorAll("main section").forEach(function(s){so.observe(s);});
+  document.querySelectorAll("main section").forEach(function(s){io.observe(s);});
+  addEventListener("resize",place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+  place();
 })();
 
-/* Muncul halus saat scroll */
+/* Tab Portfolio + tombol yang membuka tab tertentu */
 (function(){
-  var els=document.querySelectorAll(".reveal");
-  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
-  var o=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target);}
-  });},{threshold:.12});
-  els.forEach(function(e){o.observe(e);});
+  var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
+  function show(id){
+    tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.panel===id?"true":"false");});
+    ["projects","skills","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
+  }
+  tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
+  document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
 })();
 
-/* Kartu miring 3D mengikuti kursor (hanya perangkat dengan mouse) */
-(function(){
-  if(!matchMedia("(hover:hover)").matches)return;
-  document.querySelectorAll(".card").forEach(function(c){
-    c.addEventListener("pointermove",function(e){
-      var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-      c.style.transform="perspective(700px) rotateY("+(px*8)+"deg) rotateX("+(-py*8)+"deg) translateY(-4px)";
-    });
-    c.addEventListener("pointerleave",function(){c.style.transform="";});
-  });
-})();
+/* Panah carousel */
+document.querySelectorAll(".car").forEach(function(c){
+  var rail=c.querySelector(".rail");
+  c.querySelector(".arrow.l").addEventListener("click",function(){rail.scrollBy({left:-360,behavior:"smooth"});});
+  c.querySelector(".arrow.r").addEventListener("click",function(){rail.scrollBy({left:360,behavior:"smooth"});});
+});
+
+/* Form kontak: membuka aplikasi email */
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=document.getElementById("f-name").value,m=document.getElementById("f-mail").value,t=document.getElementById("f-msg").value;
+  location.href="mailto:emailkamu@gmail.com?subject="+encodeURIComponent("Pesan dari portofolio: "+n)+
+    "&body="+encodeURIComponent(t+"\n\n"+n+" ("+m+")");
+});
 </script>
 </body>
 </html>
