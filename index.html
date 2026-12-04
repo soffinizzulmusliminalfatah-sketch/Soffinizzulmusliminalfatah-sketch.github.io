@@ -38,7 +38,7 @@
 
   /* ---------- Transisi Halaman (Page Wipe & Section Reveal) ---------- */
   .page-wipe{
-    position:fixed;inset:0;z-index:90;pointer-events:none;
+    position:fixed;inset:0;z-index:95;pointer-events:none;
     background:radial-gradient(circle at 50% 50%, rgba(37,99,235,.28), rgba(4,7,15,.92));
     opacity:0;transform:scale(1.03);
     transition:opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1);
@@ -57,40 +57,277 @@
     transform:translate3d(0,0,0) scale(1);
   }
 
-  /* ---------- Navbar Liquid Glass + Maskot ---------- */
-  header{position:fixed;top:22px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
-  nav{
-    position:relative;pointer-events:auto;
-    background:rgba(12, 20, 42, .68);
+  /* =====================================================================
+     BARU: NAVIGASI 3 GAYA SIDEBAR SESUAI VIDEO (TEMA LIQUID GLASS)
+     ===================================================================== */
+
+  /* Switcher Pemilih Mode Sidebar (Pojok Kiri Atas) */
+  .nav-switcher{
+    position:fixed;top:18px;left:18px;z-index:85;
+    display:flex;align-items:center;gap:4px;padding:5px;
+    background:rgba(12, 20, 42, .72);
     -webkit-backdrop-filter:blur(16px) saturate(160%);
     backdrop-filter:blur(16px) saturate(160%);
     border:1px solid rgba(255,255,255,.18);
     border-top-color:rgba(255,255,255,.35);
-    border-radius:999px;padding:6px;
-    box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.22);
-    transform:translateZ(0);
+    border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
   }
-  nav ul{display:flex;list-style:none;gap:2px}
-  nav a{
-    display:block;padding:9px 22px;border-radius:999px;font-size:.88rem;font-weight:700;color:#fff;
-    transition:background .25s,color .25s,box-shadow .25s,transform .2s;
+  .nav-switcher button{
+    border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:.74rem;font-weight:700;
+    padding:6px 11px;border-radius:999px;cursor:pointer;
+    transition:background .25s,color .25s,box-shadow .25s;
+    white-space:nowrap;
   }
-  nav a:hover{background:rgba(255,255,255,.12)}
-  nav a.active{
+  .nav-switcher button:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-switcher button.active{
     background:linear-gradient(135deg, rgba(37,99,235,.85), rgba(56,189,248,.65));
     color:#fff;
-    box-shadow:0 4px 16px rgba(37,99,235,.45), inset 0 1px 1px rgba(255,255,255,.4);
+    box-shadow:0 4px 12px rgba(37,99,235,.4);
   }
-  .mascot{
-    position:absolute;top:-22px;left:0;width:30px;height:30px;border-radius:50%;
-    background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35);
+
+  /* 1. SCROLL PROGRESS SIDEBAR (Sisi Kanan Halaman) */
+  .scroll-sidebar{
+    position:fixed;right:22px;top:50%;transform:translateY(-50%);
+    z-index:75;display:flex;flex-direction:column;align-items:flex-end;
+    padding:14px 10px;border-radius:999px;
+    background:rgba(12, 20, 42, .55);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.22);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .scroll-sidebar.is-hidden{opacity:0;pointer-events:none;transform:translate(20px,-50%)}
+  .sp-track{
+    position:relative;display:flex;flex-direction:column;gap:22px;align-items:center;
+  }
+  .sp-line-bg{
+    position:absolute;top:8px;bottom:8px;left:50%;width:2px;
+    transform:translateX(-50%);background:rgba(255,255,255,.15);border-radius:2px;z-index:0;
+  }
+  .sp-line-fill{
+    position:absolute;top:8px;left:50%;width:2px;height:0%;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg, var(--blue), var(--cyan));
+    box-shadow:0 0 10px var(--cyan);border-radius:2px;z-index:1;
+    transition:height .25s ease-out;
+  }
+  .sp-item{
+    position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+    width:20px;height:20px;cursor:pointer;
+  }
+  .sp-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#0b1633;border:2px solid rgba(157,176,204,.6);
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1), background .25s, border-color .25s, box-shadow .25s;
+  }
+  .sp-item:hover .sp-dot{transform:scale(1.3);border-color:#fff}
+  .sp-item.active .sp-dot{
+    width:12px;height:12px;background:var(--cyan);border-color:#fff;
+    box-shadow:0 0 14px var(--cyan), 0 0 0 4px rgba(56,189,248,.22);
+  }
+  .sp-label{
+    position:absolute;right:32px;padding:5px 12px;border-radius:10px;
+    background:rgba(12, 20, 42, .88);
+    border:1px solid rgba(56,189,248,.35);
+    color:#fff;font-size:.76rem;font-weight:700;letter-spacing:.02em;
+    white-space:nowrap;pointer-events:none;
+    opacity:0;transform:translateX(8px);
+    box-shadow:0 8px 20px rgba(0,0,0,.45);
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .sp-item:hover .sp-label,
+  .sp-item.active .sp-label{
+    opacity:1;transform:translateX(0);
+  }
+
+  /* 2. RADIAL SIDEBAR (Orbit Melingkar di Kiri Bawah) */
+  .radial-sidebar{
+    position:fixed;left:28px;bottom:28px;z-index:80;
+    width:58px;height:58px;
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .radial-sidebar.is-hidden{opacity:0;pointer-events:none;transform:scale(.8)}
+  .radial-orbit-ring{
+    position:absolute;left:-76px;bottom:-76px;width:210px;height:210px;
+    border-radius:50%;border:1px dashed rgba(56,189,248,.35);
+    pointer-events:none;opacity:0;transform:scale(.4) rotate(-45deg);
+    transition:opacity .4s ease, transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .radial-sidebar.open .radial-orbit-ring{
+    opacity:1;transform:scale(1) rotate(0deg);
+  }
+  .radial-toggle{
+    position:relative;z-index:3;width:58px;height:58px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(135deg, rgba(37,99,235,.88), rgba(56,189,248,.7));
+    color:#fff;cursor:pointer;
+    display:grid;place-items:center;
+    box-shadow:0 12px 30px rgba(37,99,235,.5), inset 0 1px 1px rgba(255,255,255,.5);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  }
+  .radial-toggle:hover{transform:scale(1.07)}
+  .radial-sidebar.open .radial-toggle{transform:rotate(90deg)}
+  /* Maskot mata imut di tombol radial */
+  .radial-mascot{
     display:flex;align-items:center;justify-content:center;gap:5px;
-    transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none;
-    will-change:transform;
+    width:30px;height:30px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.3);transition:opacity .2s, transform .2s;
   }
-  .mascot::after{content:"";position:absolute;bottom:-5px;left:50%;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
-  .mascot i{width:6px;height:8px;border-radius:50%;background:#111;animation:blink 4.5s infinite;transform-origin:center}
+  .radial-mascot i{width:5px;height:8px;border-radius:50%;background:#0f172a;animation:blink 4.5s infinite}
+  .radial-close-ico{position:absolute;opacity:0;transform:scale(.5);transition:opacity .2s, transform .2s}
+  .radial-sidebar.open .radial-mascot{opacity:0;transform:scale(.5)}
+  .radial-sidebar.open .radial-close-ico{opacity:1;transform:scale(1) rotate(-90deg)}
   @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+  .radial-item{
+    position:absolute;left:6px;bottom:6px;z-index:2;
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(12, 20, 42, .85);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.24);
+    color:#fff;display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;
+    transform:translate3d(0,0,0) scale(.4);
+    transition:transform .42s cubic-bezier(.34,1.56,.64,1), opacity .3s ease, background .25s, border-color .25s;
+  }
+  .radial-item svg{width:18px;height:18px}
+  .radial-item span{
+    position:absolute;left:54px;padding:4px 10px;border-radius:8px;
+    background:rgba(12,20,42,.92);border:1px solid rgba(56,189,248,.35);
+    font-size:.74rem;font-weight:700;white-space:nowrap;
+    opacity:0;transform:translateX(-6px);pointer-events:none;
+    transition:opacity .2s, transform .2s;
+  }
+  .radial-item:hover span{opacity:1;transform:translateX(0)}
+  .radial-item:hover, .radial-item.active{
+    background:linear-gradient(135deg, var(--blue), var(--cyan));
+    border-color:#fff;
+  }
+  /* Posisi menyebar melingkar (kuadran kanan-atas dari pojok kiri bawah) */
+  .radial-sidebar.open .radial-item{opacity:1;pointer-events:auto}
+  .radial-sidebar.open .radial-item:nth-child(3){transform:translate3d(0px, -112px, 0) scale(1);transition-delay:.03s}
+  .radial-sidebar.open .radial-item:nth-child(4){transform:translate3d(56px, -97px, 0) scale(1);transition-delay:.07s}
+  .radial-sidebar.open .radial-item:nth-child(5){transform:translate3d(97px, -56px, 0) scale(1);transition-delay:.11s}
+  .radial-sidebar.open .radial-item:nth-child(6){transform:translate3d(112px, 0px, 0) scale(1);transition-delay:.15s}
+
+  /* 3. VERTICAL TYPOGRAPHY SIDEBAR (Tombol Trigger + Drawer Kolom Tegak Lurus) */
+  .vtypo-trigger{
+    position:fixed;top:18px;right:18px;z-index:85;
+    display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+    background:rgba(12, 20, 42, .72);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid rgba(255,255,255,.22);
+    border-top-color:rgba(255,255,255,.38);
+    color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    box-shadow:0 10px 28px rgba(0,0,0,.45);
+    transition:transform .2s, border-color .25s, background .25s;
+  }
+  .vtypo-trigger:hover{
+    transform:translateY(-2px);
+    border-color:var(--cyan);
+    background:rgba(37,99,235,.45);
+  }
+  .vtypo-trigger.is-hidden{opacity:0;pointer-events:none}
+
+  .vtypo-overlay{
+    position:fixed;inset:0;z-index:92;
+    background:rgba(4, 7, 15, .94);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    backdrop-filter:blur(24px) saturate(160%);
+    display:grid;grid-template-columns:1.05fr 1.95fr;
+    opacity:0;pointer-events:none;
+    transition:opacity .38s cubic-bezier(.22,1,.36,1);
+  }
+  .vtypo-overlay.open{opacity:1;pointer-events:auto}
+
+  .vtypo-preview-pane{
+    padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between;
+    border-right:1px solid rgba(255,255,255,.12);
+    background:radial-gradient(circle at 20% 25%, rgba(37,99,235,.22), transparent 65%);
+  }
+  .vtypo-brand strong{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+  .vtypo-brand span{font-size:.82rem;color:var(--cyan)}
+
+  .vtypo-card{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-top-color:var(--glass-highlight);
+    border-radius:22px;padding:24px;
+    box-shadow:var(--glass-shadow);
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .vtypo-card-badge{
+    display:inline-block;padding:4px 12px;border-radius:999px;
+    background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);
+    color:var(--cyan);font-size:.75rem;font-weight:700;margin-bottom:12px;
+  }
+  .vtypo-card h4{font-size:1.45rem;font-weight:800;margin-bottom:8px;color:#fff}
+  .vtypo-card p{font-size:.9rem;color:var(--muted);line-height:1.6}
+
+  .vtypo-columns{
+    display:grid;grid-template-columns:repeat(4, 1fr);height:100%;
+  }
+  .vtypo-col{
+    position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+    padding:76px 12px 36px;
+    border-right:1px solid rgba(255,255,255,.12);
+    overflow:hidden;cursor:pointer;
+    transition:background .35s ease;
+  }
+  .vtypo-col:last-child{border-right:0}
+  /* Garis cahaya di sisi kolom saat hover */
+  .vtypo-col::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg, var(--blue), var(--cyan));
+    transform:scaleY(0);transform-origin:top;
+    transition:transform .38s cubic-bezier(.22,1,.36,1);
+    box-shadow:0 0 18px var(--cyan);
+  }
+  .vtypo-col:hover, .vtypo-col.active{
+    background:linear-gradient(180deg, rgba(37,99,235,.18) 0%, rgba(56,189,248,.05) 100%);
+  }
+  .vtypo-col:hover::before, .vtypo-col.active::before{transform:scaleY(1)}
+
+  .vtypo-word-wrap{
+    display:flex;align-items:flex-start;gap:10px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+  }
+  .vtypo-sublabel{
+    font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--cyan);opacity:.75;transition:opacity .25s, transform .25s;
+  }
+  .vtypo-big{
+    font-size:clamp(2.2rem, 4.4vw, 3.8rem);font-weight:800;letter-spacing:-.02em;line-height:1;
+    color:rgba(255,255,255,.55);
+    transition:color .3s, text-shadow .3s, transform .3s;
+  }
+  .vtypo-col:hover .vtypo-big, .vtypo-col.active .vtypo-big{
+    color:#fff;
+    text-shadow:0 0 28px rgba(56,189,248,.55);
+    transform:translateY(-6px);
+  }
+  .vtypo-num{
+    font-size:1.55rem;font-weight:800;color:rgba(157,176,204,.45);
+    transition:color .3s, transform .3s;
+  }
+  .vtypo-col:hover .vtypo-num, .vtypo-col.active .vtypo-num{
+    color:var(--cyan);transform:scale(1.12);
+  }
+  .vtypo-close{
+    position:absolute;top:20px;right:24px;z-index:5;
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.08);color:#fff;
+    display:grid;place-items:center;cursor:pointer;
+    transition:background .25s, transform .25s;
+  }
+  .vtypo-close:hover{background:var(--spidey-red);transform:rotate(90deg)}
 
   /* ---------- Home (GPU-Accelerated Smooth Parallax) ---------- */
   #home{
@@ -227,7 +464,6 @@
     -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent);
     transition:box-shadow .35s ease;
   }
-  /* Spider-Sense Aura saat kursor melintas di About */
   .portrait::before{
     content:"";position:absolute;inset:-8px;border-radius:26px;pointer-events:none;opacity:0;
     background:conic-gradient(from 0deg, var(--spidey-red), var(--spidey-blue), var(--spidey-red));
@@ -260,7 +496,7 @@
   .btn svg{width:16px;height:16px}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
-  /* ---------- Timelines Scrollable (Education & Yang Sedang Saya Pelajari) ---------- */
+  /* ---------- Timelines Scrollable ---------- */
   .timelines{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:84px}
   .timeline-card{
     background:rgba(255,255,255,.035);
@@ -312,7 +548,7 @@
   .tl .meta{font-size:.8rem;color:var(--muted)}
   .tl p{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:46ch}
 
-  /* ---------- Folder dengan Efek File Gambar Isi (Fan-Out Preview) ---------- */
+  /* ---------- Folder dengan Efek File Gambar Isi ---------- */
   .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:84px}
   .folder{
     position:relative;display:flex;flex-direction:column;justify-content:flex-end;
@@ -596,12 +832,18 @@
     .about-name .btn-row,.about-copy .btn-row{justify-content:center}
     .timelines,.contact-grid{grid-template-columns:1fr}
     .folders{grid-template-columns:1fr}
-    nav a{padding:8px 14px;font-size:.8rem}
     .arrow{display:none}
     .tree-layer{width:165px}
     .tree-left{left:-42px}
     .tree-right{right:-42px}
     .tl-scroll{max-height:310px}
+    .nav-switcher{top:12px;left:12px;padding:4px}
+    .nav-switcher button{padding:5px 8px;font-size:.68rem}
+    .vtypo-trigger{top:12px;right:12px;padding:7px 12px;font-size:.74rem}
+    .scroll-sidebar{right:10px;padding:10px 6px}
+    .radial-sidebar{left:16px;bottom:16px}
+    .vtypo-overlay{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .vtypo-preview-pane{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -614,17 +856,118 @@
 
 <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
-<header>
-  <nav aria-label="Navigasi utama">
-    <div class="mascot" id="mascot" aria-hidden="true"><i></i><i></i></div>
-    <ul>
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#portfolio">Portfolio</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
+<!-- Pemilih Gaya Sidebar dari Video -->
+<div class="nav-switcher" role="group" aria-label="Pilih gaya sidebar">
+  <button type="button" data-mode="progress" class="active">Scroll Progress</button>
+  <button type="button" data-mode="radial">Radial</button>
+  <button type="button" data-mode="vtypo">Vertical Type</button>
+  <button type="button" data-mode="all">Semua</button>
+</div>
+
+<!-- 1. SCROLL PROGRESS SIDEBAR (Sisi Kanan) -->
+<aside class="scroll-sidebar" id="scrollSidebar" aria-label="Navigasi Scroll Progress">
+  <div class="sp-track">
+    <div class="sp-line-bg"></div>
+    <div class="sp-line-fill" id="spLineFill"></div>
+    <a href="#home" class="sp-item active" data-sec="home">
+      <span class="sp-label">01 · Home</span>
+      <span class="sp-dot"></span>
+    </a>
+    <a href="#about" class="sp-item" data-sec="about">
+      <span class="sp-label">02 · About</span>
+      <span class="sp-dot"></span>
+    </a>
+    <a href="#portfolio" class="sp-item" data-sec="portfolio">
+      <span class="sp-label">03 · Portfolio</span>
+      <span class="sp-dot"></span>
+    </a>
+    <a href="#contact" class="sp-item" data-sec="contact">
+      <span class="sp-label">04 · Contact</span>
+      <span class="sp-dot"></span>
+    </a>
+  </div>
+</aside>
+
+<!-- 2. RADIAL SIDEBAR (Orbit Melingkar di Kiri Bawah) -->
+<aside class="radial-sidebar is-hidden" id="radialSidebar" aria-label="Navigasi Radial">
+  <div class="radial-orbit-ring" aria-hidden="true"></div>
+  <button type="button" class="radial-toggle" id="radialToggle" aria-expanded="false" aria-label="Buka menu radial">
+    <div class="radial-mascot" aria-hidden="true"><i></i><i></i></div>
+    <svg class="radial-close-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#home" class="radial-item active" data-sec="home" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#about" class="radial-item" data-sec="about" aria-label="About">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>About</span>
+  </a>
+  <a href="#portfolio" class="radial-item" data-sec="portfolio" aria-label="Portfolio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <span>Portfolio</span>
+  </a>
+  <a href="#contact" class="radial-item" data-sec="contact" aria-label="Contact">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    <span>Contact</span>
+  </a>
+</aside>
+
+<!-- 3. VERTICAL TYPOGRAPHY SIDEBAR (Trigger + Panel Kolom Tegak Lurus) -->
+<button type="button" class="vtypo-trigger is-hidden" id="vtypoTrigger" aria-label="Buka menu Vertical Typography">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="4" x2="6" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>
+  Menu Kolom
+</button>
+
+<aside class="vtypo-overlay" id="vtypoOverlay" aria-hidden="true" aria-label="Navigasi Vertical Typography">
+  <button type="button" class="vtypo-close" id="vtypoClose" aria-label="Tutup menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+
+  <div class="vtypo-preview-pane">
+    <div class="vtypo-brand">
+      <strong>Soffin Izzul M. A.</strong>
+      <span>Informatics Engineering · UMS</span>
+    </div>
+    <div class="vtypo-card" id="vtypoPreviewCard">
+      <span class="vtypo-card-badge" id="vtypoBadge">01 · Intro</span>
+      <h4 id="vtypoTitle">Beranda Utama</h4>
+      <p id="vtypoDesc">Tampilan pembuka dengan efek parallax halus dan siluet pepohonan.</p>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted)">Arahkan kursor ke kolom untuk melihat pratinjau, atau klik untuk menuju halaman.</p>
+  </div>
+
+  <div class="vtypo-columns">
+    <a href="#home" class="vtypo-col active" data-sec="home" data-badge="01 · Intro" data-title="Beranda Utama" data-desc="Tampilan pembuka dengan efek parallax halus dan siluet pepohonan.">
+      <div class="vtypo-word-wrap">
+        <span class="vtypo-sublabel">Beranda</span>
+        <span class="vtypo-big">Home</span>
+      </div>
+      <span class="vtypo-num">01</span>
+    </a>
+    <a href="#about" class="vtypo-col" data-sec="about" data-badge="02 · Profil" data-title="Tentang Saya & Pendidikan" data-desc="Profil mahasiswa UMS, riwayat pendidikan, materi yang sedang dipelajari, dan efek jaring Spider-Man.">
+      <div class="vtypo-word-wrap">
+        <span class="vtypo-sublabel">Tentang</span>
+        <span class="vtypo-big">About</span>
+      </div>
+      <span class="vtypo-num">02</span>
+    </a>
+    <a href="#portfolio" class="vtypo-col" data-sec="portfolio" data-badge="03 · Karya" data-title="Projects, Keahlian & Sosial" data-desc="Kumpulan project Python Computer Vision, Java OOP, Web Liquid Glass, keahlian teknis, dan akun media sosial.">
+      <div class="vtypo-word-wrap">
+        <span class="vtypo-sublabel">Karya</span>
+        <span class="vtypo-big">Portfolio</span>
+      </div>
+      <span class="vtypo-num">03</span>
+    </a>
+    <a href="#contact" class="vtypo-col" data-sec="contact" data-badge="04 · Kontak" data-title="Hubungi & Kolaborasi" data-desc="Kirim pesan langsung melalui email atau terhubung di GitHub, Instagram, dan TikTok.">
+      <div class="vtypo-word-wrap">
+        <span class="vtypo-sublabel">Kontak</span>
+        <span class="vtypo-big">Contact</span>
+      </div>
+      <span class="vtypo-num">04</span>
+    </a>
+  </div>
+</aside>
 
 <main>
   <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK) -->
@@ -856,12 +1199,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
     </div>
 
-    <!-- Projects (Gambar sesuai tema masing-masing project) -->
+    <!-- Projects -->
     <div class="panel" id="panel-projects">
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
-          <!-- Tema: Hand Tracking & AR Gesture -->
           <article class="pcard">
             <div class="pthumb g1">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -893,7 +1235,6 @@
             </div>
           </article>
 
-          <!-- Tema: Web Development & UI Browser -->
           <article class="pcard">
             <div class="pthumb g2">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -917,7 +1258,6 @@
             </div>
           </article>
 
-          <!-- Tema: Java OOP & Customer Database Array -->
           <article class="pcard">
             <div class="pthumb g3">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -947,7 +1287,7 @@
       </div>
     </div>
 
-    <!-- Keahlian (Gambar sesuai logo keahlian) -->
+    <!-- Keahlian -->
     <div class="panel" id="panel-skills" hidden>
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -990,7 +1330,7 @@
       </div>
     </div>
 
-    <!-- Social Media (Menggunakan foto_soffin.jpg, tt2.jpeg, tt3.jpeg sesuai perintah) -->
+    <!-- Social Media -->
     <div class="panel" id="panel-social" hidden>
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -1088,7 +1428,7 @@
 <footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
 
 <script>
-/* 1. Smooth GPU Parallax dengan Lerp (Ringan & Mulus) */
+/* 1. Smooth GPU Parallax dengan Lerp */
 (function(){
   var home = document.getElementById("home");
   var bg = document.getElementById("photoBg");
@@ -1154,12 +1494,11 @@
   measure();
 })();
 
-/* 2. Efek Jaring Spider-Man Interaktif di Menu About (Ringan dengan Canvas 2D) */
+/* 2. Efek Jaring Spider-Man Interaktif di Menu About */
 (function(){
   var about = document.getElementById("about");
   var canvas = document.getElementById("spiderCanvas");
   if (!about || !canvas) return;
-  // Nonaktifkan pada perangkat layar sentuh murni agar tetap ringan
   if (window.matchMedia("(pointer: coarse)").matches) return;
 
   var ctx = canvas.getContext("2d");
@@ -1187,7 +1526,6 @@
 
     ctx.clearRect(0, 0, w, h);
 
-    // 1. Lingkaran Jaring Laba-Laba (Concentric Web) di sekitar kursor
     var rings = [24, 48, 76, 108];
     var spokes = 10;
     ctx.lineWidth = 1.1;
@@ -1215,7 +1553,6 @@
       ctx.stroke();
     }
 
-    // 2. Jari-jari Jaring
     for (var i = 0; i < spokes; i++) {
       var a = (i / spokes) * Math.PI * 2;
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
@@ -1225,7 +1562,6 @@
       ctx.stroke();
     }
 
-    // 3. Tembakan Jaring Utama ke Sudut Terdekat (Web Shooters)
     anchors.forEach(function(pt){
       var dx = pt.x - smooth.x;
       var dy = pt.y - smooth.y;
@@ -1245,7 +1581,6 @@
       }
     });
 
-    // Titik pusat jaring merah-biru Spider-Man
     ctx.fillStyle = "#ef4444";
     ctx.beginPath();
     ctx.arc(smooth.x, smooth.y, 4, 0, Math.PI * 2);
@@ -1298,7 +1633,7 @@
   svg.innerHTML=out;
 })();
 
-/* 4. Chip bahasa & alat (ikon devicon via CDN) */
+/* 4. Chip bahasa & alat */
 (function(){
   var d="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
   var items=[["Java","java/java-original.svg"],["Python","python/python-original.svg"],
@@ -1313,26 +1648,105 @@
   document.getElementById("track").innerHTML=html+html;
 })();
 
-/* 5. Navbar, Transisi Animasi Ganti Halaman, & Section Reveal */
+/* 5. Logika 3 Sidebar (Scroll Progress, Radial, Vertical Typography) + Transisi Halaman */
 (function(){
-  var links=[].slice.call(document.querySelectorAll("nav ul a")),
-      mascot=document.getElementById("mascot"),
-      nav=document.querySelector("nav"),
-      wipe=document.getElementById("pageWipe");
+  var wipe = document.getElementById("pageWipe");
+  var scrollSidebar = document.getElementById("scrollSidebar");
+  var spLineFill = document.getElementById("spLineFill");
+  var radialSidebar = document.getElementById("radialSidebar");
+  var radialToggle = document.getElementById("radialToggle");
+  var vtypoTrigger = document.getElementById("vtypoTrigger");
+  var vtypoOverlay = document.getElementById("vtypoOverlay");
+  var vtypoClose = document.getElementById("vtypoClose");
+  var vtypoBadge = document.getElementById("vtypoBadge");
+  var vtypoTitle = document.getElementById("vtypoTitle");
+  var vtypoDesc = document.getElementById("vtypoDesc");
+  var modeButtons = [].slice.call(document.querySelectorAll(".nav-switcher button"));
 
-  function place(){
-    var a=document.querySelector("nav ul a.active");if(!a)return;
-    var n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
-    mascot.style.transform="translate3d("+(r.left-n.left+r.width/2-15)+"px,0,0)";
+  var sectionIds = ["home", "about", "portfolio", "contact"];
+  var sections = sectionIds.map(function(id){ return document.getElementById(id); });
+
+  // Switcher Mode Sidebar
+  function setMode(mode){
+    modeButtons.forEach(function(b){ b.classList.toggle("active", b.dataset.mode === mode); });
+    scrollSidebar.classList.toggle("is-hidden", mode !== "progress" && mode !== "all");
+    radialSidebar.classList.toggle("is-hidden", mode !== "radial" && mode !== "all");
+    vtypoTrigger.classList.toggle("is-hidden", mode !== "vtypo" && mode !== "all");
+    if (mode === "vtypo") {
+      vtypoOverlay.classList.add("open");
+      vtypoOverlay.setAttribute("aria-hidden", "false");
+    }
+  }
+  modeButtons.forEach(function(b){
+    b.addEventListener("click", function(){ setMode(b.dataset.mode); });
+  });
+
+  // Radial Sidebar Toggle
+  radialToggle.addEventListener("click", function(e){
+    e.stopPropagation();
+    var isOpen = radialSidebar.classList.toggle("open");
+    radialToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if (!radialSidebar.contains(e.target)) {
+      radialSidebar.classList.remove("open");
+      radialToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Vertical Typography Drawer Open/Close & Hover Preview
+  function openVtypo(){
+    vtypoOverlay.classList.add("open");
+    vtypoOverlay.setAttribute("aria-hidden", "false");
+  }
+  function closeVtypo(){
+    vtypoOverlay.classList.remove("open");
+    vtypoOverlay.setAttribute("aria-hidden", "true");
+  }
+  vtypoTrigger.addEventListener("click", openVtypo);
+  vtypoClose.addEventListener("click", closeVtypo);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeVtypo();
+  });
+
+  document.querySelectorAll(".vtypo-col").forEach(function(col){
+    col.addEventListener("mouseenter", function(){
+      vtypoBadge.textContent = col.dataset.badge;
+      vtypoTitle.textContent = col.dataset.title;
+      vtypoDesc.textContent = col.dataset.desc;
+    });
+  });
+
+  // Sinkronisasi Active State di Ketiga Sidebar + Garis Progress
+  function syncActive(activeId){
+    var idx = Math.max(0, sectionIds.indexOf(activeId));
+    var pct = (idx / (sectionIds.length - 1)) * 100;
+    spLineFill.style.height = pct + "%";
+
+    document.querySelectorAll("[data-sec]").forEach(function(el){
+      el.classList.toggle("active", el.dataset.sec === activeId);
+    });
   }
 
-  // Transisi animasi keren saat klik link menuju Home, About, Portfolio, Contact
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        syncActive(entry.target.id);
+      }
+    });
+  }, {rootMargin: "-45% 0px -50% 0px"});
+  sections.forEach(function(s){ if (s) io.observe(s); });
+
+  // Transisi Page Wipe saat klik navigasi anchor
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
     anchor.addEventListener("click", function(e){
       var targetId = this.getAttribute("href");
       var targetEl = document.querySelector(targetId);
       if (!targetEl) return;
       e.preventDefault();
+
+      radialSidebar.classList.remove("open");
+      closeVtypo();
 
       wipe.classList.add("active");
       setTimeout(function(){
@@ -1355,18 +1769,6 @@
   document.querySelectorAll(".reveal-section").forEach(function(sec){
     revealObserver.observe(sec);
   });
-
-  // Update menu aktif & posisi maskot saat scroll
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});
-    place();
-  });},{rootMargin:"-45% 0px -50% 0px"});
-  document.querySelectorAll("main section").forEach(function(s){io.observe(s);});
-
-  addEventListener("resize",place);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-  place();
 })();
 
 /* 6. Tab Portfolio + tombol folder yang membuka tab tertentu */
