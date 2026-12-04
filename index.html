@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Informatic Enggenering Universitas Muhammadiyah Surakarta.">
+<meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Informatics Engineering Universitas Muhammadiyah Surakarta.">
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,8 @@
     --blue:#2563eb;
     --blue-soft:#60a5fa;
     --cyan:#38bdf8;
+    --spidey-red:#ef4444;
+    --spidey-blue:#3b82f6;
     --ink:#0f172a;
     --text:#f4f7fb;
     --muted:#9db0cc;
@@ -34,11 +36,32 @@
   :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
+  /* ---------- Transisi Halaman (Page Wipe & Section Reveal) ---------- */
+  .page-wipe{
+    position:fixed;inset:0;z-index:90;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%, rgba(37,99,235,.28), rgba(4,7,15,.92));
+    opacity:0;transform:scale(1.03);
+    transition:opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1);
+    will-change:opacity,transform;
+  }
+  .page-wipe.active{opacity:1;transform:scale(1)}
+
+  .reveal-section{
+    opacity:0;
+    transform:translate3d(0,36px,0) scale(.985);
+    transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+    will-change:opacity,transform;
+  }
+  .reveal-section.is-visible{
+    opacity:1;
+    transform:translate3d(0,0,0) scale(1);
+  }
+
   /* ---------- Navbar Liquid Glass + Maskot ---------- */
   header{position:fixed;top:22px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
   nav{
     position:relative;pointer-events:auto;
-    background:rgba(12, 20, 42, .62);
+    background:rgba(12, 20, 42, .68);
     -webkit-backdrop-filter:blur(16px) saturate(160%);
     backdrop-filter:blur(16px) saturate(160%);
     border:1px solid rgba(255,255,255,.18);
@@ -50,7 +73,7 @@
   nav ul{display:flex;list-style:none;gap:2px}
   nav a{
     display:block;padding:9px 22px;border-radius:999px;font-size:.88rem;font-weight:700;color:#fff;
-    transition:background .25s,color .25s,box-shadow .25s;
+    transition:background .25s,color .25s,box-shadow .25s,transform .2s;
   }
   nav a:hover{background:rgba(255,255,255,.12)}
   nav a.active{
@@ -96,7 +119,6 @@
     backface-visibility:hidden;
     z-index:1;
   }
-  /* Overlay gelap terpisah pakai opacity GPU (jauh lebih ringan daripada filter:brightness) */
   .bg-dim{
     position:absolute;
     inset:0;
@@ -115,7 +137,6 @@
     background:linear-gradient(180deg,rgba(4,7,15,.22) 0%,rgba(4,7,15,0) 35%,rgba(4,7,15,.88) 95%,var(--night) 100%);
   }
 
-  /* Lapisan Pohon Bergerak Kiri & Kanan (Tanpa drop-shadow berat) */
   .tree-layer{
     position:absolute;
     top:-4%;
@@ -129,8 +150,6 @@
   }
   .tree-left{left:-24px;transform-origin:left center}
   .tree-right{right:-24px;transform-origin:right center}
-
-  /* Ayunan angin dipisah di elemen dalam agar tidak bentrok dengan transform JS */
   .tree-sway{
     width:100%;
     height:100%;
@@ -186,18 +205,39 @@
   .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheel 1.8s infinite}
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
-  /* ---------- About (gelap, garis kontur) ---------- */
+  /* ---------- About + Efek Spider-Man ---------- */
   #about{position:relative;background:var(--night);padding:130px 0 90px;overflow:hidden;z-index:10}
-  #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
-  #about .wrap{position:relative}
+  #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none;z-index:0}
+  #spiderCanvas{
+    position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
+    opacity:0;transition:opacity .35s ease;
+  }
+  #about.spidey-active #spiderCanvas{opacity:1}
+  #about .wrap{position:relative;z-index:3}
+
   .section-title{text-align:center;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:56px}
   .about-grid{display:grid;grid-template-columns:1.1fr .9fr 1.1fr;gap:28px;align-items:end}
   .about-name .hi{font-size:clamp(2.4rem,5.4vw,3.6rem);font-weight:800;line-height:1.05;color:var(--blue-soft)}
   .about-name h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:2px 0 22px}
-  .portrait{position:relative;aspect-ratio:3/4;max-width:300px;margin:0 auto;width:100%}
-  .portrait .frame{position:absolute;inset:0;border-radius:22px;overflow:hidden;
+
+  .portrait{position:relative;aspect-ratio:3/4;max-width:300px;margin:0 auto;width:100%;transition:transform .35s ease}
+  .portrait .frame{
+    position:absolute;inset:0;border-radius:22px;overflow:hidden;
     background:linear-gradient(160deg,#1d4ed8,#0b1b3d);display:grid;place-items:center;font-size:3.4rem;font-weight:800;
-    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+    -webkit-mask-image:linear-gradient(180deg,#000 76%,transparent);mask-image:linear-gradient(180deg,#000 76%,transparent);
+    transition:box-shadow .35s ease;
+  }
+  /* Spider-Sense Aura saat kursor melintas di About */
+  .portrait::before{
+    content:"";position:absolute;inset:-8px;border-radius:26px;pointer-events:none;opacity:0;
+    background:conic-gradient(from 0deg, var(--spidey-red), var(--spidey-blue), var(--spidey-red));
+    filter:blur(14px);transition:opacity .35s ease;z-index:-1;
+  }
+  #about.spidey-active .portrait::before{opacity:.55;animation:spideyPulse 2.2s ease-in-out infinite}
+  @keyframes spideyPulse{
+    0%,100%{transform:scale(.98);opacity:.45}
+    50%{transform:scale(1.03);opacity:.75}
+  }
   .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
   .about-copy p{color:var(--muted);font-size:1rem;max-width:38ch}
   .about-copy p+p{margin-top:12px}
@@ -217,36 +257,107 @@
     background:linear-gradient(135deg, rgba(37,99,235,.78), rgba(56,189,248,.52));
     box-shadow:0 12px 30px rgba(56,189,248,.38), inset 0 1px 1px rgba(255,255,255,.5);
   }
-  .btn.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);box-shadow:none}
-  .btn.ghost:hover{background:rgba(255,255,255,.14)}
   .btn svg{width:16px;height:16px}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap}
 
-  .timelines{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:84px}
-  .timelines h3{font-size:1.15rem;font-weight:700;margin-bottom:22px}
+  /* ---------- Timelines Scrollable (Education & Yang Sedang Saya Pelajari) ---------- */
+  .timelines{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:84px}
+  .timeline-card{
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;
+    padding:24px 20px 20px;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:border-color .3s, box-shadow .3s;
+  }
+  #about.spidey-active .timeline-card:hover{
+    border-color:rgba(239,68,68,.45);
+    box-shadow:0 12px 32px rgba(239,68,68,.12), 0 0 24px rgba(59,130,246,.15);
+  }
+  .timeline-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:16px;padding:0 6px;
+  }
+  .timeline-head h3{font-size:1.15rem;font-weight:800;margin:0}
+  .scroll-badge{
+    font-size:.72rem;font-weight:700;color:var(--cyan);
+    background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);
+    padding:3px 10px;border-radius:999px;
+  }
+  .tl-scroll{
+    max-height:340px;
+    overflow-y:auto;
+    padding-right:10px;
+    padding-top:4px;
+    padding-bottom:6px;
+    scroll-behavior:smooth;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(96,165,250,.5) rgba(255,255,255,.05);
+  }
+  .tl-scroll::-webkit-scrollbar{width:6px}
+  .tl-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:999px}
+  .tl-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blue),var(--cyan));border-radius:999px}
+
   .tl{list-style:none;position:relative;padding-left:44px}
-  .tl::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(37,99,235,.1))}
-  .tl li{position:relative;padding-bottom:26px}
-  .tl li:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(37,99,235,.15))}
+  .tl li{position:relative;padding-bottom:24px}
+  .tl li:last-child{padding-bottom:4px}
   .tl .dot{position:absolute;left:-44px;top:0;width:28px;height:28px;border-radius:50%;background:#0b1633;border:2px solid var(--blue);display:grid;place-items:center;font-size:.72rem;font-weight:800}
   .tl li:first-child .dot{background:#fff;color:var(--ink);border-color:#fff}
   .tl .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
   .tl .org{font-weight:700;font-size:.95rem}
   .tl .when{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.07);padding:2px 10px;border-radius:999px;white-space:nowrap}
-  .tl .role{font-weight:700;font-size:1.02rem;margin-top:2px}
+  .tl .role{font-weight:700;font-size:.98rem;margin-top:2px;color:#dbeafe}
   .tl .meta{font-size:.8rem;color:var(--muted)}
-  .tl p{font-size:.85rem;color:var(--muted);margin-top:4px;max-width:46ch}
+  .tl p{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:46ch}
 
-  .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:84px}
-  .folder{position:relative;display:block;padding:26px 22px 20px;border-radius:18px;min-height:150px;
-    background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--line);
-    transition:transform .3s,border-color .3s}
-  .folder::before{content:"";position:absolute;left:18px;top:-11px;width:84px;height:16px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);border:1px solid var(--line);border-bottom:0}
-  .folder:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.6)}
+  /* ---------- Folder dengan Efek File Gambar Isi (Fan-Out Preview) ---------- */
+  .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:84px}
+  .folder{
+    position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px 22px 20px;border-radius:20px;min-height:195px;
+    background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
+    border:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;
+    overflow:visible;
+  }
+  .folder::before{
+    content:"";position:absolute;left:18px;top:-11px;width:88px;height:16px;
+    border-radius:10px 10px 0 0;background:rgba(255,255,255,.14);
+    border:1px solid var(--line);border-bottom:0;
+  }
+  .folder:hover{
+    transform:translateY(-8px);
+    border-color:rgba(96,165,250,.65);
+    box-shadow:0 20px 42px rgba(0,0,0,.55), 0 0 24px rgba(56,189,248,.18);
+  }
+  .folder-files{
+    position:relative;height:78px;width:100%;margin-bottom:14px;
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  .ffile{
+    position:absolute;width:66px;height:52px;border-radius:10px;
+    overflow:hidden;border:2px solid rgba(255,255,255,.45);
+    box-shadow:0 8px 18px rgba(0,0,0,.45);
+    background:#0f172a;
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    will-change:transform;
+  }
+  .ffile img{width:100%;height:100%;object-fit:cover;display:block}
+  .ffile:nth-child(1){transform:translate3d(-18px,4px,0) rotate(-10deg);z-index:1}
+  .ffile:nth-child(2){transform:translate3d(0,0,0) rotate(0deg);z-index:3}
+  .ffile:nth-child(3){transform:translate3d(18px,4px,0) rotate(10deg);z-index:2}
+
+  .folder:hover .ffile:nth-child(1){transform:translate3d(-44px,-14px,0) rotate(-18deg) scale(1.08)}
+  .folder:hover .ffile:nth-child(2){transform:translate3d(0,-22px,0) rotate(0deg) scale(1.12)}
+  .folder:hover .ffile:nth-child(3){transform:translate3d(44px,-14px,0) rotate(18deg) scale(1.08)}
+
   .folder strong{display:block;font-size:2rem;font-weight:800;line-height:1}
   .folder span{font-size:.92rem;color:var(--muted)}
-  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .3s}
-  .folder:hover .go{background:var(--blue)}
+  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .3s,transform .3s}
+  .folder:hover .go{background:var(--blue);transform:translateX(3px)}
   .folder .go svg{width:16px;height:16px}
 
   .chips{margin-top:70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -312,8 +423,13 @@
     box-shadow:0 6px 20px rgba(37,99,235,.4), inset 0 1px 1px rgba(255,255,255,.45);
   }
 
-  .panel{position:relative;z-index:1}
+  .panel{position:relative;z-index:1;animation:panelFade .38s cubic-bezier(.22,1,.36,1)}
   .panel[hidden]{display:none}
+  @keyframes panelFade{
+    from{opacity:0;transform:translate3d(0,14px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
+  }
+
   .car{position:relative;max-width:1180px;margin:0 auto;padding:0 20px}
   .car .rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 8px 32px;scrollbar-width:none}
   .car .rail::-webkit-scrollbar{display:none}
@@ -355,10 +471,26 @@
     box-shadow:0 22px 48px rgba(0,0,0,.55), 0 0 28px rgba(56,189,248,.22), inset 0 1px 2px rgba(255,255,255,.45);
   }
   .pthumb{
-    height:165px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;
-    letter-spacing:-.01em;padding:16px;text-align:center;position:relative;
+    height:180px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;
+    position:relative;overflow:hidden;
     border-bottom:1px solid rgba(255,255,255,.14);
   }
+  .pthumb img.cover{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;
+    transition:transform .45s ease;
+  }
+  .pcard:hover .pthumb img.cover{transform:scale(1.06)}
+  .pthumb img.logo-img{
+    width:86px;height:86px;object-fit:contain;z-index:1;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
+    transition:transform .35s ease;
+  }
+  .pcard:hover .pthumb img.logo-img{transform:scale(1.08)}
+  .pthumb .fallback-label{
+    position:relative;z-index:0;padding:8px 14px;border-radius:10px;
+    background:rgba(4,7,15,.45);backdrop-filter:blur(6px);
+  }
+
   .pbody{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
   .pbody h3{font-size:1.15rem;font-weight:800;color:#fff}
   .pbody small{color:var(--cyan);font-weight:700;font-size:.8rem}
@@ -372,13 +504,13 @@
   }
   .pbody .btn{align-self:flex-start;margin-top:12px;padding:9px 18px}
 
-  .g1{background:linear-gradient(135deg,rgba(30,58,138,.78),rgba(124,58,237,.65))}
-  .g2{background:linear-gradient(135deg,rgba(14,165,233,.72),rgba(37,99,235,.72))}
-  .g3{background:linear-gradient(135deg,rgba(15,118,110,.78),rgba(34,211,238,.58))}
-  .g4{background:linear-gradient(135deg,rgba(124,45,18,.78),rgba(249,115,22,.62))}
-  .g5{background:linear-gradient(135deg,rgba(30,41,59,.82),rgba(100,116,139,.62))}
-  .g6{background:linear-gradient(135deg,rgba(190,24,93,.75),rgba(244,114,182,.58))}
-  .g7{background:linear-gradient(135deg,rgba(67,56,202,.78),rgba(129,140,248,.62))}
+  .g1{background:linear-gradient(135deg,rgba(30,58,138,.85),rgba(124,58,237,.72))}
+  .g2{background:linear-gradient(135deg,rgba(14,165,233,.78),rgba(37,99,235,.78))}
+  .g3{background:linear-gradient(135deg,rgba(15,118,110,.85),rgba(34,211,238,.65))}
+  .g4{background:linear-gradient(135deg,rgba(124,45,18,.85),rgba(249,115,22,.68))}
+  .g5{background:linear-gradient(135deg,rgba(30,41,59,.88),rgba(100,116,139,.68))}
+  .g6{background:linear-gradient(135deg,rgba(190,24,93,.82),rgba(244,114,182,.65))}
+  .g7{background:linear-gradient(135deg,rgba(67,56,202,.85),rgba(129,140,248,.68))}
 
   .social-stats{display:flex;gap:22px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
   .social-stats strong{display:block;font-size:1.05rem;color:#fff}
@@ -469,14 +601,18 @@
     .tree-layer{width:165px}
     .tree-left{left:-42px}
     .tree-right{right:-42px}
+    .tl-scroll{max-height:310px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
+    .reveal-section{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
+
+<div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
 <header>
   <nav aria-label="Navigasi utama">
@@ -494,11 +630,9 @@
   <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK) -->
   <section id="home">
     <div class="home-sticky">
-      <!-- Lapisan 1: Foto Latar Belakang -->
       <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
       <div class="bg-dim" id="bgDim" aria-hidden="true"></div>
 
-      <!-- Lapisan 2: Siluet Pohon & Dedaunan Kiri -->
       <div class="tree-layer tree-left" id="treeLeft" aria-hidden="true">
         <div class="tree-sway">
           <svg viewBox="0 0 400 900" preserveAspectRatio="none">
@@ -515,7 +649,6 @@
         </div>
       </div>
 
-      <!-- Lapisan 2: Siluet Pohon & Dedaunan Kanan -->
       <div class="tree-layer tree-right" id="treeRight" aria-hidden="true">
         <div class="tree-sway">
           <svg viewBox="0 0 400 900" preserveAspectRatio="none">
@@ -532,20 +665,21 @@
         </div>
       </div>
 
-      <!-- Lapisan 3: Teks Utama -->
       <div class="hero-text" id="heroText">
         <p class="hi">Hi, I’m</p>
         <h1>Soffin Izzul Muslimin Alfatah</h1>
-        <p class="role">Informatic Enggenering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
+        <p class="role">Informatics Engineering &middot; Universitas Muhammadiyah Surakarta &middot; Semester 3</p>
       </div>
 
       <div class="scroll-hint" id="scrollHint" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
+  <!-- ABOUT (DENGAN EFEK JARING SPIDER-MAN SAAT KURSOR MELINTAS) -->
+  <section id="about" class="reveal-section">
     <svg id="topo" aria-hidden="true"></svg>
+    <canvas id="spiderCanvas" aria-hidden="true"></canvas>
+
     <div class="wrap">
       <h2 class="section-title">About Me</h2>
 
@@ -564,14 +698,14 @@
         <div class="portrait">
           <div class="frame">
             SA
-            <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.style.display='none'">
+            <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.onerror=null;this.src='foto-soffin.jpg';">
           </div>
         </div>
 
         <div class="about-copy">
           <p>Mahasiswa yang sedang belajar <b>Java OOP</b>, <b>Python Computer Vision</b>, <b>web dasar (HTML &amp; CSS)</b>,
             sistem operasi, dan jaringan komputer. Saya juga suka membuat desain poster.</p>
-          <p>Saya mahasiswa Informatic Enggenering yang sedang membangun dasar-dasar pemrograman dan
+          <p>Saya mahasiswa Informatics Engineering yang sedang membangun dasar-dasar pemrograman dan
             sistem komputer. Di kelas saya mengerjakan program berorientasi objek dengan Java,
             praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
           <p>Di luar kuliah, saya mengeksplorasi Python dengan OpenCV dan MediaPipe, belajar Git dan GitHub untuk menyimpan serta mempublikasikan
@@ -579,72 +713,126 @@
           <div class="btn-row" style="margin-top:20px">
             <a class="btn" href="#portfolio" data-tab="projects">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              Lihat projects
+              Lihat Projects
             </a>
           </div>
         </div>
       </div>
 
+      <!-- EDUCATION & YANG SEDANG SAYA PELAJARI (SCROLLABLE) -->
       <div class="timelines">
-        <div>
-          <h3>Education</h3>
-          <ul class="tl">
-            <li>
-              <span class="dot">1</span>
-              <div class="head"><span class="org">Universitas Muhammadiyah Surakarta</span><span class="when">Semester 3</span></div>
-              <div class="role">Informatic Enggenering</div>
-              <div class="meta">Mahasiswa S1</div>
-              <p>Mata kuliah semester ini: Pemrograman Berorientasi Objek (Java), Sistem Operasi, Teori Bahasa dan Automata, Komunikasi Data, Pendidikan Pancasila, serta materi aljabar linear.</p>
-            </li>
-          </ul>
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <h3>Education</h3>
+            <span class="scroll-badge">Scroll ↓</span>
+          </div>
+          <div class="tl-scroll">
+            <ul class="tl">
+              <li>
+                <span class="dot">5</span>
+                <div class="head"><span class="org">Universitas Muhammadiyah Surakarta</span><span class="when">Semester 3</span></div>
+                <div class="role">Informatics Engineering</div>
+                <div class="meta">Mahasiswa S1</div>
+                <p>Mata kuliah semester ini: Pemrograman Berorientasi Objek (Java), Sistem Operasi, Teori Bahasa dan Automata, Komunikasi Data, Pendidikan Pancasila, serta Metode Numerik.</p>
+              </li>
+              <li>
+                <span class="dot">4</span>
+                <div class="head"><span class="org">SMA Muhammadiyah Al Kautsar Program Khusus</span><span class="when">SMA</span></div>
+                <div class="role">Kartasura</div>
+                <div class="meta">Sekolah Menengah Atas</div>
+              </li>
+              <li>
+                <span class="dot">3</span>
+                <div class="head"><span class="org">MTs Al Kahfi Hidayatullah</span><span class="when">MTs</span></div>
+                <div class="role">Surakarta</div>
+                <div class="meta">Madrasah Tsanawiyah</div>
+              </li>
+              <li>
+                <span class="dot">2</span>
+                <div class="head"><span class="org">SD Al Islam 2 Jamsaren</span><span class="when">SD</span></div>
+                <div class="role">Surakarta</div>
+                <div class="meta">Sekolah Dasar</div>
+              </li>
+              <li>
+                <span class="dot">1</span>
+                <div class="head"><span class="org">TK Takmirul Islam</span><span class="when">TK</span></div>
+                <div class="role">Surakarta</div>
+                <div class="meta">Taman Kanak-Kanak</div>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3>Yang sedang saya pelajari</h3>
-          <ul class="tl">
-            <li>
-              <span class="dot">1</span>
-              <div class="head"><span class="org">Java OOP</span><span class="when">Kuliah PBO</span></div>
-              <div class="role">Apache NetBeans IDE</div>
-              <p>Class, objek, constructor, dan array of object.</p>
-            </li>
-            <li>
-              <span class="dot">2</span>
-              <div class="head"><span class="org">Python &amp; Computer Vision</span><span class="when">Mandiri</span></div>
-              <div class="role">OpenCV &middot; MediaPipe &middot; NumPy</div>
-              <p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam.</p>
-            </li>
-            <li>
-              <span class="dot">3</span>
-              <div class="head"><span class="org">Git &amp; GitHub</span><span class="when">Mandiri</span></div>
-              <div class="role">Version control</div>
-              <p>Membuat repository, commit, dan hosting website lewat GitHub Pages.</p>
-            </li>
-            <li>
-              <span class="dot">4</span>
-              <div class="head"><span class="org">Teori Bahasa dan Automata</span><span class="when">Kuliah TBA</span></div>
-              <div class="role">NFA &middot; DFA &middot; ε-NFA</div>
-              <p>Latihan konversi NFA ke DFA dan automata hingga ε-NFA.</p>
-            </li>
-            <li>
-              <span class="dot">5</span>
-              <div class="head"><span class="org">Aljabar Linear</span><span class="when">Kuliah</span></div>
-              <div class="role">Eliminasi Gauss &middot; Dekomposisi LU &middot; Invers Matriks</div>
-              <p>Menyelesaikan sistem persamaan linear dan menghitung invers matriks dengan Sarrus serta kofaktor.</p>
-            </li>
-          </ul>
+
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <h3>Yang sedang saya pelajari</h3>
+            <span class="scroll-badge">Scroll ↓</span>
+          </div>
+          <div class="tl-scroll">
+            <ul class="tl">
+              <li>
+                <span class="dot">1</span>
+                <div class="head"><span class="org">Java OOP</span><span class="when">Kuliah PBO</span></div>
+                <div class="role">Apache NetBeans IDE</div>
+                <p>Class, objek, constructor, dan array of object.</p>
+              </li>
+              <li>
+                <span class="dot">2</span>
+                <div class="head"><span class="org">Python &amp; Computer Vision</span><span class="when">Mandiri</span></div>
+                <div class="role">OpenCV &middot; MediaPipe &middot; NumPy</div>
+                <p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam.</p>
+              </li>
+              <li>
+                <span class="dot">3</span>
+                <div class="head"><span class="org">Git &amp; GitHub</span><span class="when">Mandiri</span></div>
+                <div class="role">Version control</div>
+                <p>Membuat repository, commit, dan hosting website lewat GitHub Pages.</p>
+              </li>
+              <li>
+                <span class="dot">4</span>
+                <div class="head"><span class="org">Teori Bahasa dan Automata</span><span class="when">Kuliah TBA</span></div>
+                <div class="role">NFA &middot; DFA &middot; ε-NFA</div>
+                <p>Latihan konversi NFA ke DFA dan automata hingga ε-NFA.</p>
+              </li>
+              <li>
+                <span class="dot">5</span>
+                <div class="head"><span class="org">Metode Numerik</span><span class="when">Kuliah</span></div>
+                <div class="role">Akar Persamaan &middot; Interpolasi &middot; Eliminasi Gauss</div>
+                <p>Penyelesaian persamaan non-linear, sistem persamaan linear numerik, serta aproksimasi nilai fungsi.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
+      <!-- FOLDER PREVIEW GAMBAR ISI (PROJECTS, KEAHLIAN, SOCIAL MEDIA) -->
       <div class="folders">
         <a class="folder" href="#portfolio" data-tab="projects">
+          <div class="folder-files" aria-hidden="true">
+            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23a)'/%3E%3Ccircle cx='60' cy='45' r='22' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M48 45h24M60 33v24' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
+            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23b)'/%3E%3Crect x='20' y='18' width='80' height='54' rx='6' fill='rgba(255,255,255,.2)' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M30 35h35M30 47h55M30 58h25' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
+            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23c)'/%3E%3Cpath d='M42 32L26 45l16 13M78 32l16 13-16 13M65 28L55 62' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt=""></div>
+          </div>
           <strong>3</strong><span>Projects</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
+
         <a class="folder" href="#portfolio" data-tab="skills">
+          <div class="folder-files" aria-hidden="true">
+            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" style="padding:8px;background:#1e1b4b" alt=""></div>
+            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="padding:8px;background:#0f172a" alt=""></div>
+            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" style="padding:8px;background:#1e293b" alt=""></div>
+          </div>
           <strong>7</strong><span>Keahlian</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
+
         <a class="folder" href="#portfolio" data-tab="social">
+          <div class="folder-files" aria-hidden="true">
+            <div class="ffile"><img src="foto_soffin.jpg" alt=""></div>
+            <div class="ffile"><img src="tt2.jpeg" alt=""></div>
+            <div class="ffile"><img src="tt3.jpeg" alt=""></div>
+          </div>
           <strong>4</strong><span>Social Media</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
@@ -654,8 +842,8 @@
     </div>
   </section>
 
-  <!-- PORTFOLIO (LIQUID GLASS DARK THEME) -->
-  <section id="portfolio">
+  <!-- PORTFOLIO (LIQUID GLASS DARK THEME + GAMBAR TEMA & LOGO) -->
+  <section id="portfolio" class="reveal-section">
     <div class="big-word">PORTOFOLIO</div>
     <p class="sub">Karya yang sudah saya buat, yang sedang saya pelajari, dan akun media sosial saya.</p>
 
@@ -668,13 +856,34 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
     </div>
 
-    <!-- Projects -->
+    <!-- Projects (Gambar sesuai tema masing-masing project) -->
     <div class="panel" id="panel-projects">
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
+          <!-- Tema: Hand Tracking & AR Gesture -->
           <article class="pcard">
-            <div class="pthumb g1">Hand Effects</div>
+            <div class="pthumb g1">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="arGlow" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity=".45"/>
+                    <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="180" fill="url(#arGlow)"/>
+                <g stroke="#38bdf8" stroke-width="2" fill="none" opacity=".85">
+                  <path d="M160 142 L160 95 L138 56 M160 95 L155 46 M160 95 L172 48 M160 95 L188 62 M160 112 L130 92"/>
+                </g>
+                <g fill="#f43f5e">
+                  <circle cx="138" cy="56" r="4"/><circle cx="155" cy="46" r="4"/>
+                  <circle cx="172" cy="48" r="4"/><circle cx="188" cy="62" r="4"/>
+                  <circle cx="130" cy="92" r="4"/><circle cx="160" cy="95" r="5"/>
+                </g>
+                <path d="M98 52c0-7 6-12 12-12 4 0 7 2 9 5 2-3 5-5 9-5 6 0 12 5 12 12 0 11-21 22-21 22S98 63 98 52z" fill="#fb7185" opacity=".85"/>
+                <path d="M210 38l-8 16h10l-6 18 16-20h-10z" fill="#facc15" opacity=".9"/>
+              </svg>
+            </div>
             <div class="pbody">
               <h3>Hand Effects (Gesture AR)</h3>
               <small>Python &middot; OpenCV &middot; MediaPipe</small>
@@ -683,22 +892,54 @@
               <a class="btn" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">Details</a>
             </div>
           </article>
+
+          <!-- Tema: Web Development & UI Browser -->
           <article class="pcard">
-            <div class="pthumb g2">Website portofolio</div>
+            <div class="pthumb g2">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect x="44" y="24" width="232" height="132" rx="14" fill="rgba(4,7,15,.55)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+                <circle cx="62" cy="39" r="4" fill="#f87171"/>
+                <circle cx="75" cy="39" r="4" fill="#fbbf24"/>
+                <circle cx="88" cy="39" r="4" fill="#34d399"/>
+                <line x1="44" y1="52" x2="276" y2="52" stroke="rgba(255,255,255,.2)"/>
+                <rect x="62" y="66" width="90" height="72" rx="8" fill="rgba(56,189,248,.28)" stroke="#38bdf8" stroke-width="1.5"/>
+                <rect x="164" y="66" width="94" height="16" rx="4" fill="rgba(255,255,255,.7)"/>
+                <rect x="164" y="90" width="76" height="10" rx="4" fill="rgba(255,255,255,.35)"/>
+                <rect x="164" y="106" width="84" height="10" rx="4" fill="rgba(255,255,255,.35)"/>
+                <rect x="164" y="124" width="48" height="14" rx="7" fill="#38bdf8"/>
+              </svg>
+            </div>
             <div class="pbody">
-              <h3>Website portofolio</h3>
-              <small>HTML &amp; CSS</small>
-              <p>Halaman ini sendiri, dipublikasikan lewat GitHub Pages.</p>
-              <div class="tags"><span class="tag">GitHub Pages</span></div>
+              <h3>Website Portofolio</h3>
+              <small>HTML &middot; CSS &middot; JavaScript</small>
+              <p>Halaman portofolio interaktif dengan efek parallax, jaring Spider-Man, dan desain Liquid Glass yang dipublikasikan lewat GitHub Pages.</p>
+              <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Liquid Glass</span></div>
             </div>
           </article>
+
+          <!-- Tema: Java OOP & Customer Database Array -->
           <article class="pcard">
-            <div class="pthumb g3">CustomerData</div>
+            <div class="pthumb g3">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect x="52" y="28" width="216" height="32" rx="8" fill="rgba(4,7,15,.5)" stroke="#5eead4" stroke-width="1.8"/>
+                <circle cx="72" cy="44" r="7" fill="#2dd4bf"/>
+                <rect x="88" y="40" width="95" height="8" rx="4" fill="#fff"/>
+                <rect x="216" y="38" width="38" height="12" rx="6" fill="rgba(45,212,191,.3)"/>
+                <rect x="52" y="72" width="216" height="32" rx="8" fill="rgba(4,7,15,.5)" stroke="#5eead4" stroke-width="1.8"/>
+                <circle cx="72" cy="88" r="7" fill="#2dd4bf"/>
+                <rect x="88" y="84" width="110" height="8" rx="4" fill="#fff"/>
+                <rect x="216" y="82" width="38" height="12" rx="6" fill="rgba(45,212,191,.3)"/>
+                <rect x="52" y="116" width="216" height="32" rx="8" fill="rgba(4,7,15,.5)" stroke="#5eead4" stroke-width="1.8"/>
+                <circle cx="72" cy="132" r="7" fill="#2dd4bf"/>
+                <rect x="88" y="128" width="82" height="8" rx="4" fill="#fff"/>
+                <rect x="216" y="126" width="38" height="12" rx="6" fill="rgba(45,212,191,.3)"/>
+              </svg>
+            </div>
             <div class="pbody">
               <h3>CustomerData (Java)</h3>
               <small>Java OOP &middot; NetBeans</small>
               <p>Program yang menyimpan 10 objek data pelanggan dalam array, memakai constructor overloading.</p>
-              <div class="tags"><span class="tag">Praktikum Java</span></div>
+              <div class="tags"><span class="tag">Praktikum Java</span><span class="tag">OOP</span></div>
             </div>
           </article>
         </div>
@@ -706,30 +947,59 @@
       </div>
     </div>
 
-    <!-- Keahlian -->
+    <!-- Keahlian (Gambar sesuai logo keahlian) -->
     <div class="panel" id="panel-skills" hidden>
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
-          <article class="pcard"><div class="pthumb g4">Java (OOP)</div><div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div></article>
-          <article class="pcard"><div class="pthumb g1">Python &amp; Computer Vision</div><div class="pbody"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small><p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div></article>
-          <article class="pcard"><div class="pthumb g2">HTML &amp; CSS</div><div class="pbody"><h3>HTML &amp; CSS</h3><small>Web dasar</small><p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div></article>
-          <article class="pcard"><div class="pthumb g5">Git &amp; GitHub</div><div class="pbody"><h3>Git &amp; GitHub</h3><small>Version control</small><p>Membuat repository, commit, dan hosting website gratis.</p></div></article>
-          <article class="pcard"><div class="pthumb g7">Sistem Operasi</div><div class="pbody"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small><p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div></article>
-          <article class="pcard"><div class="pthumb g3">Komunikasi Data</div><div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div></article>
-          <article class="pcard"><div class="pthumb g6">Desain poster</div><div class="pbody"><h3>Desain poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div></article>
+          <article class="pcard">
+            <div class="pthumb g4"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java"></div>
+            <div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g1"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python"></div>
+            <div class="pbody"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small><p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g2"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5"></div>
+            <div class="pbody"><h3>HTML &amp; CSS</h3><small>Web dasar</small><p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g5"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Logo Git"></div>
+            <div class="pbody"><h3>Git &amp; GitHub</h3><small>Version control</small><p>Membuat repository, commit, dan hosting website gratis.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g7"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux"></div>
+            <div class="pbody"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small><p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g3">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Komunikasi Data">
+                <circle cx="32" cy="14" r="6"/><circle cx="14" cy="48" r="6"/><circle cx="50" cy="48" r="6"/>
+                <path d="M28 19L17 42M36 19l11 23M20 48h24"/>
+              </svg>
+            </div>
+            <div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster"></div>
+            <div class="pbody"><h3>Desain Poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div>
+          </article>
         </div>
         <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
     </div>
 
-    <!-- Social Media -->
+    <!-- Social Media (Menggunakan foto_soffin.jpg, tt2.jpeg, tt3.jpeg sesuai perintah) -->
     <div class="panel" id="panel-social" hidden>
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
           <article class="pcard">
-            <div class="pthumb g6">Instagram</div>
+            <div class="pthumb g6">
+              <span class="fallback-label">Instagram</span>
+              <img class="cover" src="foto_soffin.jpg" alt="Instagram @soppinpen_" loading="lazy" onerror="this.style.display='none'">
+            </div>
             <div class="pbody">
               <h3>Instagram</h3><small>@soppinpen_</small>
               <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
@@ -738,7 +1008,10 @@
             </div>
           </article>
           <article class="pcard">
-            <div class="pthumb g3">TikTok Pendakian</div>
+            <div class="pthumb g3">
+              <span class="fallback-label">TikTok Pendakian</span>
+              <img class="cover" src="foto_soffin.jpg" alt="TikTok Pendakian @ezpenmount" loading="lazy" onerror="this.style.display='none'">
+            </div>
             <div class="pbody">
               <h3>TikTok Pendakian</h3><small>@ezpenmount</small>
               <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
@@ -747,7 +1020,10 @@
             </div>
           </article>
           <article class="pcard">
-            <div class="pthumb g1">TikTok Konser</div>
+            <div class="pthumb g1">
+              <span class="fallback-label">TikTok Konser</span>
+              <img class="cover" src="tt2.jpeg" alt="TikTok Konser @lionelpen_" loading="lazy" onerror="this.style.display='none'">
+            </div>
             <div class="pbody">
               <h3>TikTok Konser</h3><small>@lionelpen_</small>
               <p>Momen keseruan konser musik dan live performance.</p>
@@ -756,7 +1032,10 @@
             </div>
           </article>
           <article class="pcard">
-            <div class="pthumb g7">TikTok Gaming</div>
+            <div class="pthumb g7">
+              <span class="fallback-label">TikTok Gaming</span>
+              <img class="cover" src="tt3.jpeg" alt="TikTok Gaming @ezpenbaik" loading="lazy" onerror="this.style.display='none'">
+            </div>
             <div class="pbody">
               <h3>TikTok Gaming</h3><small>@ezpenbaik</small>
               <p>Klip gameplay, hiburan, dan konten seputar dunia gaming.</p>
@@ -771,7 +1050,7 @@
   </section>
 
   <!-- CONTACT (LIQUID GLASS DARK THEME) -->
-  <section id="contact">
+  <section id="contact" class="reveal-section">
     <div class="wrap">
       <h2 class="section-title">Hubungi saya</h2>
       <div class="contact-grid">
@@ -809,7 +1088,7 @@
 <footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
 
 <script>
-/* Smooth GPU Parallax dengan Lerp (Anti Patah-Patah) */
+/* 1. Smooth GPU Parallax dengan Lerp (Ringan & Mulus) */
 (function(){
   var home = document.getElementById("home");
   var bg = document.getElementById("photoBg");
@@ -840,34 +1119,27 @@
   }
 
   function render(){
-    // Lerp halus agar gerakan roda mouse terinterpolasi mulus
     currentProgress += (targetProgress - currentProgress) * 0.14;
     if (Math.abs(targetProgress - currentProgress) < 0.0004) {
       currentProgress = targetProgress;
     }
 
     var p = currentProgress;
-
-    // 1. Latar foto zoom & geser (murni GPU transform)
     var bgScale = 1 + p * 0.14;
     var bgY = p * 36;
     bg.style.transform = "translate3d(0," + bgY.toFixed(2) + "px,0) scale(" + bgScale.toFixed(4) + ")";
     bgDim.style.opacity = (p * 0.38).toFixed(3);
 
-    // 2. Pohon kiri & kanan bergeser membuka layar
     var moveX = p * 340;
     var treeScale = 1 + p * 0.22;
     treeLeft.style.transform = "translate3d(" + (-moveX).toFixed(2) + "px,0,0) scale(" + treeScale.toFixed(4) + ")";
     treeRight.style.transform = "translate3d(" + moveX.toFixed(2) + "px,0,0) scale(" + treeScale.toFixed(4) + ")";
 
-    // 3. Teks nama naik dan membesar
     var textY = -p * 105;
     var textScale = 1 + p * 0.11;
     var textOpacity = p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) * 3.4);
     heroText.style.transform = "translate3d(0," + textY.toFixed(2) + "px,0) scale(" + textScale.toFixed(4) + ")";
     heroText.style.opacity = textOpacity.toFixed(3);
-
-    // 4. Indikator scroll memudar
     hint.style.opacity = Math.max(0, 1 - p * 6).toFixed(3);
 
     if (Math.abs(targetProgress - currentProgress) > 0.0004) {
@@ -882,7 +1154,131 @@
   measure();
 })();
 
-/* Garis kontur topografi di latar About */
+/* 2. Efek Jaring Spider-Man Interaktif di Menu About (Ringan dengan Canvas 2D) */
+(function(){
+  var about = document.getElementById("about");
+  var canvas = document.getElementById("spiderCanvas");
+  if (!about || !canvas) return;
+  // Nonaktifkan pada perangkat layar sentuh murni agar tetap ringan
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+
+  var ctx = canvas.getContext("2d");
+  var w = 0, h = 0, active = false, rafId = null;
+  var mouse = {x: -999, y: -999};
+  var smooth = {x: -999, y: -999};
+  var anchors = [];
+
+  function resize(){
+    var rect = about.getBoundingClientRect();
+    w = canvas.width = rect.width;
+    h = canvas.height = rect.height;
+    anchors = [
+      {x: 0, y: 0}, {x: w * 0.35, y: 0}, {x: w * 0.7, y: 0}, {x: w, y: 0},
+      {x: 0, y: h * 0.35}, {x: w, y: h * 0.35},
+      {x: 0, y: h * 0.7}, {x: w, y: h * 0.7},
+      {x: 0, y: h}, {x: w * 0.5, y: h}, {x: w, y: h}
+    ];
+  }
+
+  function draw(){
+    if (!active) { rafId = null; return; }
+    smooth.x += (mouse.x - smooth.x) * 0.22;
+    smooth.y += (mouse.y - smooth.y) * 0.22;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Lingkaran Jaring Laba-Laba (Concentric Web) di sekitar kursor
+    var rings = [24, 48, 76, 108];
+    var spokes = 10;
+    ctx.lineWidth = 1.1;
+
+    for (var r = 0; r < rings.length; r++) {
+      var rad = rings[r];
+      var alpha = 0.38 - r * 0.07;
+      ctx.strokeStyle = (r % 2 === 0) ? "rgba(239,68,68," + alpha + ")" : "rgba(96,165,250," + alpha + ")";
+      ctx.beginPath();
+      for (var s = 0; s <= spokes; s++) {
+        var ang = (s / spokes) * Math.PI * 2;
+        var curve = rad * 0.88;
+        var px = smooth.x + Math.cos(ang) * rad;
+        var py = smooth.y + Math.sin(ang) * rad;
+        if (s === 0) {
+          ctx.moveTo(px, py);
+        } else {
+          var prevAng = ((s - 1) / spokes) * Math.PI * 2;
+          var midAng = (prevAng + ang) * 0.5;
+          var cx = smooth.x + Math.cos(midAng) * curve;
+          var cy = smooth.y + Math.sin(midAng) * curve;
+          ctx.quadraticCurveTo(cx, cy, px, py);
+        }
+      }
+      ctx.stroke();
+    }
+
+    // 2. Jari-jari Jaring
+    for (var i = 0; i < spokes; i++) {
+      var a = (i / spokes) * Math.PI * 2;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.beginPath();
+      ctx.moveTo(smooth.x, smooth.y);
+      ctx.lineTo(smooth.x + Math.cos(a) * 115, smooth.y + Math.sin(a) * 115);
+      ctx.stroke();
+    }
+
+    // 3. Tembakan Jaring Utama ke Sudut Terdekat (Web Shooters)
+    anchors.forEach(function(pt){
+      var dx = pt.x - smooth.x;
+      var dy = pt.y - smooth.y;
+      var dist = Math.hypot(dx, dy);
+      if (dist < 460) {
+        var op = (1 - dist / 460) * 0.55;
+        ctx.strokeStyle = "rgba(255,255,255," + op.toFixed(2) + ")";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(smooth.x, smooth.y);
+        ctx.quadraticCurveTo(
+          smooth.x + dx * 0.5,
+          smooth.y + dy * 0.5 + 22,
+          pt.x, pt.y
+        );
+        ctx.stroke();
+      }
+    });
+
+    // Titik pusat jaring merah-biru Spider-Man
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath();
+    ctx.arc(smooth.x, smooth.y, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    rafId = requestAnimationFrame(draw);
+  }
+
+  about.addEventListener("mouseenter", function(e){
+    resize();
+    var rect = about.getBoundingClientRect();
+    mouse.x = smooth.x = e.clientX - rect.left;
+    mouse.y = smooth.y = e.clientY - rect.top;
+    active = true;
+    about.classList.add("spidey-active");
+    if (!rafId) rafId = requestAnimationFrame(draw);
+  });
+
+  about.addEventListener("mousemove", function(e){
+    var rect = about.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  }, {passive: true});
+
+  about.addEventListener("mouseleave", function(){
+    active = false;
+    about.classList.remove("spidey-active");
+  });
+
+  window.addEventListener("resize", resize, {passive: true});
+})();
+
+/* 3. Garis kontur topografi di latar About */
 (function(){
   var svg=document.getElementById("topo"),W=1440,H=1900;
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
@@ -902,7 +1298,7 @@
   svg.innerHTML=out;
 })();
 
-/* Chip bahasa & alat (ikon devicon via CDN) */
+/* 4. Chip bahasa & alat (ikon devicon via CDN) */
 (function(){
   var d="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
   var items=[["Java","java/java-original.svg"],["Python","python/python-original.svg"],
@@ -917,27 +1313,63 @@
   document.getElementById("track").innerHTML=html+html;
 })();
 
-/* Navbar: menu aktif & posisi maskot */
+/* 5. Navbar, Transisi Animasi Ganti Halaman, & Section Reveal */
 (function(){
   var links=[].slice.call(document.querySelectorAll("nav ul a")),
-      mascot=document.getElementById("mascot"),nav=document.querySelector("nav");
+      mascot=document.getElementById("mascot"),
+      nav=document.querySelector("nav"),
+      wipe=document.getElementById("pageWipe");
+
   function place(){
     var a=document.querySelector("nav ul a.active");if(!a)return;
     var n=nav.getBoundingClientRect(),r=a.getBoundingClientRect();
     mascot.style.transform="translate3d("+(r.left-n.left+r.width/2-15)+"px,0,0)";
   }
+
+  // Transisi animasi keren saat klik link menuju Home, About, Portfolio, Contact
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener("click", function(e){
+      var targetId = this.getAttribute("href");
+      var targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      e.preventDefault();
+
+      wipe.classList.add("active");
+      setTimeout(function(){
+        targetEl.scrollIntoView({behavior: "smooth", block: "start"});
+        setTimeout(function(){
+          wipe.classList.remove("active");
+        }, 280);
+      }, 170);
+    });
+  });
+
+  // Reveal animasi halus saat section masuk layar
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".reveal-section").forEach(function(sec){
+    revealObserver.observe(sec);
+  });
+
+  // Update menu aktif & posisi maskot saat scroll
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;
     links.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id);});
     place();
   });},{rootMargin:"-45% 0px -50% 0px"});
   document.querySelectorAll("main section").forEach(function(s){io.observe(s);});
+
   addEventListener("resize",place);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
   place();
 })();
 
-/* Tab Portfolio + tombol yang membuka tab tertentu */
+/* 6. Tab Portfolio + tombol folder yang membuka tab tertentu */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
   function show(id){
@@ -948,14 +1380,14 @@
   document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
 })();
 
-/* Panah carousel */
+/* 7. Panah carousel */
 document.querySelectorAll(".car").forEach(function(c){
   var rail=c.querySelector(".rail");
   c.querySelector(".arrow.l").addEventListener("click",function(){rail.scrollBy({left:-360,behavior:"smooth"});});
   c.querySelector(".arrow.r").addEventListener("click",function(){rail.scrollBy({left:360,behavior:"smooth"});});
 });
 
-/* Form kontak: membuka aplikasi email */
+/* 8. Form kontak: membuka aplikasi email */
 document.getElementById("form").addEventListener("submit",function(e){
   e.preventDefault();
   var n=document.getElementById("f-name").value,m=document.getElementById("f-mail").value,t=document.getElementById("f-msg").value;
