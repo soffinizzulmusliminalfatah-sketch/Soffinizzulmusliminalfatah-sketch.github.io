@@ -828,11 +828,11 @@
     opacity:0;
     transition:opacity .7s ease;
     background:radial-gradient(
-      circle 145px at var(--rx, 50vw) var(--ry, 50vh),
-      rgba(2,4,10,0.08) 0%,
-      rgba(2,4,10,0.68) 45%,
-      rgba(2,4,10,0.97) 78%,
-      rgba(2,4,10,0.992) 100%
+      circle 175px at var(--rx, 50vw) var(--ry, 50vh),
+      rgba(2,4,10,0.05) 0%,
+      rgba(2,4,10,0.45) 45%,
+      rgba(2,4,10,0.74) 78%,
+      rgba(2,4,10,0.8) 100%
     );
     /* Lubang pada kegelapan di sekitar lampu gantung supaya lampu selalu tampak jelas */
     -webkit-mask-image:radial-gradient(ellipse 120px 190px at var(--lx, 50vw) var(--ly, -400px), transparent 0%, transparent 62%, #000 100%);
@@ -1056,8 +1056,8 @@
   #about .wrap{
     position:relative;
     z-index:3;
-    opacity:.26;
-    filter:brightness(.48);
+    opacity:.5;
+    filter:brightness(.68);
     transition:opacity .85s ease, filter .85s ease;
   }
   #about.is-lit .wrap{
