@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload Foto Portofolio</title>
+<style>
+  :root{--bg:#0b1220;--card:#131c31;--line:#243152;--ok:#22c55e;--blue:#3b82f6;--txt:#e5edff;--mut:#8ea0c4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,sans-serif;padding:20px}
+  h1{margin:0 0 4px;font-size:1.4rem}
+  .sub{color:var(--mut);margin-bottom:12px;max-width:760px}
+  .bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:5;border-bottom:1px solid var(--line)}
+  button{font:inherit;font-weight:700;padding:9px 15px;border-radius:10px;border:1px solid var(--line);background:#1d2a4a;color:var(--txt);cursor:pointer}
+  button:hover{background:#26396a}
+  button.pri{background:var(--blue);border-color:var(--blue)}
+  button.pri:hover{background:#2563eb}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-weight:700;color:var(--ok)}
+  #msg{color:var(--mut);font-size:.9rem}
+  h2{font-size:1.05rem;margin:26px 0 10px;color:#9fc3ff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h2 button{font-size:.78rem;padding:5px 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+  .slot{background:var(--card);border:2px dashed var(--line);border-radius:12px;overflow:hidden;cursor:pointer;position:relative;outline:none;transition:border-color .15s,transform .15s}
+  .slot:hover{border-color:#4b6bb0}
+  .slot.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.3)}
+  .slot.drag{border-color:var(--ok);transform:scale(1.02)}
+  .slot.has{border-style:solid;border-color:rgba(34,197,94,.6)}
+  .th{height:105px;display:grid;place-items:center;background:#0a1020;color:var(--mut);font-size:.8rem;text-align:center;padding:6px}
+  .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{padding:8px 10px}
+  .meta code{display:block;word-break:break-all;font-size:.82rem}
+  .meta small{color:var(--mut)}
+  .x{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(0,0,0,.65);border:1px solid #555;line-height:1;display:none}
+  .slot.has .x{display:block}
+  .help{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 6px;max-width:760px;color:var(--mut);font-size:.9rem}
+  .help b{color:var(--txt)}
+  input[type=file]{display:none}
+</style>
+</head>
+<body>
+<h1>Upload Foto Portofolio</h1>
+<div class="sub">Tempel atau seret foto ke kotak yang sesuai. Nama file dan format (JPG) diatur otomatis, ukuran dikecilkan agar website tetap ringan.</div>
+
+<div class="help">
+  <b>3 cara mengisi:</b><br>
+  1. <b>Seret</b> foto ke sebuah kotak.<br>
+  2. <b>Klik kotak</b> lalu <b>Ctrl+V</b> (tempel dari clipboard) atau klik lagi untuk memilih file.<br>
+  3. Tombol <b>"Isi berurutan"</b> di tiap kelompok: pilih beberapa foto sekaligus, otomatis masuk ke kotak 1, 2, 3, ... sesuai urutan nama file.
+</div>
+
+<div class="bar">
+  <span class="pill" id="cnt">0 / 0 terisi</span>
+  <button class="pri" id="btnDir">Simpan ke folder repo</button>
+  <button id="btnZip">Unduh ZIP</button>
+  <span id="msg"></span>
+</div>
+
+<div id="root"></div>
+<input type="file" id="fileOne" accept="image/*">
+<input type="file" id="fileMany" accept="image/*" multiple>
+
+<script>
+var GROUPS = [
+  ["Hobi: Hiking, Gunung Slamet", ["selamet1.jpg","selamet2.jpg","selamet3.jpg","selamet4.jpg"]],
+  ["Hobi: Hiking, Gunung Sumbing", ["sumbing1.jpg","sumbing2.jpg","sumbing3.jpg","sumbing4.jpg"]],
+  ["Hobi: Hiking, Gunung Sindoro", ["sindoro1.jpg","sindoro2.jpg","sindoro3.jpg","sindoro4.jpg"]],
+  ["Hobi: Trail Running", ["trailrun1.jpg","trailrun2.jpg","trailrun3.jpg","trailrun4.jpg"]],
+  ["Hobi: Running / Lari", ["run1.jpg","run2.jpg","run3.jpg","run4.jpg"]],
+  ["Hobi: Pencak Silat", ["silat1.jpg","silat2.jpg","silat3.jpg","silat4.jpg"]],
+  ["Hobi: Futsal / Sepak Bola", ["futsal1.jpg","futsal2.jpg","futsal3.jpg","futsal4.jpg"]],
+  ["Hobi: Tenis Meja", ["tenismeja1.jpg","tenismeja2.jpg","tenismeja3.jpg","tenismeja4.jpg"]],
+  ["Hobi: Catur", ["catur1.jpg","catur2.jpg","catur3.jpg","catur4.jpg"]],
+  ["Project IT", ["project-handeffects.jpg","project-website-portofolio.jpg","project-customerdata.jpg","project-liriknegoroangin.jpg"]],
+  ["Project Desain", ["desain-pdh-ipm-laweyan.jpg","desain-poster-hari-besar.jpg","desain-poster-iklan-konser.jpg"]],
+  ["Project Video (gambar sampul)", ["video-recap-musyawarah-cabang.jpg","video-recap-tirakatan-gg-kurma-4.jpg","video-tugas-pancasila.jpg"]],
+  ["Lainnya (profil, sosmed, latar)", ["foto_soffin.jpg","tt1.jpeg","tt2.jpeg","tt3.jpeg","ig1.jpeg","Foto_Latar.jpeg"]]
+];
+var MAX_SIDE = 1600, QUALITY = 0.88;
+
+var slots = [], selected = null, root = document.getElementById("root");
+var fileOne = document.getElementById("fileOne"), fileMany = document.getElementById("fileMany");
+var msg = document.getElementById("msg"), pendingGroup = null;
+
+function say(t){ msg.textContent = t || ""; }
+function human(n){ return n > 1048576 ? (n/1048576).toFixed(1)+" MB" : Math.round(n/1024)+" KB"; }
+
+GROUPS.forEach(function(g, gi){
+  var h = document.createElement("h2");
+  h.innerHTML = '<span></span><button type="button">Isi berurutan</button>';
+  h.firstChild.textContent = g[0];
+  root.appendChild(h);
+  var grid = document.createElement("div"); grid.className = "grid"; root.appendChild(grid);
+  var members = [];
+  g[1].forEach(function(name){
+    var el = document.createElement("div");
+    el.className = "slot"; el.tabIndex = 0;
+    el.innerHTML = '<button type="button" class="x" title="Hapus foto">×</button><div class="th">Seret / tempel foto<br>atau klik</div><div class="meta"><code></code><small>kosong</small></div>';
+    el.querySelector("code").textContent = name;
+    grid.appendChild(el);
+    var s = { name: name, el: el, blob: null, url: null };
+    slots.push(s); members.push(s);
+    wire(s);
+  });
+  h.querySelector("button").addEventListener("click", function(){
+    pendingGroup = members; fileMany.value = ""; fileMany.click();
+  });
+});
+
+function select(s){
+  if (selected) selected.el.classList.remove("sel");
+  selected = s; if (s) { s.el.classList.add("sel"); s.el.focus({preventScroll:true}); }
+}
+
+function wire(s){
+  var el = s.el;
+  el.addEventListener("click", function(e){
+    if (e.target.classList.contains("x")) return;
+    if (selected === s) { fileOne.value = ""; fileOne.click(); } else select(s);
+  });
+  el.querySelector(".x").addEventListener("click", function(e){ e.stopPropagation(); clearSlot(s); });
+  ["dragenter","dragover"].forEach(function(t){
+    el.addEventListener(t, function(e){ e.preventDefault(); el.classList.add("drag"); });
+  });
+  ["dragleave","drop"].forEach(function(t){
+    el.addEventListener(t, function(e){ e.preventDefault(); el.classList.remove("drag"); });
+  });
+  el.addEventListener("drop", function(e){
+    var fs = [].filter.call(e.dataTransfer.files, function(f){ return /^image\//.test(f.type); });
+    if (fs.length) { select(s); fillSlot(s, fs[0]); }
+  });
+}
+
+fileOne.addEventListener("change", function(){
+  if (fileOne.files[0] && selected) fillSlot(selected, fileOne.files[0]);
+});
+fileMany.addEventListener("change", function(){
+  var fs = [].slice.call(fileMany.files).sort(function(a,b){
+    return a.name.localeCompare(b.name, undefined, {numeric:true});
+  });
+  if (!pendingGroup) return;
+  var n = Math.min(fs.length, pendingGroup.length);
+  var chain = Promise.resolve();
+  for (var i = 0; i < n; i++) (function(i){ chain = chain.then(function(){ return fillSlot(pendingGroup[i], fs[i]); }); })(i);
+  chain.then(function(){
+    say(n + " foto dimasukkan berurutan." + (fs.length > pendingGroup.length ? " Sisa " + (fs.length - pendingGroup.length) + " foto diabaikan (kotak penuh)." : ""));
+  });
+});
+
+/* Tempel dari clipboard (Ctrl+V) ke kotak terpilih, lalu pindah ke kotak kosong berikutnya */
+document.addEventListener("paste", function(e){
+  var items = e.clipboardData ? e.clipboardData.items : [];
+  var file = null;
+  for (var i = 0; i < items.length; i++) if (items[i].type.indexOf("image") === 0) { file = items[i].getAsFile(); break; }
+  if (!file) return;
+  e.preventDefault();
+  if (!selected) { say("Klik dulu kotak tujuan, lalu tempel (Ctrl+V)."); return; }
+  var cur = selected;
+  fillSlot(cur, file).then(function(){
+    var idx = slots.indexOf(cur);
+    for (var j = idx + 1; j < slots.length; j++) if (!slots[j].blob) { select(slots[j]); slots[j].el.scrollIntoView({block:"center",behavior:"smooth"}); break; }
+  });
+});
+
+/* Ubah ke JPEG + kecilkan, agar nama .jpg cocok dengan isinya */
+function toJpeg(file){
+  return createImageBitmap(file, { imageOrientation: "from-image" }).then(function(bmp){
+    var sc = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+    var c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    var ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise(function(res, rej){
+      c.toBlob(function(b){ b ? res(b) : rej(new Error("gagal")); }, "image/jpeg", QUALITY);
+    });
+  });
+}
+
+function fillSlot(s, file){
+  return toJpeg(file).then(function(blob){
+    if (s.url) URL.revokeObjectURL(s.url);
+    s.blob = blob; s.url = URL.createObjectURL(blob);
+    var th = s.el.querySelector(".th"); th.textContent = "";
+    var im = new Image(); im.src = s.url; th.appendChild(im);
+    s.el.classList.add("has");
+    s.el.querySelector("small").textContent = "siap · " + human(blob.size);
+    refresh();
+  }).catch(function(){
+    say("Gagal membaca " + file.name + ". Format HEIC/aneh? Ubah ke JPG/PNG dulu.");
+  });
+}
+
+function clearSlot(s){
+  if (s.url) URL.revokeObjectURL(s.url);
+  s.blob = null; s.url = null;
+  s.el.classList.remove("has");
+  s.el.querySelector(".th").innerHTML = "Seret / tempel foto<br>atau klik";
+  s.el.querySelector("small").textContent = "kosong";
+  refresh();
+}
+
+function refresh(){
+  var n = slots.filter(function(s){ return s.blob; }).length;
+  document.getElementById("cnt").textContent = n + " / " + slots.length + " terisi";
+  document.getElementById("btnDir").disabled = !n;
+  document.getElementById("btnZip").disabled = !n;
+}
+refresh();
+
+/* ---------- Simpan langsung ke folder repo (Chrome / Edge desktop) ---------- */
+document.getElementById("btnDir").addEventListener("click", function(){
+  if (!window.showDirectoryPicker) {
+    say("Browser ini belum mendukung simpan ke folder. Pakai Chrome/Edge di komputer, atau klik Unduh ZIP.");
+    return;
+  }
+  window.showDirectoryPicker({ mode: "readwrite" }).then(function(dir){
+    var list = slots.filter(function(s){ return s.blob; }), chain = Promise.resolve(), done = 0;
+    list.forEach(function(s){
+      chain = chain.then(function(){ return dir.getFileHandle(s.name, { create: true }); })
+        .then(function(fh){ return fh.createWritable(); })
+        .then(function(w){ return w.write(s.blob).then(function(){ return w.close(); }); })
+        .then(function(){ done++; say("Menyimpan " + done + " / " + list.length + "..."); });
+    });
+    return chain.then(function(){ say("Selesai! " + done + " foto tersimpan di folder " + dir.name + ". Tinggal commit & push ke GitHub."); });
+  }).catch(function(err){ if (err && err.name !== "AbortError") say("Gagal menyimpan: " + err.message); });
+});
+
+/* ---------- ZIP (tanpa kompresi, tanpa library) ---------- */
+var CRC = (function(){ var t = [], c; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8){ var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function le(n, b){ var a = []; for (var i = 0; i < b; i++) a.push((n >>> (8 * i)) & 255); return a; }
+
+function buildZip(files){
+  var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+  files.forEach(function(f){
+    var nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    var head = new Uint8Array([].concat(le(0x04034b50,4), le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2),
+      le(crc,4), le(sz,4), le(sz,4), le(nm.length,2), le(0,2)));
+    parts.push(head, nm, f.data);
+    central.push(new Uint8Array([].concat(le(0x02014b50,4), le(20,2), le(20,2), le(0x0800,2), le(0,2), le(0,2), le(0x21,2),
+      le(crc,4), le(sz,4), le(sz,4), le(nm.length,2), le(0,2), le(0,2), le(0,2), le(0,2), le(0,4), le(offset,4))), nm);
+    offset += head.length + nm.length + sz;
+  });
+  var cdSize = central.reduce(function(a, p){ return a + p.length; }, 0);
+  var end = new Uint8Array([].concat(le(0x06054b50,4), le(0,2), le(0,2), le(files.length,2), le(files.length,2), le(cdSize,4), le(offset,4), le(0,2)));
+  return new Blob(parts.concat(central, [end]), { type: "application/zip" });
+}
+
+document.getElementById("btnZip").addEventListener("click", function(){
+  var list = slots.filter(function(s){ return s.blob; });
+  Promise.all(list.map(function(s){
+    return s.blob.arrayBuffer().then(function(ab){ return { name: s.name, data: new Uint8Array(ab) }; });
+  })).then(function(files){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(buildZip(files));
+    a.download = "foto-portofolio.zip";
+    document.body.appendChild(a); a.click(); a.remove();
+    say("ZIP berisi " + files.length + " foto diunduh. Ekstrak, lalu upload isinya ke repo GitHub.");
+  });
+});
+
+window.addEventListener("beforeunload", function(e){
+  if (slots.some(function(s){ return s.blob; })) { e.preventDefault(); e.returnValue = ""; }
+});
+</script>
+</body>
+</html>
