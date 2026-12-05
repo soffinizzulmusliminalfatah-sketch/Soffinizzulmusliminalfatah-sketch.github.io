@@ -46,10 +46,16 @@
   }
   .page-wipe.active{opacity:1;transform:scale(1)}
 
-  /* Dulu bagian ini tersembunyi (opacity:0) sampai observer menandainya terlihat. Pada bagian yang sangat
-     tinggi (Portfolio + Hobi) syarat "10% terlihat" tidak pernah tercapai, sehingga layar tetap hitam.
-     Sekarang selalu tampil. */
-  .reveal-section{opacity:1;transform:none}
+  .reveal-section{
+    opacity:0;
+    transform:translate3d(0,28px,0);
+    transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
+    will-change:opacity,transform;
+  }
+  .reveal-section.is-visible{
+    opacity:1;
+    transform:translate3d(0,0,0);
+  }
 
   /* =====================================================================
      AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU + EFEK CAHAYA SENTER
@@ -263,7 +269,8 @@
     bottom:calc(100% + 24px);top:auto;
     width:max-content;max-width:min(250px, 70vw);
     padding:9px 15px;border-radius:18px;
-    background:linear-gradient(145deg, rgba(30,41,82,.96), rgba(10,18,38,.97));
+    background:linear-gradient(145deg, rgba(30,41,82,.82), rgba(10,18,38,.9));
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
     border:1px solid rgba(125,211,252,.55);
     color:#f8fbff;font-size:.76rem;font-weight:600;line-height:1.42;letter-spacing:.01em;
     text-align:center;white-space:normal;overflow-wrap:anywhere;
@@ -821,11 +828,11 @@
     opacity:0;
     transition:opacity .7s ease;
     background:radial-gradient(
-      circle 175px at var(--rx, 50vw) var(--ry, 50vh),
-      rgba(2,4,10,0.05) 0%,
-      rgba(2,4,10,0.45) 45%,
-      rgba(2,4,10,0.74) 78%,
-      rgba(2,4,10,0.8) 100%
+      circle 145px at var(--rx, 50vw) var(--ry, 50vh),
+      rgba(2,4,10,0.08) 0%,
+      rgba(2,4,10,0.68) 45%,
+      rgba(2,4,10,0.97) 78%,
+      rgba(2,4,10,0.992) 100%
     );
     /* Lubang pada kegelapan di sekitar lampu gantung supaya lampu selalu tampak jelas */
     -webkit-mask-image:radial-gradient(ellipse 120px 190px at var(--lx, 50vw) var(--ly, -400px), transparent 0%, transparent 62%, #000 100%);
@@ -1049,8 +1056,8 @@
   #about .wrap{
     position:relative;
     z-index:3;
-    opacity:.5;
-    filter:brightness(.68);
+    opacity:.26;
+    filter:brightness(.48);
     transition:opacity .85s ease, filter .85s ease;
   }
   #about.is-lit .wrap{
@@ -1394,6 +1401,62 @@
   .tabs{max-width:700px}
   .tabs button{min-width:0}
 
+  /* =====================================================================
+     LIQUID GLASS TABS (ala iOS 26): bar kaca melengkung + lensa yang
+     meluncur dan meregang antar tab, membiaskan isi di bawahnya
+     ===================================================================== */
+  .tabs{
+    --lg-tint:rgba(120,170,255,.10);          /* ubah untuk warna tint lensa */
+    border-radius:999px;
+    padding:6px;
+    background:linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+    border:1px solid rgba(255,255,255,.14);
+    border-top-color:rgba(255,255,255,.36);
+    border-bottom-color:rgba(255,255,255,.06);
+    box-shadow:0 18px 42px rgba(0,0,0,.45),
+               inset 0 1px 1px rgba(255,255,255,.38),
+               inset 0 -1px 1px rgba(255,255,255,.08),
+               inset 0 0 24px rgba(255,255,255,.04);
+  }
+  /* frosted glass ada di pseudo-element supaya lensa tetap bisa "melihat" isi halaman */
+  .tabs::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  }
+  .tabs .tab-lens{
+    position:absolute;top:0;left:0;width:0;height:0;border-radius:999px;z-index:1;pointer-events:none;
+    opacity:0;
+    background:linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.04) 55%, var(--lg-tint));
+    -webkit-backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.7);
+    backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.7);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),
+               inset 2px 3px 7px rgba(255,255,255,.34),
+               inset -2px -3px 9px rgba(255,255,255,.12),
+               0 10px 24px rgba(0,0,0,.35);
+    transition:transform .38s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  }
+  .tabs .tab-lens.ready{opacity:1}
+  .tabs.lg-refract .tab-lens{
+    -webkit-backdrop-filter:url(#lgRefract) brightness(1.12) saturate(1.6);
+    backdrop-filter:url(#lgRefract) brightness(1.12) saturate(1.6);
+  }
+  /* tepi lensa berkilau pelangi tipis */
+  .tab-lens::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;opacity:.85;
+    background:conic-gradient(from 200deg, rgba(255,255,255,.95), rgba(125,211,252,.55), rgba(255,255,255,.08) 28%,
+      rgba(251,146,200,.5) 48%, rgba(255,255,255,.9) 62%, rgba(253,224,71,.4) 78%, rgba(255,255,255,.08) 90%, rgba(255,255,255,.95));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+  }
+  .tabs.is-pressed .tab-lens{transform:scale(1.1)}
+
+  .tabs button{position:relative;z-index:2;border-radius:999px;-webkit-tap-highlight-color:transparent;transition:color .25s}
+  .tabs button:hover{background:transparent;color:#fff}
+  .tabs button[aria-selected="true"]{background:transparent;box-shadow:none;color:#fff}
+  .tabs button svg,.tabs button .tab-label{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .tabs button[aria-selected="true"] svg{transform:translateY(-3px) scale(1.3)}
+  .tabs button[aria-selected="true"] .tab-label{transform:translateY(1px) scale(1.07)}
+
   /* ---------- Hobi: kartu ---------- */
   .hobi-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   .hobi-head{text-align:center;margin:0 auto 30px;max-width:62ch}
@@ -1735,37 +1798,6 @@
   .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .pgroup[hidden]{display:none}
   .pthumb.has-photo{cursor:zoom-in}
-  .snd-btn{
-    position:fixed;left:14px;bottom:14px;z-index:91;width:42px;height:42px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:#e0f2fe;padding:0;
-    background:rgba(10,18,38,.82);border:1px solid rgba(125,211,252,.5);
-    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-    box-shadow:0 8px 22px rgba(0,0,0,.5), 0 0 14px rgba(56,189,248,.2);
-    transition:background .2s, transform .2s, color .2s;
-  }
-  .snd-btn:hover{background:rgba(37,99,235,.7);transform:scale(1.07)}
-  .snd-btn[aria-pressed="false"]{color:#fca5a5;border-color:rgba(248,113,113,.5)}
-  .snd-btn svg{width:20px;height:20px}
-  .bgm-btn{
-    position:fixed;left:14px;bottom:14px;z-index:91;width:42px;height:42px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:#e0f2fe;padding:0;
-    background:rgba(10,18,38,.94);border:1px solid rgba(125,211,252,.5);
-    box-shadow:0 8px 22px rgba(0,0,0,.5), 0 0 14px rgba(56,189,248,.2);
-    transition:background .2s, transform .2s, border-color .2s;
-  }
-  .bgm-btn:hover{background:rgba(37,99,235,.7);transform:scale(1.07)}
-  .bgm-btn svg{width:19px;height:19px;grid-area:1/1}
-  .bgm-btn .eq{grid-area:1/1;display:none;align-items:flex-end;gap:2px;height:16px}
-  .bgm-btn .eq i{display:block;width:3px;height:100%;border-radius:2px;background:#38bdf8;transform-origin:bottom;animation:bgmEq .9s ease-in-out infinite}
-  .bgm-btn .eq i:nth-child(2){animation-delay:.2s;background:#60a5fa}
-  .bgm-btn .eq i:nth-child(3){animation-delay:.4s}
-  .bgm-btn .eq i:nth-child(4){animation-delay:.1s;background:#60a5fa}
-  @keyframes bgmEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-  .bgm-btn.on{border-color:rgba(52,211,153,.7)}
-  .bgm-btn.on .eq{display:flex}
-  .bgm-btn.on svg{display:none}
-  .bgm-btn.missing{opacity:.55;border-style:dashed;cursor:help}
-  html.about-lock, html.about-lock body{overflow:hidden;overscroll-behavior:none;touch-action:none}
 </style>
 </head>
 <body>
@@ -1938,7 +1970,7 @@
                 </div>
                 <div class="id-role-big">INFORMATICS</div>
                 <div class="id-photo-area">
-                  <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
+                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
                   <div class="id-side-strip">ENGINEERING</div>
                   <div class="id-name-plate">
                     <strong>Soffin Izzul Muslimin Alfatah</strong>
@@ -2104,8 +2136,8 @@
         <a class="folder" href="#portfolio" data-tab="hobi">
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="selamet1.jpg" alt=""></div>
-            <div class="ffile"><img src="sumbing1.jpg" alt=""></div>
-            <div class="ffile"><img src="sindoro1.jpg" alt=""></div>
+            <div class="ffile"><img src="trailrun1.jpg" alt=""></div>
+            <div class="ffile"><img src="silat1.jpg" alt=""></div>
           </div>
           <strong>7</strong><span>Hobi</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2113,7 +2145,7 @@
 
         <a class="folder" href="#portfolio" data-tab="social">
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="foto-soffin.jpg" alt=""></div>
+            <div class="ffile"><img src="foto_soffin.jpg" alt=""></div>
             <div class="ffile"><img src="tt2.jpeg" alt=""></div>
             <div class="ffile"><img src="tt3.jpeg" alt=""></div>
           </div>
@@ -2131,15 +2163,30 @@
     <div class="big-word">PORTOFOLIO</div>
     <p class="sub">Karya yang sudah saya buat, yang sedang saya pelajari, dan akun media sosial saya.</p>
 
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feImage id="lgMap" href="" preserveAspectRatio="none" result="map"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+          <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cr"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="33" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+          <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="cg"/>
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G" result="db"/>
+          <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="cb"/>
+          <feBlend in="cr" in2="cg" mode="screen" result="rg"/>
+          <feBlend in="rg" in2="cb" mode="screen"/>
+        </filter>
+      </defs>
+    </svg>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-panel="projects">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Projects</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="tab-label">Projects</span></button>
       <button role="tab" aria-selected="false" data-panel="skills">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>Keahlian</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span class="tab-label">Keahlian</span></button>
       <button role="tab" aria-selected="false" data-panel="hobi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg>Hobi</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg><span class="tab-label">Hobi</span></button>
       <button role="tab" aria-selected="false" data-panel="social">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="tab-label">Social Media</span></button>
     </div>
 
     <!-- Projects (sub-menu: IT / Desain / Video).
@@ -3090,109 +3137,6 @@
 })();
 
 /* =========================================================================
-   4B. SUARA ROBOT: DIHAPUS (tidak ada suara bicara, efek bunyi, atau dengung).
-   Objek di bawah hanya "penampung kosong" supaya kode lain tidak error.
-   ========================================================================= */
-window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, stop: function(){}, unlock: function(){}, tapped: function(){ return false; }, isCooling: function(){ return false; } };
-
-/* =========================================================================
-   4C. MUSIK LATAR: Negoro Angin (file negoro-angin.mp3 di folder yang sama)
-   Satu-satunya suara di website ini. Ringan: tidak ada ducking / efek lain.
-   ========================================================================= */
-(function(){
-  var NAMES = ["negoro-angin", "Negoro-Angin", "negoro_angin", "Negoro_Angin", "negoroangin", "NegoroAngin", "Negoro Angin", "negoro angin"];
-  var EXTS = ["mp3", "m4a", "ogg", "wav"];
-  var KEY = "soffinMusic";
-
-  var audio = document.createElement("audio");
-  audio.loop = true;
-  audio.preload = "none";
-  audio.volume = 0.35;
-  audio.setAttribute("playsinline", "");
-  audio.setAttribute("aria-hidden", "true");
-  var total = 0, failed = 0, missing = false;
-  NAMES.forEach(function(n){
-    EXTS.forEach(function(e){
-      var src = document.createElement("source");
-      src.src = encodeURI(n + "." + e);
-      audio.appendChild(src);
-      total++;
-    });
-  });
-  audio.addEventListener("error", function(){
-    failed++;
-    if (failed >= total) { missing = true; paint(); }
-  }, true);
-  document.body.appendChild(audio);
-
-  var userOff = false;
-  try { userOff = localStorage.getItem(KEY) === "off"; } catch (e) {}
-  var playing = false, started = false, wasPlayingBeforeHide = false;
-
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "bgm-btn";
-  document.body.appendChild(btn);
-
-  function paint(){
-    var on = playing && !audio.paused;
-    btn.classList.toggle("on", on);
-    btn.classList.toggle("missing", missing);
-    btn.disabled = false;
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    var label = missing ? "Musik belum tersedia (file negoro-angin.mp3 belum diunggah)"
-                        : (on ? "Jeda musik Negoro Angin" : "Putar musik Negoro Angin");
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-    btn.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-      '<svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
-  }
-
-  function play(){
-    if (missing) return;
-    var pr = audio.play();
-    if (pr && pr.then) {
-      pr.then(function(){ playing = true; started = true; paint(); })
-        .catch(function(){ playing = false; paint(); });
-    } else { playing = true; started = true; paint(); }
-  }
-  function pause(){ audio.pause(); playing = false; paint(); }
-
-  btn.addEventListener("click", function(e){
-    e.stopPropagation();
-    if (missing) return;
-    if (playing && !audio.paused) {
-      userOff = true;
-      try { localStorage.setItem(KEY, "off"); } catch (er) {}
-      pause();
-    } else {
-      userOff = false;
-      try { localStorage.setItem(KEY, "on"); } catch (er) {}
-      play();
-    }
-  });
-
-  /* mulai otomatis pada sentuhan pertama (aturan browser), lalu pasang-lepas pendengar */
-  function firstGesture(e){
-    if (e && (e.target === btn || (btn.contains && btn.contains(e.target)))) return;
-    if (started || userOff || missing) return;
-    play();
-  }
-  ["pointerdown", "touchend", "keydown"].forEach(function(ev){
-    window.addEventListener(ev, firstGesture, { passive: true });
-  });
-
-  document.addEventListener("visibilitychange", function(){
-    if (document.hidden) { wasPlayingBeforeHide = playing && !audio.paused; if (wasPlayingBeforeHide) audio.pause(); }
-    else if (wasPlayingBeforeHide && !userOff) { wasPlayingBeforeHide = false; play(); }
-  });
-
-  audio.addEventListener("play", paint);
-  audio.addEventListener("pause", paint);
-  paint();
-})();
-
-/* =========================================================================
    5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
    ========================================================================= */
 (function(){
@@ -3238,101 +3182,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
   var isAboutLit = false;
   var lampGuideStep = 0;
 
-  /* ---------- Gerbang About: menu lain harus lewat About dulu bila lampu belum menyala ---------- */
-  var gatePending = null;        /* elemen tujuan yang diklik pengunjung */
-  var gateName = "";
-  var gateLocked = false;        /* true setelah robot/halaman tiba di About */
-  var gateArriveTimer = null;
-  var gateGoTimer = null;
-  var SEC_NAMES = { portfolio: "Portfolio", contact: "Contact", home: "Home", about: "About" };
-
-  function gateBlock(e){
-    if (!gatePending) return;
-    if (e.type === "keydown") {
-      var k = e.key;
-      if (!(k === " " || k === "PageDown" || k === "PageUp" || k === "End" || k === "Home" || k === "ArrowDown" || k === "ArrowUp" || k === "Spacebar")) return;
-      var t = e.target && e.target.tagName;
-      if (t === "INPUT" || t === "TEXTAREA") return;
-    }
-    if (e.cancelable) e.preventDefault();
-  }
-  function gateLine(){
-    return "Wah, masih gelap nih! Tarik tali lampu di atas dulu ya, nanti langsung aku antar ke " + gateName + " 💡";
-  }
-  var gateScrollTimer = null;
-  function aboutTopY(){
-    return Math.round(aboutSec.getBoundingClientRect().top + window.pageYOffset);
-  }
-  function lockNow(){
-    if (!gatePending || gateLocked) return;
-    gateLocked = true;
-    window.scrollTo({top: aboutTopY(), behavior: "instant"});
-    document.documentElement.classList.add("about-lock");
-    showBubble(gateLine(), "lamp-guide", 0, true);
-  }
-  function gateScroll(){
-    if (!gatePending) return;
-    if (gateLocked) {
-      /* di HP, gulir yang sudah berjalan tidak bisa dibatalkan: kembalikan ke About */
-      var y = aboutTopY();
-      if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({top: y, behavior: "instant"});
-      return;
-    }
-    clearTimeout(gateScrollTimer);
-    if (Math.abs(window.pageYOffset - aboutTopY()) < 4) { lockNow(); return; }
-    /* gulir berhenti sebelum tiba (mis. tersentuh jari): paksa ke About lalu kunci */
-    gateScrollTimer = setTimeout(lockNow, 220);
-  }
-  function startGate(targetEl, id){
-    if (window.RobotAudio) window.RobotAudio.sfx("warn");
-    gatePending = targetEl;
-    gateName = SEC_NAMES[id] || "tujuanmu";
-    clearTimeout(gateArriveTimer);
-    clearTimeout(gateGoTimer);
-    window.addEventListener("wheel", gateBlock, {passive: false});
-    window.addEventListener("touchmove", gateBlock, {passive: false});
-    window.addEventListener("keydown", gateBlock, {passive: false});
-    window.addEventListener("scroll", gateScroll, {passive: true});
-    /* cadangan: kunci paling lambat 2,5 detik setelah klik */
-    gateArriveTimer = setTimeout(lockNow, 2500);
-    gateScroll();
-  }
-  function endGate(){
-    gatePending = null;
-    gateLocked = false;
-    clearTimeout(gateArriveTimer);
-    clearTimeout(gateScrollTimer);
-    document.documentElement.classList.remove("about-lock");
-    window.removeEventListener("wheel", gateBlock, {passive: false});
-    window.removeEventListener("touchmove", gateBlock, {passive: false});
-    window.removeEventListener("keydown", gateBlock, {passive: false});
-    window.removeEventListener("scroll", gateScroll, {passive: true});
-  }
-  /* Pindah bagian: tutup layar sebentar, lompat langsung, lalu buka lagi setelah isi tergambar */
-  function wipeJump(el){
-    if (el) el.classList.add("is-visible");
-    wipe.classList.add("active");
-    setTimeout(function(){
-      var root = document.documentElement, prev = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      el.scrollIntoView({block: "start"});
-      root.style.scrollBehavior = prev;
-      requestAnimationFrame(function(){
-        requestAnimationFrame(function(){
-          setTimeout(function(){ wipe.classList.remove("active"); }, 140);
-        });
-      });
-    }, 340);
-  }
-  function releaseGate(){
-    if (!gatePending) return;
-    var dest = gatePending, name = gateName;
-    endGate();
-    showBubble("Yeay, lampunya menyala! Aku antar kamu ke " + name + " sekarang 🚀", "reaction", 1600, false);
-    clearTimeout(gateGoTimer);
-    gateGoTimer = setTimeout(function(){ wipeJump(dest); }, 1300);
-  }
-
   var bubbleTimer = null;
   var inviteTimer = null;
   var squishTimer = null;
@@ -3348,28 +3197,28 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
   /* Animasi sambutan: robot terbang ke tengah, memperkenalkan diri, membuka menu */
   var introState = "pending";   /* pending > waiting > flying > talking > done */
   var introTimers = [];
-  var MENU_PROMPT = "Nah, silakan pilih menu yang kamu mau 👇";
+  var MENU_PROMPT = "Silakan pilih menu yang kamu inginkan 👇";
 
   var inviteLines = [
-    "Hei, klik aku dong untuk membuka menu! ✨",
-    "Aku siap menampilkan menu buat kamu 👆",
-    "Klik aku, terus pilih menunya ya! 😊"
+    "Klik aku untuk membuka menu! ✨",
+    "Aku siap menampilkan menu 👆",
+    "Klik aku, lalu pilih menunya ya! 😊"
   ];
 
   var lampGuideLines = [
-    "Wah, gelap banget di sini! Tarik tali lampu di atas ya 💡",
-    "Tarik tali yang berwarna kuning itu biar About jadi terang! 👇",
-    "Ayo tarik tali lampunya ke bawah, kita nyalakan! ✨"
+    "Gelap banget! Tarik tali lampu di atas ya 💡",
+    "Tarik tali kuning itu biar About terang! 👇",
+    "Geser ke bawah tali lampunya untuk menyalakan! ✨"
   ];
 
   var tapReactions = [
-    "Kena! Ayo lagi dong! 😆",
-    "Hehe, geli tahu! ✨",
-    "Bip bop! Seru banget! ⚡",
-    "Wah, kamu berhasil menangkapku! 🎉",
-    "Ayo sentuh lagi! 🔥",
-    "Wih, cepat juga kamu! 🚀",
-    "Nyaman banget rasanya~ 💙",
+    "Kena! Lagi dong~ 😆",
+    "Hehe geli! ✨",
+    "Bip bop! Asik! ⚡",
+    "Ketangkep deh! 🎉",
+    "Pencet lagi! 🔥",
+    "Wih cepet juga! 🚀",
+    "Nyaman banget~ 💙",
     "Ketagihan ya? 😄"
   ];
 
@@ -3382,10 +3231,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 120);
   }
 
-  var ambientNext = false;
-  function showBubble(text, type, duration, multiline, silent){
-    var amb = ambientNext; ambientNext = false;
-    if (!silent && window.RobotAudio) window.RobotAudio.say(text, { ambient: amb, lively: type === "reaction" });
+  function showBubble(text, type, duration, multiline){
     bubble.textContent = text;
     bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
     if (type) bubble.classList.add(type);
@@ -3397,17 +3243,15 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     clearTimeout(bubbleTimer);
     if (duration && duration > 0) {
       bubbleTimer = setTimeout(function(){
-        ambientNext = true;
         if (menuOpen && !isDragging) {
           showBubble(MENU_PROMPT, "invite", 0, true);
         } else if (isAboutInView && !isAboutLit && !isDragging) {
-          showBubble((gatePending ? gateLine() : lampGuideLines[lampGuideStep % lampGuideLines.length]), "lamp-guide", 0, true);
+          showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
         } else if (!hasEverTouched && !isDragging && introState === "done") {
           showBubble(inviteLines[0], "invite", 0, false);
         } else {
           bubble.classList.remove("show");
         }
-        ambientNext = false;
       }, duration);
     }
   }
@@ -3421,8 +3265,8 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
 
   function getNextReaction(){
     tapStreak++;
-    if (tapStreak === 5) return "Lima kali sentuhan! Kamu jagoan! 🏆";
-    if (tapStreak === 10) return "Sepuluh kali! Kombo super! 🔥";
+    if (tapStreak === 5) return "5x Tap! Jagoan! 🏆";
+    if (tapStreak === 10) return "10x Combo! Super! 🔥";
 
     var idx;
     do {
@@ -3469,8 +3313,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     if (!(isAboutInView && !isAboutLit && lampCord)) return null;
     var cordRect = lampCord.getBoundingClientRect();
     var ax = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
-    /* robot agak lebih rendah supaya gelembung pesan (tumbuh ke atas) tidak menutupi tali dan tulisan "Tarik tali lampu" */
-    var ay = Math.max(105, Math.min(window.innerHeight * 0.7, cordRect.bottom + 36 + 90));
+    var ay = Math.max(105, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
     var side = (ax + 150 < window.innerWidth - MARGIN - BOT_SIZE) ? 150 : -150;
     return clampPosition(ax + side, ay);
   }
@@ -3517,15 +3360,14 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       target.y = s0.y;
       introState = "flying";
       hub.classList.add("is-hyped");
-      showBubble("Wuusss~ 🚀", "reaction", 0, false, true);
-      if (window.RobotAudio) window.RobotAudio.sfx("launch");
+      showBubble("Wuusss~ 🚀", "reaction", 0, false);
     }, 700);
   }
   function introArrived(){
     introState = "talking";
     hub.classList.remove("is-hyped");
     hub.classList.add("is-happy");
-    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini buat kamu. Yuk, kita mulai!", "invite", 0, true);
+    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini untuk kamu.", "invite", 0, true);
     later(function(){
       setMenuOpen(true);
       later(function(){
@@ -3537,15 +3379,13 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
 
   inviteTimer = setInterval(function(){
     if (isDragging || menuOpen || introState !== "done") return;
-    ambientNext = true;
     if (isAboutInView && !isAboutLit) {
       lampGuideStep++;
-      showBubble((gatePending ? gateLine() : lampGuideLines[lampGuideStep % lampGuideLines.length]), "lamp-guide", 0, true);
+      showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
     } else if (!hasEverTouched) {
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
       showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
     }
-    ambientNext = false;
   }, 3800);
 
   function layoutRadialItems(){
@@ -3565,7 +3405,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     menuOpen = open;
     hub.classList.toggle("menu-open", open);
     bot.setAttribute("aria-expanded", open ? "true" : "false");
-    if (window.RobotAudio) window.RobotAudio.sfx(open ? "open" : "close");
     if (open) {
       menuScrollY = window.scrollY;
       var s1 = menuSafeTarget();
@@ -3600,17 +3439,15 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       aboutSec.classList.toggle("is-lit", isAboutLit);
       syncDarkModeState();
 
-      if (window.RobotAudio) window.RobotAudio.sfx(isAboutLit ? "lampOn" : "lampOff");
       if (isAboutLit) {
         if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
         hub.classList.add("is-happy");
-        if (gatePending) releaseGate();
-        else showBubble("Yeay, sudah terang benderang! Sekarang kamu bisa kenalan sama Soffin 🎉", "reaction", 5200, true);
+        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
       } else {
         if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
         hub.classList.remove("is-happy");
-        showBubble("Yah, lampunya mati! Tarik talinya lagi ya biar terang 💡", "lamp-guide", 3600, true);
+        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
       }
     }
 
@@ -3618,7 +3455,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       if (e.button !== 0 && e.pointerType === "mouse") return;
       draggingCord = true;
       pulledThreshold = false;
-      if (window.__kickCord) window.__kickCord();
       cordStartY = e.clientY;
       cordStartX = e.clientX;
       lampCord.setPointerCapture(e.pointerId);
@@ -3630,7 +3466,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       var dx = e.clientX - cordStartX;
 
       cordPull = Math.max(-6, Math.min(54, dy * 0.72));
-      if (window.__kickCord) window.__kickCord();
       cordAngle = Math.max(-24, Math.min(24, -dx * 0.25));
       velCord = 0;
       velCordAngle = 0;
@@ -3644,13 +3479,11 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     function releaseCord(e){
       if (!draggingCord) return;
       draggingCord = false;
-      if (window.__kickCord) window.__kickCord();
       try { lampCord.releasePointerCapture(e.pointerId); } catch(err){}
 
       if (!pulledThreshold && Math.abs(cordPull) < 10) {
         cordPull = 26;
         toggleLampLight();
-        if (window.__kickCord) window.__kickCord();
       }
     }
 
@@ -3661,12 +3494,9 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         e.preventDefault();
         cordPull = 26;
         toggleLampLight();
-        if (window.__kickCord) window.__kickCord();
       }
     });
 
-    var cordRaf = false;
-    function kickCord(){ if (!cordRaf) { cordRaf = true; requestAnimationFrame(animateCord); } }
     function animateCord(){
       if (!draggingCord) {
         var forceY = (0 - cordPull) * 0.16;
@@ -3686,23 +3516,13 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         }
       }
 
-      if (!draggingCord && Math.abs(cordPull) < 0.05 && Math.abs(velCord) < 0.05 && Math.abs(cordAngle) < 0.05 && Math.abs(velCordAngle) < 0.05) {
-        cordPull = velCord = cordAngle = velCordAngle = 0;
-        lampCord.style.transform = "";
-        if (lampCordString) lampCordString.style.transform = "";
-        cordRaf = false;
-        return;
-      }
       requestAnimationFrame(animateCord);
     }
-    window.__kickCord = kickCord;
-    kickCord();
+    requestAnimationFrame(animateCord);
   })();
 
   /* ---------- Loop Animasi Utama Robot + Sinkronisasi Cahaya Senter ---------- */
   var floatPhase = 0;
-  var veilScrollY = -1, veilDirty = true, veilRX = -1, veilRY = -1;
-  window.addEventListener("resize", function(){ veilDirty = true; }, {passive: true});
   function animatePet(){
     floatPhase += 0.048;
 
@@ -3710,7 +3530,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     var dt = Math.min(50, nowT - lastT) / 16.67;
     lastT = nowT;
 
-    var prevX = pos.x, prevY = pos.y;
     if (!isDragging) {
       var speed = introState === "flying" ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
       var k = Math.min(1, speed * dt);
@@ -3721,7 +3540,6 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       pos.y = clamped.y;
     }
 
-    if (window.RobotAudio) window.RobotAudio.move(Math.hypot(pos.x - prevX, pos.y - prevY) / Math.max(dt, 0.25));
     if (introState === "flying" && Math.hypot(target.x - pos.x, target.y - pos.y) < 6) introArrived();
 
     /* putaran menu */
@@ -3739,22 +3557,14 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
 
     if (isAboutInView && !isAboutLit && darkVeil) {
       if (lampRig) {
-        /* getBoundingClientRect memaksa hitung ulang layout: cukup saat halaman bergulir / berubah ukuran */
-        var sy = window.pageYOffset;
-        if (sy !== veilScrollY || veilDirty) {
-          veilScrollY = sy; veilDirty = false;
-          var lr = lampRig.getBoundingClientRect();
-          darkVeil.style.setProperty("--lx", (lr.left + lr.width * 0.5).toFixed(1) + "px");
-          darkVeil.style.setProperty("--ly", (lr.top + 125).toFixed(1) + "px");
-        }
+        var lr = lampRig.getBoundingClientRect();
+        darkVeil.style.setProperty("--lx", (lr.left + lr.width * 0.5).toFixed(1) + "px");
+        darkVeil.style.setProperty("--ly", (lr.top + 125).toFixed(1) + "px");
       }
-      var cx = Math.round((pos.x + BOT_SIZE * 0.5) * 2) / 2;
-      var cy = Math.round((pos.y + bobY + BOT_SIZE * 0.5) * 2) / 2;
-      if (cx !== veilRX || cy !== veilRY) {
-        veilRX = cx; veilRY = cy;
-        darkVeil.style.setProperty("--rx", cx + "px");
-        darkVeil.style.setProperty("--ry", cy + "px");
-      }
+      var cx = pos.x + BOT_SIZE * 0.5;
+      var cy = pos.y + bobY + BOT_SIZE * 0.5;
+      darkVeil.style.setProperty("--rx", cx.toFixed(1) + "px");
+      darkVeil.style.setProperty("--ry", cy.toFixed(1) + "px");
     }
 
     var dx = target.x - pos.x;
@@ -3791,9 +3601,8 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         hasMoved = true;
         hub.classList.remove("is-happy", "is-hyped");
         hub.classList.add("is-dragging");
-        if (window.RobotAudio) window.RobotAudio.sfx("lift");
         if (menuOpen) setMenuOpen(false);
-        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku ya! 🔦" : "Weee! Aku terbang~ 🛸", "reaction", 1400, false);
+        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400, false);
       }
       var next = clampPosition(e.clientX - grabOffset.x, e.clientY - grabOffset.y);
       pos.x = target.x = next.x;
@@ -3809,12 +3618,11 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     if (isDragging) {
       isDragging = false;
       hub.classList.remove("is-dragging");
-      if (window.RobotAudio) window.RobotAudio.sfx("land");
       hub.classList.add("is-happy");
       if (!(isAboutInView && !isAboutLit)) { dock.x = pos.x; dock.y = pos.y; dockCustom = true; }
       target.x = pos.x;
       target.y = pos.y;
-      showBubble("Yeay, mendarat dengan mulus! ✨", "reaction", 1500, false);
+      showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
       }, 1100);
@@ -3832,8 +3640,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
   bot.addEventListener("mouseenter", function(){
     if (!isDragging && !menuOpen && hasEverTouched && !(isAboutInView && !isAboutLit)) {
       hub.classList.add("is-happy");
-      showBubble(getNextReaction(), "reaction", 1400, false, true);
-      if (window.RobotAudio) window.RobotAudio.sfx("hover");
+      showBubble(getNextReaction(), "reaction", 1400, false);
     }
   });
   bot.addEventListener("mouseleave", function(){
@@ -3889,7 +3696,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         syncDarkModeState();
         if (introState !== "done" || menuOpen) return;
         if (isAboutInView && !isAboutLit) {
-          showBubble(gatePending ? gateLine() : lampGuideLines[0], "lamp-guide", 0, true);
+          showBubble(lampGuideLines[0], "lamp-guide", 0, true);
         } else if (!isAboutInView && !hasEverTouched) {
           showBubble(inviteLines[0], "invite", 0, false);
         }
@@ -3909,26 +3716,15 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
       cancelIntro();
       if (menuOpen) setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
+      showBubble("Meluncur! 🚀", "reaction", 1200, false);
 
-      var id = targetId.replace("#", "");
-      var needLamp = !isAboutLit && id !== "home" && id !== "about";
-
-      if (id === "home" || id === "about") {
-        /* Home membatalkan tujuan yang tertunda; About tetap menjaga tujuan tertunda */
-        if (id === "home") { clearTimeout(gateGoTimer); endGate(); }
-      }
-
-      if (needLamp) {
-        startGate(targetEl, id);
-        targetEl = aboutSec;
-        showBubble("Eits, mampir ke About dulu ya! Nyalakan lampunya dulu 💡", "lamp-guide", 0, true);
-      } else if (gatePending && id === "about") {
-        showBubble(gateLine(), "lamp-guide", 0, true);
-      } else if (!gatePending) {
-        showBubble("Meluncur! 🚀", "reaction", 1200, false);
-      }
-
-      wipeJump(targetEl);
+      wipe.classList.add("active");
+      setTimeout(function(){
+        targetEl.scrollIntoView({behavior: "smooth", block: "start"});
+        setTimeout(function(){
+          wipe.classList.remove("active");
+        }, 260);
+      }, 160);
     });
   });
 
@@ -3938,13 +3734,103 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         entry.target.classList.add("is-visible");
       }
     });
-  }, {threshold: 0});
+  }, {threshold: 0.1});
   document.querySelectorAll(".reveal-section").forEach(function(sec){
     revealObserver.observe(sec);
   });
 
   startIntro();
   requestAnimationFrame(animatePet);
+})();
+
+/* =========================================================================
+   5b. LIQUID GLASS TABS (lensa kaca meluncur + meregang)
+   ========================================================================= */
+(function(){
+  var bar=document.querySelector("#portfolio .tabs");
+  if(!bar) return;
+  var btns=[].slice.call(bar.querySelectorAll("button"));
+  var lens=document.createElement("span");
+  lens.className="tab-lens";lens.setAttribute("aria-hidden","true");
+  bar.insertBefore(lens,bar.firstChild);
+
+  var ua=navigator.userAgent;
+  var chromium=/Chrom(e|ium)|Edg\//.test(ua)&&!/CriOS|FxiOS|iPhone|iPad/.test(ua);
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* peta pembiasan: tepi lensa membelokkan cahaya, tengah sedikit memperbesar */
+  var mapW=0,mapH=0;
+  function buildMap(W,H){
+    W=Math.max(40,Math.round(W));H=Math.max(24,Math.round(H));
+    if(Math.abs(W-mapW)<3&&Math.abs(H-mapH)<3) return;
+    mapW=W;mapH=H;
+    var c=document.createElement("canvas");c.width=W;c.height=H;
+    var g=c.getContext("2d"),img=g.createImageData(W,H),R=H/2,bez=R*.95;
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      var cx=Math.min(Math.max(x+.5,R),W-R),cy=R;
+      var dx=x+.5-cx,dy=y+.5-cy,d=Math.sqrt(dx*dx+dy*dy)||1e-6;
+      var depth=R-d,m=depth<bez?Math.pow(1-depth/bez,2):0;
+      var ox=-(dx/d)*m-((x+.5-W/2)/(W/2))*.14;
+      var oy=-(dy/d)*m-((y+.5-H/2)/(H/2))*.14;
+      ox=Math.max(-1,Math.min(1,ox));oy=Math.max(-1,Math.min(1,oy));
+      var i=(y*W+x)*4;
+      img.data[i]=Math.round(127.5+127.5*ox);
+      img.data[i+1]=Math.round(127.5+127.5*oy);
+      img.data[i+2]=128;img.data[i+3]=255;
+    }
+    g.putImageData(img,0,0);
+    var url=c.toDataURL("image/png"),f=document.getElementById("lgMap");
+    f.setAttribute("href",url);
+    f.setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",url);
+  }
+
+  function selected(){
+    for(var i=0;i<btns.length;i++) if(btns[i].getAttribute("aria-selected")==="true") return btns[i];
+    return btns[0];
+  }
+  function box(b){return {l:b.offsetLeft,t:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight};}
+  function apply(r){
+    lens.style.left=r.l+"px";lens.style.top=r.t+"px";
+    lens.style.width=r.w+"px";lens.style.height=r.h+"px";
+  }
+  var placed=false;
+  function place(animate){
+    var b=selected(),to=box(b);
+    if(!to.w) return;                       /* belum ter-layout */
+    if(chromium){buildMap(to.w,to.h);bar.classList.add("lg-refract");}
+    if(!placed||!animate||reduced||!lens.animate){
+      lens.getAnimations&&lens.getAnimations().forEach(function(a){a.cancel();});
+      apply(to);placed=true;lens.classList.add("ready");return;
+    }
+    var cs=getComputedStyle(lens);
+    var from={l:parseFloat(cs.left),w:parseFloat(cs.width)};
+    var minL=Math.min(from.l,to.l),maxR=Math.max(from.l+from.w,to.l+to.w),dist=Math.abs(to.l-from.l);
+    lens.getAnimations().forEach(function(a){a.cancel();});
+    apply(to);
+    lens.animate([
+      {left:from.l+"px",width:from.w+"px",easing:"cubic-bezier(.3,0,.25,1)"},
+      {left:minL+"px",width:(maxR-minL)+"px",offset:.4,easing:"cubic-bezier(.34,1.35,.64,1)"},
+      {left:to.l+"px",width:to.w+"px"}
+    ],{duration:560+Math.min(dist,420)*.3});
+  }
+
+  new MutationObserver(function(){place(true);})
+    .observe(bar,{attributes:true,subtree:true,attributeFilter:["aria-selected"]});
+  if(window.ResizeObserver) new ResizeObserver(function(){place(false);}).observe(bar);
+  window.addEventListener("resize",function(){place(false);});
+  window.addEventListener("load",function(){place(false);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){place(false);});
+
+  /* efek ditekan: lensa membesar sedikit seperti iOS */
+  function down(){bar.classList.add("is-pressed");}
+  function up(){bar.classList.remove("is-pressed");}
+  btns.forEach(function(b){
+    b.addEventListener("pointerdown",down);
+    b.addEventListener("pointerup",up);
+    b.addEventListener("pointerleave",up);
+    b.addEventListener("pointercancel",up);
+  });
+  place(false);
 })();
 
 /* =========================================================================
@@ -4155,37 +4041,7 @@ var MOUNTAINS = [
     char: "Gunung api strato berbentuk kerucut dengan jalur populer lewat Kledung, Temanggung; lebih rendah dari Sumbing namun tetap menantang dengan tanjakan terbuka berdebu dan berbatu.",
     view: "Terlihat Sumbing berdiri berdampingan, hamparan kebun tembakau, serta Merbabu, Merapi, dan Slamet saat langit cerah.",
     chal: "Jalur terbuka yang terpapar matahari dan angin, serta kawah berbau belerang di puncak; unik karena berpasangan dengan Sumbing sebagai dua gunung kembar.",
-    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] },
-  { key: "lawu", name: "Gunung Lawu", n: 3, alt: "±3.265 mdpl, di perbatasan Jawa Tengah dan Jawa Timur",
-    loc: "Perbatasan Karanganyar (Jawa Tengah) dengan Magetan dan Ngawi (Jawa Timur).",
-    char: "Gunung api strato yang sedang tidak aktif, dengan puncak Hargo Dumilah dan beberapa jalur populer seperti Cemoro Sewu, Cemoro Kandang, dan Candi Cetho.",
-    view: "Jalur melewati hutan, sabana, dan pos-pos peristirahatan; dari puncak tampak lautan awan dan sunrise yang luas.",
-    chal: "Jalur panjang dengan tanjakan berbatu, udara sangat dingin, dan angin kencang di dekat puncak.",
-    files: ["lawu1.jpg", "lawu2.jpg", "lawu3.jpg", "lawu4.jpg"] },
-  { key: "merbabu", name: "Gunung Merbabu", n: 2, alt: "±3.145 mdpl",
-    loc: "Jawa Tengah, di wilayah Boyolali, Magelang, Semarang, dan Salatiga.",
-    char: "Gunung api strato yang sedang tidak aktif, terkenal dengan hamparan sabana luas dan beberapa jalur seperti Selo, Suwanting, Wekas, dan Thekelan.",
-    view: "Sabana yang terbuka, Gunung Merapi yang berdiri gagah di seberang, serta sunrise dan lautan awan.",
-    chal: "Tanjakan panjang di jalur terbuka, angin dingin, dan cuaca yang cepat berubah di sabana.",
-    files: ["merbabu1.jpg", "merbabu2.jpg", "merbabu3.jpg", "merbabu4.jpg"] },
-  { key: "prau", name: "Gunung Prau", n: 2, alt: "±2.565 mdpl",
-    loc: "Dataran Tinggi Dieng, Jawa Tengah, di wilayah Wonosobo, Batang, dan Kendal.",
-    char: "Gunung dengan jalur relatif singkat dan puncak berupa padang rumput yang luas, dengan jalur populer seperti Patak Banteng.",
-    view: "Golden sunrise yang terkenal, hamparan bukit sabana, serta Sindoro, Sumbing, Merapi, dan Merbabu saat langit cerah.",
-    chal: "Suhu sangat dingin terutama di malam hari, angin kencang, dan tanjakan yang cukup menguras tenaga meski jalurnya singkat.",
-    files: ["prau1.jpg", "prau2.jpg", "prau3.jpg", "prau4.jpg"] },
-  { key: "mongkrang", name: "Bukit Mongkrang", n: 20, tk: "20+ kali", alt: "sekitar 2.000 mdpl-an, di lereng Gunung Lawu",
-    loc: "Tawangmangu, Karanganyar, Jawa Tengah, di lereng Gunung Lawu.",
-    char: "Bukit dengan jalur pendek yang ramah untuk dijelajahi, sehingga cocok sebagai tempat berlatih dan pendakian santai.",
-    view: "Padang sabana dan pemandangan perbukitan, serta lautan awan dan sunrise yang menenangkan.",
-    chal: "Jalurnya singkat sehingga mudah didatangi berulang kali; tantangannya ada pada udara dingin dan jalan licin saat hujan.",
-    files: ["mongkrang1.jpg", "mongkrang2.jpg", "mongkrang3.jpg", "mongkrang4.jpg"] },
-  { key: "andong", name: "Gunung Andong", n: 6, alt: "±1.726 mdpl",
-    loc: "Magelang, Jawa Tengah, di wilayah Kecamatan Ngablak dan sekitarnya.",
-    char: "Gunung dengan jalur pendek dan puncak berbatu yang terbuka, populer untuk pendakian singkat dengan jalur seperti Sawit, Pendem, dan Gogik.",
-    view: "Dari puncak tampak Merbabu, Merapi, Sumbing, dan Sindoro, serta sunrise dan lautan awan.",
-    chal: "Meski pendek, beberapa bagian jalur curam dan berbatu, serta angin dan dingin di puncak.",
-    files: ["andong1.jpg", "andong2.jpg", "andong3.jpg", "andong4.jpg"] }
+    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] }
 ];
 
 var HOBBIES = [
@@ -4213,14 +4069,13 @@ var HOBBIES = [
 ];
 
 function byId(id){ for (var i = 0; i < HOBBIES.length; i++) if (HOBBIES[i].id === id) return HOBBIES[i]; return null; }
-function tk(m){ return m.tk || (m.n + " kali"); }
 function mtn(key){ for (var i = 0; i < MOUNTAINS.length; i++) if (MOUNTAINS[i].key === key) return MOUNTAINS[i]; return null; }
 function badgeNames(h){ return h.badges.map(function(k){ return BADGE[k][0]; }).join(", "); }
 
 /* Daftar galeri: setiap hobi/gunung punya galeri sendiri, tidak tercampur */
 var GALS = {};
 MOUNTAINS.forEach(function(m){
-  GALS[m.key] = { title: "Galeri " + m.name, sub: tk(m) + " pendakian · " + m.files.length + " foto", files: m.files, icon: "hiking", cls: "g3" };
+  GALS[m.key] = { title: "Galeri " + m.name, sub: m.n + " kali pendakian · " + m.files.length + " foto", files: m.files, icon: "hiking", cls: "g3" };
 });
 HOBBIES.forEach(function(h){
   if (h.files) GALS[h.id] = { title: "Galeri " + h.title, sub: badgeNames(h) + " · " + h.files.length + " foto", files: h.files, icon: h.icon, cls: h.cls };
@@ -4265,7 +4120,7 @@ function coverHTML(h, photo){
          '<span class="hb-ico">' + ICON[h.icon] + "</span></div>";
 }
 function mtnHTML(m){
-  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + tk(m) + ' pendakian</span></div>' +
+  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + m.n + ' kali pendakian</span></div>' +
     "<dl>" +
     "<div><dt>Lokasi</dt><dd>" + m.loc + "</dd></div>" +
     "<div><dt>Ketinggian</dt><dd>" + m.alt + "</dd></div>" +
@@ -4278,7 +4133,7 @@ function cardHTML(h){
   if (h.feat) {
     return '<article class="hb-card featured is-main" id="hobi-' + h.id + '">' + coverHTML(h, MOUNTAINS[0].files[0]) +
       '<div class="hb-body">' + badgesHTML(h.badges) + "<h3>" + h.title + "</h3><p>" + h.desc + "</p>" +
-      '<div class="hb-stats"><div class="hb-stat"><b>7</b>gunung &amp; 1 bukit</div><div class="hb-stat"><b>39+</b>kali pendakian</div><div class="hb-stat"><b>20+×</b>Bukit Mongkrang</div></div>' +
+      '<div class="hb-stats"><div class="hb-stat"><b>3</b>gunung</div><div class="hb-stat"><b>6</b>kali pendakian</div><div class="hb-stat"><b>2×</b>tiap gunung</div></div>' +
       '<div class="mtn-label">Gunung yang pernah saya capai</div>' +
       '<div class="mtn-grid">' + MOUNTAINS.map(mtnHTML).join("") + "</div></div></article>";
   }
@@ -4463,12 +4318,11 @@ function openChat(){
   chat.classList.add("open");
   chat.setAttribute("aria-hidden", "false");
   if (!pcLog.children.length) {
-    say("Halo! Aku asisten di website Soffin 👋\nTanya apa saja seputar Soffin ya: profil, hobi, project (IT, desain, video), atau keahliannya. Kalau di luar topik itu, aku belum bisa menjawab, maaf ya!");
+    say("Halo! Aku asisten di website Soffin 👋\nTanya seputar Soffin: profil, hobi, project (IT, desain, video), atau keahliannya. Pertanyaan di luar tentang Soffin tidak bisa aku jawab ya.");
   }
   setTimeout(function(){ pcInput.focus(); }, 80);
 }
 function closeChat(){
-  if (window.RobotAudio) window.RobotAudio.stop();
   chat.classList.remove("open");
   chat.setAttribute("aria-hidden", "true");
 }
@@ -4493,7 +4347,7 @@ function addMsg(who, text, acts){
   pcLog.appendChild(d); scrollLog();
   return d;
 }
-function say(text, acts){ if (window.RobotAudio) window.RobotAudio.say(text); return addMsg("bot", text, acts); }
+function say(text, acts){ return addMsg("bot", text, acts); }
 
 function clickEl(sel){ var el = document.querySelector(sel); if (el) el.click(); }
 function doAction(a){
@@ -4544,11 +4398,11 @@ function ask(q){
 function norm(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 function galActs(keys){ return keys.map(function(k){ var g = GALS[k]; return { l: "Buka " + g.title, gal: k }; }); }
 function mtnAnswer(m){
-  return m.name + " sudah didaki Soffin sebanyak " + tk(m) + ".\n" +
+  return m.name + " sudah didaki Soffin sebanyak " + m.n + " kali.\n" +
     "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
 }
 
-var REFUSE = "Maaf ya, aku belum bisa menjawab karena pertanyaannya di luar topik tentang Soffin.";
+var REFUSE = "Maaf saya tidak bisa menjawab dikarenakan di luar tentang Soffin.";
 var PROJ_GO = { l: "Lihat menu Project", go: "projects" };
 
 function answer(raw){
@@ -4560,24 +4414,19 @@ function answer(raw){
   if (has(/ (slamet|selamet)/)) hit.push("slamet");
   if (has(/ sumbing/)) hit.push("sumbing");
   if (has(/ (sindoro|sindara)/)) hit.push("sindoro");
-  if (has(/ lawu/)) hit.push("lawu");
-  if (has(/ merbabu/)) hit.push("merbabu");
-  if (has(/ prau/)) hit.push("prau");
-  if (has(/ mongkrang/)) hit.push("mongkrang");
-  if (has(/ andong/)) hit.push("andong");
   var count = has(/ (berapa|brp) (kali|x)| jumlah| sering| pernah berapa/);
-  var gunung = has(/ (gunung|bukit|daki|didaki|mendaki|pendakian|hiking|puncak)/);
+  var gunung = has(/ (gunung|daki|didaki|mendaki|pendakian|hiking|puncak)/);
 
   if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 4) {
-    return { t: "Halo! Senang bertemu kamu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
+    return { t: "Halo! Senang bertemu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
   }
   if (has(/ (terima kasih|makasih|thanks|thank you|mantap|keren)/) && q.split(" ").length < 6) {
-    return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau langsung buka galerinya ya 🙌", a: [HOBI_GO] };
+    return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau buka galerinya langsung ya 🙌", a: [HOBI_GO] };
   }
 
 
   /* ---------- Batas tema: hanya menjawab seputar Soffin ---------- */
-  var STRONG = / (soffin|sopin|izzul|alfatah|hobi|hobby|hiking|mendaki|pendakian|slamet|selamet|sumbing|sindoro|sindara|lawu|merbabu|prau|mongkrang|andong|bukit|trail ?run|silat|futsal|sepak ?bola|sepakbola|tenis meja|catur|project|projek|proyek|portofolio|portfolio|keahlian|handeffects|hand effects|customerdata|customer data|liriknegoroangin|lirik negoro|negoro|tirakatan|kurma|musyawarah|musycab|recap|pdh|ikatan pelajar|sosmed|medsos|instagram|tiktok|kontak|kolaborasi|galeri|dokumentasi|kamu siapa|siapa kamu|siapa anda|anda siapa|asisten soffin|perkenalan|kenalan|(video|vidio) (recap|tugas|pancasila)|poster (hari|iklan|konser)|day in my life)/;
+  var STRONG = / (soffin|sopin|izzul|alfatah|hobi|hobby|hiking|mendaki|pendakian|slamet|selamet|sumbing|sindoro|sindara|trail ?run|silat|futsal|sepak ?bola|sepakbola|tenis meja|catur|project|projek|proyek|portofolio|portfolio|keahlian|handeffects|hand effects|customerdata|customer data|liriknegoroangin|lirik negoro|negoro|tirakatan|kurma|musyawarah|musycab|recap|pdh|ikatan pelajar|sosmed|medsos|instagram|tiktok|kontak|kolaborasi|galeri|dokumentasi|kamu siapa|siapa kamu|siapa anda|anda siapa|asisten soffin|perkenalan|kenalan|(video|vidio) (recap|tugas|pancasila)|poster (hari|iklan|konser)|day in my life)/;
   var WEAK = / (olahraga|prestasi|berprestasi|juara|pengalaman|belajar|dikuasai|menguasai|mahir|jago|kuliah|kampus|jurusan|universitas|semester|prodi|skill|java|python|coding|sekolah|pendidikan|desain|poster|video|vidio|gunung|daki|didaki|lari|running|nama|email|saran|pesan|lomba|medali|piala|lirik)/;
   var CTX = /(soffin|sopin|izzul|pemilik| website| situs| web | kamu | anda | dia | kalian | pernah |nya )/;
   if (!(has(STRONG) || (has(WEAK) && has(CTX)))) {
@@ -4635,16 +4484,16 @@ function answer(raw){
   /* Gunung tertentu */
   if (hit.length) {
     if (count) {
-      return { t: hit.map(function(k){ return mtn(k).name + ": " + tk(mtn(k)) + " pendakian"; }).join("\n") +
-        (hit.length < MOUNTAINS.length ? "\n\nSecara keseluruhan, Soffin sudah mencapai 7 gunung dan 1 bukit, total 39+ kali pendakian." : "\n\nTotalnya 39+ kali pendakian."),
+      return { t: hit.map(function(k){ return mtn(k).name + ": " + mtn(k).n + " kali pendakian"; }).join("\n") +
+        (hit.length < 3 ? "\n\nTotalnya, Soffin sudah mendaki Slamet, Sumbing, dan Sindoro masing-masing 2 kali." : "\n\nTotalnya 6 kali pendakian."),
         a: galActs(hit).concat([HOBI_GO]) };
     }
     if (hit.length === 1) return { t: mtnAnswer(mtn(hit[0])), a: galActs(hit).concat([HOBI_GO]) };
-    return { t: hit.map(function(k){ var m = mtn(k); return m.name + " (" + m.alt + "), " + tk(m) + " pendakian."; }).join("\n"),
+    return { t: hit.map(function(k){ var m = mtn(k); return m.name + " (" + m.alt + "), " + m.n + " kali pendakian."; }).join("\n"),
              a: galActs(hit) };
   }
   if (count && gunung) {
-    return { t: "Rincian pendakian Soffin:\n" + MOUNTAINS.map(function(m){ return "• " + m.name + ": " + tk(m); }).join("\n") + "\n\nTotalnya 39+ kali pendakian.", a: galActs(["slamet", "sumbing", "sindoro", "lawu", "merbabu"]) };
+    return { t: "Gunung Slamet, Sumbing, dan Sindoro masing-masing didaki 2 kali, jadi totalnya 6 kali pendakian.", a: galActs(["slamet", "sumbing", "sindoro"]) };
   }
 
   /* Pencak silat & prestasi */
@@ -4655,7 +4504,7 @@ function answer(raw){
 
   /* Pengalaman hiking + trail running */
   if (has(/ (pengalaman|cerita)/) && (gunung || has(/ (trail|lari|running)/))) {
-    return { t: "Hiking adalah hobi utama Soffin: Slamet, Sumbing, Sindoro, Lawu, Merbabu, Prau, Bukit Mongkrang (20+ kali), dan Andong (6 kali). Tantangannya antara lain tanjakan panjang, cuaca dingin, dan medan terbuka.\n\n" +
+    return { t: "Hiking adalah hobi utama Soffin: tiga gunung di Jawa Tengah, yaitu Slamet, Sumbing, dan Sindoro, masing-masing didaki 2 kali. Tantangannya antara lain tanjakan panjang, cuaca dingin, dan medan terbuka.\n\n" +
                 "Trail running juga hobi utama: berlari di jalur alam, pegunungan, dan medan menantang. Keduanya sama-sama melatih stamina dan ketahanan.",
              a: galActs(["trailrun", "slamet"]).concat([HOBI_GO]) };
   }
@@ -4663,8 +4512,8 @@ function answer(raw){
     return { t: "Trail running adalah salah satu hobi utama Soffin.\n" + byId("trailrun").desc, a: galActs(["trailrun"]).concat([HOBI_GO]) };
   }
   if (gunung && !has(/ (olahraga|futsal|catur|tenis|silat)/)) {
-    return { t: "Gunung dan bukit yang pernah Soffin capai:\n" + MOUNTAINS.map(function(m){ return "• " + m.name + " (" + tk(m) + ")"; }).join("\n"),
-             a: galActs(["slamet", "sumbing", "sindoro", "lawu", "merbabu"]) };
+    return { t: "Gunung yang pernah Soffin capai:\n• Gunung Slamet (" + MOUNTAINS[0].alt + ")\n• Gunung Sumbing (" + MOUNTAINS[1].alt + ")\n• Gunung Sindoro (" + MOUNTAINS[2].alt + ")\n\nKetiganya di Jawa Tengah dan masing-masing didaki 2 kali.",
+             a: galActs(["slamet", "sumbing", "sindoro"]) };
   }
 
   /* Hobi lain */
@@ -4681,7 +4530,7 @@ function answer(raw){
 
   /* Hobi utama */
   if (has(/ (utama|favorit|paling suka|andalan)/)) {
-    return { t: "Hobi utama Soffin ada dua: hiking (pendakian gunung) dan trail running. Soffin sudah mendaki Slamet, Sumbing, Sindoro, Lawu, Merbabu, Prau, Mongkrang, dan Andong, dan menyukai berlari di jalur alam, pegunungan, serta medan yang menantang.",
+    return { t: "Hobi utama Soffin ada dua: hiking (pendakian gunung) dan trail running. Soffin sudah mendaki Gunung Slamet, Sumbing, dan Sindoro masing-masing 2 kali, dan menyukai berlari di jalur alam, pegunungan, serta medan yang menantang.",
              a: galActs(["slamet", "trailrun"]).concat([HOBI_GO]) };
   }
 
@@ -4702,7 +4551,7 @@ function answer(raw){
     return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
   }
   if (has(/ (kontak|hubungi|email|saran|pesan|kolaborasi)/)) {
-    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa mengirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
+    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa kirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
   }
 
   return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku bisa menjawab seputar Soffin: profil, hobi, project (IT, desain, video), keahlian, dan media sosial. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO, PROJ_GO] };
