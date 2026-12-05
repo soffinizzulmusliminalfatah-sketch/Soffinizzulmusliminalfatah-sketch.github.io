@@ -3099,6 +3099,8 @@
 
 /* =========================================================================
    4B. SUARA ROBOT: efek gerak (Web Audio) + suara bicara (Speech Synthesis)
+   Versi baru: suara santai & natural, tanpa tabrakan dengan musik / efek,
+   dan ada pengaman kalau robot ditekan terlalu cepat.
    ========================================================================= */
 (function(){
   var AC = window.AudioContext || window.webkitAudioContext;
@@ -3107,9 +3109,35 @@
   var unlocked = false, muted = false;
   var voice = null, pending = null, lastAmbientAt = 0, lastAmbientText = "";
   var KEY = "soffinSound";
-  var gen = 0, chatTimer = null;
+  var gen = 0, speaking = false, startTimer = null, endTimer = null, sfxUntil = 0;
+
+  /* ---- pengaman tekan terlalu cepat ---- */
+  var TAP_LIMIT = 4;        /* 4 sentuhan ...            */
+  var TAP_WINDOW = 3500;    /* ... dalam 3,5 detik       */
+  var COOL_MS = 6000;       /* suara dimatikan 6 detik   */
+  var tapTimes = [], coolUntil = 0;
+
+  var IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent || "") ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   try { muted = localStorage.getItem(KEY) === "off"; } catch (e) {}
+
+  function isCooling(){ return Date.now() < coolUntil; }
+
+  /* Dipanggil setiap robot disentuh. true = pengunjung menekan terlalu cepat */
+  function tapped(){
+    var now = Date.now();
+    tapTimes.push(now);
+    tapTimes = tapTimes.filter(function(t){ return now - t < TAP_WINDOW; });
+    if (isCooling()) { coolUntil = now + COOL_MS; return true; }
+    if (tapTimes.length >= TAP_LIMIT) {
+      coolUntil = now + COOL_MS;
+      tapTimes = [];
+      stopSpeech();
+      return true;
+    }
+    return false;
+  }
 
   function ensureCtx(){
     if (!AC) return null;
@@ -3117,7 +3145,7 @@
       try {
         ctx = new AC();
         master = ctx.createGain();
-        master.gain.value = 0.55;
+        master.gain.value = 0.5;
         master.connect(ctx.destination);
 
         /* dengung halus saat robot terbang */
@@ -3164,27 +3192,38 @@
   }
 
   var SFX = {
-    tap:   function(){ tone(660, 0, 0.09, "triangle", 0.1); tone(990, 0.06, 0.1, "triangle", 0.08); },
-    hover: function(){ tone(880, 0, 0.06, "sine", 0.05); },
-    open:  function(){ glide(300, 720, 0, 0.18, "triangle", 0.1); tone(960, 0.14, 0.14, "sine", 0.08); },
-    close: function(){ glide(720, 280, 0, 0.2, "triangle", 0.09); },
-    land:  function(){ glide(520, 260, 0, 0.14, "sine", 0.1); tone(200, 0.1, 0.1, "triangle", 0.08); },
-    lift:  function(){ glide(260, 620, 0, 0.16, "triangle", 0.09); },
-    launch:function(){ glide(180, 900, 0, 0.35, "sawtooth", 0.05); },
-    lampOn:function(){ tone(523, 0, 0.18, "sine", 0.12); tone(659, 0.1, 0.18, "sine", 0.12); tone(784, 0.2, 0.18, "sine", 0.12); tone(1047, 0.3, 0.35, "sine", 0.12); },
-    lampOff:function(){ tone(220, 0, 0.1, "square", 0.05); tone(150, 0.08, 0.14, "square", 0.04); },
-    warn:  function(){ tone(440, 0, 0.12, "triangle", 0.1); tone(330, 0.14, 0.16, "triangle", 0.1); },
-    talk:  function(){ tone(740, 0, 0.07, "sine", 0.07); tone(988, 0.08, 0.08, "sine", 0.06); }
+    tap:   function(){ tone(660, 0, 0.09, "triangle", 0.09); tone(990, 0.06, 0.1, "triangle", 0.07); },
+    hover: function(){ tone(880, 0, 0.06, "sine", 0.04); },
+    open:  function(){ glide(300, 720, 0, 0.18, "triangle", 0.09); tone(960, 0.14, 0.14, "sine", 0.07); },
+    close: function(){ glide(720, 280, 0, 0.2, "triangle", 0.08); },
+    land:  function(){ glide(520, 260, 0, 0.14, "sine", 0.09); tone(200, 0.1, 0.1, "triangle", 0.07); },
+    lift:  function(){ glide(260, 620, 0, 0.16, "triangle", 0.08); },
+    launch:function(){ glide(180, 900, 0, 0.35, "sawtooth", 0.045); },
+    lampOn:function(){ tone(523, 0, 0.18, "sine", 0.11); tone(659, 0.1, 0.18, "sine", 0.11); tone(784, 0.2, 0.18, "sine", 0.11); tone(1047, 0.3, 0.35, "sine", 0.11); },
+    lampOff:function(){ tone(220, 0, 0.1, "square", 0.045); tone(150, 0.08, 0.14, "square", 0.035); },
+    warn:  function(){ tone(440, 0, 0.12, "triangle", 0.09); tone(330, 0.14, 0.16, "triangle", 0.09); }
   };
+  /* perkiraan lama tiap efek (ms), supaya suara bicara menunggu efeknya selesai */
+  var SFX_MS = { tap: 220, hover: 120, open: 380, close: 280, land: 280, lift: 240, launch: 420, lampOn: 700, lampOff: 260, warn: 340 };
 
-  /* ---------- Suara bicara ---------- */
+  /* ---------- Pilih suara Indonesia terbaik yang tersedia di perangkat ---------- */
   function pickVoice(){
     if (!synth) return;
     var list = synth.getVoices() || [];
     var id = list.filter(function(v){ return /^id([-_]|$)/i.test(v.lang) || /indonesia/i.test(v.name); });
     if (!id.length) { voice = null; return; }
-    var pref = /google|natural|online|gadis|andika|damayanti/i;
-    voice = id.filter(function(v){ return pref.test(v.name); })[0] || id[0];
+    function score(v){
+      var s = 0, n = v.name || "";
+      if (/natural|neural|online/i.test(n)) s += 6;
+      if (/google/i.test(n)) s += 4;
+      if (/premium|enhanced/i.test(n)) s += 3;
+      if (/gadis|damayanti|female|wanita/i.test(n)) s += 2;
+      if (v.localService === false) s += 1;   /* suara jaringan umumnya lebih natural */
+      if (/compact/i.test(n)) s -= 2;
+      return s;
+    }
+    id.sort(function(a, b){ return score(b) - score(a); });
+    voice = id[0];
   }
   if (synth) {
     pickVoice();
@@ -3192,6 +3231,7 @@
     else synth.onvoiceschanged = pickVoice;
   }
 
+  /* Rapikan teks supaya enak dibaca mesin suara: tanpa emoji, tanda seru jadi titik (nada tenang) */
   function clean(t){
     return String(t)
       .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}‍]/gu, "")
@@ -3203,38 +3243,48 @@
       .replace(/×/g, " kali")
       .replace(/&/g, " dan ")
       .replace(/>/g, ", lalu ")
-      .replace(/~/g, "")
+      .replace(/~+/g, "")
       .replace(/^\s*[•\-]\s*/gm, "")
       .replace(/\n{2,}/g, ". ")
       .replace(/\n/g, ", ")
+      .replace(/!+/g, ".")
+      .replace(/\.{2,}|…/g, ".")
+      .replace(/\s+([.,?:])/g, "$1")
+      .replace(/([.?:]),/g, "$1")
       .replace(/\s{2,}/g, " ")
-      .replace(/([.!?]),/g, "$1")
       .trim();
   }
+  /* pecah per kalimat, jeda alami di antara kalimat */
   function chunks(t){
     var parts = t.split(/(?<=[.!?:])\s+/), out = [], cur = "";
     parts.forEach(function(p){
-      if ((cur + " " + p).length > 160 && cur) { out.push(cur); cur = p; }
+      if ((cur + " " + p).length > 170 && cur) { out.push(cur); cur = p; }
       else cur = cur ? cur + " " + p : p;
     });
     if (cur) out.push(cur);
     return out;
   }
-  /* "celoteh" digital halus selama robot berbicara, supaya terdengar seperti robot */
-  function chatterStart(){
-    if (chatTimer || !ctx || muted) return;
-    chatTimer = setInterval(function(){
-      var f = [330, 392, 494, 587, 740, 880, 1047][Math.floor(Math.random() * 7)];
-      tone(f, 0, 0.05, "square", 0.016);
-    }, 95);
+
+  function bgm(on){ if (window.__bgmDuck) { try { window.__bgmDuck(on); } catch (e) {} } }
+
+  function endSpeech(){
+    clearTimeout(endTimer); endTimer = null;
+    if (!speaking) return;
+    speaking = false;
+    bgm(false);
   }
-  function chatterStop(){ if (chatTimer) { clearInterval(chatTimer); chatTimer = null; } }
-  function stopSpeech(){ gen++; chatterStop(); if (window.__bgmDuck) window.__bgmDuck(false); if (synth) { try { synth.cancel(); } catch (e) {} } }
-  function isSpeaking(){ return !!(synth && (synth.speaking || synth.pending)); }
+  function stopSpeech(){
+    gen++;
+    clearTimeout(startTimer); startTimer = null;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    endSpeech();
+  }
+  function isSpeaking(){ return speaking || !!(synth && (synth.speaking || synth.pending)); }
 
   function say(text, opt){
     opt = opt || {};
     if (muted || !synth || !text) return;
+    if (isCooling()) return;                       /* ditekan terlalu cepat: jangan bersuara */
     var line = clean(text);
     if (!line) return;
     if (!unlocked) { pending = { t: line, at: Date.now() }; return; }
@@ -3244,23 +3294,50 @@
       if (isSpeaking() || (line === lastAmbientText && now - lastAmbientAt < 20000) || now - lastAmbientAt < 9000) return;
       lastAmbientAt = now; lastAmbientText = line;
     }
-    stopSpeech();
-    SFX.talk();
-    var my = gen, parts = chunks(line);
-    parts.forEach(function(c, i){
-      var u = new SpeechSynthesisUtterance(c);
-      u.lang = "id-ID";
-      if (voice) u.voice = voice;
-      /* nada robot yang tetap lincah: reaksi lebih cepat dan sedikit lebih tinggi */
-      u.rate = opt.lively ? 1.08 : 0.98;
-      u.pitch = opt.lively ? 0.75 : 0.55;
-      u.volume = 1;
-      u.onstart = function(){ if (my === gen) { chatterStart(); if (window.__bgmDuck) window.__bgmDuck(true); } };
-      if (i === parts.length - 1) {
-        u.onend = u.onerror = function(){ if (my === gen) { chatterStop(); if (window.__bgmDuck) window.__bgmDuck(false); } };
-      }
-      synth.speak(u);
-    });
+
+    /* ganti ucapan lama tanpa menaikkan-menurunkan musik berulang kali */
+    gen++;
+    var my = gen;
+    clearTimeout(startTimer); clearTimeout(endTimer);
+    if (synth.speaking || synth.pending) { try { synth.cancel(); } catch (e) {} }
+    speaking = true;                               /* selama true: efek bunyi & dengung ditahan */
+    if (ctx && humGain) { try { humGain.gain.setTargetAtTime(0, ctx.currentTime, 0.04); } catch (e) {} }
+
+    var parts = chunks(line);
+    var baseRate = opt.lively ? 1.2 : 1.14;        /* cepat, jelas, santai */
+    /* tunggu efek bunyi yang baru dimainkan selesai agar tidak bertabrakan */
+    var wait = Math.min(480, Math.max(130, sfxUntil - Date.now()));
+
+    startTimer = setTimeout(function(){
+      if (my !== gen) return;
+      parts.forEach(function(c, i){
+        var u = new SpeechSynthesisUtterance(c);
+        u.lang = "id-ID";
+        if (voice) u.voice = voice;
+        /* sedikit variasi tiap kalimat supaya tidak monoton / kaku seperti robot */
+        u.rate  = Math.max(0.9, Math.min(1.35, baseRate + (Math.random() - 0.5) * 0.06));
+        u.pitch = 1.0 + (Math.random() - 0.4) * 0.08;
+        u.volume = 1;
+        if (i === 0) u.onstart = function(){ if (my === gen) bgm(true); };
+        u.onerror = function(ev){
+          if (my !== gen) return;
+          if (ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+          try { synth.cancel(); } catch (e) {}
+          endSpeech();
+        };
+        if (i === parts.length - 1) {
+          u.onend = function(){ if (my === gen) endSpeech(); };
+        }
+        synth.speak(u);
+      });
+    }, wait);
+
+    /* jaring pengaman: beberapa browser HP kadang tidak memanggil onend */
+    endTimer = setTimeout(function(){
+      if (my !== gen) return;
+      try { synth.cancel(); } catch (e) {}
+      endSpeech();
+    }, wait + line.length * (95 / baseRate) + 3000);
   }
 
   function setMuted(m){
@@ -3275,10 +3352,11 @@
     if (unlocked) return;
     unlocked = true;
     ensureCtx();
-    if (synth) { try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+    /* hanya iPhone/iPad yang perlu "pemanasan"; di Android pemanasan justru mengganggu musik */
+    if (synth && IS_IOS) { try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
     if (pending && Date.now() - pending.at < 9000 && !muted) {
       var p = pending.t; pending = null;
-      setTimeout(function(){ say(p); }, 250);
+      setTimeout(function(){ say(p); }, 300);
     }
     pending = null;
   }
@@ -3289,8 +3367,9 @@
   /* dengung terbang mengikuti kecepatan robot (px per frame) */
   function move(speed){
     if (!ctx || !humGain || muted || !unlocked) return;
+    if (speaking || isCooling()) { humGain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); return; }
     var on = speed > 0.35;
-    var g = on ? Math.min(0.05, 0.006 + speed * 0.0045) : 0;
+    var g = on ? Math.min(0.04, 0.005 + speed * 0.0035) : 0;
     var t = ctx.currentTime;
     humGain.gain.setTargetAtTime(g, t, on ? 0.08 : 0.15);
     var f = 100 + Math.min(speed, 14) * 12;
@@ -3300,9 +3379,12 @@
   }
 
   function sfx(name){
-    if (muted || !unlocked) return;
+    if (muted || !unlocked || speaking || isCooling()) return;
     if (!ensureCtx()) return;
-    if (SFX[name]) SFX[name]();
+    if (SFX[name]) {
+      SFX[name]();
+      sfxUntil = Date.now() + (SFX_MS[name] || 300);
+    }
   }
 
   /* ---------- Tombol suara ---------- */
@@ -3321,11 +3403,13 @@
   btn.addEventListener("click", function(){ unlock(); setMuted(!muted); });
   document.body.appendChild(btn);
 
-  window.RobotAudio = { say: say, sfx: sfx, move: move, stop: stopSpeech, unlock: unlock };
+  window.RobotAudio = { say: say, sfx: sfx, move: move, stop: stopSpeech, unlock: unlock, tapped: tapped, isCooling: isCooling };
 })();
 
 /* =========================================================================
    4C. MUSIK LATAR: Negoro Angin (file negoro-angin.mp3 di folder yang sama)
+   Musik mengecil (Android/PC) atau dijeda sebentar (iPhone) saat robot bicara,
+   lalu otomatis lanjut lagi setelah robot selesai.
    ========================================================================= */
 (function(){
   var NAMES = ["negoro-angin", "Negoro-Angin", "negoro_angin", "Negoro_Angin", "negoroangin", "NegoroAngin", "Negoro Angin", "negoro angin"];
@@ -3337,6 +3421,7 @@
   audio.loop = true;
   audio.preload = "none";
   audio.volume = BASE_VOL;
+  audio.setAttribute("playsinline", "");
   audio.setAttribute("aria-hidden", "true");
   var total = 0, failed = 0, missing = false;
   NAMES.forEach(function(n){
@@ -3354,18 +3439,26 @@
   }, true);
   document.body.appendChild(audio);
 
+  /* iPhone/iPad mengabaikan audio.volume, jadi di sana musik dijeda (bukan dikecilkan) */
+  var volSettable = (function(){
+    try { audio.volume = 0.5; var ok = Math.abs(audio.volume - 0.5) < 0.01; audio.volume = BASE_VOL; return ok; }
+    catch (e) { return false; }
+  })();
+
   var userOff = false;
   try { userOff = localStorage.getItem(KEY) === "off"; } catch (e) {}
   var playing = false, started = false, wasPlayingBeforeHide = false;
-  var duckTarget = BASE_VOL, fadeTimer = null;
+  var ducked = false, duckTarget = BASE_VOL, fadeTimer = null, resumeTimer = null;
 
   var btn = document.createElement("button");
   btn.type = "button";
   btn.className = "bgm-btn";
   document.body.appendChild(btn);
 
+  function isOn(){ return playing && (!audio.paused || ducked); }
+
   function paint(){
-    var on = playing && !audio.paused;
+    var on = isOn();
     btn.classList.toggle("on", on);
     btn.classList.toggle("missing", missing);
     btn.disabled = false;
@@ -3390,6 +3483,7 @@
 
   function play(){
     if (missing) return;
+    if (ducked && !volSettable) { playing = true; started = true; paint(); return; }  /* lanjut setelah robot selesai */
     var pr = audio.play();
     if (pr && pr.then) {
       pr.then(function(){ playing = true; started = true; paint(); })
@@ -3402,12 +3496,24 @@
     paint();
   }
 
+  /* lanjutkan musik jika terhenti (mis. dijeda sistem HP saat suara robot berbunyi) */
+  function kick(tries){
+    clearTimeout(resumeTimer);
+    if (!playing || missing || userOff || document.hidden || ducked) return;
+    if (!audio.paused) return;
+    var pr = audio.play();
+    if (pr && pr.catch) pr.catch(function(){
+      if ((tries || 0) < 3) resumeTimer = setTimeout(function(){ kick((tries || 0) + 1); }, 450);
+    });
+  }
+
   btn.addEventListener("click", function(e){
     e.stopPropagation();
     if (missing) return;
-    if (playing && !audio.paused) {
+    if (isOn()) {
       userOff = true;
       try { localStorage.setItem(KEY, "off"); } catch (er) {}
+      ducked = false;
       pause();
     } else {
       userOff = false;
@@ -3430,15 +3536,25 @@
 
   /* jeda saat tab disembunyikan, lanjut saat kembali */
   document.addEventListener("visibilitychange", function(){
-    if (document.hidden) { wasPlayingBeforeHide = playing && !audio.paused; if (wasPlayingBeforeHide) audio.pause(); }
-    else if (wasPlayingBeforeHide && !userOff) { wasPlayingBeforeHide = false; play(); }
+    if (document.hidden) { wasPlayingBeforeHide = playing; if (playing) audio.pause(); }
+    else if (wasPlayingBeforeHide && !userOff) { wasPlayingBeforeHide = false; if (ducked && !volSettable) return; play(); }
   });
 
   audio.addEventListener("play", paint);
   audio.addEventListener("pause", paint);
 
-  /* musik mengecil saat robot berbicara, lalu naik lagi */
-  window.__bgmDuck = function(on){ fadeTo(on ? DUCK_VOL : BASE_VOL); };
+  /* musik mengecil / dijeda saat robot berbicara, lalu kembali normal */
+  window.__bgmDuck = function(on){
+    ducked = !!on;
+    if (volSettable) {
+      fadeTo(on ? DUCK_VOL : BASE_VOL);
+      if (!on) { clearTimeout(resumeTimer); resumeTimer = setTimeout(function(){ kick(0); }, 150); }
+    } else {
+      if (on) { if (playing && !audio.paused) audio.pause(); }
+      else { clearTimeout(resumeTimer); resumeTimer = setTimeout(function(){ kick(0); }, 150); }
+    }
+    paint();
+  };
 
   paint();
 })();
@@ -3624,8 +3740,21 @@
   }
 
   var ambientNext = false;
-  function showBubble(text, type, duration, multiline, silent){
+  var spamUntil = 0, spamIdx = 0;
+  var spamLines = [
+    "Eh, pelan-pelan dong, aku jadi pusing 😵‍💫 Suaraku istirahat dulu ya.",
+    "Wah, kamu cepat banget! Aku diam dulu sebentar ya 😅",
+    "Sabar ya, jangan ditekan terus 🙏 Aku istirahat bicara sebentar."
+  ];
+  /* Robot ditekan terlalu cepat: cukup tampilkan pesan, tanpa suara */
+  function showSpamNotice(){
+    spamIdx = (spamIdx + 1) % spamLines.length;
+    spamUntil = Date.now() + 2600;
+    showBubble(spamLines[spamIdx], "reaction", 2600, false, true, true);
+  }
+  function showBubble(text, type, duration, multiline, silent, force){
     var amb = ambientNext; ambientNext = false;
+    if (!force && Date.now() < spamUntil) return;   /* biarkan pesan peringatan terbaca dulu */
     if (!silent && window.RobotAudio) window.RobotAudio.say(text, { ambient: amb, lively: type === "reaction" });
     bubble.textContent = text;
     bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
@@ -3994,7 +4123,8 @@
     bot.setPointerCapture(e.pointerId);
 
     triggerSquishAndExpression();
-    if (window.RobotAudio) window.RobotAudio.sfx("tap");
+    if (window.RobotAudio && window.RobotAudio.tapped()) showSpamNotice();
+    else if (window.RobotAudio) window.RobotAudio.sfx("tap");
   });
 
   bot.addEventListener("pointermove", function(e){
