@@ -36,6 +36,8 @@
   .help{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 6px;max-width:760px;color:var(--mut);font-size:.9rem}
   .help b{color:var(--txt)}
   input[type=file]{display:none}
+  .secret{background:#0a1020;border:1px solid var(--line);border-radius:9px;color:var(--txt);padding:9px 11px;min-width:220px}
+  .hint{color:var(--mut);font-size:.82rem;max-width:760px;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -51,12 +53,14 @@
 
 <div class="bar">
   <span class="pill" id="cnt">0 / 0 terisi</span>
-  <button class="pri" id="btnDir">Simpan ke folder repo</button>
+  <input class="secret" id="uploadPassword" type="password" autocomplete="current-password" placeholder="Password upload (dari Vercel)">
+  <button class="pri" id="btnGitHub" disabled>Upload otomatis ke GitHub</button>
+  <button id="btnDir">Simpan ke folder repo</button>
   <button id="btnZip">Unduh ZIP</button>
   <span id="msg"></span>
 </div>
 
-<div id="root"></div>
+<div class="hint">Upload otomatis memakai backend Vercel. Masukkan password upload yang kamu buat di Environment Variables Vercel. Foto diproses menjadi JPG sebelum dikirim.</div>\n<div id="root"></div>
 <input type="file" id="fileOne" accept="image/*">
 <input type="file" id="fileMany" accept="image/*" multiple>
 
@@ -205,6 +209,7 @@ function refresh(){
   document.getElementById("cnt").textContent = n + " / " + slots.length + " terisi";
   document.getElementById("btnDir").disabled = !n;
   document.getElementById("btnZip").disabled = !n;
+  document.getElementById("btnGitHub").disabled = !n;
 }
 refresh();
 
@@ -224,6 +229,57 @@ document.getElementById("btnDir").addEventListener("click", function(){
     });
     return chain.then(function(){ say("Selesai! " + done + " foto tersimpan di folder " + dir.name + ". Tinggal commit & push ke GitHub."); });
   }).catch(function(err){ if (err && err.name !== "AbortError") say("Gagal menyimpan: " + err.message); });
+});
+
+
+/* ---------- Upload otomatis ke GitHub melalui backend Vercel ---------- */
+function blobToBase64(blob){
+  return blob.arrayBuffer().then(function(buffer){
+    var bytes = new Uint8Array(buffer), binary = "";
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary);
+  });
+}
+
+document.getElementById("btnGitHub").addEventListener("click", async function(){
+  var password = document.getElementById("uploadPassword").value;
+  var list = slots.filter(function(s){ return s.blob; });
+  if (!password) { say("Masukkan password upload dari pengaturan Vercel terlebih dahulu."); return; }
+  if (!list.length) { say("Belum ada foto yang dipilih."); return; }
+
+  var btn = document.getElementById("btnGitHub");
+  btn.disabled = true;
+  var done = 0, failed = [];
+  try {
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      say("Mengunggah " + (i + 1) + " / " + list.length + ": " + s.name + " ...");
+      var base64 = await blobToBase64(s.blob);
+      var response = await fetch("/api/upload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Upload-Password": password
+        },
+        body: JSON.stringify({
+          filename: s.name,
+          contentBase64: base64
+        })
+      });
+      var result = {};
+      try { result = await response.json(); } catch (_) {}
+      if (!response.ok) {
+        throw new Error(result.error || ("HTTP " + response.status + " saat mengunggah " + s.name));
+      }
+      done++;
+      s.el.querySelector("small").textContent = "terunggah ke GitHub";
+    }
+    say("Berhasil! " + done + " foto tersimpan di GitHub. Tunggu GitHub Pages memperbarui website.");
+  } catch (err) {
+    say("Upload berhenti setelah " + done + " foto. " + (err.message || "Terjadi kesalahan."));
+  } finally {
+    btn.disabled = !slots.some(function(s){ return s.blob; });
+  }
 });
 
 /* ---------- ZIP (tanpa kompresi, tanpa library) ---------- */
