@@ -1742,7 +1742,7 @@
   .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .pgroup[hidden]{display:none}
   .pthumb.has-photo{cursor:zoom-in}
-  html.about-lock, html.about-lock body{overflow:hidden}
+  html.about-lock, html.about-lock body{overflow:hidden;overscroll-behavior:none;touch-action:none}
 </style>
 </head>
 <body>
@@ -3133,6 +3133,30 @@
   function gateLine(){
     return "Gelap dulu! Tarik tali lampu di atas, nanti langsung aku antar ke " + gateName + " 💡";
   }
+  var gateScrollTimer = null;
+  function aboutTopY(){
+    return Math.round(aboutSec.getBoundingClientRect().top + window.pageYOffset);
+  }
+  function lockNow(){
+    if (!gatePending || gateLocked) return;
+    gateLocked = true;
+    window.scrollTo({top: aboutTopY(), behavior: "instant"});
+    document.documentElement.classList.add("about-lock");
+    showBubble(gateLine(), "lamp-guide", 0, true);
+  }
+  function gateScroll(){
+    if (!gatePending) return;
+    if (gateLocked) {
+      /* di HP, gulir yang sudah berjalan tidak bisa dibatalkan: kembalikan ke About */
+      var y = aboutTopY();
+      if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({top: y, behavior: "instant"});
+      return;
+    }
+    clearTimeout(gateScrollTimer);
+    if (Math.abs(window.pageYOffset - aboutTopY()) < 4) { lockNow(); return; }
+    /* gulir berhenti sebelum tiba (mis. tersentuh jari): paksa ke About lalu kunci */
+    gateScrollTimer = setTimeout(lockNow, 220);
+  }
   function startGate(targetEl, id){
     gatePending = targetEl;
     gateName = SEC_NAMES[id] || "tujuanmu";
@@ -3141,22 +3165,21 @@
     window.addEventListener("wheel", gateBlock, {passive: false});
     window.addEventListener("touchmove", gateBlock, {passive: false});
     window.addEventListener("keydown", gateBlock, {passive: false});
-    /* kunci penuh setelah scroll halus ke About selesai */
-    gateArriveTimer = setTimeout(function(){
-      if (!gatePending) return;
-      gateLocked = true;
-      document.documentElement.classList.add("about-lock");
-      showBubble(gateLine(), "lamp-guide", 0, true);
-    }, 1100);
+    window.addEventListener("scroll", gateScroll, {passive: true});
+    /* cadangan: kunci paling lambat 2,5 detik setelah klik */
+    gateArriveTimer = setTimeout(lockNow, 2500);
+    gateScroll();
   }
   function endGate(){
     gatePending = null;
     gateLocked = false;
     clearTimeout(gateArriveTimer);
+    clearTimeout(gateScrollTimer);
     document.documentElement.classList.remove("about-lock");
     window.removeEventListener("wheel", gateBlock, {passive: false});
     window.removeEventListener("touchmove", gateBlock, {passive: false});
     window.removeEventListener("keydown", gateBlock, {passive: false});
+    window.removeEventListener("scroll", gateScroll, {passive: true});
   }
   function releaseGate(){
     if (!gatePending) return;
