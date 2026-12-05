@@ -777,12 +777,12 @@
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
   /* =====================================================================
-     ABOUT (GELAP AWAL + LAMPU ESTETIK TARIK + SENTER ROBOT)
+     ABOUT (GELAP AWAL + LAMPU ESTETIK TAMPAK JELAS + SENTER ROBOT)
      ===================================================================== */
   #about{
     position:relative;
     background:#02040a;
-    padding:155px 0 90px;
+    padding:195px 0 90px;
     overflow:hidden;
     z-index:10;
     transition:background 1s cubic-bezier(.22,1,.36,1);
@@ -791,7 +791,7 @@
     background:radial-gradient(circle at 50% 6%, #132347 0%, var(--night) 52%);
   }
 
-  /* Overlay gelap dengan lubang cahaya senter dari posisi robot */
+  /* Overlay gelap berada di bawah lampu gantung (z-index: 25) agar lampu tetap terlihat jelas */
   .about-dark-veil{
     position:fixed;
     inset:0;
@@ -818,7 +818,7 @@
     transform:translateX(-50%);
     width:min(920px, 120vw);
     height:620px;
-    background:radial-gradient(ellipse at 50% 0%, rgba(253,224,71,.22) 0%, rgba(56,189,248,.08) 42%, transparent 72%);
+    background:radial-gradient(ellipse at 50% 0%, rgba(253,224,71,.24) 0%, rgba(56,189,248,.08) 42%, transparent 72%);
     pointer-events:none;
     opacity:0;
     transition:opacity 1s ease;
@@ -828,41 +828,63 @@
     opacity:1;
   }
 
-  /* Lampu Estetik Gantung + Tali Saklar Tarik */
+  /* Lampu Estetik Gantung + Tali Saklar Tarik (Selalu Tampak Jelas di Atas Kegelapan, z-index: 40) */
   .aesthetic-lamp-rig{
     position:absolute;
     top:0;
     left:50%;
     transform:translateX(-50%);
-    width:180px;
-    height:230px;
-    z-index:35;
+    width:200px;
+    height:245px;
+    z-index:40;
     display:flex;
     flex-direction:column;
     align-items:center;
     pointer-events:none;
   }
+  /* Pendaran lokal di sekitar lampu gantung agar langsung terlihat mencolok saat ruangan gelap */
+  .aesthetic-lamp-rig::before{
+    content:"";
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(253,224,71,.26) 0%, rgba(250,204,21,.08) 48%, transparent 72%);
+    pointer-events:none;
+    z-index:-1;
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  #about.is-lit .aesthetic-lamp-rig::before{
+    transform:translateX(-50%) scale(1.25);
+    opacity:.75;
+  }
+
   .lamp-ceiling-cap{
-    width:38px;
-    height:10px;
-    border-radius:0 0 10px 10px;
-    background:linear-gradient(180deg, #334155, #0f172a);
-    border:1px solid rgba(255,255,255,.25);
+    width:46px;
+    height:12px;
+    border-radius:0 0 12px 12px;
+    background:linear-gradient(180deg, #475569, #1e293b);
+    border:1.5px solid rgba(253,224,71,.5);
     border-top:0;
+    box-shadow:0 4px 12px rgba(0,0,0,.8);
   }
   .lamp-wire{
-    width:3px;
+    width:3.5px;
     height:34px;
-    background:linear-gradient(180deg, #475569, #94a3b8);
+    background:linear-gradient(180deg, #94a3b8, #fde047);
+    box-shadow:0 0 8px rgba(253,224,71,.35);
   }
   .lamp-shade{
     position:relative;
-    width:86px;
-    height:34px;
-    border-radius:44px 44px 10px 10px;
-    background:linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-    border:1.5px solid rgba(255,255,255,.28);
-    box-shadow:0 10px 24px rgba(0,0,0,.75);
+    width:98px;
+    height:38px;
+    border-radius:48px 48px 12px 12px;
+    background:linear-gradient(160deg, #334155 0%, #0f172a 100%);
+    border:1.5px solid rgba(253,224,71,.65);
+    box-shadow:0 10px 26px rgba(0,0,0,.85), 0 0 20px rgba(253,224,71,.28);
     display:flex;
     justify-content:center;
     transition:border-color .45s ease, box-shadow .45s ease;
@@ -870,27 +892,29 @@
   .lamp-shade::after{
     content:"";
     position:absolute;
-    bottom:3px;left:10px;right:10px;height:4px;
+    bottom:3px;left:12px;right:12px;height:4px;
     border-radius:999px;
-    background:rgba(253,224,71,.2);
+    background:rgba(253,224,71,.65);
     transition:background .45s ease;
   }
   #about.is-lit .lamp-shade{
-    border-color:rgba(253,224,71,.75);
-    box-shadow:0 10px 32px rgba(250,204,21,.45), inset 0 -6px 14px rgba(253,224,71,.35);
+    border-color:rgba(253,224,71,.95);
+    box-shadow:0 10px 34px rgba(250,204,21,.55), inset 0 -6px 14px rgba(253,224,71,.45);
   }
   #about.is-lit .lamp-shade::after{
     background:#fef08a;
   }
   .lamp-bulb{
     position:absolute;
-    bottom:-12px;
-    width:24px;
-    height:24px;
+    bottom:-14px;
+    width:28px;
+    height:28px;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 35%, #64748b, #1e293b);
-    border:1px solid rgba(255,255,255,.25);
-    box-shadow:0 0 12px rgba(253,224,71,.15);
+    background:radial-gradient(circle at 38% 35%, #fef9c3 0%, #fde047 55%, #ca8a04 100%);
+    border:1.5px solid #fef08a;
+    box-shadow:
+      0 0 18px rgba(253,224,71,.85),
+      0 0 38px rgba(250,204,21,.45);
     transition:all .45s ease;
     z-index:-1;
   }
@@ -898,17 +922,17 @@
     background:radial-gradient(circle at 40% 35%, #ffffff 0%, #fef08a 55%, #f59e0b 100%);
     border-color:#fff;
     box-shadow:
-      0 0 24px #fde047,
-      0 0 56px rgba(250,204,21,.85),
-      0 0 110px rgba(250,204,21,.45);
+      0 0 28px #fde047,
+      0 0 64px rgba(250,204,21,.95),
+      0 0 120px rgba(250,204,21,.55);
   }
 
   /* Tali Saklar Lampu yang Bisa Ditarik */
   .lamp-cord-handle{
     position:relative;
-    margin-top:8px;
-    width:46px;
-    height:126px;
+    margin-top:10px;
+    width:56px;
+    height:132px;
     pointer-events:auto;
     cursor:grab;
     touch-action:none;
@@ -922,65 +946,66 @@
   }
   .lamp-cord-handle:active{cursor:grabbing}
   .lamp-cord-string{
-    width:2.5px;
-    height:88px;
+    width:3px;
+    height:86px;
     background:repeating-linear-gradient(
       180deg,
-      #f8fafc 0px,
-      #cbd5e1 4px,
-      #64748b 8px
+      #fef9c3 0px,
+      #fde047 4px,
+      #94a3b8 8px
     );
     border-radius:2px;
-    box-shadow:0 0 8px rgba(253,224,71,.35);
+    box-shadow:0 0 10px rgba(253,224,71,.6);
     transform-origin:top center;
     will-change:transform;
   }
   .lamp-cord-knob{
-    width:18px;
-    height:24px;
-    border-radius:9px 9px 11px 11px;
-    background:linear-gradient(145deg, #fde047 0%, #d97706 100%);
-    border:1.5px solid #fef9c3;
-    box-shadow:0 0 16px rgba(253,224,71,.75), 0 6px 14px rgba(0,0,0,.7);
+    width:22px;
+    height:28px;
+    border-radius:11px 11px 13px 13px;
+    background:linear-gradient(145deg, #fef08a 0%, #eab308 100%);
+    border:2px solid #ffffff;
+    box-shadow:0 0 20px rgba(253,224,71,.95), 0 6px 14px rgba(0,0,0,.8);
     display:grid;
     place-items:center;
-    animation:knobPulse 1.8s ease-in-out infinite;
+    animation:knobPulse 1.6s ease-in-out infinite;
   }
   .lamp-cord-knob::after{
     content:"";
-    width:6px;
-    height:6px;
+    width:7px;
+    height:7px;
     border-radius:50%;
     background:#fff;
   }
   #about.is-lit .lamp-cord-knob{
     background:linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
     border-color:#e0f2fe;
-    box-shadow:0 0 14px rgba(56,189,248,.65), 0 6px 14px rgba(0,0,0,.6);
+    box-shadow:0 0 16px rgba(56,189,248,.75), 0 6px 14px rgba(0,0,0,.6);
     animation:none;
   }
   @keyframes knobPulse{
-    0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(253,224,71,.65)}
-    50%{transform:scale(1.12);box-shadow:0 0 24px rgba(253,224,71,1)}
+    0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(253,224,71,.8)}
+    50%{transform:scale(1.15);box-shadow:0 0 28px rgba(253,224,71,1)}
   }
   .lamp-pull-tag{
-    margin-top:6px;
-    padding:3px 10px;
+    margin-top:7px;
+    padding:4px 12px;
     border-radius:999px;
-    background:rgba(15,23,42,.92);
-    border:1px solid rgba(253,224,71,.65);
+    background:rgba(15,23,42,.96);
+    border:1.5px solid #fde047;
     color:#fef08a;
-    font-size:.66rem;
+    font-size:.7rem;
     font-weight:800;
     letter-spacing:.03em;
     white-space:nowrap;
-    box-shadow:0 4px 14px rgba(0,0,0,.65);
-    transition:opacity .35s ease;
+    box-shadow:0 4px 16px rgba(0,0,0,.8), 0 0 14px rgba(253,224,71,.35);
+    transition:opacity .35s ease, border-color .35s ease, color .35s ease;
   }
   #about.is-lit .lamp-pull-tag{
-    opacity:.75;
-    border-color:rgba(56,189,248,.45);
+    opacity:.85;
+    border-color:rgba(56,189,248,.55);
     color:#bae6fd;
+    box-shadow:0 4px 14px rgba(0,0,0,.6);
   }
 
   #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none;z-index:0;transition:opacity .9s ease}
@@ -992,12 +1017,12 @@
   }
   #about.spidey-active.is-lit #spiderCanvas{opacity:1}
 
-  /* Konten About tersembunyi saat gelap, kecuali yang tersorot senter robot / saat lampu menyala */
+  /* Konten About redup saat gelap, dan tampak samar saat disorot senter robot / terang penuh saat lampu dinyalakan */
   #about .wrap{
     position:relative;
     z-index:3;
-    opacity:.22;
-    filter:brightness(.42);
+    opacity:.26;
+    filter:brightness(.48);
     transition:opacity .85s ease, filter .85s ease;
   }
   #about.is-lit .wrap{
@@ -1136,7 +1161,7 @@
   .chip{display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;font-size:.84rem;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
   .chip img{width:20px;height:20px}
 
-  /* ---------- Portfolio (Ringan & Cepat) ---------- */
+  /* ---------- Portfolio ---------- */
   #portfolio{
     position:relative;
     background:radial-gradient(circle at 20% 15%, #0c1936 0%, var(--night) 58%, #060d1f 100%);
@@ -1452,11 +1477,11 @@
     </div>
   </section>
 
-  <!-- ABOUT (GELAP DI AWAL + LAMPU ESTETIK TARIK + KOKARD 3D + EFEK JARING SPIDER-MAN) -->
+  <!-- ABOUT (GELAP DI AWAL + LAMPU ESTETIK TAMPAK JELAS + KOKARD 3D + EFEK JARING SPIDER-MAN) -->
   <section id="about" class="reveal-section">
     <div class="lamp-room-glow" aria-hidden="true"></div>
 
-    <!-- LAMPU ESTETIK GANTUNG + TALI SAKLAR TARIK -->
+    <!-- LAMPU ESTETIK GANTUNG + TALI SAKLAR TARIK (SELALU TAMPAK JELAS) -->
     <div class="aesthetic-lamp-rig" id="lampRig">
       <div class="lamp-ceiling-cap" aria-hidden="true"></div>
       <div class="lamp-wire" aria-hidden="true"></div>
@@ -2089,12 +2114,10 @@
     ctx.translate(b.x, b.y);
     ctx.rotate(tilt);
 
-    // Bayangan / siluet kelelawar
     ctx.fillStyle = b.panic > 0.15 ? "#1e293b" : "#070b14";
     ctx.strokeStyle = b.panic > 0.15 ? "rgba(56,189,248,0.55)" : "rgba(148,163,184,0.28)";
     ctx.lineWidth = 1;
 
-    // Sayap kiri
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(-s * 0.65, -s * 0.8 + wingY, -s * 1.55, wingY * 1.15);
@@ -2104,7 +2127,6 @@
     ctx.fill();
     ctx.stroke();
 
-    // Sayap kanan
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(s * 0.65, -s * 0.8 + wingY, s * 1.55, wingY * 1.15);
@@ -2114,7 +2136,6 @@
     ctx.fill();
     ctx.stroke();
 
-    // Badan & telinga kelelawar
     ctx.beginPath();
     ctx.ellipse(0, 0, s * 0.22, s * 0.34, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -2128,7 +2149,6 @@
     ctx.lineTo(s * 0.02, -s * 0.28);
     ctx.fill();
 
-    // Mata kecil menyala saat kaget menghindar
     if (b.panic > 0.12) {
       ctx.fillStyle = "#38bdf8";
       ctx.fillRect(-s * 0.09, -s * 0.14, 2.2, 2.2);
@@ -2147,7 +2167,6 @@
     for (var i = 0; i < bats.length; i++) {
       var b = bats[i];
 
-      // Cek jarak dengan sentuhan / kursor
       if (pointer.active) {
         var dx = b.x - pointer.x;
         var dy = b.y - pointer.y;
@@ -2156,20 +2175,17 @@
         if (dist < evadeRadius && dist > 0.1) {
           var force = (1 - dist / evadeRadius) * 2.4;
           b.vx += (dx / dist) * force;
-          b.vy += (dy / dist) * force - 0.35; // cenderung terbang menghindar ke atas/samping
+          b.vy += (dy / dist) * force - 0.35;
           b.panic = 1;
         }
       }
 
-      // Kepakan sayap lebih cepat saat menghindar
       b.flap += b.flapSpeed + b.panic * 0.28;
       b.panic *= 0.94;
 
-      // Redam kecepatan agar kembali melayang alami
       b.vx *= 0.96;
       b.vy *= 0.96;
 
-      // Dorongan jelajah santai
       if (Math.abs(b.vx) < 0.75) {
         b.vx += (b.vx >= 0 ? 1 : -1) * 0.04;
       }
@@ -2178,7 +2194,6 @@
       b.x += b.vx;
       b.y += b.vy;
 
-      // Batas layar halus
       if (b.x < -30) b.x = w + 30;
       if (b.x > w + 30) b.x = -30;
       if (b.y < 36) { b.y = 36; b.vy = Math.abs(b.vy) * 0.6; }
@@ -2654,11 +2669,10 @@
   function pickNextRoamTarget(){
     if (isDragging || isPointerDown || menuOpen) return;
 
-    // Jika di About dan masih gelap, robot berpatroli di sekitar area About & tali lampu
     if (isAboutInView && !isAboutLit && lampCord) {
       var cordRect = lampCord.getBoundingClientRect();
       var anchorX = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
-      var anchorY = Math.max(95, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
+      var anchorY = Math.max(105, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
       var offsetX = (Math.random() - 0.5) * Math.min(340, window.innerWidth * 0.55);
       var offsetY = (Math.random() - 0.3) * 140;
       var guided = clampPosition(anchorX + offsetX, anchorY + offsetY);
@@ -2786,7 +2800,6 @@
       draggingCord = false;
       try { lampCord.releasePointerCapture(e.pointerId); } catch(err){}
 
-      // Jika pengunjung hanya mengklik tali tanpa menarik jauh, tetap menyalakan lampu
       if (!pulledThreshold && Math.abs(cordPull) < 10) {
         cordPull = 26;
         toggleLampLight();
@@ -2817,7 +2830,7 @@
       if (Math.abs(cordPull) > 0.05 || Math.abs(cordAngle) > 0.05 || draggingCord) {
         lampCord.style.transform = "translate3d(0," + (cordPull * 0.35).toFixed(2) + "px,0) rotate(" + cordAngle.toFixed(2) + "deg)";
         if (lampCordString) {
-          var sScale = 1 + (cordPull / 88);
+          var sScale = 1 + (cordPull / 86);
           lampCordString.style.transform = "scaleY(" + sScale.toFixed(3) + ")";
         }
       }
@@ -2849,7 +2862,6 @@
     var tilt = isDragging ? 0 : Math.cos(floatPhase * 0.7) * 3.5;
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
 
-    // Perbarui posisi senter kecil robot pada overlay gelap About
     if (isAboutInView && !isAboutLit && darkVeil) {
       var cx = pos.x + BOT_SIZE * 0.5;
       var cy = pos.y + bobY + BOT_SIZE * 0.5;
@@ -2950,7 +2962,6 @@
     if (menuOpen) layoutRadialItems();
   }, {passive: true});
 
-  /* Pantau posisi scroll untuk mendeteksi saat masuk/keluar menu About */
   var sections = ["home", "about", "portfolio", "contact"].map(function(id){
     return document.getElementById(id);
   });
