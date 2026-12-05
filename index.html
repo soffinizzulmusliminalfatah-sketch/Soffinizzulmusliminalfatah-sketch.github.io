@@ -3983,7 +3983,37 @@ var MOUNTAINS = [
     char: "Gunung api strato berbentuk kerucut dengan jalur populer lewat Kledung, Temanggung; lebih rendah dari Sumbing namun tetap menantang dengan tanjakan terbuka berdebu dan berbatu.",
     view: "Terlihat Sumbing berdiri berdampingan, hamparan kebun tembakau, serta Merbabu, Merapi, dan Slamet saat langit cerah.",
     chal: "Jalur terbuka yang terpapar matahari dan angin, serta kawah berbau belerang di puncak; unik karena berpasangan dengan Sumbing sebagai dua gunung kembar.",
-    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] }
+    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] },
+  { key: "lawu", name: "Gunung Lawu", n: 3, alt: "±3.265 mdpl, di perbatasan Jawa Tengah dan Jawa Timur",
+    loc: "Perbatasan Karanganyar (Jawa Tengah) dengan Magetan dan Ngawi (Jawa Timur).",
+    char: "Gunung api strato yang sedang tidak aktif, dengan puncak Hargo Dumilah dan beberapa jalur populer seperti Cemoro Sewu, Cemoro Kandang, dan Candi Cetho.",
+    view: "Jalur melewati hutan, sabana, dan pos-pos peristirahatan; dari puncak tampak lautan awan dan sunrise yang luas.",
+    chal: "Jalur panjang dengan tanjakan berbatu, udara sangat dingin, dan angin kencang di dekat puncak.",
+    files: ["lawu1.jpg", "lawu2.jpg", "lawu3.jpg", "lawu4.jpg"] },
+  { key: "merbabu", name: "Gunung Merbabu", n: 2, alt: "±3.145 mdpl",
+    loc: "Jawa Tengah, di wilayah Boyolali, Magelang, Semarang, dan Salatiga.",
+    char: "Gunung api strato yang sedang tidak aktif, terkenal dengan hamparan sabana luas dan beberapa jalur seperti Selo, Suwanting, Wekas, dan Thekelan.",
+    view: "Sabana yang terbuka, Gunung Merapi yang berdiri gagah di seberang, serta sunrise dan lautan awan.",
+    chal: "Tanjakan panjang di jalur terbuka, angin dingin, dan cuaca yang cepat berubah di sabana.",
+    files: ["merbabu1.jpg", "merbabu2.jpg", "merbabu3.jpg", "merbabu4.jpg"] },
+  { key: "prau", name: "Gunung Prau", n: 2, alt: "±2.565 mdpl",
+    loc: "Dataran Tinggi Dieng, Jawa Tengah, di wilayah Wonosobo, Batang, dan Kendal.",
+    char: "Gunung dengan jalur relatif singkat dan puncak berupa padang rumput yang luas, dengan jalur populer seperti Patak Banteng.",
+    view: "Golden sunrise yang terkenal, hamparan bukit sabana, serta Sindoro, Sumbing, Merapi, dan Merbabu saat langit cerah.",
+    chal: "Suhu sangat dingin terutama di malam hari, angin kencang, dan tanjakan yang cukup menguras tenaga meski jalurnya singkat.",
+    files: ["prau1.jpg", "prau2.jpg", "prau3.jpg", "prau4.jpg"] },
+  { key: "mongkrang", name: "Bukit Mongkrang", n: 20, tk: "20+ kali", alt: "sekitar 2.000 mdpl-an, di lereng Gunung Lawu",
+    loc: "Tawangmangu, Karanganyar, Jawa Tengah, di lereng Gunung Lawu.",
+    char: "Bukit dengan jalur pendek yang ramah untuk dijelajahi, sehingga cocok sebagai tempat berlatih dan pendakian santai.",
+    view: "Padang sabana dan pemandangan perbukitan, serta lautan awan dan sunrise yang menenangkan.",
+    chal: "Jalurnya singkat sehingga mudah didatangi berulang kali; tantangannya ada pada udara dingin dan jalan licin saat hujan.",
+    files: ["mongkrang1.jpg", "mongkrang2.jpg", "mongkrang3.jpg", "mongkrang4.jpg"] },
+  { key: "andong", name: "Gunung Andong", n: 6, alt: "±1.726 mdpl",
+    loc: "Magelang, Jawa Tengah, di wilayah Kecamatan Ngablak dan sekitarnya.",
+    char: "Gunung dengan jalur pendek dan puncak berbatu yang terbuka, populer untuk pendakian singkat dengan jalur seperti Sawit, Pendem, dan Gogik.",
+    view: "Dari puncak tampak Merbabu, Merapi, Sumbing, dan Sindoro, serta sunrise dan lautan awan.",
+    chal: "Meski pendek, beberapa bagian jalur curam dan berbatu, serta angin dan dingin di puncak.",
+    files: ["andong1.jpg", "andong2.jpg", "andong3.jpg", "andong4.jpg"] }
 ];
 
 var HOBBIES = [
@@ -4011,13 +4041,14 @@ var HOBBIES = [
 ];
 
 function byId(id){ for (var i = 0; i < HOBBIES.length; i++) if (HOBBIES[i].id === id) return HOBBIES[i]; return null; }
+function tk(m){ return m.tk || (m.n + " kali"); }
 function mtn(key){ for (var i = 0; i < MOUNTAINS.length; i++) if (MOUNTAINS[i].key === key) return MOUNTAINS[i]; return null; }
 function badgeNames(h){ return h.badges.map(function(k){ return BADGE[k][0]; }).join(", "); }
 
 /* Daftar galeri: setiap hobi/gunung punya galeri sendiri, tidak tercampur */
 var GALS = {};
 MOUNTAINS.forEach(function(m){
-  GALS[m.key] = { title: "Galeri " + m.name, sub: m.n + " kali pendakian · " + m.files.length + " foto", files: m.files, icon: "hiking", cls: "g3" };
+  GALS[m.key] = { title: "Galeri " + m.name, sub: tk(m) + " pendakian · " + m.files.length + " foto", files: m.files, icon: "hiking", cls: "g3" };
 });
 HOBBIES.forEach(function(h){
   if (h.files) GALS[h.id] = { title: "Galeri " + h.title, sub: badgeNames(h) + " · " + h.files.length + " foto", files: h.files, icon: h.icon, cls: h.cls };
@@ -4062,7 +4093,7 @@ function coverHTML(h, photo){
          '<span class="hb-ico">' + ICON[h.icon] + "</span></div>";
 }
 function mtnHTML(m){
-  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + m.n + ' kali pendakian</span></div>' +
+  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + tk(m) + ' pendakian</span></div>' +
     "<dl>" +
     "<div><dt>Lokasi</dt><dd>" + m.loc + "</dd></div>" +
     "<div><dt>Ketinggian</dt><dd>" + m.alt + "</dd></div>" +
@@ -4075,7 +4106,7 @@ function cardHTML(h){
   if (h.feat) {
     return '<article class="hb-card featured is-main" id="hobi-' + h.id + '">' + coverHTML(h, MOUNTAINS[0].files[0]) +
       '<div class="hb-body">' + badgesHTML(h.badges) + "<h3>" + h.title + "</h3><p>" + h.desc + "</p>" +
-      '<div class="hb-stats"><div class="hb-stat"><b>3</b>gunung</div><div class="hb-stat"><b>6</b>kali pendakian</div><div class="hb-stat"><b>2×</b>tiap gunung</div></div>' +
+      '<div class="hb-stats"><div class="hb-stat"><b>7</b>gunung &amp; 1 bukit</div><div class="hb-stat"><b>39+</b>kali pendakian</div><div class="hb-stat"><b>20+×</b>Bukit Mongkrang</div></div>' +
       '<div class="mtn-label">Gunung yang pernah saya capai</div>' +
       '<div class="mtn-grid">' + MOUNTAINS.map(mtnHTML).join("") + "</div></div></article>";
   }
@@ -4340,7 +4371,7 @@ function ask(q){
 function norm(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
 function galActs(keys){ return keys.map(function(k){ var g = GALS[k]; return { l: "Buka " + g.title, gal: k }; }); }
 function mtnAnswer(m){
-  return m.name + " sudah didaki Soffin sebanyak " + m.n + " kali.\n" +
+  return m.name + " sudah didaki Soffin sebanyak " + tk(m) + ".\n" +
     "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
 }
 
@@ -4356,8 +4387,13 @@ function answer(raw){
   if (has(/ (slamet|selamet)/)) hit.push("slamet");
   if (has(/ sumbing/)) hit.push("sumbing");
   if (has(/ (sindoro|sindara)/)) hit.push("sindoro");
+  if (has(/ lawu/)) hit.push("lawu");
+  if (has(/ merbabu/)) hit.push("merbabu");
+  if (has(/ prau/)) hit.push("prau");
+  if (has(/ mongkrang/)) hit.push("mongkrang");
+  if (has(/ andong/)) hit.push("andong");
   var count = has(/ (berapa|brp) (kali|x)| jumlah| sering| pernah berapa/);
-  var gunung = has(/ (gunung|daki|didaki|mendaki|pendakian|hiking|puncak)/);
+  var gunung = has(/ (gunung|bukit|daki|didaki|mendaki|pendakian|hiking|puncak)/);
 
   if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 4) {
     return { t: "Halo! Senang bertemu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
@@ -4368,7 +4404,7 @@ function answer(raw){
 
 
   /* ---------- Batas tema: hanya menjawab seputar Soffin ---------- */
-  var STRONG = / (soffin|sopin|izzul|alfatah|hobi|hobby|hiking|mendaki|pendakian|slamet|selamet|sumbing|sindoro|sindara|trail ?run|silat|futsal|sepak ?bola|sepakbola|tenis meja|catur|project|projek|proyek|portofolio|portfolio|keahlian|handeffects|hand effects|customerdata|customer data|liriknegoroangin|lirik negoro|negoro|tirakatan|kurma|musyawarah|musycab|recap|pdh|ikatan pelajar|sosmed|medsos|instagram|tiktok|kontak|kolaborasi|galeri|dokumentasi|kamu siapa|siapa kamu|siapa anda|anda siapa|asisten soffin|perkenalan|kenalan|(video|vidio) (recap|tugas|pancasila)|poster (hari|iklan|konser)|day in my life)/;
+  var STRONG = / (soffin|sopin|izzul|alfatah|hobi|hobby|hiking|mendaki|pendakian|slamet|selamet|sumbing|sindoro|sindara|lawu|merbabu|prau|mongkrang|andong|bukit|trail ?run|silat|futsal|sepak ?bola|sepakbola|tenis meja|catur|project|projek|proyek|portofolio|portfolio|keahlian|handeffects|hand effects|customerdata|customer data|liriknegoroangin|lirik negoro|negoro|tirakatan|kurma|musyawarah|musycab|recap|pdh|ikatan pelajar|sosmed|medsos|instagram|tiktok|kontak|kolaborasi|galeri|dokumentasi|kamu siapa|siapa kamu|siapa anda|anda siapa|asisten soffin|perkenalan|kenalan|(video|vidio) (recap|tugas|pancasila)|poster (hari|iklan|konser)|day in my life)/;
   var WEAK = / (olahraga|prestasi|berprestasi|juara|pengalaman|belajar|dikuasai|menguasai|mahir|jago|kuliah|kampus|jurusan|universitas|semester|prodi|skill|java|python|coding|sekolah|pendidikan|desain|poster|video|vidio|gunung|daki|didaki|lari|running|nama|email|saran|pesan|lomba|medali|piala|lirik)/;
   var CTX = /(soffin|sopin|izzul|pemilik| website| situs| web | kamu | anda | dia | kalian | pernah |nya )/;
   if (!(has(STRONG) || (has(WEAK) && has(CTX)))) {
@@ -4426,16 +4462,16 @@ function answer(raw){
   /* Gunung tertentu */
   if (hit.length) {
     if (count) {
-      return { t: hit.map(function(k){ return mtn(k).name + ": " + mtn(k).n + " kali pendakian"; }).join("\n") +
-        (hit.length < 3 ? "\n\nTotalnya, Soffin sudah mendaki Slamet, Sumbing, dan Sindoro masing-masing 2 kali." : "\n\nTotalnya 6 kali pendakian."),
+      return { t: hit.map(function(k){ return mtn(k).name + ": " + tk(mtn(k)) + " pendakian"; }).join("\n") +
+        (hit.length < MOUNTAINS.length ? "\n\nSecara keseluruhan, Soffin sudah mencapai 7 gunung dan 1 bukit, total 39+ kali pendakian." : "\n\nTotalnya 39+ kali pendakian."),
         a: galActs(hit).concat([HOBI_GO]) };
     }
     if (hit.length === 1) return { t: mtnAnswer(mtn(hit[0])), a: galActs(hit).concat([HOBI_GO]) };
-    return { t: hit.map(function(k){ var m = mtn(k); return m.name + " (" + m.alt + "), " + m.n + " kali pendakian."; }).join("\n"),
+    return { t: hit.map(function(k){ var m = mtn(k); return m.name + " (" + m.alt + "), " + tk(m) + " pendakian."; }).join("\n"),
              a: galActs(hit) };
   }
   if (count && gunung) {
-    return { t: "Gunung Slamet, Sumbing, dan Sindoro masing-masing didaki 2 kali, jadi totalnya 6 kali pendakian.", a: galActs(["slamet", "sumbing", "sindoro"]) };
+    return { t: "Rincian pendakian Soffin:\n" + MOUNTAINS.map(function(m){ return "• " + m.name + ": " + tk(m); }).join("\n") + "\n\nTotalnya 39+ kali pendakian.", a: galActs(["slamet", "sumbing", "sindoro", "lawu", "merbabu"]) };
   }
 
   /* Pencak silat & prestasi */
@@ -4446,7 +4482,7 @@ function answer(raw){
 
   /* Pengalaman hiking + trail running */
   if (has(/ (pengalaman|cerita)/) && (gunung || has(/ (trail|lari|running)/))) {
-    return { t: "Hiking adalah hobi utama Soffin: tiga gunung di Jawa Tengah, yaitu Slamet, Sumbing, dan Sindoro, masing-masing didaki 2 kali. Tantangannya antara lain tanjakan panjang, cuaca dingin, dan medan terbuka.\n\n" +
+    return { t: "Hiking adalah hobi utama Soffin: Slamet, Sumbing, Sindoro, Lawu, Merbabu, Prau, Bukit Mongkrang (20+ kali), dan Andong (6 kali). Tantangannya antara lain tanjakan panjang, cuaca dingin, dan medan terbuka.\n\n" +
                 "Trail running juga hobi utama: berlari di jalur alam, pegunungan, dan medan menantang. Keduanya sama-sama melatih stamina dan ketahanan.",
              a: galActs(["trailrun", "slamet"]).concat([HOBI_GO]) };
   }
@@ -4454,8 +4490,8 @@ function answer(raw){
     return { t: "Trail running adalah salah satu hobi utama Soffin.\n" + byId("trailrun").desc, a: galActs(["trailrun"]).concat([HOBI_GO]) };
   }
   if (gunung && !has(/ (olahraga|futsal|catur|tenis|silat)/)) {
-    return { t: "Gunung yang pernah Soffin capai:\n• Gunung Slamet (" + MOUNTAINS[0].alt + ")\n• Gunung Sumbing (" + MOUNTAINS[1].alt + ")\n• Gunung Sindoro (" + MOUNTAINS[2].alt + ")\n\nKetiganya di Jawa Tengah dan masing-masing didaki 2 kali.",
-             a: galActs(["slamet", "sumbing", "sindoro"]) };
+    return { t: "Gunung dan bukit yang pernah Soffin capai:\n" + MOUNTAINS.map(function(m){ return "• " + m.name + " (" + tk(m) + ")"; }).join("\n"),
+             a: galActs(["slamet", "sumbing", "sindoro", "lawu", "merbabu"]) };
   }
 
   /* Hobi lain */
@@ -4472,7 +4508,7 @@ function answer(raw){
 
   /* Hobi utama */
   if (has(/ (utama|favorit|paling suka|andalan)/)) {
-    return { t: "Hobi utama Soffin ada dua: hiking (pendakian gunung) dan trail running. Soffin sudah mendaki Gunung Slamet, Sumbing, dan Sindoro masing-masing 2 kali, dan menyukai berlari di jalur alam, pegunungan, serta medan yang menantang.",
+    return { t: "Hobi utama Soffin ada dua: hiking (pendakian gunung) dan trail running. Soffin sudah mendaki Slamet, Sumbing, Sindoro, Lawu, Merbabu, Prau, Mongkrang, dan Andong, dan menyukai berlari di jalur alam, pegunungan, serta medan yang menantang.",
              a: galActs(["slamet", "trailrun"]).concat([HOBI_GO]) };
   }
 
