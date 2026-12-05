@@ -262,67 +262,94 @@
   }
   .pet-radial-hub.is-dragging .bot-cheeks{opacity:.8}
 
+  /* ---------- Gelembung pesan modern (selalu di luar badan robot) ---------- */
   .pet-bubble{
-    position:absolute;top:-44px;left:50%;transform:translateX(-50%) scale(.85);
-    padding:6px 13px;border-radius:16px;
-    background:rgba(10, 18, 38, .96);
-    border:1px solid rgba(56,189,248,.6);
-    color:#fff;font-size:.73rem;font-weight:700;letter-spacing:.01em;
-    white-space:nowrap;max-width:min(310px, 84vw);
-    overflow:hidden;text-overflow:ellipsis;
+    position:absolute;
+    left:50%;
+    bottom:calc(100% + 24px);top:auto;
+    width:max-content;max-width:min(250px, 70vw);
+    padding:9px 15px;border-radius:18px;
+    background:linear-gradient(145deg, rgba(30,41,82,.82), rgba(10,18,38,.9));
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+    border:1px solid rgba(125,211,252,.55);
+    color:#f8fbff;font-size:.76rem;font-weight:600;line-height:1.42;letter-spacing:.01em;
+    text-align:center;white-space:normal;overflow-wrap:anywhere;
     pointer-events:none;opacity:0;
-    box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 14px rgba(56,189,248,.25);
-    transition:opacity .22s ease, transform .25s cubic-bezier(.34,1.56,.64,1), border-color .2s;
+    transform:translateX(-50%) translateY(8px) scale(.88);
+    transform-origin:50% 100%;
+    box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 18px rgba(56,189,248,.22), inset 0 1px 1px rgba(255,255,255,.22);
+    transition:opacity .22s ease, transform .3s cubic-bezier(.34,1.56,.64,1), border-color .2s, bottom .25s ease, top .25s ease;
     z-index:6;
   }
-  .pet-bubble.multiline{
-    white-space:normal;text-align:center;line-height:1.35;top:-58px;border-radius:14px;
-  }
   .pet-bubble::after{
-    content:"";position:absolute;bottom:-5px;left:50%;
-    width:8px;height:8px;background:rgba(10, 18, 38, .96);
-    border-right:1px solid rgba(56,189,248,.6);
-    border-bottom:1px solid rgba(56,189,248,.6);
+    content:"";position:absolute;bottom:-6px;left:50%;
+    width:11px;height:11px;border-radius:0 0 4px 0;
+    background:rgba(10,18,38,.94);
+    border-right:1px solid rgba(125,211,252,.55);
+    border-bottom:1px solid rgba(125,211,252,.55);
     transform:translateX(-50%) rotate(45deg);
   }
   .pet-bubble.show{
-    opacity:1;transform:translateX(-50%) scale(1);
+    opacity:1;transform:translateX(-50%) translateY(0) scale(1);
   }
-  .pet-bubble.bottom{
-    top:auto;bottom:-44px;
-  }
-  .pet-bubble.bottom.multiline{top:auto;bottom:-58px}
-  .pet-bubble.bottom::after{
-    bottom:auto;top:-5px;
-    border-right:0;border-bottom:0;
-    border-left:1px solid rgba(56,189,248,.6);
-    border-top:1px solid rgba(56,189,248,.6);
-  }
-  .pet-bubble.align-left{left:0;transform:translateX(0) scale(.85)}
-  .pet-bubble.align-left.show{transform:translateX(0) scale(1)}
-  .pet-bubble.align-left::after{left:28px}
+  /* Menu radial terbuka: gelembung naik lebih tinggi agar tidak menabrak ikon menu */
+  .pet-radial-hub.menu-open .pet-bubble{bottom:calc(100% + 86px)}
 
-  .pet-bubble.align-right{left:auto;right:0;transform:translateX(0) scale(.85)}
-  .pet-bubble.align-right.show{transform:translateX(0) scale(1)}
-  .pet-bubble.align-right::after{left:auto;right:28px}
+  /* Posisi di bawah robot saat robot terlalu dekat tepi atas layar */
+  .pet-bubble.bottom{
+    bottom:auto;top:calc(100% + 18px);
+    transform-origin:50% 0;
+    transform:translateX(-50%) translateY(-8px) scale(.88);
+  }
+  .pet-bubble.bottom.show{transform:translateX(-50%) translateY(0) scale(1)}
+  .pet-radial-hub.menu-open .pet-bubble.bottom{bottom:auto;top:calc(100% + 86px)}
+  .pet-bubble.bottom::after{
+    bottom:auto;top:-6px;border-radius:4px 0 0 0;
+    border-right:0;border-bottom:0;
+    border-left:1px solid rgba(125,211,252,.55);
+    border-top:1px solid rgba(125,211,252,.55);
+  }
+
+  /* Penyesuaian di tepi kiri / kanan layar, ekor tetap menunjuk ke robot */
+  .pet-bubble.align-left{left:0;transform:translateX(0) translateY(8px) scale(.88);transform-origin:34px 100%}
+  .pet-bubble.align-left.show{transform:translateX(0) translateY(0) scale(1)}
+  .pet-bubble.align-left::after{left:34px}
+  .pet-bubble.align-left.bottom{transform:translateX(0) translateY(-8px) scale(.88);transform-origin:34px 0}
+  .pet-bubble.align-left.bottom.show{transform:translateX(0) translateY(0) scale(1)}
+
+  .pet-bubble.align-right{left:auto;right:0;transform:translateX(0) translateY(8px) scale(.88);transform-origin:calc(100% - 34px) 100%}
+  .pet-bubble.align-right.show{transform:translateX(0) translateY(0) scale(1)}
+  .pet-bubble.align-right::after{left:auto;right:34px;transform:translateX(50%) rotate(45deg)}
+  .pet-bubble.align-right.bottom{transform:translateX(0) translateY(-8px) scale(.88);transform-origin:calc(100% - 34px) 0}
+  .pet-bubble.align-right.bottom.show{transform:translateX(0) translateY(0) scale(1)}
 
   .pet-bubble.invite{
-    border-color:rgba(56,189,248,.8);
+    border-color:rgba(125,211,252,.8);
     animation:bubbleFloat 2.2s ease-in-out infinite;
   }
   .pet-bubble.lamp-guide{
-    border-color:#fde047;
+    border-color:rgba(253,224,71,.85);
     color:#fef9c3;
-    box-shadow:0 8px 24px rgba(0,0,0,.7), 0 0 18px rgba(250,204,21,.42);
+    box-shadow:0 12px 30px rgba(0,0,0,.65), 0 0 20px rgba(250,204,21,.38), inset 0 1px 1px rgba(255,255,255,.2);
     animation:bubbleFloat 2s ease-in-out infinite;
   }
-  .pet-bubble.reaction{
-    border-color:#34d399;
-    box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 16px rgba(52,211,153,.38);
+  .pet-bubble.lamp-guide::after{
+    border-color:rgba(253,224,71,.85);
   }
+  .pet-bubble.reaction{
+    border-color:rgba(52,211,153,.85);
+    box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 18px rgba(52,211,153,.35), inset 0 1px 1px rgba(255,255,255,.2);
+  }
+  .pet-bubble.reaction::after{border-color:rgba(52,211,153,.85)}
+  .pet-bubble.bottom.invite,
+  .pet-bubble.bottom.lamp-guide{animation-name:bubbleFloatDown}
   @keyframes bubbleFloat{
+    0%,100%{margin-bottom:0}
+    50%{margin-bottom:4px}
+  }
+  @keyframes bubbleFloatDown{
     0%,100%{margin-top:0}
-    50%{margin-top:-3px}
+    50%{margin-top:4px}
   }
 
   .radial-item{
@@ -806,6 +833,9 @@
       rgba(2,4,10,0.97) 78%,
       rgba(2,4,10,0.992) 100%
     );
+    /* Lubang pada kegelapan di sekitar lampu gantung supaya lampu selalu tampak jelas */
+    -webkit-mask-image:radial-gradient(ellipse 120px 190px at var(--lx, 50vw) var(--ly, -400px), transparent 0%, transparent 62%, #000 100%);
+            mask-image:radial-gradient(ellipse 120px 190px at var(--lx, 50vw) var(--ly, -400px), transparent 0%, transparent 62%, #000 100%);
   }
   body.about-dark-mode .about-dark-veil{
     opacity:1;
@@ -855,6 +885,7 @@
     background:radial-gradient(circle, rgba(253,224,71,.26) 0%, rgba(250,204,21,.08) 48%, transparent 72%);
     pointer-events:none;
     z-index:-1;
+    opacity:0;
     transition:opacity .5s ease, transform .5s ease;
   }
   #about.is-lit .aesthetic-lamp-rig::before{
@@ -874,6 +905,11 @@
   .lamp-wire{
     width:3.5px;
     height:34px;
+    background:linear-gradient(180deg, #94a3b8, #64748b);
+    box-shadow:none;
+    transition:background .45s ease, box-shadow .45s ease;
+  }
+  #about.is-lit .lamp-wire{
     background:linear-gradient(180deg, #94a3b8, #fde047);
     box-shadow:0 0 8px rgba(253,224,71,.35);
   }
@@ -883,8 +919,8 @@
     height:38px;
     border-radius:48px 48px 12px 12px;
     background:linear-gradient(160deg, #334155 0%, #0f172a 100%);
-    border:1.5px solid rgba(253,224,71,.65);
-    box-shadow:0 10px 26px rgba(0,0,0,.85), 0 0 20px rgba(253,224,71,.28);
+    border:1.5px solid rgba(148,163,184,.7);
+    box-shadow:0 10px 26px rgba(0,0,0,.85);
     display:flex;
     justify-content:center;
     transition:border-color .45s ease, box-shadow .45s ease;
@@ -894,7 +930,7 @@
     position:absolute;
     bottom:3px;left:12px;right:12px;height:4px;
     border-radius:999px;
-    background:rgba(253,224,71,.65);
+    background:rgba(148,163,184,.55);
     transition:background .45s ease;
   }
   #about.is-lit .lamp-shade{
@@ -910,11 +946,9 @@
     width:28px;
     height:28px;
     border-radius:50%;
-    background:radial-gradient(circle at 38% 35%, #fef9c3 0%, #fde047 55%, #ca8a04 100%);
-    border:1.5px solid #fef08a;
-    box-shadow:
-      0 0 18px rgba(253,224,71,.85),
-      0 0 38px rgba(250,204,21,.45);
+    background:radial-gradient(circle at 38% 35%, #e2e8f0 0%, #94a3b8 55%, #475569 100%);
+    border:1.5px solid #94a3b8;
+    box-shadow:inset 0 -4px 8px rgba(0,0,0,.35);
     transition:all .45s ease;
     z-index:-1;
   }
@@ -2538,6 +2572,8 @@
   var lampCord = document.getElementById("lampCord");
   var lampCordString = document.getElementById("lampCordString");
   var lampPullTag = document.getElementById("lampPullTag");
+  var lampRig = document.getElementById("lampRig");
+  var bubbleH = 40;
 
   var BOT_SIZE = 68;
   var MARGIN = 24;
@@ -2593,7 +2629,10 @@
   ];
 
   function updateBubblePlacement(){
-    bubble.classList.toggle("bottom", pos.y < 76);
+    /* Gelembung tumbuh ke atas; pindah ke bawah robot jika ruang di atas tidak cukup */
+    var need = bubbleH + (menuOpen ? 104 : 38);
+    var isBottom = bubble.classList.contains("bottom");
+    bubble.classList.toggle("bottom", isBottom ? pos.y < need + 28 : pos.y < need);
     bubble.classList.toggle("align-left", pos.x < 120);
     bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 120);
   }
@@ -2603,6 +2642,7 @@
     bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
     if (type) bubble.classList.add(type);
     if (multiline) bubble.classList.add("multiline");
+    bubbleH = bubble.offsetHeight || bubbleH;
     updateBubblePlacement();
     bubble.classList.add("show");
 
@@ -2863,6 +2903,11 @@
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
 
     if (isAboutInView && !isAboutLit && darkVeil) {
+      if (lampRig) {
+        var lr = lampRig.getBoundingClientRect();
+        darkVeil.style.setProperty("--lx", (lr.left + lr.width * 0.5).toFixed(1) + "px");
+        darkVeil.style.setProperty("--ly", (lr.top + 125).toFixed(1) + "px");
+      }
       var cx = pos.x + BOT_SIZE * 0.5;
       var cy = pos.y + bobY + BOT_SIZE * 0.5;
       darkVeil.style.setProperty("--rx", cx.toFixed(1) + "px");
