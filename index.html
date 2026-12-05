@@ -1141,53 +1141,93 @@
   .tl .meta{font-size:.8rem;color:var(--muted)}
   .tl p{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:46ch}
 
-  /* ---------- Folder dengan Efek File Gambar Isi ---------- */
+  /* ---------- Folder gaya kaca + file keluar (mengikuti video) ----------
+     Hanya transform/opacity yang dianimasikan, tanpa blur: ringan di HP.
+     --k = tingkat terbuka: 0 diam, 1 terbuka penuh, .6 intip */
   .folders{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:84px}
   .folder{
+    --k:0;
     position:relative;display:flex;flex-direction:column;justify-content:flex-end;
-    padding:24px 22px 20px;border-radius:20px;min-height:195px;
-    background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
-    border:1px solid var(--line);
-    transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .28s;
-    overflow:visible;
+    min-height:204px;padding:0 22px 19px;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .45s cubic-bezier(.22,1,.36,1);
   }
-  .folder::before{
-    content:"";position:absolute;left:18px;top:-11px;width:88px;height:16px;
-    border-radius:10px 10px 0 0;background:rgba(255,255,255,.14);
-    border:1px solid var(--line);border-bottom:0;
+  .folder::before{            /* cahaya lantai: hanya opacity */
+    content:"";position:absolute;left:6%;right:6%;bottom:-16px;height:30px;z-index:0;pointer-events:none;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(56,189,248,.3), rgba(56,189,248,0) 70%);
+    opacity:0;transition:opacity .4s;
   }
-  .folder:hover{
-    transform:translateY(-8px);
-    border-color:rgba(96,165,250,.65);
-    box-shadow:0 18px 36px rgba(0,0,0,.55), 0 0 22px rgba(56,189,248,.18);
+  .f-back{
+    position:absolute;inset:17px 0 0 0;z-index:0;border-radius:6px 22px 20px 20px;
+    background:linear-gradient(180deg,#252c3d,#0f1420);
+    border:1px solid rgba(255,255,255,.10);border-top-color:rgba(255,255,255,.16);
   }
-  .folder-files{
-    position:relative;height:78px;width:100%;margin-bottom:14px;
-    display:flex;align-items:center;justify-content:center;
-    pointer-events:none;
+  .f-back::before{            /* tab folder */
+    content:"";position:absolute;left:-1px;top:-18px;width:42%;height:20px;
+    border-radius:14px 24px 0 0;background:#252c3d;
+    border:1px solid rgba(255,255,255,.14);border-bottom:0;
   }
+  .f-front{
+    position:absolute;left:0;right:0;bottom:0;top:72px;z-index:2;border-radius:20px;
+    background:linear-gradient(180deg,#343c50 0%,#1e2433 38%,#171c2a 100%);
+    border:1px solid rgba(255,255,255,.10);border-top-color:rgba(255,255,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 -18px 30px rgba(0,0,0,.18);
+    transform-origin:50% 100%;
+    transform:translate3d(0,calc(5px*var(--k)),0) perspective(520px) rotateX(calc(-9deg*var(--k)));
+    transition:transform .55s cubic-bezier(.34,1.35,.64,1);
+  }
+  .f-front::before{           /* bahu depan folder */
+    content:"";position:absolute;left:-1px;top:-11px;width:34%;height:12px;
+    border-radius:12px 18px 0 0;background:#343c50;
+    border:1px solid rgba(255,255,255,.18);border-bottom:0;
+  }
+  .folder-files{position:absolute;inset:0;z-index:1;display:block;height:auto;width:auto;margin:0;pointer-events:none}
   .ffile{
-    position:absolute;width:66px;height:52px;border-radius:10px;
-    overflow:hidden;border:2px solid rgba(255,255,255,.45);
-    box-shadow:0 8px 18px rgba(0,0,0,.45);
-    background:#0f172a;
-    transition:transform .36s cubic-bezier(.34,1.56,.64,1);
-    will-change:transform;
+    position:absolute;left:50%;top:62px;width:min(58%,172px);height:98px;border-radius:9px;
+    overflow:hidden;border:2px solid rgba(255,255,255,.55);
+    box-shadow:0 6px 14px rgba(0,0,0,.4);background:#0f172a;
+    transform-origin:50% 100%;
+    transition:transform .6s cubic-bezier(.34,1.5,.64,1);
   }
   .ffile img{width:100%;height:100%;object-fit:cover;display:block}
-  .ffile:nth-child(1){transform:translate3d(-18px,4px,0) rotate(-10deg);z-index:1}
-  .ffile:nth-child(2){transform:translate3d(0,0,0) rotate(0deg);z-index:3}
-  .ffile:nth-child(3){transform:translate3d(18px,4px,0) rotate(10deg);z-index:2}
+  .ffile:nth-child(1){z-index:1;transform:translate3d(calc(-50% - 15px - 43px*var(--k)),calc(3px - 56px*var(--k)),0) rotate(calc(-3.5deg - 8deg*var(--k)))}
+  .ffile:nth-child(2){z-index:3;transform:translate3d(-50%,calc(-1px - 78px*var(--k)),0) scale(calc(1 + .03*var(--k)))}
+  .ffile:nth-child(3){z-index:2;transform:translate3d(calc(-50% + 15px + 43px*var(--k)),calc(4px - 46px*var(--k)),0) rotate(calc(3.5deg + 8deg*var(--k)))}
 
-  .folder:hover .ffile:nth-child(1){transform:translate3d(-44px,-14px,0) rotate(-18deg) scale(1.08)}
-  .folder:hover .ffile:nth-child(2){transform:translate3d(0,-22px,0) rotate(0deg) scale(1.12)}
-  .folder:hover .ffile:nth-child(3){transform:translate3d(44px,-14px,0) rotate(18deg) scale(1.08)}
-
-  .folder strong{display:block;font-size:2rem;font-weight:800;line-height:1}
-  .folder span{font-size:.92rem;color:var(--muted)}
-  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .28s,transform .28s}
-  .folder:hover .go{background:var(--blue);transform:translateX(3px)}
+  .folder strong,.folder span,.folder .go{position:relative;z-index:3}
+  .folder strong{display:block;font-size:1.8rem;font-weight:800;line-height:1;letter-spacing:-.01em}
+  .folder span{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9)}
+  .folder .go{
+    position:absolute;right:16px;bottom:16px;width:34px;height:34px;border-radius:11px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+    display:grid;place-items:center;transition:background .3s,transform .3s;
+  }
   .folder .go svg{width:16px;height:16px}
+
+  /* terbuka: sentuh/fokus (semua perangkat) + intip otomatis */
+  .folder:is(:focus-visible,:active){--k:1}
+  .folder.peek{--k:.6}
+  .folder:is(:focus-visible,:active)::before{opacity:1}
+  .folder:is(:focus-visible,:active) .ffile:nth-child(2){transition-delay:.03s}
+  .folder:is(:focus-visible,:active) .ffile:nth-child(3){transition-delay:.06s}
+  .folder:is(:focus-visible,:active) .go{background:var(--blue)}
+  /* terbuka: hover hanya di perangkat yang punya mouse (tidak "lengket" di layar sentuh) */
+  @media (hover:hover){
+    .folder:hover{--k:1;transform:translate3d(0,-6px,0)}
+    .folder:hover::before{opacity:1}
+    .folder:hover .ffile:nth-child(2){transition-delay:.03s}
+    .folder:hover .ffile:nth-child(3){transition-delay:.06s}
+    .folder:hover .go{background:var(--blue);transform:translateX(3px)}
+  }
+
+  /* muncul saat section About terlihat: folder naik berurutan */
+  .js-anim .folders .folder{opacity:0}
+  .js-anim .folders.shown .folder{opacity:1}
+  .js-anim .folders.in .folder{opacity:1;animation:folderIn .85s cubic-bezier(.2,.9,.25,1.08) backwards;animation-delay:calc(var(--i,0)*95ms)}
+  .folders .folder:nth-child(2){--i:1}
+  .folders .folder:nth-child(3){--i:2}
+  .folders .folder:nth-child(4){--i:3}
+  @keyframes folderIn{from{opacity:0;transform:translate3d(0,56px,0) scale(.92)}}
 
   .chips{margin-top:70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
   .chips .track{display:flex;gap:12px;width:max-content;animation:marquee 34s linear infinite;padding:6px 0;will-change:transform}
@@ -1448,7 +1488,23 @@
     -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
   }
+  .tabs{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
   .tabs.is-pressed .tab-lens{transform:scale(1.1)}
+  /* saat digeser: lensa "terangkat", membesar, lebih bening & membiaskan isi di bawahnya */
+  .tabs.is-dragging .tab-lens{
+    transform:scale(1.26,1.4);
+    background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.015) 55%, var(--lg-tint));
+    -webkit-backdrop-filter:blur(.4px) brightness(1.3) saturate(1.9);
+    backdrop-filter:blur(.4px) brightness(1.3) saturate(1.9);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),
+               inset 3px 4px 10px rgba(255,255,255,.4),
+               inset -3px -4px 12px rgba(255,255,255,.16),
+               0 18px 36px rgba(0,0,0,.5);
+  }
+  .tabs.is-dragging.lg-refract .tab-lens{
+    -webkit-backdrop-filter:url(#lgRefract) brightness(1.25) saturate(1.8);
+    backdrop-filter:url(#lgRefract) brightness(1.25) saturate(1.8);
+  }
 
   .tabs button{position:relative;z-index:2;border-radius:999px;-webkit-tap-highlight-color:transparent;transition:color .25s}
   .tabs button:hover{background:transparent;color:#fff}
@@ -1456,6 +1512,29 @@
   .tabs button svg,.tabs button .tab-label{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
   .tabs button[aria-selected="true"] svg{transform:translateY(-3px) scale(1.3)}
   .tabs button[aria-selected="true"] .tab-label{transform:translateY(1px) scale(1.07)}
+
+  /* =====================================================================
+     ANIMASI MUNCUL TIAP PINDAH HALAMAN (tab + sub-tab) + PERFORMA
+     ===================================================================== */
+  .panel{animation:none}
+  .panel :is(.ptabs,.hobi-head,.hb-card,.pcard){
+    animation:popRise .62s cubic-bezier(.2,.9,.25,1.08) backwards;
+    animation-delay:calc(var(--d,5)*60ms);
+  }
+  .panel :is(.ptabs,.hobi-head){--d:0}
+  .panel :is(.hb-card,.pcard):nth-child(1){--d:1}
+  .panel :is(.hb-card,.pcard):nth-child(2){--d:2}
+  .panel :is(.hb-card,.pcard):nth-child(3){--d:3}
+  .panel :is(.hb-card,.pcard):nth-child(4){--d:4}
+  .panel :is(.hb-card,.pcard):nth-child(5){--d:5}
+  .panel :is(.hb-card,.pcard):nth-child(6){--d:6}
+  .panel.anim-reset :is(.ptabs,.hobi-head,.hb-card,.pcard){animation:none}
+  @keyframes popRise{from{opacity:0;transform:translate3d(0,38px,0) scale(.93)}}
+
+  /* hemat memori GPU: section besar & overlay layar penuh tidak dibuat layer permanen */
+  .reveal-section{will-change:auto}
+  .reveal-section.is-visible{transform:none}
+  .page-wipe{will-change:auto}
 
   /* ---------- Hobi: kartu ---------- */
   .hobi-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -2114,6 +2193,7 @@
       <!-- FOLDER PREVIEW GAMBAR ISI -->
       <div class="folders">
         <a class="folder" href="#portfolio" data-tab="projects">
+          <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23a)'/%3E%3Ccircle cx='60' cy='45' r='22' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M48 45h24M60 33v24' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
             <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23b)'/%3E%3Crect x='20' y='18' width='80' height='54' rx='6' fill='rgba(255,255,255,.2)' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M30 35h35M30 47h55M30 58h25' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
@@ -2124,6 +2204,7 @@
         </a>
 
         <a class="folder" href="#portfolio" data-tab="skills">
+          <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" style="padding:8px;background:#1e1b4b" alt=""></div>
             <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="padding:8px;background:#0f172a" alt=""></div>
@@ -2134,6 +2215,7 @@
         </a>
 
         <a class="folder" href="#portfolio" data-tab="hobi">
+          <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="selamet1.jpg" alt=""></div>
             <div class="ffile"><img src="trailrun1.jpg" alt=""></div>
@@ -2144,6 +2226,7 @@
         </a>
 
         <a class="folder" href="#portfolio" data-tab="social">
+          <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="foto_soffin.jpg" alt=""></div>
             <div class="ffile"><img src="tt2.jpeg" alt=""></div>
@@ -3755,7 +3838,7 @@
   bar.insertBefore(lens,bar.firstChild);
 
   var ua=navigator.userAgent;
-  var chromium=/Chrom(e|ium)|Edg\//.test(ua)&&!/CriOS|FxiOS|iPhone|iPad/.test(ua);
+  var chromium=/Chrom(e|ium)|Edg\//.test(ua)&&!/CriOS|FxiOS|iPhone|iPad/.test(ua)&&matchMedia("(hover:hover) and (pointer:fine)").matches&&(navigator.hardwareConcurrency||8)>=4&&(navigator.deviceMemory||8)>=4; /* pembiasan hanya di perangkat kuat */
   var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* peta pembiasan: tepi lensa membelokkan cahaya, tengah sedikit memperbesar */
@@ -3793,14 +3876,15 @@
     lens.style.left=r.l+"px";lens.style.top=r.t+"px";
     lens.style.width=r.w+"px";lens.style.height=r.h+"px";
   }
-  var placed=false;
+  var placed=false,dragging=false,snapNext=false,settleNext=false;
   function place(animate){
+    if(dragging) return;                    /* saat digeser, lensa dikendalikan jari */
     var b=selected(),to=box(b);
     if(!to.w) return;                       /* belum ter-layout */
     if(chromium){buildMap(to.w,to.h);bar.classList.add("lg-refract");}
-    if(!placed||!animate||reduced||!lens.animate){
+    if(!placed||!animate||snapNext||reduced||!lens.animate){   /* ketuk = pindah langsung */
       lens.getAnimations&&lens.getAnimations().forEach(function(a){a.cancel();});
-      apply(to);placed=true;lens.classList.add("ready");return;
+      apply(to);placed=true;snapNext=false;settleNext=false;lens.classList.add("ready");return;
     }
     var cs=getComputedStyle(lens);
     var from={l:parseFloat(cs.left),w:parseFloat(cs.width)};
@@ -3811,7 +3895,7 @@
       {left:from.l+"px",width:from.w+"px",easing:"cubic-bezier(.3,0,.25,1)"},
       {left:minL+"px",width:(maxR-minL)+"px",offset:.4,easing:"cubic-bezier(.34,1.35,.64,1)"},
       {left:to.l+"px",width:to.w+"px"}
-    ],{duration:560+Math.min(dist,420)*.3});
+    ],{duration:settleNext?460:560+Math.min(dist,420)*.3});settleNext=false;
   }
 
   new MutationObserver(function(){place(true);})
@@ -3821,16 +3905,124 @@
   window.addEventListener("load",function(){place(false);});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){place(false);});
 
-  /* efek ditekan: lensa membesar sedikit seperti iOS */
-  function down(){bar.classList.add("is-pressed");}
-  function up(){bar.classList.remove("is-pressed");}
-  btns.forEach(function(b){
-    b.addEventListener("pointerdown",down);
-    b.addEventListener("pointerup",up);
-    b.addEventListener("pointerleave",up);
-    b.addEventListener("pointercancel",up);
+  /* ---- sentuhan: ketuk = pindah langsung, tahan + geser = lensa terangkat & mengikuti jari ---- */
+  var st=null;
+  function barX(e){return e.clientX-(bar.getBoundingClientRect().left+bar.clientLeft);}
+  function tabAt(cx){
+    for(var i=0;i<btns.length;i++){
+      var r=box(btns[i]);
+      if(cx>=r.l&&cx<r.l+r.w) return btns[i];
+    }
+    return null;
+  }
+  /* klik dari pointer sudah ditangani di pointerdown; klik keyboard (detail=0) tetap jalan */
+  bar.addEventListener("click",function(e){
+    if(e.detail>0){e.stopPropagation();e.preventDefault();}
+  },true);
+
+  bar.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0) return;
+    var b=e.target.closest&&e.target.closest("button");
+    if(!b||!bar.contains(b)) return;
+    var r=box(b);
+    st={id:e.pointerId,x0:e.clientX,off:barX(e)-(r.l+r.w/2),moved:false};
+    bar.classList.add("is-pressed");
+    if(b!==selected()){snapNext=true;b.click();}      /* langsung pindah, tanpa animasi geser */
+    try{bar.setPointerCapture(e.pointerId);}catch(_){}
   });
+
+  bar.addEventListener("pointermove",function(e){
+    if(!st||e.pointerId!==st.id) return;
+    if(!st.moved){
+      if(Math.abs(e.clientX-st.x0)<5) return;         /* belum dianggap geser */
+      st.moved=true;dragging=true;
+      lens.getAnimations&&lens.getAnimations().forEach(function(a){a.cancel();});
+      bar.classList.remove("is-pressed");bar.classList.add("is-dragging");
+    }
+    var W=bar.clientWidth,w=lens.offsetWidth;
+    var left=barX(e)-st.off-w/2;
+    var min=3,max=W-3-w;                              /* di tepi: sedikit tertahan seperti karet */
+    if(left<min) left=min+(left-min)*.25;
+    if(left>max) left=max+(left-max)*.25;
+    lens.style.left=left+"px";
+    var t=tabAt(left+w/2);
+    if(t&&t!==selected()) t.click();                  /* ikon & panel ikut berganti saat dilewati */
+  });
+
+  function end(e){
+    if(!st||e.pointerId!==st.id) return;
+    var was=st.moved;st=null;
+    bar.classList.remove("is-pressed","is-dragging");
+    try{bar.releasePointerCapture(e.pointerId);}catch(_){}
+    if(was){dragging=false;settleNext=true;place(true);}   /* lensa mengendap ke tab terdekat */
+  }
+  bar.addEventListener("pointerup",end);
+  bar.addEventListener("pointercancel",end);
   place(false);
+})();
+
+/* =========================================================================
+   5c. ANIMASI MUNCUL: folder naik berurutan + panel tab diputar ulang saat tiba
+   ========================================================================= */
+(function(){
+  document.documentElement.classList.add("js-anim");
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var wrap=document.querySelector(".folders");
+  if(wrap){
+    var fs=[].slice.call(wrap.querySelectorAll(".folder"));
+    var aboutEl=document.getElementById("about");
+    var entered=false,seen=false;
+    var lit=function(){return !aboutEl||aboutEl.classList.contains("is-lit");};
+    var enter=function(){
+      entered=true;
+      wrap.classList.remove("shown");void wrap.offsetWidth;wrap.classList.add("in");
+      if(reduced) return;
+      fs.forEach(function(f,i){        /* intip sekali: file naik sedikit lalu turun */
+        setTimeout(function(){
+          f.classList.add("peek");
+          setTimeout(function(){f.classList.remove("peek");},750);
+        },750+i*110);
+      });
+    };
+    /* About gelap sampai lampu menyala: folder tetap terlihat, animasi masuk dimulai saat terang */
+    var update=function(){
+      if(entered||!seen) return;
+      if(lit()) enter(); else wrap.classList.add("shown");
+    };
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        seen=es[es.length-1].isIntersecting;update();
+      },{threshold:.3}).observe(wrap);
+      if(aboutEl) new MutationObserver(update).observe(aboutEl,{attributes:true,attributeFilter:["class"]});
+    }else{wrap.classList.add("in");}
+  }
+
+  /* Klik folder/menu robot -> halaman bergulir ke Portfolio. Animasi panel diputar ulang
+     begitu tab bar terlihat, supaya muncul di depan mata (bukan saat masih tertutup transisi) */
+  var bar=document.querySelector("#portfolio .tabs");
+  if(!bar) return;
+  var pending=false;
+  function replay(){
+    var p=document.querySelector(".panel:not([hidden])");
+    if(!p) return;
+    p.classList.add("anim-reset");void p.offsetWidth;p.classList.remove("anim-reset");
+  }
+  function barInView(){
+    var r=bar.getBoundingClientRect();
+    return r.top<innerHeight*.75&&r.bottom>innerHeight*.1;
+  }
+  document.querySelectorAll("[data-tab]").forEach(function(a){
+    a.addEventListener("click",function(){
+      if(barInView()){pending=false;requestAnimationFrame(function(){requestAnimationFrame(replay);});}
+      else pending=true;
+    });
+  });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      if(es[0].isIntersecting&&pending){pending=false;replay();}
+    },{threshold:.9}).observe(bar);
+  }
 })();
 
 /* =========================================================================
