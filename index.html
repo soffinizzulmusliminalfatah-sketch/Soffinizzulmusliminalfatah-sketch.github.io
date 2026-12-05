@@ -46,16 +46,10 @@
   }
   .page-wipe.active{opacity:1;transform:scale(1)}
 
-  .reveal-section{
-    opacity:0;
-    transform:translate3d(0,28px,0);
-    transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
-    will-change:opacity,transform;
-  }
-  .reveal-section.is-visible{
-    opacity:1;
-    transform:translate3d(0,0,0);
-  }
+  /* Dulu bagian ini tersembunyi (opacity:0) sampai observer menandainya terlihat. Pada bagian yang sangat
+     tinggi (Portfolio + Hobi) syarat "10% terlihat" tidak pernah tercapai, sehingga layar tetap hitam.
+     Sekarang selalu tampil. */
+  .reveal-section{opacity:1;transform:none}
 
   /* =====================================================================
      AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU + EFEK CAHAYA SENTER
@@ -3314,19 +3308,29 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     window.removeEventListener("keydown", gateBlock, {passive: false});
     window.removeEventListener("scroll", gateScroll, {passive: true});
   }
+  /* Pindah bagian: tutup layar sebentar, lompat langsung, lalu buka lagi setelah isi tergambar */
+  function wipeJump(el){
+    if (el) el.classList.add("is-visible");
+    wipe.classList.add("active");
+    setTimeout(function(){
+      var root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      el.scrollIntoView({block: "start"});
+      root.style.scrollBehavior = prev;
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          setTimeout(function(){ wipe.classList.remove("active"); }, 140);
+        });
+      });
+    }, 340);
+  }
   function releaseGate(){
     if (!gatePending) return;
     var dest = gatePending, name = gateName;
     endGate();
     showBubble("Yeay, lampunya menyala! Aku antar kamu ke " + name + " sekarang 🚀", "reaction", 1600, false);
     clearTimeout(gateGoTimer);
-    gateGoTimer = setTimeout(function(){
-      wipe.classList.add("active");
-      setTimeout(function(){
-        dest.scrollIntoView({behavior: "smooth", block: "start"});
-        setTimeout(function(){ wipe.classList.remove("active"); }, 260);
-      }, 160);
-    }, 1300);
+    gateGoTimer = setTimeout(function(){ wipeJump(dest); }, 1300);
   }
 
   var bubbleTimer = null;
@@ -3923,13 +3927,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         showBubble("Meluncur! 🚀", "reaction", 1200, false);
       }
 
-      wipe.classList.add("active");
-      setTimeout(function(){
-        targetEl.scrollIntoView({behavior: "smooth", block: "start"});
-        setTimeout(function(){
-          wipe.classList.remove("active");
-        }, 260);
-      }, 160);
+      wipeJump(targetEl);
     });
   });
 
@@ -3939,7 +3937,7 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
         entry.target.classList.add("is-visible");
       }
     });
-  }, {threshold: 0.1});
+  }, {threshold: 0});
   document.querySelectorAll(".reveal-section").forEach(function(sec){
     revealObserver.observe(sec);
   });
