@@ -86,16 +86,16 @@
 
   .pet-orbit{
     position:absolute;left:50%;top:50%;
-    width:196px;height:196px;
+    width:208px;height:208px;
     transform:translate(-50%,-50%) scale(.35) rotate(-45deg);
     border-radius:50%;
     border:1.5px dashed rgba(56,189,248,.42);
     background:radial-gradient(circle, rgba(37,99,235,.14) 0%, transparent 70%);
     pointer-events:none;opacity:0;
-    transition:transform .4s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+    transition:opacity .3s ease;
   }
   .pet-radial-hub.menu-open .pet-orbit{
-    opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);
+    opacity:1;
   }
 
   .pet-bot{
@@ -293,7 +293,7 @@
     opacity:1;transform:translateX(-50%) translateY(0) scale(1);
   }
   /* Menu radial terbuka: gelembung naik lebih tinggi agar tidak menabrak ikon menu */
-  .pet-radial-hub.menu-open .pet-bubble{bottom:calc(100% + 86px)}
+  .pet-radial-hub.menu-open .pet-bubble{bottom:calc(100% + 118px)}
 
   /* Posisi di bawah robot saat robot terlalu dekat tepi atas layar */
   .pet-bubble.bottom{
@@ -302,7 +302,7 @@
     transform:translateX(-50%) translateY(-8px) scale(.88);
   }
   .pet-bubble.bottom.show{transform:translateX(-50%) translateY(0) scale(1)}
-  .pet-radial-hub.menu-open .pet-bubble.bottom{bottom:auto;top:calc(100% + 86px)}
+  .pet-radial-hub.menu-open .pet-bubble.bottom{bottom:auto;top:calc(100% + 128px)}
   .pet-bubble.bottom::after{
     bottom:auto;top:-6px;border-radius:4px 0 0 0;
     border-right:0;border-bottom:0;
@@ -362,7 +362,8 @@
     box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.25);
     opacity:0;pointer-events:none;
     transform:translate3d(0,0,0) scale(.35);
-    transition:transform .38s cubic-bezier(.34,1.56,.64,1), opacity .25s ease, background .2s, border-color .2s;
+    transition:opacity .25s ease, background .2s, border-color .2s;
+    will-change:transform;
   }
   .radial-item svg{width:18px;height:18px}
   .radial-item span{
@@ -1141,7 +1142,7 @@
   .tl p{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:46ch}
 
   /* ---------- Folder dengan Efek File Gambar Isi ---------- */
-  .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:84px}
+  .folders{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:84px}
   .folder{
     position:relative;display:flex;flex-direction:column;justify-content:flex-end;
     padding:24px 22px 20px;border-radius:20px;min-height:195px;
@@ -1703,6 +1704,9 @@
     .pet-chat{right:12px;left:12px;bottom:12px;width:auto;height:min(76vh,540px)}
   }
 
+  @media (max-width:1040px){
+    .folders{grid-template-columns:repeat(2,1fr)}
+  }
   @media (max-width:860px){
     .about-grid{grid-template-columns:1fr;text-align:center;gap:28px}
     .about-copy p{margin-left:auto;margin-right:auto}
@@ -1720,6 +1724,24 @@
     html{scroll-behavior:auto}
     .reveal-section{opacity:1;transform:none}
   }
+
+  /* ---------- Project: sub-menu IT / Desain / Video ---------- */
+  .ptabs{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-14px auto 20px;padding:0 20px}
+  .ptabs button{
+    display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--glass-border);background:rgba(15,23,42,.78);color:var(--muted);
+    font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;
+    transition:background .22s,color .22s,border-color .22s,box-shadow .22s;
+  }
+  .ptabs button b{font-size:.72rem;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .ptabs button:hover{color:#fff;border-color:rgba(96,165,250,.55)}
+  .ptabs button[aria-selected="true"]{
+    background:linear-gradient(135deg, rgba(37,99,235,.85), rgba(56,189,248,.55));
+    color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(37,99,235,.35);
+  }
+  .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
+  .pgroup[hidden]{display:none}
+  .pthumb.has-photo{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -1733,9 +1755,9 @@
 <aside class="pet-radial-hub" id="petHub" aria-label="Menu Navigasi Pet Robot">
   <div class="bot-flashlight" aria-hidden="true"></div>
   <div class="pet-orbit" aria-hidden="true"></div>
-  <div class="pet-bubble show invite" id="petBubble" aria-live="polite">Tangkap aku untuk memilih menu!</div>
+  <div class="pet-bubble" id="petBubble" aria-live="polite"></div>
 
-  <button type="button" class="pet-bot" id="petBot" aria-expanded="false" aria-label="Tangkap aku untuk memilih menu - Klik untuk menu, tahan untuk memindahkan">
+  <button type="button" class="pet-bot" id="petBot" aria-expanded="false" aria-label="Robot asisten - klik untuk membuka menu, tahan untuk memindahkan">
     <div class="bot-antenna" aria-hidden="true"></div>
     <div class="bot-ear l" aria-hidden="true"></div>
     <div class="bot-ear r" aria-hidden="true"></div>
@@ -1781,13 +1803,13 @@
 <section class="pet-chat" id="petChat" role="dialog" aria-label="Asisten Soffin" aria-hidden="true">
   <header class="pc-head">
     <span class="pc-av" aria-hidden="true"><i></i><i></i></span>
-    <div><strong>Asisten Soffin</strong><small>Tanya seputar hobi dan profil</small></div>
+    <div><strong>Asisten Soffin</strong><small>Tanya seputar Soffin</small></div>
     <button type="button" class="pc-x" id="pcClose" aria-label="Tutup chat"></button>
   </header>
   <div class="pc-log" id="pcLog" aria-live="polite"></div>
   <div class="pc-sug" id="pcSug"></div>
   <form class="pc-form" id="pcForm" autocomplete="off">
-    <input id="pcInput" type="text" placeholder="Tanya soal hobi..." maxlength="200" aria-label="Pertanyaan untuk asisten">
+    <input id="pcInput" type="text" placeholder="Tanya seputar Soffin..." maxlength="200" aria-label="Pertanyaan untuk asisten">
     <button type="submit" aria-label="Kirim pertanyaan"></button>
   </form>
 </section>
@@ -2041,7 +2063,7 @@
             <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23b)'/%3E%3Crect x='20' y='18' width='80' height='54' rx='6' fill='rgba(255,255,255,.2)' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M30 35h35M30 47h55M30 58h25' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
             <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23c)'/%3E%3Cpath d='M42 32L26 45l16 13M78 32l16 13-16 13M65 28L55 62' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt=""></div>
           </div>
-          <strong>3</strong><span>Projects</span>
+          <strong>10</strong><span>Projects</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
 
@@ -2052,6 +2074,16 @@
             <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" style="padding:8px;background:#1e293b" alt=""></div>
           </div>
           <strong>7</strong><span>Keahlian</span>
+          <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
+        </a>
+
+        <a class="folder" href="#portfolio" data-tab="hobi">
+          <div class="folder-files" aria-hidden="true">
+            <div class="ffile"><img src="selamet1.jpg" alt=""></div>
+            <div class="ffile"><img src="trailrun1.jpg" alt=""></div>
+            <div class="ffile"><img src="silat1.jpg" alt=""></div>
+          </div>
+          <strong>7</strong><span>Hobi</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
 
@@ -2086,13 +2118,21 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
     </div>
 
-    <!-- Projects -->
+    <!-- Projects (sub-menu: IT / Desain / Video).
+         Nama file gambar tiap project ada di atribut src="..." pada <img class="cover"> -->
     <div class="panel" id="panel-projects">
-      <div class="car">
-        <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <div class="rail">
+      <div class="ptabs" role="tablist" aria-label="Kategori project">
+        <button type="button" role="tab" aria-selected="true" data-group="it">Project IT <b>4</b></button>
+        <button type="button" role="tab" aria-selected="false" data-group="desain">Project Desain <b>3</b></button>
+        <button type="button" role="tab" aria-selected="false" data-group="video">Project Video <b>3</b></button>
+      </div>
+
+      <div class="pgroup" id="pg-it" role="tabpanel">
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
           <article class="pcard">
-            <div class="pthumb g1">
+            <div class="pthumb g1" data-gal="p-handeffects">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <defs>
                   <radialGradient id="arGlow" cx="50%" cy="50%" r="55%">
@@ -2112,6 +2152,7 @@
                 <path d="M98 52c0-7 6-12 12-12 4 0 7 2 9 5 2-3 5-5 9-5 6 0 12 5 12 12 0 11-21 22-21 22S98 63 98 52z" fill="#fb7185" opacity=".85"/>
                 <path d="M210 38l-8 16h10l-6 18 16-20h-10z" fill="#facc15" opacity=".9"/>
               </svg>
+              <img class="cover" src="project-handeffects.jpg" alt="Project HandEffects" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Hand Effects (Gesture AR)</h3>
@@ -2123,7 +2164,7 @@
           </article>
 
           <article class="pcard">
-            <div class="pthumb g2">
+            <div class="pthumb g2" data-gal="p-website">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <rect x="44" y="24" width="232" height="132" rx="14" fill="rgba(4,7,15,.55)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
                 <circle cx="62" cy="39" r="4" fill="#f87171"/>
@@ -2136,6 +2177,7 @@
                 <rect x="164" y="106" width="84" height="10" rx="4" fill="rgba(255,255,255,.35)"/>
                 <rect x="164" y="124" width="48" height="14" rx="7" fill="#38bdf8"/>
               </svg>
+              <img class="cover" src="project-website-portofolio.jpg" alt="Project Website Portofolio" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Website Portofolio</h3>
@@ -2146,7 +2188,7 @@
           </article>
 
           <article class="pcard">
-            <div class="pthumb g3">
+            <div class="pthumb g3" data-gal="p-customerdata">
               <svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <rect x="52" y="28" width="216" height="32" rx="8" fill="rgba(4,7,15,.5)" stroke="#5eead4" stroke-width="1.8"/>
                 <circle cx="72" cy="44" r="7" fill="#2dd4bf"/>
@@ -2161,6 +2203,7 @@
                 <rect x="88" y="128" width="82" height="8" rx="4" fill="#fff"/>
                 <rect x="216" y="126" width="38" height="12" rx="6" fill="rgba(45,212,191,.3)"/>
               </svg>
+              <img class="cover" src="project-customerdata.jpg" alt="Project CustomerData" loading="lazy">
             </div>
             <div class="pbody">
               <h3>CustomerData (Java)</h3>
@@ -2169,8 +2212,116 @@
               <div class="tags"><span class="tag">Praktikum Java</span><span class="tag">OOP</span></div>
             </div>
           </article>
+
+          <article class="pcard">
+            <div class="pthumb g4" data-gal="p-lirik">
+              <span class="fallback-label">LirikNegoroAngin</span>
+              <img class="cover" src="project-liriknegoroangin.jpg" alt="LirikNegoroAngin" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>LirikNegoroAngin</h3>
+              <small>Project IT</small>
+              <p>Project IT berjudul LirikNegoroAngin.</p>
+              <div class="tags"><span class="tag">Project IT</span></div>
+            </div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
-        <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+
+      <div class="pgroup" id="pg-desain" role="tabpanel" hidden>
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g6" data-gal="d-pdh">
+              <span class="fallback-label">Desain PDH IPM Laweyan</span>
+              <img class="cover" src="desain-pdh-ipm-laweyan.jpg" alt="Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan</h3>
+              <small>Project Desain</small>
+              <p>Desain PDH (Pakaian Dinas Harian) untuk Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan.</p>
+              <div class="tags"><span class="tag">Desain PDH</span></div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pthumb g5" data-gal="d-hari-besar">
+              <span class="fallback-label">Poster Hari Besar</span>
+              <img class="cover" src="desain-poster-hari-besar.jpg" alt="Poster Hari Besar" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Poster Hari Besar</h3>
+              <small>Project Desain</small>
+              <p>Poster-poster untuk memperingati hari-hari besar.</p>
+              <div class="tags"><span class="tag">Poster</span></div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pthumb g7" data-gal="d-konser">
+              <span class="fallback-label">Poster Iklan Konser</span>
+              <img class="cover" src="desain-poster-iklan-konser.jpg" alt="Poster Iklan Konser" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Poster Iklan Konser</h3>
+              <small>Project Desain</small>
+              <p>Poster iklan untuk acara konser.</p>
+              <div class="tags"><span class="tag">Poster</span></div>
+            </div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pgroup" id="pg-video" role="tabpanel" hidden>
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g2" data-gal="v-musyawarah">
+              <span class="fallback-label">&#9654; Recap Musyawarah Cabang</span>
+              <img class="cover" src="video-recap-musyawarah-cabang.jpg" alt="Video Recap Musyawarah Cabang Muhammadiyah Surakarta" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Video Recap Musyawarah Cabang Muhammadiyah Surakarta</h3>
+              <small>Project Video</small>
+              <p>Video rekap (recap) kegiatan Musyawarah Cabang Muhammadiyah Surakarta.</p>
+              <div class="tags"><span class="tag">Video Recap</span></div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pthumb g3" data-gal="v-tirakatan">
+              <span class="fallback-label">&#9654; Recap Tirakatan Gg Kurma 4</span>
+              <img class="cover" src="video-recap-tirakatan-gg-kurma-4.jpg" alt="Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4</h3>
+              <small>Project Video</small>
+              <p>Video rekap kegiatan tirakatan Hari Kemerdekaan di Gg Kurma 4.</p>
+              <div class="tags"><span class="tag">Video Recap</span></div>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pthumb g1" data-gal="v-pancasila">
+              <span class="fallback-label">&#9654; Tugas Pancasila</span>
+              <img class="cover" src="video-tugas-pancasila.jpg" alt="Video Tugas Pancasila: Penyimpangan (Day in My Life)" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Video Tugas Pancasila: Penyimpangan (Day in My Life)</h3>
+              <small>Project Video</small>
+              <p>Video tugas Pancasila yang membahas penyimpangan, dikemas dengan gaya Day in My Life.</p>
+              <div class="tags"><span class="tag">Video Tugas</span></div>
+            </div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
       </div>
     </div>
 
@@ -2924,6 +3075,7 @@
   var bubble = document.getElementById("petBubble");
   var items = [].slice.call(document.querySelectorAll(".radial-item"));
   var wipe = document.getElementById("pageWipe");
+  var orbit = hub.querySelector(".pet-orbit");
 
   var aboutSec = document.getElementById("about");
   var darkVeil = document.getElementById("aboutDarkVeil");
@@ -2941,6 +3093,8 @@
     y: Math.max(MARGIN, window.innerHeight - BOT_SIZE - 42)
   };
   var target = { x: pos.x, y: pos.y };
+  var dock = { x: pos.x, y: pos.y };      /* "rumah" robot setelah menu ditutup */
+  var dockCustom = false;
 
   var isDragging = false;
   var isPointerDown = false;
@@ -2958,15 +3112,26 @@
   var lampGuideStep = 0;
 
   var bubbleTimer = null;
-  var roamTimer = null;
   var inviteTimer = null;
   var squishTimer = null;
 
+  /* Menu berputar mengelilingi robot */
+  var MENU_R = 104;
+  var orbitAngle = -Math.PI / 2;
+  var orbitP = 0;
+  var orbitHover = false;
+  var menuScrollY = 0;
+  var lastT = performance.now();
+
+  /* Animasi sambutan: robot terbang ke tengah, memperkenalkan diri, membuka menu */
+  var introState = "pending";   /* pending > waiting > flying > talking > done */
+  var introTimers = [];
+  var MENU_PROMPT = "Silakan pilih menu yang kamu inginkan 👇";
+
   var inviteLines = [
-    "Tangkap aku untuk memilih menu!",
-    "Coba tangkap kalau bisa! 😜",
-    "Klik aku buat buka menu! ✨",
-    "Tangkap aku untuk memilih menu!"
+    "Klik aku untuk membuka menu! ✨",
+    "Aku siap menampilkan menu 👆",
+    "Klik aku, lalu pilih menunya ya! 😊"
   ];
 
   var lampGuideLines = [
@@ -2988,7 +3153,7 @@
 
   function updateBubblePlacement(){
     /* Gelembung tumbuh ke atas; pindah ke bawah robot jika ruang di atas tidak cukup */
-    var need = bubbleH + (menuOpen ? 104 : 38);
+    var need = bubbleH + (menuOpen ? 132 : 38);
     var isBottom = bubble.classList.contains("bottom");
     bubble.classList.toggle("bottom", isBottom ? pos.y < need + 28 : pos.y < need);
     bubble.classList.toggle("align-left", pos.x < 120);
@@ -3007,10 +3172,12 @@
     clearTimeout(bubbleTimer);
     if (duration && duration > 0) {
       bubbleTimer = setTimeout(function(){
-        if (isAboutInView && !isAboutLit && !menuOpen && !isDragging) {
+        if (menuOpen && !isDragging) {
+          showBubble(MENU_PROMPT, "invite", 0, true);
+        } else if (isAboutInView && !isAboutLit && !isDragging) {
           showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
-        } else if (!hasEverTouched && !menuOpen && !isDragging) {
-          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
+        } else if (!hasEverTouched && !isDragging && introState === "done") {
+          showBubble(inviteLines[0], "invite", 0, false);
         } else {
           bubble.classList.remove("show");
         }
@@ -3022,6 +3189,7 @@
     var darkActive = isAboutInView && !isAboutLit;
     document.body.classList.toggle("about-dark-mode", darkActive);
     hub.classList.toggle("has-lamp", darkActive);
+    goHome();
   }
 
   function getNextReaction(){
@@ -3064,38 +3232,82 @@
     };
   }
 
-  function pickNextRoamTarget(){
-    if (isDragging || isPointerDown || menuOpen) return;
-
-    if (isAboutInView && !isAboutLit && lampCord) {
-      var cordRect = lampCord.getBoundingClientRect();
-      var anchorX = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
-      var anchorY = Math.max(105, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
-      var offsetX = (Math.random() - 0.5) * Math.min(340, window.innerWidth * 0.55);
-      var offsetY = (Math.random() - 0.3) * 140;
-      var guided = clampPosition(anchorX + offsetX, anchorY + offsetY);
-      target.x = guided.x;
-      target.y = guided.y;
-      return;
-    }
-
-    var angle = Math.random() * Math.PI * 2;
-    var dist = 120 + Math.random() * 210;
-    var next = clampPosition(
-      pos.x + Math.cos(angle) * dist,
-      pos.y + Math.sin(angle) * dist
-    );
-    target.x = next.x;
-    target.y = next.y;
+  /* Robot TIDAK lagi berkeliaran / menghindar. Ia diam di posisi "rumah" (pojok kanan bawah),
+     terbang ke tengah hanya saat menu dibuka, dan ke dekat tali lampu saat About masih gelap. */
+  function computeDock(){
+    return clampPosition(window.innerWidth - BOT_SIZE - 36, window.innerHeight - BOT_SIZE - 42);
   }
 
-  function scheduleRoam(){
-    clearInterval(roamTimer);
-    roamTimer = setInterval(pickNextRoamTarget, 2800);
+  function lampTarget(){
+    if (!(isAboutInView && !isAboutLit && lampCord)) return null;
+    var cordRect = lampCord.getBoundingClientRect();
+    var ax = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
+    var ay = Math.max(105, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
+    var side = (ax + 150 < window.innerWidth - MARGIN - BOT_SIZE) ? 150 : -150;
+    return clampPosition(ax + side, ay);
+  }
+
+  function homeTarget(){
+    return lampTarget() || { x: dock.x, y: dock.y };
+  }
+
+  function goHome(){
+    if (introState !== "done" || isDragging || isPointerDown || menuOpen) return;
+    var h = homeTarget();
+    target.x = h.x;
+    target.y = h.y;
+  }
+
+  /* Posisi robot agar seluruh lingkaran menu muat di layar */
+  function menuSafeTarget(cx, cy){
+    var w = window.innerWidth, h = window.innerHeight;
+    if (cx == null) cx = pos.x + BOT_SIZE / 2;
+    if (cy == null) cy = pos.y + BOT_SIZE / 2;
+    var mx = MENU_R + 34, mTop = MENU_R + 30, mBot = MENU_R + 56;
+    cx = (mx > w - mx) ? w / 2 : Math.min(Math.max(cx, mx), w - mx);
+    cy = (mTop > h - mBot) ? h / 2 : Math.min(Math.max(cy, mTop), h - mBot);
+    return clampPosition(cx - BOT_SIZE / 2, cy - BOT_SIZE / 2);
+  }
+
+  /* ---------- Animasi sambutan ---------- */
+  function later(fn, ms){ introTimers.push(setTimeout(fn, ms)); }
+  function cancelIntro(){
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+    introState = "done";
+  }
+  function startIntro(){
+    if (window.scrollY > 120) {
+      introState = "done";
+      showBubble(inviteLines[0], "invite", 0, false);
+      return;
+    }
+    introState = "waiting";
+    later(function(){
+      var s0 = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.34);
+      target.x = s0.x;
+      target.y = s0.y;
+      introState = "flying";
+      hub.classList.add("is-hyped");
+      showBubble("Wuusss~ 🚀", "reaction", 0, false);
+    }, 700);
+  }
+  function introArrived(){
+    introState = "talking";
+    hub.classList.remove("is-hyped");
+    hub.classList.add("is-happy");
+    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini untuk kamu.", "invite", 0, true);
+    later(function(){
+      setMenuOpen(true);
+      later(function(){
+        showBubble(MENU_PROMPT, "invite", 0, true);
+        introState = "done";
+      }, 800);
+    }, 3200);
   }
 
   inviteTimer = setInterval(function(){
-    if (isDragging || menuOpen) return;
+    if (isDragging || menuOpen || introState !== "done") return;
     if (isAboutInView && !isAboutLit) {
       lampGuideStep++;
       showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
@@ -3106,45 +3318,40 @@
   }, 3800);
 
   function layoutRadialItems(){
-    var cx = pos.x + BOT_SIZE / 2;
-    var cy = pos.y + BOT_SIZE / 2;
-    var w = window.innerWidth;
-    var h = window.innerHeight;
-    var radius = items.length > 5 ? 108 : 92;
-
-    var dirX = cx < w * 0.5 ? 1 : -1;
-    var dirY = cy < h * 0.5 ? 1 : -1;
-    var centerAngle = Math.atan2(dirY, dirX);
-    var spread = Math.PI * (items.length > 5 ? 0.9 : 0.72);
-
-    items.forEach(function(item, idx){
-      if (!menuOpen) {
-        item.style.transform = "translate3d(0,0,0) scale(.35)";
-        return;
-      }
-      var ratio = items.length > 1 ? (idx / (items.length - 1)) - 0.5 : 0;
-      var ang = centerAngle + ratio * spread;
-      var ix = Math.cos(ang) * radius;
-      var iy = Math.sin(ang) * radius;
-      /* jaga agar ikon menu tidak keluar dari layar */
-      ix = Math.min(Math.max(cx + ix, 30), w - 30) - cx;
-      iy = Math.min(Math.max(cy + iy, 30), h - 30) - cy;
-      item.style.transform = "translate3d(" + ix.toFixed(1) + "px," + iy.toFixed(1) + "px,0) scale(1)";
-    });
+    var n = items.length;
+    var e = 1 - Math.pow(1 - orbitP, 3);
+    var r = MENU_R * e;
+    var sc = 0.35 + 0.65 * e;
+    for (var i = 0; i < n; i++) {
+      var ang = orbitAngle + i * (Math.PI * 2 / n);
+      items[i].style.transform = "translate3d(" + (Math.cos(ang) * r).toFixed(1) + "px," + (Math.sin(ang) * r).toFixed(1) + "px,0) scale(" + sc.toFixed(3) + ")";
+    }
+    if (orbit) orbit.style.transform = "translate(-50%,-50%) scale(" + sc.toFixed(3) + ") rotate(" + (-orbitAngle * 57.2958).toFixed(1) + "deg)";
   }
 
   function setMenuOpen(open){
+    if (open === menuOpen) return;
     menuOpen = open;
     hub.classList.toggle("menu-open", open);
     bot.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) {
-      target.x = pos.x;
-      target.y = pos.y;
+      menuScrollY = window.scrollY;
+      var s1 = menuSafeTarget();
+      target.x = s1.x;
+      target.y = s1.y;
+    } else {
+      orbitHover = false;
+      goHome();
     }
-    layoutRadialItems();
   }
 
-  window.__petCloseMenu = function(){ if (menuOpen) setMenuOpen(false); };
+  /* Menu berhenti berputar saat kursor di atas ikon, supaya mudah diklik */
+  items.forEach(function(it){
+    it.addEventListener("mouseenter", function(){ orbitHover = true; });
+    it.addEventListener("mouseleave", function(){ orbitHover = false; });
+  });
+
+  window.__petCloseMenu = function(){ cancelIntro(); if (menuOpen) setMenuOpen(false); };
 
   /* ---------- Interaksi Tali Lampu Estetik di Menu About ---------- */
   (function initAestheticLamp(){
@@ -3248,16 +3455,28 @@
   function animatePet(){
     floatPhase += 0.048;
 
+    var nowT = performance.now();
+    var dt = Math.min(50, nowT - lastT) / 16.67;
+    lastT = nowT;
+
     if (!isDragging) {
-      if (!menuOpen) {
-        var speed = (isAboutInView && !isAboutLit) ? 0.036 : 0.026;
-        pos.x += (target.x - pos.x) * speed;
-        pos.y += (target.y - pos.y) * speed;
-      }
+      var speed = introState === "flying" ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
+      var k = Math.min(1, speed * dt);
+      pos.x += (target.x - pos.x) * k;
+      pos.y += (target.y - pos.y) * k;
       var clamped = clampPosition(pos.x, pos.y);
       pos.x = clamped.x;
       pos.y = clamped.y;
     }
+
+    if (introState === "flying" && Math.hypot(target.x - pos.x, target.y - pos.y) < 6) introArrived();
+
+    /* putaran menu */
+    var goalP = menuOpen ? 1 : 0;
+    orbitP += (goalP - orbitP) * Math.min(1, 0.16 * dt);
+    if (Math.abs(goalP - orbitP) < 0.003) orbitP = goalP;
+    if (menuOpen && !orbitHover && !isDragging) orbitAngle += 0.009 * dt;
+    if (menuOpen || orbitP > 0) layoutRadialItems();
 
     updateBubblePlacement();
 
@@ -3291,6 +3510,7 @@
     isPointerDown = true;
     hasMoved = false;
     hasEverTouched = true;
+    cancelIntro();
     startPointer.x = e.clientX;
     startPointer.y = e.clientY;
     grabOffset.x = e.clientX - pos.x;
@@ -3328,15 +3548,18 @@
       isDragging = false;
       hub.classList.remove("is-dragging");
       hub.classList.add("is-happy");
+      if (!(isAboutInView && !isAboutLit)) { dock.x = pos.x; dock.y = pos.y; dockCustom = true; }
+      target.x = pos.x;
+      target.y = pos.y;
       showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
       }, 1100);
-      scheduleRoam();
     } else if (!hasMoved) {
       var nextState = !menuOpen;
       setMenuOpen(nextState);
-      showBubble(getNextReaction(), "reaction", 1800, false);
+      if (nextState) showBubble(MENU_PROMPT, "invite", 0, true);
+      else showBubble(getNextReaction(), "reaction", 1800, false);
     }
   }
 
@@ -3344,7 +3567,7 @@
   bot.addEventListener("pointercancel", releasePointer);
 
   bot.addEventListener("mouseenter", function(){
-    if (!isDragging && hasEverTouched && !(isAboutInView && !isAboutLit)) {
+    if (!isDragging && !menuOpen && hasEverTouched && !(isAboutInView && !isAboutLit)) {
       hub.classList.add("is-happy");
       showBubble(getNextReaction(), "reaction", 1400, false);
     }
@@ -3363,11 +3586,28 @@
   });
 
   window.addEventListener("resize", function(){
+    dock = dockCustom ? clampPosition(dock.x, dock.y) : computeDock();
     var clamped = clampPosition(pos.x, pos.y);
-    pos.x = target.x = clamped.x;
-    pos.y = target.y = clamped.y;
+    pos.x = clamped.x;
+    pos.y = clamped.y;
+    if (menuOpen) { var s2 = menuSafeTarget(); target.x = s2.x; target.y = s2.y; }
+    else if (introState === "done") goHome();
+    else { target.x = pos.x; target.y = pos.y; }
     updateBubblePlacement();
     if (menuOpen) layoutRadialItems();
+  }, {passive: true});
+
+  /* Scroll jauh = pengunjung tidak memilih menu: tutup menu, robot kembali ke posisinya */
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    if (introState !== "done" && y > 120) {
+      cancelIntro();
+      if (!menuOpen) { bubble.classList.remove("show"); goHome(); }
+    }
+    if (menuOpen && Math.abs(y - menuScrollY) > 140) {
+      setMenuOpen(false);
+      hub.classList.remove("is-happy", "is-hyped");
+    }
   }, {passive: true});
 
   var sections = ["home", "about", "portfolio", "contact"].map(function(id){
@@ -3383,11 +3623,11 @@
       if (entry.target.id === "about") {
         isAboutInView = entry.isIntersecting;
         syncDarkModeState();
+        if (introState !== "done" || menuOpen) return;
         if (isAboutInView && !isAboutLit) {
-          pickNextRoamTarget();
           showBubble(lampGuideLines[0], "lamp-guide", 0, true);
         } else if (!isAboutInView && !hasEverTouched) {
-          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
+          showBubble(inviteLines[0], "invite", 0, false);
         }
       }
     });
@@ -3401,6 +3641,8 @@
       if (!targetEl) return;
       e.preventDefault();
 
+      if (menuOpen) hasEverTouched = true;
+      cancelIntro();
       if (menuOpen) setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
       showBubble("Meluncur! 🚀", "reaction", 1200, false);
@@ -3426,9 +3668,7 @@
     revealObserver.observe(sec);
   });
 
-  showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
-  setTimeout(pickNextRoamTarget, 1200);
-  scheduleRoam();
+  startIntro();
   requestAnimationFrame(animatePet);
 })();
 
@@ -3443,6 +3683,15 @@
   }
   tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
   document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
+
+  /* Sub-menu Project: IT / Desain / Video */
+  var ptabs=[].slice.call(document.querySelectorAll(".ptabs button"));
+  ptabs.forEach(function(b){
+    b.addEventListener("click",function(){
+      ptabs.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});
+      ["it","desain","video"].forEach(function(g){document.getElementById("pg-"+g).hidden=(g!==b.dataset.group);});
+    });
+  });
 })();
 
 /* =========================================================================
@@ -3671,6 +3920,34 @@ HOBBIES.forEach(function(h){
   if (h.files) GALS[h.id] = { title: "Galeri " + h.title, sub: badgeNames(h) + " · " + h.files.length + " foto", files: h.files, icon: h.icon, cls: h.cls };
 });
 
+/* Galeri tiap project: klik gambar sampul untuk memperbesar */
+var PROJ = {
+  "p-handeffects":  ["Project HandEffects", "project-handeffects.jpg"],
+  "p-website":      ["Project Website Portofolio", "project-website-portofolio.jpg"],
+  "p-customerdata": ["Project CustomerData", "project-customerdata.jpg"],
+  "p-lirik":        ["Project LirikNegoroAngin", "project-liriknegoroangin.jpg"],
+  "d-pdh":          ["Desain PDH IPM Laweyan", "desain-pdh-ipm-laweyan.jpg"],
+  "d-hari-besar":   ["Poster Hari Besar", "desain-poster-hari-besar.jpg"],
+  "d-konser":       ["Poster Iklan Konser", "desain-poster-iklan-konser.jpg"],
+  "v-musyawarah":   ["Video Recap Musyawarah Cabang", "video-recap-musyawarah-cabang.jpg"],
+  "v-tirakatan":    ["Video Recap Tirakatan Gg Kurma 4", "video-recap-tirakatan-gg-kurma-4.jpg"],
+  "v-pancasila":    ["Video Tugas Pancasila", "video-tugas-pancasila.jpg"]
+};
+Object.keys(PROJ).forEach(function(k){
+  GALS[k] = { title: PROJ[k][0], sub: "Project · 1 foto", files: [PROJ[k][1]], icon: "camera", cls: "g1" };
+});
+[].slice.call(document.querySelectorAll(".pthumb[data-gal]")).forEach(function(th){
+  var im = th.querySelector("img.cover");
+  if (!im) return;
+  function mark(){ th.classList.add("has-photo"); }
+  if (im.complete && im.naturalWidth > 0) mark();
+  im.addEventListener("load", mark);
+});
+document.addEventListener("click", function(e){
+  var th = e.target.closest ? e.target.closest(".pthumb.has-photo[data-gal]") : null;
+  if (th) openGallery(th.getAttribute("data-gal"), th);
+});
+
 /* ---------- 9c. Render kartu hobi ---------- */
 function badgesHTML(keys){
   return '<div class="hb-badges">' + keys.map(function(k){
@@ -3880,7 +4157,7 @@ function openChat(){
   chat.classList.add("open");
   chat.setAttribute("aria-hidden", "false");
   if (!pcLog.children.length) {
-    say("Halo! Aku asisten di website Soffin 👋\nTanya apa saja soal hobi dan profilnya, misalnya hobi utama, gunung yang pernah didaki, atau prestasi pencak silat.");
+    say("Halo! Aku asisten di website Soffin 👋\nTanya seputar Soffin: profil, hobi, project (IT, desain, video), atau keahliannya. Pertanyaan di luar tentang Soffin tidak bisa aku jawab ya.");
   }
   setTimeout(function(){ pcInput.focus(); }, 80);
 }
@@ -3918,14 +4195,15 @@ function doAction(a){
     closeChat();
     if (a.go === "hobi") clickEl('.radial-item[data-tab="hobi"]');
     else if (a.go === "social") clickEl('.folder[data-tab="social"]');
+    else if (a.go === "projects") clickEl('.folder[data-tab="projects"]');
     else if (a.go === "contact") clickEl('.radial-item[data-sec="contact"]');
   }
 }
 
 pcSug.innerHTML = "";
-["Apa saja hobinya?", "Hobi utamanya apa?", "Gunung apa saja yang pernah didaki?",
- "Berapa kali mendaki Slamet, Sumbing, dan Sindoro?", "Bagaimana pengalaman hiking dan trail running?",
- "Olahraga apa saja yang dikuasai?", "Apakah berprestasi di pencak silat?"].forEach(function(q){
+["Apa saja hobi Soffin?", "Apa saja project Soffin?", "Gunung apa saja yang pernah Soffin daki?",
+ "Apa saja project desain Soffin?", "Apa saja project video Soffin?", "Apa keahlian Soffin?",
+ "Apakah Soffin berprestasi di pencak silat?"].forEach(function(q){
   var b = document.createElement("button");
   b.type = "button"; b.textContent = q;
   b.addEventListener("click", function(){ ask(q); });
@@ -3963,6 +4241,9 @@ function mtnAnswer(m){
     "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
 }
 
+var REFUSE = "Maaf saya tidak bisa menjawab dikarenakan di luar tentang Soffin.";
+var PROJ_GO = { l: "Lihat menu Project", go: "projects" };
+
 function answer(raw){
   var q = " " + norm(raw) + " ";
   function has(re){ return re.test(q); }
@@ -3975,11 +4256,68 @@ function answer(raw){
   var count = has(/ (berapa|brp) (kali|x)| jumlah| sering| pernah berapa/);
   var gunung = has(/ (gunung|daki|didaki|mendaki|pendakian|hiking|puncak)/);
 
-  if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 6) {
+  if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 4) {
     return { t: "Halo! Senang bertemu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
   }
-  if (has(/ (terima kasih|makasih|thanks|thank you|mantap|keren)/)) {
+  if (has(/ (terima kasih|makasih|thanks|thank you|mantap|keren)/) && q.split(" ").length < 6) {
     return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau buka galerinya langsung ya 🙌", a: [HOBI_GO] };
+  }
+
+
+  /* ---------- Batas tema: hanya menjawab seputar Soffin ---------- */
+  var STRONG = / (soffin|sopin|izzul|alfatah|hobi|hobby|hiking|mendaki|pendakian|slamet|selamet|sumbing|sindoro|sindara|trail ?run|silat|futsal|sepak ?bola|sepakbola|tenis meja|catur|project|projek|proyek|portofolio|portfolio|keahlian|handeffects|hand effects|customerdata|customer data|liriknegoroangin|lirik negoro|negoro|tirakatan|kurma|musyawarah|musycab|recap|pdh|ikatan pelajar|sosmed|medsos|instagram|tiktok|kontak|kolaborasi|galeri|dokumentasi|kamu siapa|siapa kamu|siapa anda|anda siapa|asisten soffin|perkenalan|kenalan|(video|vidio) (recap|tugas|pancasila)|poster (hari|iklan|konser)|day in my life)/;
+  var WEAK = / (olahraga|prestasi|berprestasi|juara|pengalaman|belajar|dikuasai|menguasai|mahir|jago|kuliah|kampus|jurusan|universitas|semester|prodi|skill|java|python|coding|sekolah|pendidikan|desain|poster|video|vidio|gunung|daki|didaki|lari|running|nama|email|saran|pesan|lomba|medali|piala|lirik)/;
+  var CTX = /(soffin|sopin|izzul|pemilik| website| situs| web | kamu | anda | dia | kalian | pernah |nya )/;
+  if (!(has(STRONG) || (has(WEAK) && has(CTX)))) {
+    return { t: REFUSE };
+  }
+
+  if (has(/ (kamu|anda) (itu )?(siapa|apa)| siapa (kamu|anda)| asisten soffin/)) {
+    return { t: "Aku asisten di website Soffin 🤖 Aku bisa menjawab seputar profil, hobi, project (IT, desain, video), keahlian, dan akun media sosial Soffin.", a: [HOBI_GO, PROJ_GO] };
+  }
+
+  /* ---------- Project ---------- */
+  if (has(/ (handeffects|hand effects|gesture|gestur)/)) {
+    return { t: "Hand Effects (Gesture AR) adalah project IT berupa aplikasi kamera interaktif berbasis deteksi gestur tangan real-time (Python, OpenCV, MediaPipe).\n• Finger Heart memunculkan partikel love\n• Jempol Bawah memicu hujan dan petir\n• Gestur Metal mengaktifkan efek disko dan laser", a: [PROJ_GO] };
+  }
+  if (has(/ (website portofolio|web portofolio|website ini|web ini)/)) {
+    return { t: "Website Portofolio (HTML, CSS, JavaScript) adalah halaman portofolio interaktif dengan efek parallax, kelelawar interaktif, lampu estetik, dan jaring Spider-Man, dipublikasikan lewat GitHub Pages.", a: [PROJ_GO] };
+  }
+  if (has(/ (customerdata|customer data|data pelanggan)/)) {
+    return { t: "CustomerData (Java) adalah project IT praktikum Java OOP di NetBeans: program yang menyimpan 10 objek data pelanggan dalam array dengan constructor overloading.", a: [PROJ_GO] };
+  }
+  if (has(/ (liriknegoroangin|lirik negoro|negoro)/)) {
+    return { t: "LirikNegoroAngin adalah salah satu project IT Soffin. Detail dan gambarnya bisa dilihat di menu Project > Project IT.", a: [PROJ_GO] };
+  }
+  if (has(/ (pdh|ipm|ikatan pelajar|pakaian dinas)/)) {
+    return { t: "Desain PDH (Pakaian Dinas Harian) untuk Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan adalah salah satu project desain Soffin.", a: [PROJ_GO] };
+  }
+  if (has(/ poster/)) {
+    var konser = has(/ (konser|iklan)/), besar = has(/ (hari besar|hari raya|peringatan)/);
+    if (konser && !besar) return { t: "Poster Iklan Konser adalah poster iklan untuk acara konser, bagian dari project desain Soffin.", a: [PROJ_GO] };
+    if (besar && !konser) return { t: "Poster Hari Besar adalah kumpulan poster untuk memperingati hari-hari besar, bagian dari project desain Soffin.", a: [PROJ_GO] };
+    return { t: "Project desain poster Soffin:\n• Poster Hari Besar\n• Poster Iklan Konser", a: [PROJ_GO] };
+  }
+  if (has(/ (musyawarah|musycab)/)) {
+    return { t: "Video Recap Musyawarah Cabang Muhammadiyah Surakarta adalah video rekap kegiatan musyawarah cabang, bagian dari project video Soffin.", a: [PROJ_GO] };
+  }
+  if (has(/ (tirakatan|kemerdekaan|kurma)/)) {
+    return { t: "Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4 adalah video rekap kegiatan tirakatan, bagian dari project video Soffin.", a: [PROJ_GO] };
+  }
+  if (has(/ (pancasila|day in my life|penyimpangan|penyimpangen)/)) {
+    return { t: "Video Tugas Pancasila membahas penyimpangan dengan gaya Day in My Life, bagian dari project video Soffin.", a: [PROJ_GO] };
+  }
+  if (has(/ (project|projek|proyek) it| proyek teknologi/)) {
+    return { t: "Project IT Soffin (4):\n• HandEffects\n• Website Portofolio\n• CustomerData\n• LirikNegoroAngin", a: [PROJ_GO] };
+  }
+  if (has(/ desain/)) {
+    return { t: "Project Desain Soffin (3):\n• Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan\n• Poster Hari Besar\n• Poster Iklan Konser", a: [PROJ_GO] };
+  }
+  if (has(/ (video|vidio)/)) {
+    return { t: "Project Video Soffin (3):\n• Video Recap Musyawarah Cabang Muhammadiyah Surakarta\n• Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4\n• Video Tugas Pancasila: Penyimpangan (Day in My Life)", a: [PROJ_GO] };
+  }
+  if (has(/ (project|projek|proyek|portofolio|portfolio)/)) {
+    return { t: "Project Soffin terbagi tiga:\n• Project IT (4): HandEffects, Website Portofolio, CustomerData, LirikNegoroAngin\n• Project Desain (3): Desain PDH Pimpinan Cabang IPM Laweyan, Poster Hari Besar, Poster Iklan Konser\n• Project Video (3): Video Recap Musyawarah Cabang Muhammadiyah Surakarta, Video Recap Tirakatan Gg Kurma 4, Video Tugas Pancasila", a: [PROJ_GO] };
   }
 
   /* Gunung tertentu */
@@ -4055,7 +4393,7 @@ function answer(raw){
     return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa kirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
   }
 
-  return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku paling tahu soal hobi Soffin: hiking, trail running, running, pencak silat, futsal/sepak bola, tenis meja, dan catur. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO] };
+  return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku bisa menjawab seputar Soffin: profil, hobi, project (IT, desain, video), keahlian, dan media sosial. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO, PROJ_GO] };
 }
 
 /* ---------- Keyboard global ---------- */
