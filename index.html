@@ -1742,6 +1742,37 @@
   .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .pgroup[hidden]{display:none}
   .pthumb.has-photo{cursor:zoom-in}
+  .snd-btn{
+    position:fixed;left:14px;bottom:14px;z-index:91;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:#e0f2fe;padding:0;
+    background:rgba(10,18,38,.82);border:1px solid rgba(125,211,252,.5);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(0,0,0,.5), 0 0 14px rgba(56,189,248,.2);
+    transition:background .2s, transform .2s, color .2s;
+  }
+  .snd-btn:hover{background:rgba(37,99,235,.7);transform:scale(1.07)}
+  .snd-btn[aria-pressed="false"]{color:#fca5a5;border-color:rgba(248,113,113,.5)}
+  .snd-btn svg{width:20px;height:20px}
+  .bgm-btn{
+    position:fixed;left:64px;bottom:14px;z-index:91;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;color:#e0f2fe;padding:0;
+    background:rgba(10,18,38,.82);border:1px solid rgba(125,211,252,.5);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 8px 22px rgba(0,0,0,.5), 0 0 14px rgba(56,189,248,.2);
+    transition:background .2s, transform .2s, border-color .2s;
+  }
+  .bgm-btn:hover{background:rgba(37,99,235,.7);transform:scale(1.07)}
+  .bgm-btn svg{width:19px;height:19px;grid-area:1/1}
+  .bgm-btn .eq{grid-area:1/1;display:none;align-items:flex-end;gap:2px;height:16px}
+  .bgm-btn .eq i{display:block;width:3px;height:100%;border-radius:2px;background:#38bdf8;transform-origin:bottom;animation:bgmEq .9s ease-in-out infinite}
+  .bgm-btn .eq i:nth-child(2){animation-delay:.2s;background:#60a5fa}
+  .bgm-btn .eq i:nth-child(3){animation-delay:.4s}
+  .bgm-btn .eq i:nth-child(4){animation-delay:.1s;background:#60a5fa}
+  @keyframes bgmEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+  .bgm-btn.on{border-color:rgba(52,211,153,.7)}
+  .bgm-btn.on .eq{display:flex}
+  .bgm-btn.on svg{display:none}
+  .bgm-btn.missing{opacity:.55;border-style:dashed;cursor:help}
   html.about-lock, html.about-lock body{overflow:hidden;overscroll-behavior:none;touch-action:none}
 </style>
 </head>
@@ -3067,6 +3098,352 @@
 })();
 
 /* =========================================================================
+   4B. SUARA ROBOT: efek gerak (Web Audio) + suara bicara (Speech Synthesis)
+   ========================================================================= */
+(function(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var synth = window.speechSynthesis || null;
+  var ctx = null, master = null, humGain = null, humOsc1 = null, humOsc2 = null, humFilter = null;
+  var unlocked = false, muted = false;
+  var voice = null, pending = null, lastAmbientAt = 0, lastAmbientText = "";
+  var KEY = "soffinSound";
+  var gen = 0, chatTimer = null;
+
+  try { muted = localStorage.getItem(KEY) === "off"; } catch (e) {}
+
+  function ensureCtx(){
+    if (!AC) return null;
+    if (!ctx) {
+      try {
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.55;
+        master.connect(ctx.destination);
+
+        /* dengung halus saat robot terbang */
+        humFilter = ctx.createBiquadFilter();
+        humFilter.type = "lowpass";
+        humFilter.frequency.value = 420;
+        humGain = ctx.createGain();
+        humGain.gain.value = 0;
+        humOsc1 = ctx.createOscillator(); humOsc1.type = "sawtooth"; humOsc1.frequency.value = 110;
+        humOsc2 = ctx.createOscillator(); humOsc2.type = "sine"; humOsc2.frequency.value = 220;
+        humOsc1.connect(humFilter); humOsc2.connect(humFilter);
+        humFilter.connect(humGain); humGain.connect(master);
+        humOsc1.start(); humOsc2.start();
+      } catch (e) { ctx = null; }
+    }
+    if (ctx && ctx.state === "suspended") { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+
+  function tone(freq, start, dur, type, vol){
+    if (!ctx || muted) return;
+    var t = ctx.currentTime + start;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function glide(f0, f1, start, dur, type, vol){
+    if (!ctx || muted) return;
+    var t = ctx.currentTime + start;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  var SFX = {
+    tap:   function(){ tone(660, 0, 0.09, "triangle", 0.1); tone(990, 0.06, 0.1, "triangle", 0.08); },
+    hover: function(){ tone(880, 0, 0.06, "sine", 0.05); },
+    open:  function(){ glide(300, 720, 0, 0.18, "triangle", 0.1); tone(960, 0.14, 0.14, "sine", 0.08); },
+    close: function(){ glide(720, 280, 0, 0.2, "triangle", 0.09); },
+    land:  function(){ glide(520, 260, 0, 0.14, "sine", 0.1); tone(200, 0.1, 0.1, "triangle", 0.08); },
+    lift:  function(){ glide(260, 620, 0, 0.16, "triangle", 0.09); },
+    launch:function(){ glide(180, 900, 0, 0.35, "sawtooth", 0.05); },
+    lampOn:function(){ tone(523, 0, 0.18, "sine", 0.12); tone(659, 0.1, 0.18, "sine", 0.12); tone(784, 0.2, 0.18, "sine", 0.12); tone(1047, 0.3, 0.35, "sine", 0.12); },
+    lampOff:function(){ tone(220, 0, 0.1, "square", 0.05); tone(150, 0.08, 0.14, "square", 0.04); },
+    warn:  function(){ tone(440, 0, 0.12, "triangle", 0.1); tone(330, 0.14, 0.16, "triangle", 0.1); },
+    talk:  function(){ tone(740, 0, 0.07, "sine", 0.07); tone(988, 0.08, 0.08, "sine", 0.06); }
+  };
+
+  /* ---------- Suara bicara ---------- */
+  function pickVoice(){
+    if (!synth) return;
+    var list = synth.getVoices() || [];
+    var id = list.filter(function(v){ return /^id([-_]|$)/i.test(v.lang) || /indonesia/i.test(v.name); });
+    if (!id.length) { voice = null; return; }
+    var pref = /google|natural|online|gadis|andika|damayanti/i;
+    voice = id.filter(function(v){ return pref.test(v.name); })[0] || id[0];
+  }
+  if (synth) {
+    pickVoice();
+    if (synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice);
+    else synth.onvoiceschanged = pickVoice;
+  }
+
+  function clean(t){
+    return String(t)
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}‍]/gu, "")
+      .replace(/[↓↑←→↗]/g, "")
+      .replace(/±/g, "sekitar ")
+      .replace(/\bmdpl\b/gi, "meter di atas permukaan laut")
+      .replace(/(\d+)\s*\+\s*×/g, "lebih dari $1 kali")
+      .replace(/(\d+)\+/g, "lebih dari $1")
+      .replace(/×/g, " kali")
+      .replace(/&/g, " dan ")
+      .replace(/>/g, ", lalu ")
+      .replace(/~/g, "")
+      .replace(/^\s*[•\-]\s*/gm, "")
+      .replace(/\n{2,}/g, ". ")
+      .replace(/\n/g, ", ")
+      .replace(/\s{2,}/g, " ")
+      .replace(/([.!?]),/g, "$1")
+      .trim();
+  }
+  function chunks(t){
+    var parts = t.split(/(?<=[.!?:])\s+/), out = [], cur = "";
+    parts.forEach(function(p){
+      if ((cur + " " + p).length > 160 && cur) { out.push(cur); cur = p; }
+      else cur = cur ? cur + " " + p : p;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  /* "celoteh" digital halus selama robot berbicara, supaya terdengar seperti robot */
+  function chatterStart(){
+    if (chatTimer || !ctx || muted) return;
+    chatTimer = setInterval(function(){
+      var f = [330, 392, 494, 587, 740, 880, 1047][Math.floor(Math.random() * 7)];
+      tone(f, 0, 0.05, "square", 0.016);
+    }, 95);
+  }
+  function chatterStop(){ if (chatTimer) { clearInterval(chatTimer); chatTimer = null; } }
+  function stopSpeech(){ gen++; chatterStop(); if (window.__bgmDuck) window.__bgmDuck(false); if (synth) { try { synth.cancel(); } catch (e) {} } }
+  function isSpeaking(){ return !!(synth && (synth.speaking || synth.pending)); }
+
+  function say(text, opt){
+    opt = opt || {};
+    if (muted || !synth || !text) return;
+    var line = clean(text);
+    if (!line) return;
+    if (!unlocked) { pending = { t: line, at: Date.now() }; return; }
+
+    if (opt.ambient) {
+      var now = Date.now();
+      if (isSpeaking() || (line === lastAmbientText && now - lastAmbientAt < 20000) || now - lastAmbientAt < 9000) return;
+      lastAmbientAt = now; lastAmbientText = line;
+    }
+    stopSpeech();
+    SFX.talk();
+    var my = gen, parts = chunks(line);
+    parts.forEach(function(c, i){
+      var u = new SpeechSynthesisUtterance(c);
+      u.lang = "id-ID";
+      if (voice) u.voice = voice;
+      /* nada robot yang tetap lincah: reaksi lebih cepat dan sedikit lebih tinggi */
+      u.rate = opt.lively ? 1.08 : 0.98;
+      u.pitch = opt.lively ? 0.75 : 0.55;
+      u.volume = 1;
+      u.onstart = function(){ if (my === gen) { chatterStart(); if (window.__bgmDuck) window.__bgmDuck(true); } };
+      if (i === parts.length - 1) {
+        u.onend = u.onerror = function(){ if (my === gen) { chatterStop(); if (window.__bgmDuck) window.__bgmDuck(false); } };
+      }
+      synth.speak(u);
+    });
+  }
+
+  function setMuted(m){
+    muted = !!m;
+    try { localStorage.setItem(KEY, muted ? "off" : "on"); } catch (e) {}
+    if (muted) { stopSpeech(); if (humGain && ctx) humGain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); }
+    else { ensureCtx(); SFX.tap(); }
+    paintBtn();
+  }
+
+  function unlock(){
+    if (unlocked) return;
+    unlocked = true;
+    ensureCtx();
+    if (synth) { try { var u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
+    if (pending && Date.now() - pending.at < 9000 && !muted) {
+      var p = pending.t; pending = null;
+      setTimeout(function(){ say(p); }, 250);
+    }
+    pending = null;
+  }
+  ["pointerdown", "touchstart", "keydown", "click"].forEach(function(ev){
+    window.addEventListener(ev, unlock, { capture: true, passive: true });
+  });
+
+  /* dengung terbang mengikuti kecepatan robot (px per frame) */
+  function move(speed){
+    if (!ctx || !humGain || muted || !unlocked) return;
+    var on = speed > 0.35;
+    var g = on ? Math.min(0.05, 0.006 + speed * 0.0045) : 0;
+    var t = ctx.currentTime;
+    humGain.gain.setTargetAtTime(g, t, on ? 0.08 : 0.15);
+    var f = 100 + Math.min(speed, 14) * 12;
+    humOsc1.frequency.setTargetAtTime(f, t, 0.1);
+    humOsc2.frequency.setTargetAtTime(f * 2.01, t, 0.1);
+    humFilter.frequency.setTargetAtTime(300 + Math.min(speed, 14) * 55, t, 0.1);
+  }
+
+  function sfx(name){
+    if (muted || !unlocked) return;
+    if (!ensureCtx()) return;
+    if (SFX[name]) SFX[name]();
+  }
+
+  /* ---------- Tombol suara ---------- */
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "snd-btn";
+  function paintBtn(){
+    btn.setAttribute("aria-pressed", muted ? "false" : "true");
+    btn.setAttribute("aria-label", muted ? "Nyalakan suara robot" : "Matikan suara robot");
+    btn.title = muted ? "Suara robot: mati" : "Suara robot: hidup";
+    btn.innerHTML = muted
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>';
+  }
+  paintBtn();
+  btn.addEventListener("click", function(){ unlock(); setMuted(!muted); });
+  document.body.appendChild(btn);
+
+  window.RobotAudio = { say: say, sfx: sfx, move: move, stop: stopSpeech, unlock: unlock };
+})();
+
+/* =========================================================================
+   4C. MUSIK LATAR: Negoro Angin (file negoro-angin.mp3 di folder yang sama)
+   ========================================================================= */
+(function(){
+  var NAMES = ["negoro-angin", "Negoro-Angin", "negoro_angin", "Negoro_Angin", "negoroangin", "NegoroAngin", "Negoro Angin", "negoro angin"];
+  var EXTS = ["mp3", "m4a", "ogg", "wav"];
+  var KEY = "soffinMusic";
+  var BASE_VOL = 0.35, DUCK_VOL = 0.08;
+
+  var audio = document.createElement("audio");
+  audio.loop = true;
+  audio.preload = "none";
+  audio.volume = BASE_VOL;
+  audio.setAttribute("aria-hidden", "true");
+  var total = 0, failed = 0, missing = false;
+  NAMES.forEach(function(n){
+    EXTS.forEach(function(e){
+      var src = document.createElement("source");
+      src.src = encodeURI(n + "." + e);
+      audio.appendChild(src);
+      total++;
+    });
+  });
+  /* error pada <source> tidak menggelembung, tetapi tertangkap di fase capture */
+  audio.addEventListener("error", function(){
+    failed++;
+    if (failed >= total) { missing = true; paint(); }
+  }, true);
+  document.body.appendChild(audio);
+
+  var userOff = false;
+  try { userOff = localStorage.getItem(KEY) === "off"; } catch (e) {}
+  var playing = false, started = false, wasPlayingBeforeHide = false;
+  var duckTarget = BASE_VOL, fadeTimer = null;
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "bgm-btn";
+  document.body.appendChild(btn);
+
+  function paint(){
+    var on = playing && !audio.paused;
+    btn.classList.toggle("on", on);
+    btn.classList.toggle("missing", missing);
+    btn.disabled = false;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var label = missing ? "Musik belum tersedia (file negoro-angin.mp3 belum diunggah)"
+                        : (on ? "Jeda musik Negoro Angin" : "Putar musik Negoro Angin");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+    btn.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      '<svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  }
+
+  function fadeTo(v){
+    duckTarget = v;
+    if (fadeTimer) return;
+    fadeTimer = setInterval(function(){
+      var d = duckTarget - audio.volume;
+      if (Math.abs(d) < 0.01) { audio.volume = Math.max(0, Math.min(1, duckTarget)); clearInterval(fadeTimer); fadeTimer = null; return; }
+      audio.volume = Math.max(0, Math.min(1, audio.volume + d * 0.25));
+    }, 40);
+  }
+
+  function play(){
+    if (missing) return;
+    var pr = audio.play();
+    if (pr && pr.then) {
+      pr.then(function(){ playing = true; started = true; paint(); })
+        .catch(function(){ playing = false; paint(); });
+    } else { playing = true; started = true; paint(); }
+  }
+  function pause(){
+    audio.pause();
+    playing = false;
+    paint();
+  }
+
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if (missing) return;
+    if (playing && !audio.paused) {
+      userOff = true;
+      try { localStorage.setItem(KEY, "off"); } catch (er) {}
+      pause();
+    } else {
+      userOff = false;
+      try { localStorage.setItem(KEY, "on"); } catch (er) {}
+      play();
+    }
+  });
+
+  /* mulai otomatis pada sentuhan/klik pertama (aturan browser: butuh interaksi) */
+  function firstGesture(){
+    if (started || userOff || missing) return;
+    play();
+  }
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function(ev){
+    window.addEventListener(ev, function(e){
+      if (e.target === btn || (btn.contains && btn.contains(e.target))) return;
+      firstGesture();
+    }, { passive: true });
+  });
+
+  /* jeda saat tab disembunyikan, lanjut saat kembali */
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { wasPlayingBeforeHide = playing && !audio.paused; if (wasPlayingBeforeHide) audio.pause(); }
+    else if (wasPlayingBeforeHide && !userOff) { wasPlayingBeforeHide = false; play(); }
+  });
+
+  audio.addEventListener("play", paint);
+  audio.addEventListener("pause", paint);
+
+  /* musik mengecil saat robot berbicara, lalu naik lagi */
+  window.__bgmDuck = function(on){ fadeTo(on ? DUCK_VOL : BASE_VOL); };
+
+  paint();
+})();
+
+/* =========================================================================
    5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
    ========================================================================= */
 (function(){
@@ -3131,7 +3508,7 @@
     if (e.cancelable) e.preventDefault();
   }
   function gateLine(){
-    return "Gelap dulu! Tarik tali lampu di atas, nanti langsung aku antar ke " + gateName + " 💡";
+    return "Wah, masih gelap nih! Tarik tali lampu di atas dulu ya, nanti langsung aku antar ke " + gateName + " 💡";
   }
   var gateScrollTimer = null;
   function aboutTopY(){
@@ -3158,6 +3535,7 @@
     gateScrollTimer = setTimeout(lockNow, 220);
   }
   function startGate(targetEl, id){
+    if (window.RobotAudio) window.RobotAudio.sfx("warn");
     gatePending = targetEl;
     gateName = SEC_NAMES[id] || "tujuanmu";
     clearTimeout(gateArriveTimer);
@@ -3185,7 +3563,7 @@
     if (!gatePending) return;
     var dest = gatePending, name = gateName;
     endGate();
-    showBubble("Terang! Aku antar ke " + name + " sekarang 🚀", "reaction", 1600, false);
+    showBubble("Yeay, lampunya menyala! Aku antar kamu ke " + name + " sekarang 🚀", "reaction", 1600, false);
     clearTimeout(gateGoTimer);
     gateGoTimer = setTimeout(function(){
       wipe.classList.add("active");
@@ -3211,28 +3589,28 @@
   /* Animasi sambutan: robot terbang ke tengah, memperkenalkan diri, membuka menu */
   var introState = "pending";   /* pending > waiting > flying > talking > done */
   var introTimers = [];
-  var MENU_PROMPT = "Silakan pilih menu yang kamu inginkan 👇";
+  var MENU_PROMPT = "Nah, silakan pilih menu yang kamu mau 👇";
 
   var inviteLines = [
-    "Klik aku untuk membuka menu! ✨",
-    "Aku siap menampilkan menu 👆",
-    "Klik aku, lalu pilih menunya ya! 😊"
+    "Hei, klik aku dong untuk membuka menu! ✨",
+    "Aku siap menampilkan menu buat kamu 👆",
+    "Klik aku, terus pilih menunya ya! 😊"
   ];
 
   var lampGuideLines = [
-    "Gelap banget! Tarik tali lampu di atas ya 💡",
-    "Tarik tali kuning itu biar About terang! 👇",
-    "Geser ke bawah tali lampunya untuk menyalakan! ✨"
+    "Wah, gelap banget di sini! Tarik tali lampu di atas ya 💡",
+    "Tarik tali yang berwarna kuning itu biar About jadi terang! 👇",
+    "Ayo tarik tali lampunya ke bawah, kita nyalakan! ✨"
   ];
 
   var tapReactions = [
-    "Kena! Lagi dong~ 😆",
-    "Hehe geli! ✨",
-    "Bip bop! Asik! ⚡",
-    "Ketangkep deh! 🎉",
-    "Pencet lagi! 🔥",
-    "Wih cepet juga! 🚀",
-    "Nyaman banget~ 💙",
+    "Kena! Ayo lagi dong! 😆",
+    "Hehe, geli tahu! ✨",
+    "Bip bop! Seru banget! ⚡",
+    "Wah, kamu berhasil menangkapku! 🎉",
+    "Ayo sentuh lagi! 🔥",
+    "Wih, cepat juga kamu! 🚀",
+    "Nyaman banget rasanya~ 💙",
     "Ketagihan ya? 😄"
   ];
 
@@ -3245,7 +3623,10 @@
     bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 120);
   }
 
-  function showBubble(text, type, duration, multiline){
+  var ambientNext = false;
+  function showBubble(text, type, duration, multiline, silent){
+    var amb = ambientNext; ambientNext = false;
+    if (!silent && window.RobotAudio) window.RobotAudio.say(text, { ambient: amb, lively: type === "reaction" });
     bubble.textContent = text;
     bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
     if (type) bubble.classList.add(type);
@@ -3257,6 +3638,7 @@
     clearTimeout(bubbleTimer);
     if (duration && duration > 0) {
       bubbleTimer = setTimeout(function(){
+        ambientNext = true;
         if (menuOpen && !isDragging) {
           showBubble(MENU_PROMPT, "invite", 0, true);
         } else if (isAboutInView && !isAboutLit && !isDragging) {
@@ -3266,6 +3648,7 @@
         } else {
           bubble.classList.remove("show");
         }
+        ambientNext = false;
       }, duration);
     }
   }
@@ -3279,8 +3662,8 @@
 
   function getNextReaction(){
     tapStreak++;
-    if (tapStreak === 5) return "5x Tap! Jagoan! 🏆";
-    if (tapStreak === 10) return "10x Combo! Super! 🔥";
+    if (tapStreak === 5) return "Lima kali sentuhan! Kamu jagoan! 🏆";
+    if (tapStreak === 10) return "Sepuluh kali! Kombo super! 🔥";
 
     var idx;
     do {
@@ -3374,14 +3757,15 @@
       target.y = s0.y;
       introState = "flying";
       hub.classList.add("is-hyped");
-      showBubble("Wuusss~ 🚀", "reaction", 0, false);
+      showBubble("Wuusss~ 🚀", "reaction", 0, false, true);
+      if (window.RobotAudio) window.RobotAudio.sfx("launch");
     }, 700);
   }
   function introArrived(){
     introState = "talking";
     hub.classList.remove("is-hyped");
     hub.classList.add("is-happy");
-    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini untuk kamu.", "invite", 0, true);
+    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini buat kamu. Yuk, kita mulai!", "invite", 0, true);
     later(function(){
       setMenuOpen(true);
       later(function(){
@@ -3393,6 +3777,7 @@
 
   inviteTimer = setInterval(function(){
     if (isDragging || menuOpen || introState !== "done") return;
+    ambientNext = true;
     if (isAboutInView && !isAboutLit) {
       lampGuideStep++;
       showBubble((gatePending ? gateLine() : lampGuideLines[lampGuideStep % lampGuideLines.length]), "lamp-guide", 0, true);
@@ -3400,6 +3785,7 @@
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
       showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
     }
+    ambientNext = false;
   }, 3800);
 
   function layoutRadialItems(){
@@ -3419,6 +3805,7 @@
     menuOpen = open;
     hub.classList.toggle("menu-open", open);
     bot.setAttribute("aria-expanded", open ? "true" : "false");
+    if (window.RobotAudio) window.RobotAudio.sfx(open ? "open" : "close");
     if (open) {
       menuScrollY = window.scrollY;
       var s1 = menuSafeTarget();
@@ -3453,16 +3840,17 @@
       aboutSec.classList.toggle("is-lit", isAboutLit);
       syncDarkModeState();
 
+      if (window.RobotAudio) window.RobotAudio.sfx(isAboutLit ? "lampOn" : "lampOff");
       if (isAboutLit) {
         if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
         hub.classList.add("is-happy");
         if (gatePending) releaseGate();
-        else showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
+        else showBubble("Yeay, sudah terang benderang! Sekarang kamu bisa kenalan sama Soffin 🎉", "reaction", 5200, true);
       } else {
         if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
         hub.classList.remove("is-happy");
-        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
+        showBubble("Yah, lampunya mati! Tarik talinya lagi ya biar terang 💡", "lamp-guide", 3600, true);
       }
     }
 
@@ -3545,6 +3933,7 @@
     var dt = Math.min(50, nowT - lastT) / 16.67;
     lastT = nowT;
 
+    var prevX = pos.x, prevY = pos.y;
     if (!isDragging) {
       var speed = introState === "flying" ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
       var k = Math.min(1, speed * dt);
@@ -3555,6 +3944,7 @@
       pos.y = clamped.y;
     }
 
+    if (window.RobotAudio) window.RobotAudio.move(Math.hypot(pos.x - prevX, pos.y - prevY) / Math.max(dt, 0.25));
     if (introState === "flying" && Math.hypot(target.x - pos.x, target.y - pos.y) < 6) introArrived();
 
     /* putaran menu */
@@ -3604,6 +3994,7 @@
     bot.setPointerCapture(e.pointerId);
 
     triggerSquishAndExpression();
+    if (window.RobotAudio) window.RobotAudio.sfx("tap");
   });
 
   bot.addEventListener("pointermove", function(e){
@@ -3616,8 +4007,9 @@
         hasMoved = true;
         hub.classList.remove("is-happy", "is-hyped");
         hub.classList.add("is-dragging");
+        if (window.RobotAudio) window.RobotAudio.sfx("lift");
         if (menuOpen) setMenuOpen(false);
-        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400, false);
+        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku ya! 🔦" : "Weee! Aku terbang~ 🛸", "reaction", 1400, false);
       }
       var next = clampPosition(e.clientX - grabOffset.x, e.clientY - grabOffset.y);
       pos.x = target.x = next.x;
@@ -3633,11 +4025,12 @@
     if (isDragging) {
       isDragging = false;
       hub.classList.remove("is-dragging");
+      if (window.RobotAudio) window.RobotAudio.sfx("land");
       hub.classList.add("is-happy");
       if (!(isAboutInView && !isAboutLit)) { dock.x = pos.x; dock.y = pos.y; dockCustom = true; }
       target.x = pos.x;
       target.y = pos.y;
-      showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
+      showBubble("Yeay, mendarat dengan mulus! ✨", "reaction", 1500, false);
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
       }, 1100);
@@ -3655,7 +4048,8 @@
   bot.addEventListener("mouseenter", function(){
     if (!isDragging && !menuOpen && hasEverTouched && !(isAboutInView && !isAboutLit)) {
       hub.classList.add("is-happy");
-      showBubble(getNextReaction(), "reaction", 1400, false);
+      showBubble(getNextReaction(), "reaction", 1400, false, true);
+      if (window.RobotAudio) window.RobotAudio.sfx("hover");
     }
   });
   bot.addEventListener("mouseleave", function(){
@@ -3743,7 +4137,7 @@
       if (needLamp) {
         startGate(targetEl, id);
         targetEl = aboutSec;
-        showBubble("Eits, lewat About dulu ya! Nyalakan lampunya 💡", "lamp-guide", 0, true);
+        showBubble("Eits, mampir ke About dulu ya! Nyalakan lampunya dulu 💡", "lamp-guide", 0, true);
       } else if (gatePending && id === "about") {
         showBubble(gateLine(), "lamp-guide", 0, true);
       } else if (!gatePending) {
@@ -4291,11 +4685,12 @@ function openChat(){
   chat.classList.add("open");
   chat.setAttribute("aria-hidden", "false");
   if (!pcLog.children.length) {
-    say("Halo! Aku asisten di website Soffin 👋\nTanya seputar Soffin: profil, hobi, project (IT, desain, video), atau keahliannya. Pertanyaan di luar tentang Soffin tidak bisa aku jawab ya.");
+    say("Halo! Aku asisten di website Soffin 👋\nTanya apa saja seputar Soffin ya: profil, hobi, project (IT, desain, video), atau keahliannya. Kalau di luar topik itu, aku belum bisa menjawab, maaf ya!");
   }
   setTimeout(function(){ pcInput.focus(); }, 80);
 }
 function closeChat(){
+  if (window.RobotAudio) window.RobotAudio.stop();
   chat.classList.remove("open");
   chat.setAttribute("aria-hidden", "true");
 }
@@ -4320,7 +4715,7 @@ function addMsg(who, text, acts){
   pcLog.appendChild(d); scrollLog();
   return d;
 }
-function say(text, acts){ return addMsg("bot", text, acts); }
+function say(text, acts){ if (window.RobotAudio) window.RobotAudio.say(text); return addMsg("bot", text, acts); }
 
 function clickEl(sel){ var el = document.querySelector(sel); if (el) el.click(); }
 function doAction(a){
@@ -4375,7 +4770,7 @@ function mtnAnswer(m){
     "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
 }
 
-var REFUSE = "Maaf saya tidak bisa menjawab dikarenakan di luar tentang Soffin.";
+var REFUSE = "Maaf ya, aku belum bisa menjawab karena pertanyaannya di luar topik tentang Soffin.";
 var PROJ_GO = { l: "Lihat menu Project", go: "projects" };
 
 function answer(raw){
@@ -4396,10 +4791,10 @@ function answer(raw){
   var gunung = has(/ (gunung|bukit|daki|didaki|mendaki|pendakian|hiking|puncak)/);
 
   if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 4) {
-    return { t: "Halo! Senang bertemu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
+    return { t: "Halo! Senang bertemu kamu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
   }
   if (has(/ (terima kasih|makasih|thanks|thank you|mantap|keren)/) && q.split(" ").length < 6) {
-    return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau buka galerinya langsung ya 🙌", a: [HOBI_GO] };
+    return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau langsung buka galerinya ya 🙌", a: [HOBI_GO] };
   }
 
 
@@ -4529,7 +4924,7 @@ function answer(raw){
     return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
   }
   if (has(/ (kontak|hubungi|email|saran|pesan|kolaborasi)/)) {
-    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa kirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
+    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa mengirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
   }
 
   return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku bisa menjawab seputar Soffin: profil, hobi, project (IT, desain, video), keahlian, dan media sosial. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO, PROJ_GO] };
