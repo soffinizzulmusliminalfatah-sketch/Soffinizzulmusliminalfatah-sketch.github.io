@@ -1732,6 +1732,25 @@
   .lb-nav.prev{left:16px}.lb-nav.next{right:16px}
   .lb-nav[disabled]{display:none}
 
+  /* ---------- Tombol efek suara ---------- */
+  .sfx-toggle{
+    position:fixed;left:16px;bottom:16px;z-index:91;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;
+    background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.4);
+    -webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);
+    box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.3);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sfx-toggle:hover{transform:scale(1.1)}
+  .sfx-toggle:active{transform:scale(.92)}
+  .sfx-toggle svg{width:20px;height:20px}
+  .sfx-toggle .off{display:none}
+  .sfx-toggle[aria-pressed="false"]{opacity:.7}
+  .sfx-toggle[aria-pressed="false"] .on{display:none}
+  .sfx-toggle[aria-pressed="false"] .off{display:block}
+
   /* ---------- Chat robot ---------- */
   .radial-item{cursor:pointer;font:inherit;padding:0}
   .pet-chat{
@@ -1933,6 +1952,12 @@
     <span>Tanya</span>
   </button>
 </aside>
+
+<!-- TOMBOL EFEK SUARA ROBOT (nyala/mati) -->
+<button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="true" aria-label="Efek suara robot: nyala (klik untuk mematikan)" title="Efek suara">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+</button>
 
 <!-- CHAT ROBOT: TANYA JAWAB SEPUTAR HOBI -->
 <section class="pet-chat" id="petChat" role="dialog" aria-label="Asisten Soffin" aria-hidden="true">
@@ -3220,6 +3245,150 @@
 })();
 
 /* =========================================================================
+   4b. EFEK SUARA ROBOT (disintesis dengan Web Audio: bip, boing, whoosh, dst.)
+       Tanpa file audio & tanpa suara bicara. Baru aktif setelah pengunjung menyentuh halaman.
+   ========================================================================= */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=null,master=null,noiseBuf=null,unlocked=false,muted=false,lastAt={},lastChirp=-1;
+  try{muted=localStorage.getItem("sfxMuted")==="1";}catch(e){}
+
+  function init(){
+    if(!AC) return false;
+    if(!ctx){
+      try{
+        ctx=new AC();
+        master=ctx.createGain();master.gain.value=.55;
+        var comp=ctx.createDynamicsCompressor();
+        master.connect(comp);comp.connect(ctx.destination);
+      }catch(e){ctx=null;return false;}
+    }
+    return true;
+  }
+  function unlock(){
+    unlocked=true;
+    if(init()&&ctx.state==="suspended") ctx.resume().catch(function(){});
+  }
+  ["pointerdown","touchend","keydown"].forEach(function(ev){
+    window.addEventListener(ev,unlock,{capture:true,passive:true});
+  });
+  document.addEventListener("visibilitychange",function(){
+    if(ctx&&document.hidden&&ctx.state==="running") ctx.suspend().catch(function(){});
+    else if(ctx&&!document.hidden&&unlocked) ctx.resume().catch(function(){});
+  });
+
+  /* nada tunggal: sweep frekuensi + envelope; opsi vibrato */
+  function tone(type,f0,f1,t,dur,vol,vib){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;
+    o.frequency.setValueAtTime(f0,t);
+    if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(f1,t+dur*.92);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    if(vib){
+      var l=ctx.createOscillator(),lg=ctx.createGain();
+      l.frequency.value=vib.rate;lg.gain.value=vib.depth;
+      l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.05);
+    }
+    o.connect(g);g.connect(master);
+    o.start(t);o.stop(t+dur+.05);
+  }
+  /* desis angin / klik */
+  function noise(t,dur,vol,f0,f1,q,kind){
+    if(!noiseBuf){
+      noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      var d=noiseBuf.getChannelData(0);
+      for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    }
+    var src=ctx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+    var f=ctx.createBiquadFilter();f.type=kind||"bandpass";f.Q.value=q||1;
+    f.frequency.setValueAtTime(f0,t);
+    if(f1) f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+dur*.35);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(t);src.stop(t+dur+.05);
+  }
+  function seq(type,notes,t,gap,dur,vol){
+    notes.forEach(function(n,i){tone(type,n,0,t+i*gap,dur,vol);});
+  }
+
+  var S={
+    /* robot ditekan: "pok" kecil yang empuk */
+    press:function(t){tone("sine",300,170,t,.09,.32);},
+    /* sapaan acak: bip-bop lucu, tidak pernah sama dua kali berturut-turut */
+    chirp:function(t){
+      var v;do{v=Math.floor(Math.random()*4);}while(v===lastChirp);lastChirp=v;
+      if(v===0){tone("triangle",660,0,t,.07,.3);tone("triangle",880,0,t+.08,.09,.3);}
+      else if(v===1){tone("sine",500,1500,t,.15,.28);tone("sine",1900,0,t+.16,.05,.16);}
+      else if(v===2){tone("sine",300,640,t,.1,.32);tone("sine",640,330,t+.1,.14,.3);}
+      else{tone("sine",760,0,t,.26,.26,{rate:9,depth:38});}
+    },
+    /* kombo ketukan 5x / 10x */
+    combo:function(t,n){
+      seq("triangle",[523,659,784,1047],t,.07,.14,.3);
+      if(n===10){seq("triangle",[1175,1319,1568,2093],t+.3,.06,.16,.26);noise(t+.28,.5,.12,3000,9000,.8,"highpass");}
+      tone("sine",2093,0,t+.3,.25,.12);
+    },
+    menuOpen:function(t){tone("sine",200,420,t,.1,.25);seq("triangle",[523,659,784],t+.02,.06,.12,.28);},
+    menuClose:function(t){seq("triangle",[784,622,466],t,.055,.11,.24);},
+    /* mulai diseret: "wiii" naik dengan vibrato */
+    whee:function(t){tone("sine",380,1050,t,.4,.3,{rate:7,depth:24});tone("triangle",760,2100,t,.4,.07);},
+    /* mendarat: boing memantul */
+    land:function(t){
+      tone("sine",620,170,t,.17,.34);
+      tone("sine",1320,0,t+.12,.13,.14);
+      tone("sine",430,200,t+.2,.1,.2);
+    },
+    /* meluncur */
+    whoosh:function(t){noise(t,.5,.2,350,3200,1.3);tone("sine",280,900,t,.45,.1);},
+    /* ta-da sambutan */
+    hello:function(t){seq("triangle",[659,880,1175],t,.1,.12,.3);tone("triangle",1175,0,t+.3,.28,.3);tone("sine",2349,0,t+.32,.25,.1,{rate:6,depth:20});},
+    hover:function(t){tone("sine",1500,1850,t,.05,.1);},
+    lampOn:function(t){
+      noise(t,.03,.4,2500,0,.8,"highpass");
+      seq("sine",[880,1175,1568,2093],t+.07,.07,.4,.2);
+    },
+    lampOff:function(t){noise(t,.03,.4,2500,0,.8,"highpass");tone("sine",780,260,t+.07,.28,.28);},
+    msgIn:function(t){tone("triangle",880,0,t,.06,.26);tone("triangle",1175,0,t+.07,.1,.26);},
+    msgOut:function(t){tone("sine",1000,1350,t,.07,.24);},
+    pop:function(t){tone("sine",420,760,t,.09,.28);},
+    /* ajakan pelan saat robot menunggu disentuh */
+    curious:function(t){seq("triangle",[784,988,880],t,.09,.1,.16);}
+  };
+  var GAP={hover:140,chirp:140,press:30,msgIn:60,msgOut:60,curious:1500};
+
+  window.sfx=function(name,arg){
+    if(muted||!unlocked||!S[name]||!init()) return;
+    var now=performance.now();
+    if(now-(lastAt[name]||0)<(GAP[name]||40)) return;
+    lastAt[name]=now;
+    function go(){try{S[name](ctx.currentTime+.01,arg);}catch(e){}}
+    if(ctx.state==="running") go();
+    else ctx.resume().then(go).catch(function(){});
+  };
+
+  /* tombol nyala/mati */
+  var btn=document.getElementById("sfxToggle");
+  function paint(){
+    if(!btn) return;
+    btn.setAttribute("aria-pressed",muted?"false":"true");
+    btn.setAttribute("aria-label","Efek suara robot: "+(muted?"mati (klik untuk menyalakan)":"nyala (klik untuk mematikan)"));
+  }
+  if(btn){
+    paint();
+    btn.addEventListener("click",function(){
+      muted=!muted;paint();
+      try{localStorage.setItem("sfxMuted",muted?"1":"0");}catch(e){}
+      if(!muted){unlock();window.sfx("chirp");}
+    });
+  }
+})();
+
+/* =========================================================================
    5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
    ========================================================================= */
 (function(){
@@ -3238,6 +3407,7 @@
   var lampPullTag = document.getElementById("lampPullTag");
   var lampRig = document.getElementById("lampRig");
   var bubbleH = 40;
+  function sfx(n, a){ if (window.sfx) window.sfx(n, a); }
 
   var BOT_SIZE = 68;
   var MARGIN = 24;
@@ -3346,6 +3516,8 @@
     goHome();
   }
 
+  function reactSfx(){ sfx(tapStreak === 5 || tapStreak === 10 ? "combo" : "chirp", tapStreak); }
+
   function getNextReaction(){
     tapStreak++;
     if (tapStreak === 5) return "5x Tap! Jagoan! 🏆";
@@ -3444,10 +3616,12 @@
       introState = "flying";
       hub.classList.add("is-hyped");
       showBubble("Wuusss~ 🚀", "reaction", 0, false);
+      sfx("whoosh");
     }, 700);
   }
   function introArrived(){
     introState = "talking";
+    sfx("hello");
     hub.classList.remove("is-hyped");
     hub.classList.add("is-happy");
     showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini untuk kamu.", "invite", 0, true);
@@ -3468,6 +3642,7 @@
     } else if (!hasEverTouched) {
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
       showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
+      sfx("curious");
     }
   }, 3800);
 
@@ -3486,6 +3661,7 @@
   function setMenuOpen(open){
     if (open === menuOpen) return;
     menuOpen = open;
+    sfx(open ? "menuOpen" : "menuClose");
     hub.classList.toggle("menu-open", open);
     bot.setAttribute("aria-expanded", open ? "true" : "false");
     if (open) {
@@ -3501,7 +3677,7 @@
 
   /* Menu berhenti berputar saat kursor di atas ikon, supaya mudah diklik */
   items.forEach(function(it){
-    it.addEventListener("mouseenter", function(){ orbitHover = true; });
+    it.addEventListener("mouseenter", function(){ orbitHover = true; sfx("hover"); });
     it.addEventListener("mouseleave", function(){ orbitHover = false; });
   });
 
@@ -3522,6 +3698,7 @@
       aboutSec.classList.toggle("is-lit", isAboutLit);
       syncDarkModeState();
 
+      sfx(isAboutLit ? "lampOn" : "lampOff");
       if (isAboutLit) {
         if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
@@ -3671,6 +3848,7 @@
     grabOffset.y = e.clientY - pos.y;
     bot.setPointerCapture(e.pointerId);
 
+    sfx("press");
     triggerSquishAndExpression();
   });
 
@@ -3685,6 +3863,7 @@
         hub.classList.remove("is-happy", "is-hyped");
         hub.classList.add("is-dragging");
         if (menuOpen) setMenuOpen(false);
+        sfx("whee");
         showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400, false);
       }
       var next = clampPosition(e.clientX - grabOffset.x, e.clientY - grabOffset.y);
@@ -3705,6 +3884,7 @@
       if (!(isAboutInView && !isAboutLit)) { dock.x = pos.x; dock.y = pos.y; dockCustom = true; }
       target.x = pos.x;
       target.y = pos.y;
+      sfx("land");
       showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
@@ -3713,7 +3893,7 @@
       var nextState = !menuOpen;
       setMenuOpen(nextState);
       if (nextState) showBubble(MENU_PROMPT, "invite", 0, true);
-      else showBubble(getNextReaction(), "reaction", 1800, false);
+      else { showBubble(getNextReaction(), "reaction", 1800, false); setTimeout(reactSfx, 130); }
     }
   }
 
@@ -3724,6 +3904,7 @@
     if (!isDragging && !menuOpen && hasEverTouched && !(isAboutInView && !isAboutLit)) {
       hub.classList.add("is-happy");
       showBubble(getNextReaction(), "reaction", 1400, false);
+      reactSfx();
     }
   });
   bot.addEventListener("mouseleave", function(){
@@ -3800,6 +3981,7 @@
       if (menuOpen) setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
       showBubble("Meluncur! 🚀", "reaction", 1200, false);
+      sfx("whoosh");
 
       wipe.classList.add("active");
       setTimeout(function(){
@@ -4508,6 +4690,7 @@ pcForm.querySelector("button").innerHTML = ICON.send;
 function openChat(){
   if (window.__petCloseMenu) window.__petCloseMenu();
   chat.classList.add("open");
+  if (window.sfx) window.sfx("pop");
   chat.setAttribute("aria-hidden", "false");
   if (!pcLog.children.length) {
     say("Halo! Aku asisten di website Soffin 👋\nTanya seputar Soffin: profil, hobi, project (IT, desain, video), atau keahliannya. Pertanyaan di luar tentang Soffin tidak bisa aku jawab ya.");
@@ -4523,6 +4706,7 @@ $("pcClose").addEventListener("click", closeChat);
 
 function scrollLog(){ pcLog.scrollTop = pcLog.scrollHeight; }
 function addMsg(who, text, acts){
+  if (window.sfx) window.sfx(who === "me" ? "msgOut" : "msgIn");
   var d = document.createElement("div");
   d.className = "pc-msg " + who;
   d.appendChild(document.createTextNode(text));
