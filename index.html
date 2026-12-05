@@ -36,35 +36,52 @@
   :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px}
   .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
-  /* ---------- Transisi Halaman (Page Wipe & Section Reveal) ---------- */
+  /* ---------- Transisi Halaman ---------- */
   .page-wipe{
     position:fixed;inset:0;z-index:95;pointer-events:none;
-    background:radial-gradient(circle at 50% 50%, rgba(37,99,235,.28), rgba(4,7,15,.92));
-    opacity:0;transform:scale(1.03);
-    transition:opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1);
+    background:radial-gradient(circle at 50% 50%, rgba(37,99,235,.26), rgba(4,7,15,.92));
+    opacity:0;transform:scale(1.02);
+    transition:opacity .32s ease, transform .4s cubic-bezier(.22,1,.36,1);
     will-change:opacity,transform;
   }
   .page-wipe.active{opacity:1;transform:scale(1)}
 
   .reveal-section{
     opacity:0;
-    transform:translate3d(0,36px,0) scale(.985);
-    transition:opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1);
+    transform:translate3d(0,28px,0);
+    transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
     will-change:opacity,transform;
   }
   .reveal-section.is-visible{
     opacity:1;
-    transform:translate3d(0,0,0) scale(1);
+    transform:translate3d(0,0,0);
   }
 
   /* =====================================================================
-     AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU (TEMA LIQUID GLASS)
+     AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU + EFEK CAHAYA SENTER
      ===================================================================== */
   .pet-radial-hub{
     position:fixed;left:0;top:0;z-index:90;
     width:68px;height:68px;
     touch-action:none;user-select:none;-webkit-user-select:none;
     will-change:transform;
+  }
+
+  /* Efek pancaran lampu kecil milik robot saat di ruangan gelap */
+  .bot-flashlight{
+    position:absolute;left:50%;top:50%;
+    width:270px;height:270px;
+    transform:translate(-50%,-50%) scale(.4);
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(254,240,138,.36) 0%, rgba(56,189,248,.16) 42%, transparent 72%);
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .35s ease, transform .4s ease;
+    z-index:1;
+  }
+  .pet-radial-hub.has-lamp .bot-flashlight{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
   }
 
   .pet-orbit{
@@ -75,7 +92,7 @@
     border:1.5px dashed rgba(56,189,248,.42);
     background:radial-gradient(circle, rgba(37,99,235,.14) 0%, transparent 70%);
     pointer-events:none;opacity:0;
-    transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease;
+    transition:transform .4s cubic-bezier(.22,1,.36,1), opacity .3s ease;
   }
   .pet-radial-hub.menu-open .pet-orbit{
     opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg);
@@ -85,32 +102,32 @@
     position:relative;z-index:4;
     width:68px;height:68px;border-radius:50%;
     border:1.5px solid rgba(255,255,255,.38);
-    background:linear-gradient(145deg, rgba(30,58,138,.92), rgba(12,24,54,.95));
+    background:linear-gradient(145deg, rgba(30,58,138,.94), rgba(12,24,54,.96));
     box-shadow:
-      0 14px 32px rgba(0,0,0,.55),
-      0 0 22px rgba(56,189,248,.35),
+      0 12px 28px rgba(0,0,0,.55),
+      0 0 20px rgba(56,189,248,.35),
       inset 0 2px 3px rgba(255,255,255,.45);
     cursor:grab;
     display:grid;place-items:center;
-    transition:box-shadow .28s ease, border-color .28s ease, transform .22s cubic-bezier(.34,1.56,.64,1);
+    transition:box-shadow .25s ease, border-color .25s ease, transform .2s cubic-bezier(.34,1.56,.64,1);
   }
   .pet-bot:hover{
     border-color:var(--cyan);
     box-shadow:
-      0 16px 36px rgba(0,0,0,.6),
-      0 0 28px rgba(56,189,248,.65),
+      0 14px 32px rgba(0,0,0,.6),
+      0 0 26px rgba(56,189,248,.65),
       inset 0 2px 4px rgba(255,255,255,.6);
   }
   .pet-radial-hub.is-squish .pet-bot{
     transform:scale(.86, 1.12);
     border-color:#34d399;
-    box-shadow:0 10px 24px rgba(0,0,0,.6), 0 0 32px rgba(52,211,153,.7);
+    box-shadow:0 10px 24px rgba(0,0,0,.6), 0 0 30px rgba(52,211,153,.7);
   }
   .pet-radial-hub.is-dragging .pet-bot{
     cursor:grabbing;
     transform:scale(1.1);
     border-color:#facc15;
-    box-shadow:0 22px 44px rgba(0,0,0,.65), 0 0 32px rgba(250,204,21,.5);
+    box-shadow:0 20px 40px rgba(0,0,0,.65), 0 0 30px rgba(250,204,21,.5);
   }
 
   .bot-antenna{
@@ -123,8 +140,11 @@
     content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);
     width:9px;height:9px;border-radius:50%;
     background:var(--cyan);
-    box-shadow:0 0 10px var(--cyan), 0 0 18px #fff;
+    box-shadow:0 0 10px var(--cyan), 0 0 16px #fff;
     transition:background .25s, box-shadow .25s;
+  }
+  .pet-radial-hub.has-lamp .bot-antenna::after{
+    background:#fde047;box-shadow:0 0 14px #fde047, 0 0 22px #fff;
   }
   .pet-radial-hub.is-happy .bot-antenna::after,
   .pet-radial-hub.menu-open .bot-antenna::after{
@@ -173,7 +193,7 @@
 
   .bot-face{
     display:flex;flex-direction:column;align-items:center;gap:3px;
-    transition:transform .18s ease-out;
+    transition:transform .16s ease-out;
   }
   .bot-eyes{display:flex;align-items:center;gap:10px}
   .bot-eye{
@@ -243,34 +263,40 @@
   .pet-radial-hub.is-dragging .bot-cheeks{opacity:.8}
 
   .pet-bubble{
-    position:absolute;top:-42px;left:50%;transform:translateX(-50%) scale(.85);
-    padding:5px 12px;border-radius:999px;
-    background:rgba(12, 20, 42, .94);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    border:1px solid rgba(56,189,248,.55);
+    position:absolute;top:-44px;left:50%;transform:translateX(-50%) scale(.85);
+    padding:6px 13px;border-radius:16px;
+    background:rgba(10, 18, 38, .96);
+    border:1px solid rgba(56,189,248,.6);
     color:#fff;font-size:.73rem;font-weight:700;letter-spacing:.01em;
-    white-space:nowrap;pointer-events:none;opacity:0;
-    box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 14px rgba(56,189,248,.25);
+    white-space:nowrap;max-width:min(310px, 84vw);
+    overflow:hidden;text-overflow:ellipsis;
+    pointer-events:none;opacity:0;
+    box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 14px rgba(56,189,248,.25);
     transition:opacity .22s ease, transform .25s cubic-bezier(.34,1.56,.64,1), border-color .2s;
+    z-index:6;
+  }
+  .pet-bubble.multiline{
+    white-space:normal;text-align:center;line-height:1.35;top:-58px;border-radius:14px;
   }
   .pet-bubble::after{
     content:"";position:absolute;bottom:-5px;left:50%;
-    width:8px;height:8px;background:rgba(12, 20, 42, .94);
-    border-right:1px solid rgba(56,189,248,.55);
-    border-bottom:1px solid rgba(56,189,248,.55);
+    width:8px;height:8px;background:rgba(10, 18, 38, .96);
+    border-right:1px solid rgba(56,189,248,.6);
+    border-bottom:1px solid rgba(56,189,248,.6);
     transform:translateX(-50%) rotate(45deg);
   }
   .pet-bubble.show{
     opacity:1;transform:translateX(-50%) scale(1);
   }
   .pet-bubble.bottom{
-    top:auto;bottom:-42px;
+    top:auto;bottom:-44px;
   }
+  .pet-bubble.bottom.multiline{top:auto;bottom:-58px}
   .pet-bubble.bottom::after{
     bottom:auto;top:-5px;
     border-right:0;border-bottom:0;
-    border-left:1px solid rgba(56,189,248,.55);
-    border-top:1px solid rgba(56,189,248,.55);
+    border-left:1px solid rgba(56,189,248,.6);
+    border-top:1px solid rgba(56,189,248,.6);
   }
   .pet-bubble.align-left{left:0;transform:translateX(0) scale(.85)}
   .pet-bubble.align-left.show{transform:translateX(0) scale(1)}
@@ -281,8 +307,14 @@
   .pet-bubble.align-right::after{left:auto;right:28px}
 
   .pet-bubble.invite{
-    border-color:rgba(56,189,248,.75);
+    border-color:rgba(56,189,248,.8);
     animation:bubbleFloat 2.2s ease-in-out infinite;
+  }
+  .pet-bubble.lamp-guide{
+    border-color:#fde047;
+    color:#fef9c3;
+    box-shadow:0 8px 24px rgba(0,0,0,.7), 0 0 18px rgba(250,204,21,.42);
+    animation:bubbleFloat 2s ease-in-out infinite;
   }
   .pet-bubble.reaction{
     border-color:#34d399;
@@ -296,22 +328,20 @@
   .radial-item{
     position:absolute;left:11px;top:11px;z-index:3;
     width:46px;height:46px;border-radius:50%;
-    background:rgba(12, 20, 42, .88);
-    -webkit-backdrop-filter:blur(16px) saturate(160%);
-    backdrop-filter:blur(16px) saturate(160%);
+    background:rgba(12, 20, 42, .94);
     border:1px solid rgba(255,255,255,.26);
     border-top-color:rgba(255,255,255,.45);
     color:#fff;display:grid;place-items:center;
     box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.25);
     opacity:0;pointer-events:none;
     transform:translate3d(0,0,0) scale(.35);
-    transition:transform .42s cubic-bezier(.34,1.56,.64,1), opacity .28s ease, background .22s, border-color .22s, box-shadow .22s;
+    transition:transform .38s cubic-bezier(.34,1.56,.64,1), opacity .25s ease, background .2s, border-color .2s;
   }
   .radial-item svg{width:18px;height:18px}
   .radial-item span{
     position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);
     padding:2px 8px;border-radius:6px;
-    background:rgba(4,7,15,.92);border:1px solid rgba(56,189,248,.35);
+    background:rgba(4,7,15,.94);border:1px solid rgba(56,189,248,.35);
     color:#e0f2fe;font-size:.68rem;font-weight:700;white-space:nowrap;
     pointer-events:none;
   }
@@ -324,7 +354,7 @@
     opacity:1;pointer-events:auto;
   }
 
-  /* ---------- Home (GPU-Accelerated Smooth Parallax) ---------- */
+  /* ---------- Home (GPU-Accelerated Parallax + Kelelawar Terbang) ---------- */
   #home{
     position:relative;
     height:165vh;
@@ -369,6 +399,17 @@
     background:linear-gradient(180deg,rgba(4,7,15,.22) 0%,rgba(4,7,15,0) 35%,rgba(4,7,15,.88) 95%,var(--night) 100%);
   }
 
+  /* Canvas Kelelawar Interaktif di Halaman Awal */
+  #batCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:5;
+    pointer-events:none;
+    will-change:transform;
+  }
+
   .tree-layer{
     position:absolute;
     top:-4%;
@@ -397,35 +438,23 @@
   }
 
   /* =====================================================================
-     3D INTERACTIVE LANYARD & ID CARD (KOKARD GANTUNG - HOME KIRI & ABOUT)
+     3D INTERACTIVE LANYARD & ID CARD (KOKARD GANTUNG DI BAGIAN ABOUT)
      ===================================================================== */
-  .lanyard-stage{
-    position:absolute;
-    top:0;
-    left:clamp(24px, 7vw, 110px);
-    width:240px;
-    height:490px;
-    z-index:6;
-    perspective:1100px;
-    pointer-events:none;
-    will-change:transform, opacity;
-  }
   .lanyard-pivot{
     position:absolute;
-    top:-12px;
+    top:6px;
     left:50%;
     width:0;
     height:0;
     transform-origin:0 0;
     will-change:transform;
   }
-  /* Tali kokard lebih kecil & ramping */
   .lanyard-strap{
     position:absolute;
     top:0;
     left:-8px;
     width:16px;
-    height:125px;
+    height:105px;
     background:linear-gradient(90deg, #090e1c 0%, #172554 50%, #090e1c 100%);
     border-left:1px solid rgba(96,165,250,.38);
     border-right:1px solid rgba(96,165,250,.38);
@@ -448,7 +477,7 @@
   }
   .lanyard-buckle{
     position:absolute;
-    top:119px;
+    top:99px;
     left:-11px;
     width:22px;
     height:16px;
@@ -459,7 +488,7 @@
   }
   .lanyard-hook{
     position:absolute;
-    top:133px;
+    top:113px;
     left:-6px;
     width:12px;
     height:16px;
@@ -471,7 +500,7 @@
 
   .id-card-rig{
     position:absolute;
-    top:145px;
+    top:125px;
     left:-104px;
     width:208px;
     height:304px;
@@ -580,11 +609,10 @@
     left:7px;
     right:24px;
     bottom:7px;
-    background:rgba(4,7,15,.86);
+    background:rgba(4,7,15,.88);
     border:1px solid rgba(56,189,248,.45);
     border-radius:7px;
     padding:4px 7px;
-    backdrop-filter:blur(6px);
   }
   .id-name-plate strong{
     display:block;
@@ -660,7 +688,6 @@
     border-radius:999px;
   }
 
-  /* Kokard di Menu About (Menggantikan Foto Diam) */
   .about-lanyard-wrap{
     position:relative;
     width:240px;
@@ -683,21 +710,6 @@
     box-shadow:0 4px 12px rgba(0,0,0,.6);
     z-index:5;
   }
-  .about-lanyard-wrap .lanyard-pivot{
-    top:6px;
-  }
-  .about-lanyard-wrap .lanyard-strap{
-    height:105px;
-  }
-  .about-lanyard-wrap .lanyard-buckle{
-    top:99px;
-  }
-  .about-lanyard-wrap .lanyard-hook{
-    top:113px;
-  }
-  .about-lanyard-wrap .id-card-rig{
-    top:125px;
-  }
   .about-lanyard-wrap::before{
     content:"";
     position:absolute;
@@ -714,7 +726,7 @@
     transition:opacity .35s ease;
     z-index:0;
   }
-  #about.spidey-active .about-lanyard-wrap::before{
+  #about.spidey-active.is-lit .about-lanyard-wrap::before{
     opacity:.55;
     animation:spideyPulse 2.2s ease-in-out infinite;
   }
@@ -746,7 +758,7 @@
     display:inline-block;
     padding:7px 18px;
     border-radius:999px;
-    background:rgba(10,18,38,.72);
+    background:rgba(10,18,38,.78);
     border:1px solid rgba(255,255,255,.22);
     font-size:.85rem;
   }
@@ -764,15 +776,234 @@
   .scroll-hint::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:wheel 1.8s infinite}
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
-  /* ---------- About + Efek Spider-Man ---------- */
-  #about{position:relative;background:var(--night);padding:115px 0 90px;overflow:hidden;z-index:10}
-  #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none;z-index:0}
+  /* =====================================================================
+     ABOUT (GELAP AWAL + LAMPU ESTETIK TARIK + SENTER ROBOT)
+     ===================================================================== */
+  #about{
+    position:relative;
+    background:#02040a;
+    padding:155px 0 90px;
+    overflow:hidden;
+    z-index:10;
+    transition:background 1s cubic-bezier(.22,1,.36,1);
+  }
+  #about.is-lit{
+    background:radial-gradient(circle at 50% 6%, #132347 0%, var(--night) 52%);
+  }
+
+  /* Overlay gelap dengan lubang cahaya senter dari posisi robot */
+  .about-dark-veil{
+    position:fixed;
+    inset:0;
+    z-index:25;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .7s ease;
+    background:radial-gradient(
+      circle 145px at var(--rx, 50vw) var(--ry, 50vh),
+      rgba(2,4,10,0.08) 0%,
+      rgba(2,4,10,0.68) 45%,
+      rgba(2,4,10,0.97) 78%,
+      rgba(2,4,10,0.992) 100%
+    );
+  }
+  body.about-dark-mode .about-dark-veil{
+    opacity:1;
+  }
+
+  /* Pendaran hangat lampu gantung saat menyala */
+  .lamp-room-glow{
+    position:absolute;
+    top:0;left:50%;
+    transform:translateX(-50%);
+    width:min(920px, 120vw);
+    height:620px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(253,224,71,.22) 0%, rgba(56,189,248,.08) 42%, transparent 72%);
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 1s ease;
+    z-index:1;
+  }
+  #about.is-lit .lamp-room-glow{
+    opacity:1;
+  }
+
+  /* Lampu Estetik Gantung + Tali Saklar Tarik */
+  .aesthetic-lamp-rig{
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:180px;
+    height:230px;
+    z-index:35;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    pointer-events:none;
+  }
+  .lamp-ceiling-cap{
+    width:38px;
+    height:10px;
+    border-radius:0 0 10px 10px;
+    background:linear-gradient(180deg, #334155, #0f172a);
+    border:1px solid rgba(255,255,255,.25);
+    border-top:0;
+  }
+  .lamp-wire{
+    width:3px;
+    height:34px;
+    background:linear-gradient(180deg, #475569, #94a3b8);
+  }
+  .lamp-shade{
+    position:relative;
+    width:86px;
+    height:34px;
+    border-radius:44px 44px 10px 10px;
+    background:linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+    border:1.5px solid rgba(255,255,255,.28);
+    box-shadow:0 10px 24px rgba(0,0,0,.75);
+    display:flex;
+    justify-content:center;
+    transition:border-color .45s ease, box-shadow .45s ease;
+  }
+  .lamp-shade::after{
+    content:"";
+    position:absolute;
+    bottom:3px;left:10px;right:10px;height:4px;
+    border-radius:999px;
+    background:rgba(253,224,71,.2);
+    transition:background .45s ease;
+  }
+  #about.is-lit .lamp-shade{
+    border-color:rgba(253,224,71,.75);
+    box-shadow:0 10px 32px rgba(250,204,21,.45), inset 0 -6px 14px rgba(253,224,71,.35);
+  }
+  #about.is-lit .lamp-shade::after{
+    background:#fef08a;
+  }
+  .lamp-bulb{
+    position:absolute;
+    bottom:-12px;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #64748b, #1e293b);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 0 12px rgba(253,224,71,.15);
+    transition:all .45s ease;
+    z-index:-1;
+  }
+  #about.is-lit .lamp-bulb{
+    background:radial-gradient(circle at 40% 35%, #ffffff 0%, #fef08a 55%, #f59e0b 100%);
+    border-color:#fff;
+    box-shadow:
+      0 0 24px #fde047,
+      0 0 56px rgba(250,204,21,.85),
+      0 0 110px rgba(250,204,21,.45);
+  }
+
+  /* Tali Saklar Lampu yang Bisa Ditarik */
+  .lamp-cord-handle{
+    position:relative;
+    margin-top:8px;
+    width:46px;
+    height:126px;
+    pointer-events:auto;
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transform-origin:top center;
+    will-change:transform;
+  }
+  .lamp-cord-handle:active{cursor:grabbing}
+  .lamp-cord-string{
+    width:2.5px;
+    height:88px;
+    background:repeating-linear-gradient(
+      180deg,
+      #f8fafc 0px,
+      #cbd5e1 4px,
+      #64748b 8px
+    );
+    border-radius:2px;
+    box-shadow:0 0 8px rgba(253,224,71,.35);
+    transform-origin:top center;
+    will-change:transform;
+  }
+  .lamp-cord-knob{
+    width:18px;
+    height:24px;
+    border-radius:9px 9px 11px 11px;
+    background:linear-gradient(145deg, #fde047 0%, #d97706 100%);
+    border:1.5px solid #fef9c3;
+    box-shadow:0 0 16px rgba(253,224,71,.75), 0 6px 14px rgba(0,0,0,.7);
+    display:grid;
+    place-items:center;
+    animation:knobPulse 1.8s ease-in-out infinite;
+  }
+  .lamp-cord-knob::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#fff;
+  }
+  #about.is-lit .lamp-cord-knob{
+    background:linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
+    border-color:#e0f2fe;
+    box-shadow:0 0 14px rgba(56,189,248,.65), 0 6px 14px rgba(0,0,0,.6);
+    animation:none;
+  }
+  @keyframes knobPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(253,224,71,.65)}
+    50%{transform:scale(1.12);box-shadow:0 0 24px rgba(253,224,71,1)}
+  }
+  .lamp-pull-tag{
+    margin-top:6px;
+    padding:3px 10px;
+    border-radius:999px;
+    background:rgba(15,23,42,.92);
+    border:1px solid rgba(253,224,71,.65);
+    color:#fef08a;
+    font-size:.66rem;
+    font-weight:800;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.65);
+    transition:opacity .35s ease;
+  }
+  #about.is-lit .lamp-pull-tag{
+    opacity:.75;
+    border-color:rgba(56,189,248,.45);
+    color:#bae6fd;
+  }
+
+  #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none;z-index:0;transition:opacity .9s ease}
+  #about.is-lit #topo{opacity:.85}
+
   #spiderCanvas{
     position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
     opacity:0;transition:opacity .35s ease;
   }
-  #about.spidey-active #spiderCanvas{opacity:1}
-  #about .wrap{position:relative;z-index:3}
+  #about.spidey-active.is-lit #spiderCanvas{opacity:1}
+
+  /* Konten About tersembunyi saat gelap, kecuali yang tersorot senter robot / saat lampu menyala */
+  #about .wrap{
+    position:relative;
+    z-index:3;
+    opacity:.22;
+    filter:brightness(.42);
+    transition:opacity .85s ease, filter .85s ease;
+  }
+  #about.is-lit .wrap{
+    opacity:1;
+    filter:brightness(1);
+  }
 
   .section-title{text-align:center;font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:48px}
   .about-grid{display:grid;grid-template-columns:1.1fr .95fr 1.1fr;gap:28px;align-items:center}
@@ -803,15 +1034,13 @@
   /* ---------- Timelines Scrollable ---------- */
   .timelines{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:78px}
   .timeline-card{
-    background:rgba(255,255,255,.035);
+    background:rgba(15,23,42,.62);
     border:1px solid rgba(255,255,255,.12);
     border-radius:22px;
     padding:24px 20px 20px;
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
     transition:border-color .3s, box-shadow .3s;
   }
-  #about.spidey-active .timeline-card:hover{
+  #about.spidey-active.is-lit .timeline-card:hover{
     border-color:rgba(239,68,68,.45);
     box-shadow:0 12px 32px rgba(239,68,68,.12), 0 0 24px rgba(59,130,246,.15);
   }
@@ -859,7 +1088,7 @@
     padding:24px 22px 20px;border-radius:20px;min-height:195px;
     background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
     border:1px solid var(--line);
-    transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;
+    transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .28s;
     overflow:visible;
   }
   .folder::before{
@@ -870,7 +1099,7 @@
   .folder:hover{
     transform:translateY(-8px);
     border-color:rgba(96,165,250,.65);
-    box-shadow:0 20px 42px rgba(0,0,0,.55), 0 0 24px rgba(56,189,248,.18);
+    box-shadow:0 18px 36px rgba(0,0,0,.55), 0 0 22px rgba(56,189,248,.18);
   }
   .folder-files{
     position:relative;height:78px;width:100%;margin-bottom:14px;
@@ -882,7 +1111,7 @@
     overflow:hidden;border:2px solid rgba(255,255,255,.45);
     box-shadow:0 8px 18px rgba(0,0,0,.45);
     background:#0f172a;
-    transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    transition:transform .36s cubic-bezier(.34,1.56,.64,1);
     will-change:transform;
   }
   .ffile img{width:100%;height:100%;object-fit:cover;display:block}
@@ -896,7 +1125,7 @@
 
   .folder strong{display:block;font-size:2rem;font-weight:800;line-height:1}
   .folder span{font-size:.92rem;color:var(--muted)}
-  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .3s,transform .3s}
+  .folder .go{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .28s,transform .28s}
   .folder:hover .go{background:var(--blue);transform:translateX(3px)}
   .folder .go svg{width:16px;height:16px}
 
@@ -907,7 +1136,7 @@
   .chip{display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;font-size:.84rem;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
   .chip img{width:20px;height:20px}
 
-  /* ---------- Portfolio (Liquid Glass Dark Theme) ---------- */
+  /* ---------- Portfolio (Ringan & Cepat) ---------- */
   #portfolio{
     position:relative;
     background:radial-gradient(circle at 20% 15%, #0c1936 0%, var(--night) 58%, #060d1f 100%);
@@ -916,19 +1145,6 @@
     overflow:hidden;
     z-index:10;
     border-top:1px solid rgba(255,255,255,.08);
-  }
-  #portfolio::before, #portfolio::after{
-    content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(95px);opacity:.38;z-index:0;
-  }
-  #portfolio::before{
-    width:460px;height:460px;
-    background:radial-gradient(circle, #2563eb, transparent 70%);
-    top:60px;left:-120px;
-  }
-  #portfolio::after{
-    width:440px;height:440px;
-    background:radial-gradient(circle, #38bdf8, transparent 70%);
-    bottom:40px;right:-120px;
   }
   .big-word{
     position:relative;z-index:1;
@@ -942,31 +1158,29 @@
   .tabs{
     position:relative;z-index:1;
     display:flex;max-width:560px;margin:0 auto 42px;
-    background:rgba(255,255,255,.055);
-    -webkit-backdrop-filter:blur(18px) saturate(160%);
-    backdrop-filter:blur(18px) saturate(160%);
+    background:rgba(15,23,42,.82);
     border:1px solid var(--glass-border);
     border-top-color:var(--glass-highlight);
     border-radius:18px;padding:6px;
-    box-shadow:0 12px 32px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.25);
+    box-shadow:0 12px 32px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.2);
   }
   .tabs button{
     flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;
     border:0;border-radius:13px;background:transparent;font:inherit;font-weight:700;font-size:.86rem;
-    color:var(--muted);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s;
+    color:var(--muted);cursor:pointer;transition:background .22s,color .22s,box-shadow .22s;
   }
   .tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
   .tabs button svg{width:18px;height:18px}
   .tabs button[aria-selected="true"]{
-    background:linear-gradient(135deg, rgba(37,99,235,.75), rgba(56,189,248,.48));
+    background:linear-gradient(135deg, rgba(37,99,235,.85), rgba(56,189,248,.55));
     color:#fff;
     box-shadow:0 6px 20px rgba(37,99,235,.4), inset 0 1px 1px rgba(255,255,255,.45);
   }
 
-  .panel{position:relative;z-index:1;animation:panelFade .38s cubic-bezier(.22,1,.36,1)}
+  .panel{position:relative;z-index:1;animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .panel[hidden]{display:none}
   @keyframes panelFade{
-    from{opacity:0;transform:translate3d(0,14px,0)}
+    from{opacity:0;transform:translate3d(0,12px,0)}
     to{opacity:1;transform:translate3d(0,0,0)}
   }
 
@@ -977,38 +1191,30 @@
   .arrow{
     position:absolute;top:50%;transform:translateY(-60%);z-index:3;width:44px;height:44px;border-radius:50%;
     border:1px solid rgba(255,255,255,.32);
-    background:rgba(37,99,235,.75);
+    background:rgba(37,99,235,.85);
     color:#fff;cursor:pointer;display:grid;place-items:center;
-    box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.4);
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
     transition:transform .2s,background .2s;
   }
-  .arrow:hover{transform:translateY(-60%) scale(1.08);background:rgba(37,99,235,.95)}
+  .arrow:hover{transform:translateY(-60%) scale(1.08);background:rgba(37,99,235,1)}
   .arrow.l{left:0}.arrow.r{right:0}
   .arrow svg{width:18px;height:18px}
 
   .pcard{
     flex:0 0 min(330px,82%);scroll-snap-align:center;
-    background:var(--glass-bg);
-    -webkit-backdrop-filter:blur(18px) saturate(160%);
-    backdrop-filter:blur(18px) saturate(160%);
+    background:linear-gradient(155deg, rgba(22,34,64,.82) 0%, rgba(10,16,34,.92) 100%);
     border:1px solid var(--glass-border);
     border-top-color:var(--glass-highlight);
-    border-left-color:rgba(255,255,255,.22);
     border-radius:22px;overflow:hidden;
     box-shadow:var(--glass-shadow);
     display:flex;flex-direction:column;
     position:relative;
-    transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
-  }
-  .pcard::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:42%;
-    background:linear-gradient(180deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,0) 100%);
-    pointer-events:none;
+    transition:transform .26s ease,box-shadow .26s ease,border-color .26s ease;
   }
   .pcard:hover{
     transform:translateY(-6px);
     border-color:rgba(96,165,250,.55);
-    box-shadow:0 22px 48px rgba(0,0,0,.55), 0 0 28px rgba(56,189,248,.22), inset 0 1px 2px rgba(255,255,255,.45);
+    box-shadow:0 20px 42px rgba(0,0,0,.55), 0 0 24px rgba(56,189,248,.22);
   }
   .pthumb{
     height:180px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.25rem;
@@ -1017,18 +1223,18 @@
   }
   .pthumb img.cover{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;
-    transition:transform .45s ease;
+    transition:transform .4s ease;
   }
-  .pcard:hover .pthumb img.cover{transform:scale(1.06)}
+  .pcard:hover .pthumb img.cover{transform:scale(1.05)}
   .pthumb img.logo-img{
     width:86px;height:86px;object-fit:contain;z-index:1;
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));
-    transition:transform .35s ease;
+    transition:transform .32s ease;
   }
   .pcard:hover .pthumb img.logo-img{transform:scale(1.08)}
   .pthumb .fallback-label{
     position:relative;z-index:0;padding:8px 14px;border-radius:10px;
-    background:rgba(4,7,15,.45);backdrop-filter:blur(6px);
+    background:rgba(4,7,15,.65);
   }
 
   .pbody{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -1056,7 +1262,7 @@
   .social-stats strong{display:block;font-size:1.05rem;color:#fff}
   .social-stats span{font-size:.75rem;color:var(--muted)}
 
-  /* ---------- Contact (Liquid Glass Dark Theme) ---------- */
+  /* ---------- Contact ---------- */
   #contact{
     position:relative;
     background:radial-gradient(circle at 80% 20%, #0d1d3f 0%, var(--night) 65%);
@@ -1066,27 +1272,15 @@
     z-index:10;
     overflow:hidden;
   }
-  #contact::before{
-    content:"";position:absolute;width:420px;height:420px;border-radius:50%;
-    background:radial-gradient(circle, rgba(37,99,235,.28), transparent 70%);
-    filter:blur(80px);top:10%;right:-80px;pointer-events:none;
-  }
   #contact .section-title{margin-bottom:44px;color:var(--text);position:relative}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;position:relative}
   .panelbox{
-    background:var(--glass-bg);
-    -webkit-backdrop-filter:blur(18px) saturate(160%);
-    backdrop-filter:blur(18px) saturate(160%);
+    background:linear-gradient(155deg, rgba(22,34,64,.82) 0%, rgba(10,16,34,.92) 100%);
     border-radius:22px;padding:30px;
     box-shadow:var(--glass-shadow);
     border:1px solid var(--glass-border);
     border-top-color:var(--glass-highlight);
     position:relative;overflow:hidden;
-  }
-  .panelbox::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:38%;
-    background:linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 100%);
-    pointer-events:none;
   }
   .panelbox h3{font-size:1.5rem;font-weight:800;color:var(--blue-soft)}
   .panelbox>p{color:var(--muted);font-size:.92rem;margin:4px 0 20px}
@@ -1111,7 +1305,7 @@
   .find a{
     display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:14px;
     border:1px solid transparent;
-    transition:background .22s,border-color .22s,transform .22s;
+    transition:background .2s,border-color .2s,transform .2s;
   }
   .find a:hover{
     background:rgba(255,255,255,.07);
@@ -1151,7 +1345,6 @@
     .tree-left{left:-42px}
     .tree-right{right:-42px}
     .tl-scroll{max-height:310px}
-    .lanyard-stage{left:8px;transform:scale(.76);transform-origin:top left}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1164,8 +1357,12 @@
 
 <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
 
+<!-- OVERLAY GELAP + EFEK CAHAYA SENTER KECIL DARI ROBOT SAAT DI ABOUT -->
+<div class="about-dark-veil" id="aboutDarkVeil" aria-hidden="true"></div>
+
 <!-- PET ROBOT AUTONOMOUS + RADIAL MENU -->
 <aside class="pet-radial-hub" id="petHub" aria-label="Menu Navigasi Pet Robot">
+  <div class="bot-flashlight" aria-hidden="true"></div>
   <div class="pet-orbit" aria-hidden="true"></div>
   <div class="pet-bubble show invite" id="petBubble" aria-live="polite">Tangkap aku untuk memilih menu!</div>
 
@@ -1204,11 +1401,14 @@
 </aside>
 
 <main>
-  <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK + KOKARD GANTUNG 3D DI SEBELAH KIRI) -->
+  <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK + KELELAWAR TERBANG INTERAKTIF) -->
   <section id="home">
-    <div class="home-sticky">
+    <div class="home-sticky" id="homeSticky">
       <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
       <div class="bg-dim" id="bgDim" aria-hidden="true"></div>
+
+      <!-- EFEK KELELAWAR TERBANG YANG MENGHINDAR SAAT DISENTUH -->
+      <canvas id="batCanvas" aria-hidden="true"></canvas>
 
       <div class="tree-layer tree-left" id="treeLeft" aria-hidden="true">
         <div class="tree-sway">
@@ -1242,67 +1442,6 @@
         </div>
       </div>
 
-      <!-- KARTU KOKARD GANTUNG 3D INTERAKTIF DI SEBELAH KIRI (TALI LEBIH KECIL) -->
-      <div class="lanyard-stage" id="lanyardStage" aria-label="Kartu Kokard Interaktif - Tarik atau klik untuk memutar">
-        <div class="lanyard-pivot" id="homeLanyardPivot">
-          <div class="lanyard-strap" id="homeLanyardStrap"></div>
-          <div class="lanyard-buckle"></div>
-          <div class="lanyard-hook"></div>
-
-          <div class="id-card-rig" id="homeIdCardRig" title="Tarik untuk mengayun, klik untuk membalik kartu">
-            <div class="id-card-face id-card-front">
-              <div class="id-holo"></div>
-              <div class="id-slot"></div>
-              <div class="id-front-head">
-                <span class="id-badge-tag">STUDENT PASS</span>
-                <span class="id-badge-tag">UMS</span>
-              </div>
-              <div class="id-role-big">INFORMATICS</div>
-              <div class="id-photo-area">
-                <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" onerror="this.onerror=null;this.src='foto-soffin.jpg';">
-                <div class="id-side-strip">ENGINEERING</div>
-                <div class="id-name-plate">
-                  <strong>Soffin Izzul Muslimin Alfatah</strong>
-                  <span>Semester 3 &middot; Surakarta</span>
-                </div>
-              </div>
-              <div class="id-front-foot">
-                <span>PORTFOLIO</span>
-                <i>2026</i>
-              </div>
-            </div>
-
-            <div class="id-card-face id-card-back">
-              <div class="id-holo"></div>
-              <div class="id-slot"></div>
-              <div class="id-back-title">SCAN HERE</div>
-              <div class="id-qr-box" aria-hidden="true">
-                <svg viewBox="0 0 100 100" fill="#0f172a">
-                  <rect x="6" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
-                  <rect x="14" y="14" width="12" height="12"/>
-                  <rect x="66" y="6" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
-                  <rect x="74" y="14" width="12" height="12"/>
-                  <rect x="6" y="66" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="6"/>
-                  <rect x="14" y="74" width="12" height="12"/>
-                  <rect x="42" y="8" width="6" height="6"/><rect x="54" y="14" width="6" height="12"/>
-                  <rect x="42" y="26" width="12" height="6"/><rect x="8" y="44" width="14" height="6"/>
-                  <rect x="28" y="42" width="6" height="14"/><rect x="42" y="42" width="16" height="16"/>
-                  <rect x="66" y="44" width="10" height="6"/><rect x="82" y="42" width="12" height="12"/>
-                  <rect x="44" y="66" width="8" height="12"/><rect x="58" y="64" width="12" height="6"/>
-                  <rect x="76" y="68" width="16" height="8"/><rect x="46" y="84" width="18" height="8"/>
-                  <rect x="72" y="82" width="8" height="12"/><rect x="86" y="84" width="8" height="10"/>
-                </svg>
-              </div>
-              <div class="id-back-info">
-                <b>Universitas Muhammadiyah Surakarta</b>
-                Informatics Engineering<br>Java OOP &middot; Python CV &middot; Web
-              </div>
-              <div class="id-back-hint">Klik untuk membalik kartu</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="hero-text" id="heroText">
         <p class="hi">Hi, I’m</p>
         <h1>Soffin Izzul Muslimin Alfatah</h1>
@@ -1313,8 +1452,24 @@
     </div>
   </section>
 
-  <!-- ABOUT (DENGAN KOKARD 3D MENGGANTIKAN FOTO DIAM + EFEK JARING SPIDER-MAN) -->
+  <!-- ABOUT (GELAP DI AWAL + LAMPU ESTETIK TARIK + KOKARD 3D + EFEK JARING SPIDER-MAN) -->
   <section id="about" class="reveal-section">
+    <div class="lamp-room-glow" aria-hidden="true"></div>
+
+    <!-- LAMPU ESTETIK GANTUNG + TALI SAKLAR TARIK -->
+    <div class="aesthetic-lamp-rig" id="lampRig">
+      <div class="lamp-ceiling-cap" aria-hidden="true"></div>
+      <div class="lamp-wire" aria-hidden="true"></div>
+      <div class="lamp-shade" aria-hidden="true">
+        <div class="lamp-bulb"></div>
+      </div>
+      <div class="lamp-cord-handle" id="lampCord" role="button" tabindex="0" aria-label="Tarik tali lampu untuk menerangi menu About">
+        <div class="lamp-cord-string" id="lampCordString"></div>
+        <div class="lamp-cord-knob"></div>
+        <span class="lamp-pull-tag" id="lampPullTag">Tarik tali lampu ↓</span>
+      </div>
+    </div>
+
     <svg id="topo" aria-hidden="true"></svg>
     <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 
@@ -1333,7 +1488,7 @@
           </div>
         </div>
 
-        <!-- KARTU KOKARD GANTUNG 3D MENGGANTIKAN FOTO DIAM DI ABOUT -->
+        <!-- KARTU KOKARD GANTUNG 3D DI ABOUT -->
         <div class="about-lanyard-wrap" aria-label="Kartu Kokard Interaktif About - Tarik atau klik untuk memutar">
           <div class="about-lanyard-bar" aria-hidden="true"></div>
           <div class="lanyard-pivot" id="aboutLanyardPivot">
@@ -1535,7 +1690,7 @@
     </div>
   </section>
 
-  <!-- PORTFOLIO (LIQUID GLASS DARK THEME) -->
+  <!-- PORTFOLIO -->
   <section id="portfolio" class="reveal-section">
     <div class="big-word">PORTOFOLIO</div>
     <p class="sub">Karya yang sudah saya buat, yang sedang saya pelajari, dan akun media sosial saya.</p>
@@ -1603,8 +1758,8 @@
             <div class="pbody">
               <h3>Website Portofolio</h3>
               <small>HTML &middot; CSS &middot; JavaScript</small>
-              <p>Halaman portofolio interaktif dengan efek parallax, jaring Spider-Man, dan desain Liquid Glass yang dipublikasikan lewat GitHub Pages.</p>
-              <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Liquid Glass</span></div>
+              <p>Halaman portofolio interaktif dengan efek parallax, kelelawar interaktif, lampu estetik, dan jaring Spider-Man yang dipublikasikan lewat GitHub Pages.</p>
+              <div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Interactive UI</span></div>
             </div>
           </article>
 
@@ -1643,23 +1798,23 @@
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
           <article class="pcard">
-            <div class="pthumb g4"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java"></div>
+            <div class="pthumb g4"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java" loading="lazy"></div>
             <div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g1"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python"></div>
+            <div class="pthumb g1"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python" loading="lazy"></div>
             <div class="pbody"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small><p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g2"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5"></div>
+            <div class="pthumb g2"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5" loading="lazy"></div>
             <div class="pbody"><h3>HTML &amp; CSS</h3><small>Web dasar</small><p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g5"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Logo Git"></div>
+            <div class="pthumb g5"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Logo Git" loading="lazy"></div>
             <div class="pbody"><h3>Git &amp; GitHub</h3><small>Version control</small><p>Membuat repository, commit, dan hosting website gratis.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g7"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux"></div>
+            <div class="pthumb g7"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux" loading="lazy"></div>
             <div class="pbody"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small><p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div>
           </article>
           <article class="pcard">
@@ -1672,7 +1827,7 @@
             <div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster"></div>
+            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster" loading="lazy"></div>
             <div class="pbody"><h3>Desain Poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div>
           </article>
         </div>
@@ -1739,7 +1894,7 @@
     </div>
   </section>
 
-  <!-- CONTACT (LIQUID GLASS DARK THEME + LOGO APLIKASI DI FIND ME) -->
+  <!-- CONTACT -->
   <section id="contact" class="reveal-section">
     <div class="wrap">
       <h2 class="section-title">Hubungi saya</h2>
@@ -1758,7 +1913,6 @@
           <h3>Find Me</h3>
           <p>Temukan saya di platform berikut.</p>
 
-          <!-- Logo GitHub -->
           <a href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
             <span class="ico gh" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -1766,7 +1920,6 @@
             <div><b>GitHub</b><span>soffinizzulmusliminalfatah-sketch</span></div><span class="ext">↗</span>
           </a>
 
-          <!-- Logo Instagram -->
           <a href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">
             <span class="ico ig" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1774,7 +1927,6 @@
             <div><b>Instagram</b><span>@soppinpen_</span></div><span class="ext">↗</span>
           </a>
 
-          <!-- Logo TikTok Pendakian -->
           <a href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">
             <span class="ico tt" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
@@ -1782,7 +1934,6 @@
             <div><b>TikTok Pendakian</b><span>@ezpenmount</span></div><span class="ext">↗</span>
           </a>
 
-          <!-- Logo TikTok Konser -->
           <a href="https://www.tiktok.com/@lionelpen_?_r=1&_t=ZS-9BvQcReQE8T" target="_blank" rel="noopener">
             <span class="ico tt" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
@@ -1790,7 +1941,6 @@
             <div><b>TikTok Konser</b><span>@lionelpen_</span></div><span class="ext">↗</span>
           </a>
 
-          <!-- Logo TikTok Gaming -->
           <a href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">
             <span class="ico tt" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
@@ -1798,7 +1948,6 @@
             <div><b>TikTok Gaming</b><span>@ezpenbaik</span></div><span class="ext">↗</span>
           </a>
 
-          <!-- Logo Email / Gmail -->
           <a href="mailto:soffinizzulmusliminalfatah@gmail.com">
             <span class="ico em" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -1814,7 +1963,9 @@
 <footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
 
 <script>
-/* 1. Smooth GPU Parallax dengan Lerp */
+/* =========================================================================
+   1. SMOOTH GPU PARALLAX HOME
+   ========================================================================= */
 (function(){
   var home = document.getElementById("home");
   var bg = document.getElementById("photoBg");
@@ -1823,7 +1974,6 @@
   var treeRight = document.getElementById("treeRight");
   var heroText = document.getElementById("heroText");
   var hint = document.getElementById("scrollHint");
-  var lanyardStage = document.getElementById("lanyardStage");
 
   var targetProgress = 0;
   var currentProgress = 0;
@@ -1862,13 +2012,6 @@
     treeLeft.style.transform = "translate3d(" + (-moveX).toFixed(2) + "px,0,0) scale(" + treeScale.toFixed(4) + ")";
     treeRight.style.transform = "translate3d(" + moveX.toFixed(2) + "px,0,0) scale(" + treeScale.toFixed(4) + ")";
 
-    if (lanyardStage) {
-      var lY = -p * 180;
-      var lOp = Math.max(0, 1 - p * 1.6);
-      lanyardStage.style.transform = "translate3d(0," + lY.toFixed(2) + "px,0)";
-      lanyardStage.style.opacity = lOp.toFixed(3);
-    }
-
     var textY = -p * 105;
     var textScale = 1 + p * 0.11;
     var textOpacity = p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) * 3.4);
@@ -1888,122 +2031,322 @@
   measure();
 })();
 
-/* 1B. Fisika Pegas Kokard 3D (Berfungsi untuk Kokard Home & Kokard About) */
+/* =========================================================================
+   1B. EFEK KELELAWAR TERBANG DI HALAMAN AWAL (MENGHINDAR SAAT DISENTUH)
+   ========================================================================= */
 (function(){
-  function initLanyardCard(pivotId, strapId, cardId, initialAngle, phaseOffset){
-    var pivot = document.getElementById(pivotId);
-    var strap = document.getElementById(strapId);
-    var card = document.getElementById(cardId);
-    if (!pivot || !card) return;
+  var homeSticky = document.getElementById("homeSticky");
+  var canvas = document.getElementById("batCanvas");
+  if (!homeSticky || !canvas) return;
 
-    var holos = [].slice.call(card.querySelectorAll(".id-holo"));
-    var angle = initialAngle, velAngle = 0.5;
-    var stretchY = 0, velStretch = 0;
-    var rotY = 0, targetRotY = 0, velRotY = 0;
-    var tiltX = 0, targetTiltX = 0;
+  var ctx = canvas.getContext("2d");
+  var w = 0, h = 0, dpr = 1;
+  var bats = [];
+  var isVisible = true;
+  var rafId = null;
 
-    var isDragging = false;
-    var hasDragged = false;
-    var startX = 0, startY = 0;
-    var baseAngle = 0, baseStretch = 0;
-    var windPhase = phaseOffset;
+  var pointer = { x: -9999, y: -9999, active: false };
+  var BAT_COUNT = window.innerWidth < 768 ? 11 : 18;
 
-    card.addEventListener("pointerdown", function(e){
-      if (e.button !== 0 && e.pointerType === "mouse") return;
-      isDragging = true;
-      hasDragged = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      baseAngle = angle;
-      baseStretch = stretchY;
-      card.setPointerCapture(e.pointerId);
-    });
-
-    card.addEventListener("pointermove", function(e){
-      var rect = card.getBoundingClientRect();
-      var relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      var relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-
-      if (isDragging) {
-        var dx = e.clientX - startX;
-        var dy = e.clientY - startY;
-        if (Math.hypot(dx, dy) > 5) hasDragged = true;
-
-        angle = Math.max(-34, Math.min(34, baseAngle - dx * 0.14));
-        stretchY = Math.max(-16, Math.min(48, baseStretch + dy * 0.32));
-        velAngle = 0;
-        velStretch = 0;
-      } else {
-        targetTiltX = -relY * 14;
-        velRotY += relX * 0.8;
-      }
-
-      var hPos = (50 + relX * 60).toFixed(1) + "% " + (50 + relY * 60).toFixed(1) + "%";
-      holos.forEach(function(h){ h.style.backgroundPosition = hPos; });
-    });
-
-    function releaseCard(e){
-      if (!isDragging) return;
-      isDragging = false;
-      try { card.releasePointerCapture(e.pointerId); } catch(err){}
-
-      if (!hasDragged) {
-        targetRotY += 180;
-        velAngle += (Math.random() > 0.5 ? 1 : -1) * 2.2;
-      }
-    }
-
-    card.addEventListener("pointerup", releaseCard);
-    card.addEventListener("pointercancel", releaseCard);
-    card.addEventListener("pointerleave", function(){
-      targetTiltX = 0;
-    });
-
-    function stepPhysics(){
-      windPhase += 0.032;
-
-      if (!isDragging) {
-        var naturalSway = Math.sin(windPhase) * 2.3;
-        var springK = 0.045;
-        var damping = 0.92;
-
-        var forceAngle = (naturalSway - angle) * springK;
-        velAngle = (velAngle + forceAngle) * damping;
-        angle += velAngle;
-
-        var forceStretch = (0 - stretchY) * 0.09;
-        velStretch = (velStretch + forceStretch) * 0.84;
-        stretchY += velStretch;
-      }
-
-      var forceRot = (targetRotY - rotY) * 0.085;
-      velRotY = (velRotY + forceRot) * 0.86;
-      rotY += velRotY;
-
-      tiltX += (targetTiltX - tiltX) * 0.14;
-
-      pivot.style.transform = "translate3d(0," + (stretchY * 0.45).toFixed(2) + "px,0) rotate(" + angle.toFixed(2) + "deg)";
-      if (strap) {
-        var scaleStrap = 1 + (stretchY / 210);
-        strap.style.transform = "scaleY(" + scaleStrap.toFixed(3) + ")";
-      }
-      card.style.transform =
-        "translate3d(0," + (stretchY * 0.55).toFixed(2) + "px,0) " +
-        "rotateX(" + tiltX.toFixed(2) + "deg) " +
-        "rotateY(" + rotY.toFixed(2) + "deg) " +
-        "rotateZ(" + (angle * 0.25).toFixed(2) + "deg)";
-
-      requestAnimationFrame(stepPhysics);
-    }
-
-    requestAnimationFrame(stepPhysics);
+  function resize(){
+    var rect = homeSticky.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width;
+    h = rect.height;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  initLanyardCard("homeLanyardPivot", "homeLanyardStrap", "homeIdCardRig", 4, 0);
-  initLanyardCard("aboutLanyardPivot", "aboutLanyardStrap", "aboutIdCardRig", -3.5, 1.8);
+  function createBat(){
+    var dir = Math.random() > 0.5 ? 1 : -1;
+    return {
+      x: Math.random() * w,
+      y: h * (0.08 + Math.random() * 0.56),
+      vx: dir * (0.8 + Math.random() * 1.1),
+      vy: (Math.random() - 0.5) * 0.5,
+      size: 10 + Math.random() * 8,
+      flap: Math.random() * Math.PI * 2,
+      flapSpeed: 0.22 + Math.random() * 0.1,
+      panic: 0
+    };
+  }
+
+  function initBats(){
+    resize();
+    bats = [];
+    for (var i = 0; i < BAT_COUNT; i++) {
+      bats.push(createBat());
+    }
+  }
+
+  function drawBat(b){
+    var wingY = Math.sin(b.flap) * b.size * 0.72;
+    var s = b.size;
+    var tilt = Math.max(-0.45, Math.min(0.45, b.vx * 0.08));
+
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(tilt);
+
+    // Bayangan / siluet kelelawar
+    ctx.fillStyle = b.panic > 0.15 ? "#1e293b" : "#070b14";
+    ctx.strokeStyle = b.panic > 0.15 ? "rgba(56,189,248,0.55)" : "rgba(148,163,184,0.28)";
+    ctx.lineWidth = 1;
+
+    // Sayap kiri
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-s * 0.65, -s * 0.8 + wingY, -s * 1.55, wingY * 1.15);
+    ctx.quadraticCurveTo(-s * 1.1, s * 0.35 + wingY * 0.4, -s * 0.65, s * 0.15);
+    ctx.quadraticCurveTo(-s * 0.35, s * 0.38, 0, s * 0.22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Sayap kanan
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(s * 0.65, -s * 0.8 + wingY, s * 1.55, wingY * 1.15);
+    ctx.quadraticCurveTo(s * 1.1, s * 0.35 + wingY * 0.4, s * 0.65, s * 0.15);
+    ctx.quadraticCurveTo(s * 0.35, s * 0.38, 0, s * 0.22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Badan & telinga kelelawar
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s * 0.22, s * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.16, -s * 0.24);
+    ctx.lineTo(-s * 0.1, -s * 0.48);
+    ctx.lineTo(-s * 0.02, -s * 0.28);
+    ctx.moveTo(s * 0.16, -s * 0.24);
+    ctx.lineTo(s * 0.1, -s * 0.48);
+    ctx.lineTo(s * 0.02, -s * 0.28);
+    ctx.fill();
+
+    // Mata kecil menyala saat kaget menghindar
+    if (b.panic > 0.12) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(-s * 0.09, -s * 0.14, 2.2, 2.2);
+      ctx.fillRect(s * 0.05, -s * 0.14, 2.2, 2.2);
+    }
+
+    ctx.restore();
+  }
+
+  function stepBats(){
+    if (!isVisible) { rafId = null; return; }
+    ctx.clearRect(0, 0, w, h);
+
+    var evadeRadius = 135;
+
+    for (var i = 0; i < bats.length; i++) {
+      var b = bats[i];
+
+      // Cek jarak dengan sentuhan / kursor
+      if (pointer.active) {
+        var dx = b.x - pointer.x;
+        var dy = b.y - pointer.y;
+        var dist = Math.hypot(dx, dy);
+
+        if (dist < evadeRadius && dist > 0.1) {
+          var force = (1 - dist / evadeRadius) * 2.4;
+          b.vx += (dx / dist) * force;
+          b.vy += (dy / dist) * force - 0.35; // cenderung terbang menghindar ke atas/samping
+          b.panic = 1;
+        }
+      }
+
+      // Kepakan sayap lebih cepat saat menghindar
+      b.flap += b.flapSpeed + b.panic * 0.28;
+      b.panic *= 0.94;
+
+      // Redam kecepatan agar kembali melayang alami
+      b.vx *= 0.96;
+      b.vy *= 0.96;
+
+      // Dorongan jelajah santai
+      if (Math.abs(b.vx) < 0.75) {
+        b.vx += (b.vx >= 0 ? 1 : -1) * 0.04;
+      }
+      b.vy += Math.sin(b.flap * 0.25 + i) * 0.025;
+
+      b.x += b.vx;
+      b.y += b.vy;
+
+      // Batas layar halus
+      if (b.x < -30) b.x = w + 30;
+      if (b.x > w + 30) b.x = -30;
+      if (b.y < 36) { b.y = 36; b.vy = Math.abs(b.vy) * 0.6; }
+      if (b.y > h * 0.78) { b.y = h * 0.78; b.vy = -Math.abs(b.vy) * 0.6; }
+
+      drawBat(b);
+    }
+
+    rafId = requestAnimationFrame(stepBats);
+  }
+
+  function updatePointer(clientX, clientY){
+    var rect = homeSticky.getBoundingClientRect();
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
+    pointer.active = true;
+  }
+
+  window.addEventListener("pointermove", function(e){
+    if (!isVisible) return;
+    updatePointer(e.clientX, e.clientY);
+  }, {passive: true});
+
+  window.addEventListener("pointerdown", function(e){
+    if (!isVisible) return;
+    updatePointer(e.clientX, e.clientY);
+  }, {passive: true});
+
+  window.addEventListener("touchmove", function(e){
+    if (!isVisible || !e.touches[0]) return;
+    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+  }, {passive: true});
+
+  window.addEventListener("pointerleave", function(){
+    pointer.active = false;
+  }, {passive: true});
+
+  var homeObserver = new IntersectionObserver(function(entries){
+    isVisible = entries[0].isIntersecting;
+    if (isVisible && !rafId) {
+      rafId = requestAnimationFrame(stepBats);
+    }
+  }, {threshold: 0.05});
+  homeObserver.observe(document.getElementById("home"));
+
+  window.addEventListener("resize", resize, {passive: true});
+  initBats();
+  rafId = requestAnimationFrame(stepBats);
 })();
 
-/* 2. Efek Jaring Spider-Man Interaktif di Menu About */
+/* =========================================================================
+   1C. FISIKA PEGAS KOKARD 3D DI BAGIAN ABOUT
+   ========================================================================= */
+(function(){
+  var pivot = document.getElementById("aboutLanyardPivot");
+  var strap = document.getElementById("aboutLanyardStrap");
+  var card = document.getElementById("aboutIdCardRig");
+  var aboutSec = document.getElementById("about");
+  if (!pivot || !card) return;
+
+  var holos = [].slice.call(card.querySelectorAll(".id-holo"));
+  var angle = -3.5, velAngle = 0.5;
+  var stretchY = 0, velStretch = 0;
+  var rotY = 0, targetRotY = 0, velRotY = 0;
+  var tiltX = 0, targetTiltX = 0;
+
+  var isDragging = false;
+  var hasDragged = false;
+  var startX = 0, startY = 0;
+  var baseAngle = 0, baseStretch = 0;
+  var windPhase = 1.8;
+  var inView = false;
+  var rafId = null;
+
+  card.addEventListener("pointerdown", function(e){
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    isDragging = true;
+    hasDragged = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    baseAngle = angle;
+    baseStretch = stretchY;
+    card.setPointerCapture(e.pointerId);
+  });
+
+  card.addEventListener("pointermove", function(e){
+    var rect = card.getBoundingClientRect();
+    var relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    var relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+
+    if (isDragging) {
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 5) hasDragged = true;
+
+      angle = Math.max(-34, Math.min(34, baseAngle - dx * 0.14));
+      stretchY = Math.max(-16, Math.min(48, baseStretch + dy * 0.32));
+      velAngle = 0;
+      velStretch = 0;
+    } else {
+      targetTiltX = -relY * 14;
+      velRotY += relX * 0.8;
+    }
+
+    var hPos = (50 + relX * 60).toFixed(1) + "% " + (50 + relY * 60).toFixed(1) + "%";
+    holos.forEach(function(h){ h.style.backgroundPosition = hPos; });
+  });
+
+  function releaseCard(e){
+    if (!isDragging) return;
+    isDragging = false;
+    try { card.releasePointerCapture(e.pointerId); } catch(err){}
+
+    if (!hasDragged) {
+      targetRotY += 180;
+      velAngle += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+    }
+  }
+
+  card.addEventListener("pointerup", releaseCard);
+  card.addEventListener("pointercancel", releaseCard);
+  card.addEventListener("pointerleave", function(){ targetTiltX = 0; });
+
+  function stepPhysics(){
+    if (!inView && !isDragging) { rafId = null; return; }
+    windPhase += 0.032;
+
+    if (!isDragging) {
+      var naturalSway = Math.sin(windPhase) * 2.3;
+      var forceAngle = (naturalSway - angle) * 0.045;
+      velAngle = (velAngle + forceAngle) * 0.92;
+      angle += velAngle;
+
+      var forceStretch = (0 - stretchY) * 0.09;
+      velStretch = (velStretch + forceStretch) * 0.84;
+      stretchY += velStretch;
+    }
+
+    var forceRot = (targetRotY - rotY) * 0.085;
+    velRotY = (velRotY + forceRot) * 0.86;
+    rotY += velRotY;
+
+    tiltX += (targetTiltX - tiltX) * 0.14;
+
+    pivot.style.transform = "translate3d(0," + (stretchY * 0.45).toFixed(2) + "px,0) rotate(" + angle.toFixed(2) + "deg)";
+    if (strap) {
+      var scaleStrap = 1 + (stretchY / 210);
+      strap.style.transform = "scaleY(" + scaleStrap.toFixed(3) + ")";
+    }
+    card.style.transform =
+      "translate3d(0," + (stretchY * 0.55).toFixed(2) + "px,0) " +
+      "rotateX(" + tiltX.toFixed(2) + "deg) " +
+      "rotateY(" + rotY.toFixed(2) + "deg) " +
+      "rotateZ(" + (angle * 0.25).toFixed(2) + "deg)";
+
+    rafId = requestAnimationFrame(stepPhysics);
+  }
+
+  var obs = new IntersectionObserver(function(entries){
+    inView = entries[0].isIntersecting;
+    if (inView && !rafId) rafId = requestAnimationFrame(stepPhysics);
+  }, {threshold: 0.05});
+  if (aboutSec) obs.observe(aboutSec);
+})();
+
+/* =========================================================================
+   2. EFEK JARING SPIDER-MAN INTERAKTIF DI MENU ABOUT (SAAT LAMPU TERANG)
+   ========================================================================= */
 (function(){
   var about = document.getElementById("about");
   var canvas = document.getElementById("spiderCanvas");
@@ -2029,7 +2372,7 @@
   }
 
   function draw(){
-    if (!active) { rafId = null; return; }
+    if (!active || !about.classList.contains("is-lit")) { rafId = null; return; }
     smooth.x += (mouse.x - smooth.x) * 0.22;
     smooth.y += (mouse.y - smooth.y) * 0.22;
 
@@ -2105,13 +2448,16 @@
     mouse.y = smooth.y = e.clientY - rect.top;
     active = true;
     about.classList.add("spidey-active");
-    if (!rafId) rafId = requestAnimationFrame(draw);
+    if (!rafId && about.classList.contains("is-lit")) rafId = requestAnimationFrame(draw);
   });
 
   about.addEventListener("mousemove", function(e){
     var rect = about.getBoundingClientRect();
     mouse.x = e.clientX - rect.left;
     mouse.y = e.clientY - rect.top;
+    if (active && !rafId && about.classList.contains("is-lit")) {
+      rafId = requestAnimationFrame(draw);
+    }
   }, {passive: true});
 
   about.addEventListener("mouseleave", function(){
@@ -2122,7 +2468,9 @@
   window.addEventListener("resize", resize, {passive: true});
 })();
 
-/* 3. Garis kontur topografi di latar About */
+/* =========================================================================
+   3. GARIS KONTUR TOPOGRAFI DI LATAR ABOUT
+   ========================================================================= */
 (function(){
   var svg=document.getElementById("topo"),W=1440,H=1900;
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
@@ -2142,7 +2490,9 @@
   svg.innerHTML=out;
 })();
 
-/* 4. Chip bahasa & alat */
+/* =========================================================================
+   4. CHIP BAHASA & ALAT
+   ========================================================================= */
 (function(){
   var d="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/";
   var items=[["Java","java/java-original.svg"],["Python","python/python-original.svg"],
@@ -2157,7 +2507,9 @@
   document.getElementById("track").innerHTML=html+html;
 })();
 
-/* 5. Pet Robot Otonom + Balon Ajakan & Reaksi Adiktif Anti-Bosan */
+/* =========================================================================
+   5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
+   ========================================================================= */
 (function(){
   var hub = document.getElementById("petHub");
   var bot = document.getElementById("petBot");
@@ -2165,6 +2517,12 @@
   var bubble = document.getElementById("petBubble");
   var items = [].slice.call(document.querySelectorAll(".radial-item"));
   var wipe = document.getElementById("pageWipe");
+
+  var aboutSec = document.getElementById("about");
+  var darkVeil = document.getElementById("aboutDarkVeil");
+  var lampCord = document.getElementById("lampCord");
+  var lampCordString = document.getElementById("lampCordString");
+  var lampPullTag = document.getElementById("lampPullTag");
 
   var BOT_SIZE = 68;
   var MARGIN = 24;
@@ -2186,6 +2544,10 @@
   var lastReactionIdx = -1;
   var lastInviteIdx = 0;
 
+  var isAboutInView = false;
+  var isAboutLit = false;
+  var lampGuideStep = 0;
+
   var bubbleTimer = null;
   var roamTimer = null;
   var inviteTimer = null;
@@ -2194,9 +2556,14 @@
   var inviteLines = [
     "Tangkap aku untuk memilih menu!",
     "Coba tangkap kalau bisa! 😜",
-    "Tangkap aku untuk memilih menu!",
     "Klik aku buat buka menu! ✨",
     "Tangkap aku untuk memilih menu!"
+  ];
+
+  var lampGuideLines = [
+    "Gelap banget! Tarik tali lampu di atas ya 💡",
+    "Tarik tali kuning itu biar About terang! 👇",
+    "Geser ke bawah tali lampunya untuk menyalakan! ✨"
   ];
 
   var tapReactions = [
@@ -2207,29 +2574,30 @@
     "Pencet lagi! 🔥",
     "Wih cepet juga! 🚀",
     "Nyaman banget~ 💙",
-    "Ketagihan ya? 😄",
-    "Ting! +1 Energi ⚡",
-    "Hehe seru kan! 🌟"
+    "Ketagihan ya? 😄"
   ];
 
   function updateBubblePlacement(){
-    bubble.classList.toggle("bottom", pos.y < 64);
-    bubble.classList.toggle("align-left", pos.x < 95);
-    bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 95);
+    bubble.classList.toggle("bottom", pos.y < 76);
+    bubble.classList.toggle("align-left", pos.x < 120);
+    bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 120);
   }
 
-  function showBubble(text, type, duration){
+  function showBubble(text, type, duration, multiline){
     bubble.textContent = text;
-    bubble.classList.remove("invite", "reaction");
+    bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
     if (type) bubble.classList.add(type);
+    if (multiline) bubble.classList.add("multiline");
     updateBubblePlacement();
     bubble.classList.add("show");
 
     clearTimeout(bubbleTimer);
     if (duration && duration > 0) {
       bubbleTimer = setTimeout(function(){
-        if (!hasEverTouched && !menuOpen && !isDragging) {
-          showBubble("Tangkap aku untuk memilih menu!", "invite", 0);
+        if (isAboutInView && !isAboutLit && !menuOpen && !isDragging) {
+          showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
+        } else if (!hasEverTouched && !menuOpen && !isDragging) {
+          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
         } else {
           bubble.classList.remove("show");
         }
@@ -2237,11 +2605,16 @@
     }
   }
 
+  function syncDarkModeState(){
+    var darkActive = isAboutInView && !isAboutLit;
+    document.body.classList.toggle("about-dark-mode", darkActive);
+    hub.classList.toggle("has-lamp", darkActive);
+  }
+
   function getNextReaction(){
     tapStreak++;
     if (tapStreak === 5) return "5x Tap! Jagoan! 🏆";
     if (tapStreak === 10) return "10x Combo! Super! 🔥";
-    if (tapStreak === 15) return "15x! Robot bahagia! 💖";
 
     var idx;
     do {
@@ -2258,7 +2631,7 @@
     clearTimeout(squishTimer);
     squishTimer = setTimeout(function(){
       hub.classList.remove("is-squish");
-    }, 230);
+    }, 220);
 
     if (tapStreak % 2 === 1) {
       hub.classList.add("is-happy");
@@ -2280,6 +2653,20 @@
 
   function pickNextRoamTarget(){
     if (isDragging || isPointerDown || menuOpen) return;
+
+    // Jika di About dan masih gelap, robot berpatroli di sekitar area About & tali lampu
+    if (isAboutInView && !isAboutLit && lampCord) {
+      var cordRect = lampCord.getBoundingClientRect();
+      var anchorX = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
+      var anchorY = Math.max(95, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
+      var offsetX = (Math.random() - 0.5) * Math.min(340, window.innerWidth * 0.55);
+      var offsetY = (Math.random() - 0.3) * 140;
+      var guided = clampPosition(anchorX + offsetX, anchorY + offsetY);
+      target.x = guided.x;
+      target.y = guided.y;
+      return;
+    }
+
     var angle = Math.random() * Math.PI * 2;
     var dist = 120 + Math.random() * 210;
     var next = clampPosition(
@@ -2292,15 +2679,19 @@
 
   function scheduleRoam(){
     clearInterval(roamTimer);
-    roamTimer = setInterval(pickNextRoamTarget, 3200);
+    roamTimer = setInterval(pickNextRoamTarget, 2800);
   }
 
   inviteTimer = setInterval(function(){
-    if (!hasEverTouched && !isDragging && !menuOpen) {
+    if (isDragging || menuOpen) return;
+    if (isAboutInView && !isAboutLit) {
+      lampGuideStep++;
+      showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
+    } else if (!hasEverTouched) {
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
-      showBubble(inviteLines[lastInviteIdx], "invite", 0);
+      showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
     }
-  }, 4200);
+  }, 3800);
 
   function layoutRadialItems(){
     var cx = pos.x + BOT_SIZE / 2;
@@ -2338,14 +2729,114 @@
     layoutRadialItems();
   }
 
+  /* ---------- Interaksi Tali Lampu Estetik di Menu About ---------- */
+  (function initAestheticLamp(){
+    if (!lampCord || !aboutSec) return;
+
+    var cordPull = 0, velCord = 0;
+    var cordAngle = 0, velCordAngle = 0;
+    var draggingCord = false;
+    var cordStartY = 0, cordStartX = 0;
+    var pulledThreshold = false;
+
+    function toggleLampLight(forceState){
+      isAboutLit = typeof forceState === "boolean" ? forceState : !isAboutLit;
+      aboutSec.classList.toggle("is-lit", isAboutLit);
+      syncDarkModeState();
+
+      if (isAboutLit) {
+        if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
+        hub.classList.remove("is-hyped", "is-dragging");
+        hub.classList.add("is-happy");
+        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
+      } else {
+        if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
+        hub.classList.remove("is-happy");
+        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
+      }
+    }
+
+    lampCord.addEventListener("pointerdown", function(e){
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      draggingCord = true;
+      pulledThreshold = false;
+      cordStartY = e.clientY;
+      cordStartX = e.clientX;
+      lampCord.setPointerCapture(e.pointerId);
+    });
+
+    lampCord.addEventListener("pointermove", function(e){
+      if (!draggingCord) return;
+      var dy = e.clientY - cordStartY;
+      var dx = e.clientX - cordStartX;
+
+      cordPull = Math.max(-6, Math.min(54, dy * 0.72));
+      cordAngle = Math.max(-24, Math.min(24, -dx * 0.25));
+      velCord = 0;
+      velCordAngle = 0;
+
+      if (cordPull >= 28 && !pulledThreshold) {
+        pulledThreshold = true;
+        toggleLampLight();
+      }
+    });
+
+    function releaseCord(e){
+      if (!draggingCord) return;
+      draggingCord = false;
+      try { lampCord.releasePointerCapture(e.pointerId); } catch(err){}
+
+      // Jika pengunjung hanya mengklik tali tanpa menarik jauh, tetap menyalakan lampu
+      if (!pulledThreshold && Math.abs(cordPull) < 10) {
+        cordPull = 26;
+        toggleLampLight();
+      }
+    }
+
+    lampCord.addEventListener("pointerup", releaseCord);
+    lampCord.addEventListener("pointercancel", releaseCord);
+    lampCord.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        cordPull = 26;
+        toggleLampLight();
+      }
+    });
+
+    function animateCord(){
+      if (!draggingCord) {
+        var forceY = (0 - cordPull) * 0.16;
+        velCord = (velCord + forceY) * 0.78;
+        cordPull += velCord;
+
+        var forceA = (0 - cordAngle) * 0.08;
+        velCordAngle = (velCordAngle + forceA) * 0.88;
+        cordAngle += velCordAngle;
+      }
+
+      if (Math.abs(cordPull) > 0.05 || Math.abs(cordAngle) > 0.05 || draggingCord) {
+        lampCord.style.transform = "translate3d(0," + (cordPull * 0.35).toFixed(2) + "px,0) rotate(" + cordAngle.toFixed(2) + "deg)";
+        if (lampCordString) {
+          var sScale = 1 + (cordPull / 88);
+          lampCordString.style.transform = "scaleY(" + sScale.toFixed(3) + ")";
+        }
+      }
+
+      requestAnimationFrame(animateCord);
+    }
+    requestAnimationFrame(animateCord);
+  })();
+
+  /* ---------- Loop Animasi Utama Robot + Sinkronisasi Cahaya Senter ---------- */
   var floatPhase = 0;
   function animatePet(){
     floatPhase += 0.048;
 
     if (!isDragging) {
       if (!menuOpen) {
-        pos.x += (target.x - pos.x) * 0.026;
-        pos.y += (target.y - pos.y) * 0.026;
+        var speed = (isAboutInView && !isAboutLit) ? 0.036 : 0.026;
+        pos.x += (target.x - pos.x) * speed;
+        pos.y += (target.y - pos.y) * speed;
       }
       var clamped = clampPosition(pos.x, pos.y);
       pos.x = clamped.x;
@@ -2357,6 +2848,14 @@
     var bobY = isDragging ? 0 : Math.sin(floatPhase) * 4.5;
     var tilt = isDragging ? 0 : Math.cos(floatPhase * 0.7) * 3.5;
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+
+    // Perbarui posisi senter kecil robot pada overlay gelap About
+    if (isAboutInView && !isAboutLit && darkVeil) {
+      var cx = pos.x + BOT_SIZE * 0.5;
+      var cy = pos.y + bobY + BOT_SIZE * 0.5;
+      darkVeil.style.setProperty("--rx", cx.toFixed(1) + "px");
+      darkVeil.style.setProperty("--ry", cy.toFixed(1) + "px");
+    }
 
     var dx = target.x - pos.x;
     var dy = target.y - pos.y;
@@ -2392,7 +2891,7 @@
         hub.classList.remove("is-happy", "is-hyped");
         hub.classList.add("is-dragging");
         if (menuOpen) setMenuOpen(false);
-        showBubble("Weee! Terbang~ 🛸", "reaction", 1400);
+        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400, false);
       }
       var next = clampPosition(e.clientX - grabOffset.x, e.clientY - grabOffset.y);
       pos.x = target.x = next.x;
@@ -2409,7 +2908,7 @@
       isDragging = false;
       hub.classList.remove("is-dragging");
       hub.classList.add("is-happy");
-      showBubble("Yeay mendarat! ✨", "reaction", 1500);
+      showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
       }, 1100);
@@ -2417,7 +2916,7 @@
     } else if (!hasMoved) {
       var nextState = !menuOpen;
       setMenuOpen(nextState);
-      showBubble(getNextReaction(), "reaction", 1800);
+      showBubble(getNextReaction(), "reaction", 1800, false);
     }
   }
 
@@ -2425,9 +2924,9 @@
   bot.addEventListener("pointercancel", releasePointer);
 
   bot.addEventListener("mouseenter", function(){
-    if (!isDragging && hasEverTouched) {
+    if (!isDragging && hasEverTouched && !(isAboutInView && !isAboutLit)) {
       hub.classList.add("is-happy");
-      showBubble(getNextReaction(), "reaction", 1400);
+      showBubble(getNextReaction(), "reaction", 1400, false);
     }
   });
   bot.addEventListener("mouseleave", function(){
@@ -2451,6 +2950,7 @@
     if (menuOpen) layoutRadialItems();
   }, {passive: true});
 
+  /* Pantau posisi scroll untuk mendeteksi saat masuk/keluar menu About */
   var sections = ["home", "about", "portfolio", "contact"].map(function(id){
     return document.getElementById(id);
   });
@@ -2461,8 +2961,18 @@
           a.classList.toggle("active", a.dataset.sec === entry.target.id);
         });
       }
+      if (entry.target.id === "about") {
+        isAboutInView = entry.isIntersecting;
+        syncDarkModeState();
+        if (isAboutInView && !isAboutLit) {
+          pickNextRoamTarget();
+          showBubble(lampGuideLines[0], "lamp-guide", 0, true);
+        } else if (!isAboutInView && !hasEverTouched) {
+          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
+        }
+      }
     });
-  }, {rootMargin: "-45% 0px -50% 0px"});
+  }, {rootMargin: "-32% 0px -38% 0px"});
   sections.forEach(function(s){ if (s) io.observe(s); });
 
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
@@ -2474,15 +2984,15 @@
 
       if (menuOpen) setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
-      showBubble("Meluncur! 🚀", "reaction", 1200);
+      showBubble("Meluncur! 🚀", "reaction", 1200, false);
 
       wipe.classList.add("active");
       setTimeout(function(){
         targetEl.scrollIntoView({behavior: "smooth", block: "start"});
         setTimeout(function(){
           wipe.classList.remove("active");
-        }, 280);
-      }, 170);
+        }, 260);
+      }, 160);
     });
   });
 
@@ -2492,18 +3002,20 @@
         entry.target.classList.add("is-visible");
       }
     });
-  }, {threshold: 0.12});
+  }, {threshold: 0.1});
   document.querySelectorAll(".reveal-section").forEach(function(sec){
     revealObserver.observe(sec);
   });
 
-  showBubble("Tangkap aku untuk memilih menu!", "invite", 0);
+  showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
   setTimeout(pickNextRoamTarget, 1200);
   scheduleRoam();
   requestAnimationFrame(animatePet);
 })();
 
-/* 6. Tab Portfolio + tombol folder yang membuka tab tertentu */
+/* =========================================================================
+   6. TAB PORTFOLIO + TOMBOL FOLDER
+   ========================================================================= */
 (function(){
   var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
   function show(id){
@@ -2514,14 +3026,18 @@
   document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
 })();
 
-/* 7. Panah carousel */
+/* =========================================================================
+   7. PANAH CAROUSEL
+   ========================================================================= */
 document.querySelectorAll(".car").forEach(function(c){
   var rail=c.querySelector(".rail");
   c.querySelector(".arrow.l").addEventListener("click",function(){rail.scrollBy({left:-360,behavior:"smooth"});});
   c.querySelector(".arrow.r").addEventListener("click",function(){rail.scrollBy({left:360,behavior:"smooth"});});
 });
 
-/* 8. Form kontak: membuka aplikasi email */
+/* =========================================================================
+   8. FORM KONTAK
+   ========================================================================= */
 document.getElementById("form").addEventListener("submit",function(e){
   e.preventDefault();
   var n=document.getElementById("f-name").value,m=document.getElementById("f-mail").value,t=document.getElementById("f-msg").value;
