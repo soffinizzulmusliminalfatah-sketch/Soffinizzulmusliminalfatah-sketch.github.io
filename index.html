@@ -58,7 +58,7 @@
   }
 
   /* =====================================================================
-     AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU + GELEMBUNG PESAN MODERN
+     AUTONOMOUS FLOATING PET ROBOT + RADIAL MENU + EFEK CAHAYA SENTER
      ===================================================================== */
   .pet-radial-hub{
     position:fixed;left:0;top:0;z-index:90;
@@ -262,119 +262,67 @@
   }
   .pet-radial-hub.is-dragging .bot-cheeks{opacity:.8}
 
-  /* =====================================================================
-     GELEMBUNG PESAN MODERN DI ATAS ROBOT (TIDAK PERNAH MENUTUPI ROBOT)
-     ===================================================================== */
   .pet-bubble{
-    position:absolute;
-    bottom:calc(100% + 18px);
-    left:50%;
-    transform:translateX(-50%) translateY(8px) scale(.88);
-    padding:9px 15px;
-    border-radius:18px;
-    background:linear-gradient(145deg, rgba(15, 23, 42, .92) 0%, rgba(7, 13, 28, .96) 100%);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
-    border:1px solid rgba(56,189,248,.55);
-    border-top-color:rgba(255,255,255,.38);
-    color:#f8fafc;
-    font-size:.76rem;
-    font-weight:700;
-    letter-spacing:.01em;
-    line-height:1.4;
-    width:max-content;
-    max-width:min(275px, 80vw);
-    white-space:normal;
-    text-align:center;
-    pointer-events:none;
-    opacity:0;
-    box-shadow:
-      0 14px 30px rgba(0,0,0,.62),
-      0 0 18px rgba(56,189,248,.24),
-      inset 0 1px 1px rgba(255,255,255,.22);
-    transition:opacity .24s ease, transform .28s cubic-bezier(.34,1.56,.64,1), border-color .22s, box-shadow .22s;
-    z-index:7;
+    position:absolute;top:-44px;left:50%;transform:translateX(-50%) scale(.85);
+    padding:6px 13px;border-radius:16px;
+    background:rgba(10, 18, 38, .96);
+    border:1px solid rgba(56,189,248,.6);
+    color:#fff;font-size:.73rem;font-weight:700;letter-spacing:.01em;
+    white-space:nowrap;max-width:min(310px, 84vw);
+    overflow:hidden;text-overflow:ellipsis;
+    pointer-events:none;opacity:0;
+    box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 14px rgba(56,189,248,.25);
+    transition:opacity .22s ease, transform .25s cubic-bezier(.34,1.56,.64,1), border-color .2s;
+    z-index:6;
   }
-  /* Ekor gelembung modern mengarah ke antena atas robot */
+  .pet-bubble.multiline{
+    white-space:normal;text-align:center;line-height:1.35;top:-58px;border-radius:14px;
+  }
   .pet-bubble::after{
-    content:"";
-    position:absolute;
-    top:100%;
-    left:50%;
-    width:11px;
-    height:11px;
-    margin-top:-6px;
-    background:rgba(9, 15, 32, .96);
-    border-right:1px solid rgba(56,189,248,.55);
-    border-bottom:1px solid rgba(56,189,248,.55);
-    border-bottom-right-radius:3px;
+    content:"";position:absolute;bottom:-5px;left:50%;
+    width:8px;height:8px;background:rgba(10, 18, 38, .96);
+    border-right:1px solid rgba(56,189,248,.6);
+    border-bottom:1px solid rgba(56,189,248,.6);
     transform:translateX(-50%) rotate(45deg);
   }
   .pet-bubble.show{
-    opacity:1;
-    transform:translateX(-50%) translateY(0) scale(1);
+    opacity:1;transform:translateX(-50%) scale(1);
   }
+  .pet-bubble.bottom{
+    top:auto;bottom:-44px;
+  }
+  .pet-bubble.bottom.multiline{top:auto;bottom:-58px}
+  .pet-bubble.bottom::after{
+    bottom:auto;top:-5px;
+    border-right:0;border-bottom:0;
+    border-left:1px solid rgba(56,189,248,.6);
+    border-top:1px solid rgba(56,189,248,.6);
+  }
+  .pet-bubble.align-left{left:0;transform:translateX(0) scale(.85)}
+  .pet-bubble.align-left.show{transform:translateX(0) scale(1)}
+  .pet-bubble.align-left::after{left:28px}
 
-  /* Penyelarasan tepi layar kiri & kanan (tetap di ATAS robot, tidak pernah turun menutupi robot) */
-  .pet-bubble.align-left{
-    left:-4px;
-    transform:translateX(0) translateY(8px) scale(.88);
-    text-align:left;
-  }
-  .pet-bubble.align-left.show{
-    transform:translateX(0) translateY(0) scale(1);
-  }
-  .pet-bubble.align-left::after{
-    left:38px;
-  }
-
-  .pet-bubble.align-right{
-    left:auto;
-    right:-4px;
-    transform:translateX(0) translateY(8px) scale(.88);
-    text-align:right;
-  }
-  .pet-bubble.align-right.show{
-    transform:translateX(0) translateY(0) scale(1);
-  }
-  .pet-bubble.align-right::after{
-    left:auto;
-    right:38px;
-  }
+  .pet-bubble.align-right{left:auto;right:0;transform:translateX(0) scale(.85)}
+  .pet-bubble.align-right.show{transform:translateX(0) scale(1)}
+  .pet-bubble.align-right::after{left:auto;right:28px}
 
   .pet-bubble.invite{
-    border-color:rgba(56,189,248,.78);
-    animation:bubbleFloatTop 2.3s ease-in-out infinite;
+    border-color:rgba(56,189,248,.8);
+    animation:bubbleFloat 2.2s ease-in-out infinite;
   }
   .pet-bubble.lamp-guide{
-    border-color:rgba(253,224,71,.85);
-    border-top-color:rgba(254,249,195,.55);
+    border-color:#fde047;
     color:#fef9c3;
-    box-shadow:
-      0 14px 30px rgba(0,0,0,.68),
-      0 0 20px rgba(250,204,21,.34),
-      inset 0 1px 1px rgba(255,255,255,.25);
-    animation:bubbleFloatTop 2.1s ease-in-out infinite;
-  }
-  .pet-bubble.lamp-guide::after{
-    border-right-color:rgba(253,224,71,.85);
-    border-bottom-color:rgba(253,224,71,.85);
+    box-shadow:0 8px 24px rgba(0,0,0,.7), 0 0 18px rgba(250,204,21,.42);
+    animation:bubbleFloat 2s ease-in-out infinite;
   }
   .pet-bubble.reaction{
-    border-color:rgba(52,211,153,.85);
-    border-top-color:rgba(167,243,208,.5);
-    box-shadow:
-      0 14px 30px rgba(0,0,0,.6),
-      0 0 20px rgba(52,211,153,.34),
-      inset 0 1px 1px rgba(255,255,255,.25);
+    border-color:#34d399;
+    box-shadow:0 8px 22px rgba(0,0,0,.55), 0 0 16px rgba(52,211,153,.38);
   }
-  .pet-bubble.reaction::after{
-    border-right-color:rgba(52,211,153,.85);
-    border-bottom-color:rgba(52,211,153,.85);
-  }
-  @keyframes bubbleFloatTop{
-    0%,100%{margin-bottom:0}
-    50%{margin-bottom:4px}
+  @keyframes bubbleFloat{
+    0%,100%{margin-top:0}
+    50%{margin-top:-3px}
   }
 
   .radial-item{
@@ -829,12 +777,12 @@
   @keyframes wheel{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,12px)}}
 
   /* =====================================================================
-     ABOUT (LAMPU ESTETIK SELALU TAMPAK: KONDISI MATI VS KONDISI NYALA)
+     ABOUT (GELAP AWAL + LAMPU ESTETIK TARIK + SENTER ROBOT)
      ===================================================================== */
   #about{
     position:relative;
     background:#02040a;
-    padding:195px 0 90px;
+    padding:155px 0 90px;
     overflow:hidden;
     z-index:10;
     transition:background 1s cubic-bezier(.22,1,.36,1);
@@ -843,7 +791,7 @@
     background:radial-gradient(circle at 50% 6%, #132347 0%, var(--night) 52%);
   }
 
-  /* Overlay gelap berada di bawah lampu gantung (z-index: 25) agar lampu selalu terlihat */
+  /* Overlay gelap dengan lubang cahaya senter dari posisi robot */
   .about-dark-veil{
     position:fixed;
     inset:0;
@@ -863,157 +811,104 @@
     opacity:1;
   }
 
-  /* Pendaran cahaya ruangan saat lampu menyala */
+  /* Pendaran hangat lampu gantung saat menyala */
   .lamp-room-glow{
     position:absolute;
     top:0;left:50%;
     transform:translateX(-50%);
-    width:min(940px, 125vw);
-    height:640px;
-    background:radial-gradient(ellipse at 50% 0%, rgba(253,224,71,.28) 0%, rgba(56,189,248,.1) 42%, transparent 72%);
+    width:min(920px, 120vw);
+    height:620px;
+    background:radial-gradient(ellipse at 50% 0%, rgba(253,224,71,.22) 0%, rgba(56,189,248,.08) 42%, transparent 72%);
     pointer-events:none;
     opacity:0;
-    transition:opacity .9s ease;
+    transition:opacity 1s ease;
     z-index:1;
   }
   #about.is-lit .lamp-room-glow{
     opacity:1;
   }
 
-  /* Lampu Estetik Gantung + Tali Saklar Tarik (Selalu Tampil Jelas di Atas Overlay, z-index: 40) */
+  /* Lampu Estetik Gantung + Tali Saklar Tarik */
   .aesthetic-lamp-rig{
     position:absolute;
     top:0;
     left:50%;
     transform:translateX(-50%);
-    width:200px;
-    height:245px;
-    z-index:40;
+    width:180px;
+    height:230px;
+    z-index:35;
     display:flex;
     flex-direction:column;
     align-items:center;
     pointer-events:none;
   }
-  /* Cahaya pendar lokal hanya muncul saat lampu NYALA */
-  .aesthetic-lamp-rig::before{
-    content:"";
-    position:absolute;
-    top:12px;
-    left:50%;
-    transform:translateX(-50%) scale(.7);
-    width:260px;
-    height:260px;
-    border-radius:50%;
-    background:radial-gradient(circle, rgba(253,224,71,.42) 0%, rgba(250,204,21,.14) 48%, transparent 72%);
-    pointer-events:none;
-    opacity:0;
-    z-index:-1;
-    transition:opacity .45s ease, transform .45s ease;
-  }
-  #about.is-lit .aesthetic-lamp-rig::before{
-    opacity:1;
-    transform:translateX(-50%) scale(1.2);
-  }
-
   .lamp-ceiling-cap{
-    width:46px;
-    height:12px;
-    border-radius:0 0 12px 12px;
-    background:linear-gradient(180deg, #475569, #1e293b);
-    border:1.5px solid rgba(148,163,184,.55);
+    width:38px;
+    height:10px;
+    border-radius:0 0 10px 10px;
+    background:linear-gradient(180deg, #334155, #0f172a);
+    border:1px solid rgba(255,255,255,.25);
     border-top:0;
-    box-shadow:0 4px 12px rgba(0,0,0,.85);
-    transition:border-color .45s ease;
-  }
-  #about.is-lit .lamp-ceiling-cap{
-    border-color:rgba(253,224,71,.7);
   }
   .lamp-wire{
-    width:3.5px;
+    width:3px;
     height:34px;
-    background:linear-gradient(180deg, #64748b, #cbd5e1);
-    transition:background .45s ease, box-shadow .45s ease;
+    background:linear-gradient(180deg, #475569, #94a3b8);
   }
-  #about.is-lit .lamp-wire{
-    background:linear-gradient(180deg, #94a3b8, #fde047);
-    box-shadow:0 0 10px rgba(253,224,71,.45);
-  }
-
-  /* Kap Lampu: Terlihat Jelas dengan Lis Metalik saat Mati & Berpendar Hangat saat Nyala */
   .lamp-shade{
     position:relative;
-    width:98px;
-    height:38px;
-    border-radius:48px 48px 12px 12px;
-    background:linear-gradient(160deg, #334155 0%, #1e293b 55%, #0f172a 100%);
-    border:1.5px solid rgba(148,163,184,.65);
-    box-shadow:0 10px 24px rgba(0,0,0,.88), inset 0 1px 1px rgba(255,255,255,.28);
+    width:86px;
+    height:34px;
+    border-radius:44px 44px 10px 10px;
+    background:linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+    border:1.5px solid rgba(255,255,255,.28);
+    box-shadow:0 10px 24px rgba(0,0,0,.75);
     display:flex;
     justify-content:center;
-    transition:border-color .45s ease, box-shadow .45s ease, background .45s ease;
+    transition:border-color .45s ease, box-shadow .45s ease;
   }
   .lamp-shade::after{
     content:"";
     position:absolute;
-    bottom:3px;left:12px;right:12px;height:3.5px;
+    bottom:3px;left:10px;right:10px;height:4px;
     border-radius:999px;
-    background:rgba(148,163,184,.35);
-    transition:background .45s ease, box-shadow .45s ease;
+    background:rgba(253,224,71,.2);
+    transition:background .45s ease;
   }
   #about.is-lit .lamp-shade{
-    background:linear-gradient(160deg, #475569 0%, #1e293b 55%, #0f172a 100%);
-    border-color:rgba(253,224,71,.95);
-    box-shadow:0 10px 34px rgba(250,204,21,.55), inset 0 -6px 14px rgba(253,224,71,.45);
+    border-color:rgba(253,224,71,.75);
+    box-shadow:0 10px 32px rgba(250,204,21,.45), inset 0 -6px 14px rgba(253,224,71,.35);
   }
   #about.is-lit .lamp-shade::after{
     background:#fef08a;
-    box-shadow:0 0 8px #fde047;
   }
-
-  /* Bohlam: Kaca Redup dengan Filamen Kawat saat MATI, Menyala Terang saat NYALA */
   .lamp-bulb{
     position:absolute;
-    bottom:-14px;
-    width:28px;
-    height:28px;
+    bottom:-12px;
+    width:24px;
+    height:24px;
     border-radius:50%;
-    background:radial-gradient(circle at 35% 32%, rgba(226,232,240,.42) 0%, rgba(71,85,105,.55) 55%, rgba(15,23,42,.92) 100%);
-    border:1.5px solid rgba(203,213,225,.65);
-    box-shadow:0 6px 14px rgba(0,0,0,.85), inset 0 1px 2px rgba(255,255,255,.35);
+    background:radial-gradient(circle at 35% 35%, #64748b, #1e293b);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 0 12px rgba(253,224,71,.15);
     transition:all .45s ease;
     z-index:-1;
-    display:grid;
-    place-items:center;
-  }
-  /* Filamen di dalam bohlam saat lampu mati */
-  .lamp-bulb::after{
-    content:"";
-    width:8px;
-    height:8px;
-    margin-top:3px;
-    border:1.5px solid rgba(148,163,184,.55);
-    border-top:0;
-    border-radius:0 0 6px 6px;
-    transition:opacity .35s ease;
   }
   #about.is-lit .lamp-bulb{
-    background:radial-gradient(circle at 40% 35%, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
-    border-color:#ffffff;
+    background:radial-gradient(circle at 40% 35%, #ffffff 0%, #fef08a 55%, #f59e0b 100%);
+    border-color:#fff;
     box-shadow:
-      0 0 26px #fde047,
-      0 0 62px rgba(250,204,21,.95),
-      0 0 120px rgba(250,204,21,.55);
-  }
-  #about.is-lit .lamp-bulb::after{
-    opacity:0;
+      0 0 24px #fde047,
+      0 0 56px rgba(250,204,21,.85),
+      0 0 110px rgba(250,204,21,.45);
   }
 
   /* Tali Saklar Lampu yang Bisa Ditarik */
   .lamp-cord-handle{
     position:relative;
-    margin-top:10px;
-    width:56px;
-    height:132px;
+    margin-top:8px;
+    width:46px;
+    height:126px;
     pointer-events:auto;
     cursor:grab;
     touch-action:none;
@@ -1027,82 +922,65 @@
   }
   .lamp-cord-handle:active{cursor:grabbing}
   .lamp-cord-string{
-    width:3px;
-    height:86px;
+    width:2.5px;
+    height:88px;
     background:repeating-linear-gradient(
       180deg,
-      #cbd5e1 0px,
-      #64748b 4px,
-      #334155 8px
+      #f8fafc 0px,
+      #cbd5e1 4px,
+      #64748b 8px
     );
     border-radius:2px;
-    box-shadow:0 2px 6px rgba(0,0,0,.8);
+    box-shadow:0 0 8px rgba(253,224,71,.35);
     transform-origin:top center;
     will-change:transform;
-    transition:background .45s ease, box-shadow .45s ease;
   }
-  #about.is-lit .lamp-cord-string{
-    background:repeating-linear-gradient(
-      180deg,
-      #fef9c3 0px,
-      #fde047 4px,
-      #94a3b8 8px
-    );
-    box-shadow:0 0 10px rgba(253,224,71,.6);
-  }
-
-  /* Bandul Tarik: Redup Metalik saat Mati, Menyala Biru-Cyan saat Nyala */
   .lamp-cord-knob{
-    width:22px;
-    height:28px;
-    border-radius:11px 11px 13px 13px;
-    background:linear-gradient(145deg, #64748b 0%, #334155 100%);
-    border:1.5px solid #cbd5e1;
-    box-shadow:0 6px 14px rgba(0,0,0,.85), inset 0 1px 1px rgba(255,255,255,.35);
+    width:18px;
+    height:24px;
+    border-radius:9px 9px 11px 11px;
+    background:linear-gradient(145deg, #fde047 0%, #d97706 100%);
+    border:1.5px solid #fef9c3;
+    box-shadow:0 0 16px rgba(253,224,71,.75), 0 6px 14px rgba(0,0,0,.7);
     display:grid;
     place-items:center;
-    animation:knobIdle 1.8s ease-in-out infinite;
-    transition:background .45s ease, border-color .45s ease, box-shadow .45s ease;
+    animation:knobPulse 1.8s ease-in-out infinite;
   }
   .lamp-cord-knob::after{
     content:"";
     width:6px;
     height:6px;
     border-radius:50%;
-    background:#e2e8f0;
+    background:#fff;
   }
   #about.is-lit .lamp-cord-knob{
     background:linear-gradient(145deg, #38bdf8 0%, #2563eb 100%);
-    border-color:#ffffff;
-    box-shadow:0 0 18px rgba(56,189,248,.85), 0 6px 14px rgba(0,0,0,.65);
+    border-color:#e0f2fe;
+    box-shadow:0 0 14px rgba(56,189,248,.65), 0 6px 14px rgba(0,0,0,.6);
     animation:none;
   }
-  #about.is-lit .lamp-cord-knob::after{
-    background:#ffffff;
+  @keyframes knobPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(253,224,71,.65)}
+    50%{transform:scale(1.12);box-shadow:0 0 24px rgba(253,224,71,1)}
   }
-  @keyframes knobIdle{
-    0%,100%{transform:scale(1)}
-    50%{transform:scale(1.1)}
-  }
-
   .lamp-pull-tag{
-    margin-top:7px;
-    padding:4px 12px;
+    margin-top:6px;
+    padding:3px 10px;
     border-radius:999px;
-    background:rgba(15,23,42,.94);
-    border:1px solid rgba(148,163,184,.55);
-    color:#e2e8f0;
-    font-size:.7rem;
-    font-weight:700;
-    letter-spacing:.02em;
+    background:rgba(15,23,42,.92);
+    border:1px solid rgba(253,224,71,.65);
+    color:#fef08a;
+    font-size:.66rem;
+    font-weight:800;
+    letter-spacing:.03em;
     white-space:nowrap;
-    box-shadow:0 4px 14px rgba(0,0,0,.8);
-    transition:all .35s ease;
+    box-shadow:0 4px 14px rgba(0,0,0,.65);
+    transition:opacity .35s ease;
   }
   #about.is-lit .lamp-pull-tag{
-    border-color:rgba(56,189,248,.65);
+    opacity:.75;
+    border-color:rgba(56,189,248,.45);
     color:#bae6fd;
-    box-shadow:0 4px 14px rgba(0,0,0,.6), 0 0 12px rgba(56,189,248,.25);
   }
 
   #topo{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none;z-index:0;transition:opacity .9s ease}
@@ -1114,12 +992,12 @@
   }
   #about.spidey-active.is-lit #spiderCanvas{opacity:1}
 
-  /* Konten About redup saat lampu mati, terang penuh saat lampu dinyalakan */
+  /* Konten About tersembunyi saat gelap, kecuali yang tersorot senter robot / saat lampu menyala */
   #about .wrap{
     position:relative;
     z-index:3;
-    opacity:.24;
-    filter:brightness(.44);
+    opacity:.22;
+    filter:brightness(.42);
     transition:opacity .85s ease, filter .85s ease;
   }
   #about.is-lit .wrap{
@@ -1258,7 +1136,7 @@
   .chip{display:flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;font-size:.84rem;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
   .chip img{width:20px;height:20px}
 
-  /* ---------- Portfolio ---------- */
+  /* ---------- Portfolio (Ringan & Cepat) ---------- */
   #portfolio{
     position:relative;
     background:radial-gradient(circle at 20% 15%, #0c1936 0%, var(--night) 58%, #060d1f 100%);
@@ -1574,7 +1452,7 @@
     </div>
   </section>
 
-  <!-- ABOUT (LAMPU SELALU TAMPAK: MATI SAAT GELAP, NYALA SAAT DITARIK) -->
+  <!-- ABOUT (GELAP DI AWAL + LAMPU ESTETIK TARIK + KOKARD 3D + EFEK JARING SPIDER-MAN) -->
   <section id="about" class="reveal-section">
     <div class="lamp-room-glow" aria-hidden="true"></div>
 
@@ -1585,10 +1463,10 @@
       <div class="lamp-shade" aria-hidden="true">
         <div class="lamp-bulb"></div>
       </div>
-      <div class="lamp-cord-handle" id="lampCord" role="button" tabindex="0" aria-label="Tarik tali lampu untuk menyalakan atau mematikan lampu">
+      <div class="lamp-cord-handle" id="lampCord" role="button" tabindex="0" aria-label="Tarik tali lampu untuk menerangi menu About">
         <div class="lamp-cord-string" id="lampCordString"></div>
         <div class="lamp-cord-knob"></div>
-        <span class="lamp-pull-tag" id="lampPullTag">Lampu mati · Tarik ↓</span>
+        <span class="lamp-pull-tag" id="lampPullTag">Tarik tali lampu ↓</span>
       </div>
     </div>
 
@@ -2211,10 +2089,12 @@
     ctx.translate(b.x, b.y);
     ctx.rotate(tilt);
 
+    // Bayangan / siluet kelelawar
     ctx.fillStyle = b.panic > 0.15 ? "#1e293b" : "#070b14";
     ctx.strokeStyle = b.panic > 0.15 ? "rgba(56,189,248,0.55)" : "rgba(148,163,184,0.28)";
     ctx.lineWidth = 1;
 
+    // Sayap kiri
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(-s * 0.65, -s * 0.8 + wingY, -s * 1.55, wingY * 1.15);
@@ -2224,6 +2104,7 @@
     ctx.fill();
     ctx.stroke();
 
+    // Sayap kanan
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(s * 0.65, -s * 0.8 + wingY, s * 1.55, wingY * 1.15);
@@ -2233,6 +2114,7 @@
     ctx.fill();
     ctx.stroke();
 
+    // Badan & telinga kelelawar
     ctx.beginPath();
     ctx.ellipse(0, 0, s * 0.22, s * 0.34, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -2246,6 +2128,7 @@
     ctx.lineTo(s * 0.02, -s * 0.28);
     ctx.fill();
 
+    // Mata kecil menyala saat kaget menghindar
     if (b.panic > 0.12) {
       ctx.fillStyle = "#38bdf8";
       ctx.fillRect(-s * 0.09, -s * 0.14, 2.2, 2.2);
@@ -2264,6 +2147,7 @@
     for (var i = 0; i < bats.length; i++) {
       var b = bats[i];
 
+      // Cek jarak dengan sentuhan / kursor
       if (pointer.active) {
         var dx = b.x - pointer.x;
         var dy = b.y - pointer.y;
@@ -2272,17 +2156,20 @@
         if (dist < evadeRadius && dist > 0.1) {
           var force = (1 - dist / evadeRadius) * 2.4;
           b.vx += (dx / dist) * force;
-          b.vy += (dy / dist) * force - 0.35;
+          b.vy += (dy / dist) * force - 0.35; // cenderung terbang menghindar ke atas/samping
           b.panic = 1;
         }
       }
 
+      // Kepakan sayap lebih cepat saat menghindar
       b.flap += b.flapSpeed + b.panic * 0.28;
       b.panic *= 0.94;
 
+      // Redam kecepatan agar kembali melayang alami
       b.vx *= 0.96;
       b.vy *= 0.96;
 
+      // Dorongan jelajah santai
       if (Math.abs(b.vx) < 0.75) {
         b.vx += (b.vx >= 0 ? 1 : -1) * 0.04;
       }
@@ -2291,6 +2178,7 @@
       b.x += b.vx;
       b.y += b.vy;
 
+      // Batas layar halus
       if (b.x < -30) b.x = w + 30;
       if (b.x > w + 30) b.x = -30;
       if (b.y < 36) { b.y = 36; b.vy = Math.abs(b.vy) * 0.6; }
@@ -2457,7 +2345,7 @@
 })();
 
 /* =========================================================================
-   2. EFEK JARING SPIDER-MAN INTERAKTIF DI MENU ABOUT (SAAT LAMPU NYALA)
+   2. EFEK JARING SPIDER-MAN INTERAKTIF DI MENU ABOUT (SAAT LAMPU TERANG)
    ========================================================================= */
 (function(){
   var about = document.getElementById("about");
@@ -2620,7 +2508,7 @@
 })();
 
 /* =========================================================================
-   5. PET ROBOT OTONOM + GELEMBUNG PESAN DI ATAS ROBOT + TALI LAMPU
+   5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
    ========================================================================= */
 (function(){
   var hub = document.getElementById("petHub");
@@ -2638,11 +2526,10 @@
 
   var BOT_SIZE = 68;
   var MARGIN = 24;
-  var TOP_BUBBLE_SAFE = 104;
 
   var pos = {
     x: Math.max(MARGIN, window.innerWidth - BOT_SIZE - 36),
-    y: Math.max(TOP_BUBBLE_SAFE, window.innerHeight - BOT_SIZE - 42)
+    y: Math.max(MARGIN, window.innerHeight - BOT_SIZE - 42)
   };
   var target = { x: pos.x, y: pos.y };
 
@@ -2675,7 +2562,7 @@
 
   var lampGuideLines = [
     "Gelap banget! Tarik tali lampu di atas ya 💡",
-    "Lampunya masih mati, tarik talinya biar terang! 👇",
+    "Tarik tali kuning itu biar About terang! 👇",
     "Geser ke bawah tali lampunya untuk menyalakan! ✨"
   ];
 
@@ -2691,14 +2578,16 @@
   ];
 
   function updateBubblePlacement(){
-    bubble.classList.toggle("align-left", pos.x < 130);
-    bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 130);
+    bubble.classList.toggle("bottom", pos.y < 76);
+    bubble.classList.toggle("align-left", pos.x < 120);
+    bubble.classList.toggle("align-right", pos.x > window.innerWidth - BOT_SIZE - 120);
   }
 
-  function showBubble(text, type, duration){
+  function showBubble(text, type, duration, multiline){
     bubble.textContent = text;
-    bubble.classList.remove("invite", "reaction", "lamp-guide");
+    bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
     if (type) bubble.classList.add(type);
+    if (multiline) bubble.classList.add("multiline");
     updateBubblePlacement();
     bubble.classList.add("show");
 
@@ -2706,9 +2595,9 @@
     if (duration && duration > 0) {
       bubbleTimer = setTimeout(function(){
         if (isAboutInView && !isAboutLit && !menuOpen && !isDragging) {
-          showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0);
+          showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
         } else if (!hasEverTouched && !menuOpen && !isDragging) {
-          showBubble("Tangkap aku untuk memilih menu!", "invite", 0);
+          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
         } else {
           bubble.classList.remove("show");
         }
@@ -2755,23 +2644,23 @@
 
   function clampPosition(x, y){
     var maxX = Math.max(MARGIN, window.innerWidth - BOT_SIZE - MARGIN);
-    var minY = isDragging ? 76 : TOP_BUBBLE_SAFE;
-    var maxY = Math.max(minY, window.innerHeight - BOT_SIZE - MARGIN);
+    var maxY = Math.max(MARGIN, window.innerHeight - BOT_SIZE - MARGIN);
     return {
       x: Math.min(Math.max(MARGIN, x), maxX),
-      y: Math.min(Math.max(minY, y), maxY)
+      y: Math.min(Math.max(MARGIN, y), maxY)
     };
   }
 
   function pickNextRoamTarget(){
     if (isDragging || isPointerDown || menuOpen) return;
 
+    // Jika di About dan masih gelap, robot berpatroli di sekitar area About & tali lampu
     if (isAboutInView && !isAboutLit && lampCord) {
       var cordRect = lampCord.getBoundingClientRect();
       var anchorX = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
-      var anchorY = Math.max(145, Math.min(window.innerHeight * 0.58, cordRect.bottom + 42));
+      var anchorY = Math.max(95, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
       var offsetX = (Math.random() - 0.5) * Math.min(340, window.innerWidth * 0.55);
-      var offsetY = (Math.random() - 0.3) * 130;
+      var offsetY = (Math.random() - 0.3) * 140;
       var guided = clampPosition(anchorX + offsetX, anchorY + offsetY);
       target.x = guided.x;
       target.y = guided.y;
@@ -2797,10 +2686,10 @@
     if (isDragging || menuOpen) return;
     if (isAboutInView && !isAboutLit) {
       lampGuideStep++;
-      showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0);
+      showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
     } else if (!hasEverTouched) {
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
-      showBubble(inviteLines[lastInviteIdx], "invite", 0);
+      showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
     }
   }, 3800);
 
@@ -2856,14 +2745,14 @@
       syncDarkModeState();
 
       if (isAboutLit) {
-        if (lampPullTag) lampPullTag.textContent = "Lampu nyala · Tarik ↓";
+        if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
         hub.classList.add("is-happy");
-        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200);
+        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
       } else {
-        if (lampPullTag) lampPullTag.textContent = "Lampu mati · Tarik ↓";
+        if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
         hub.classList.remove("is-happy");
-        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600);
+        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
       }
     }
 
@@ -2897,6 +2786,7 @@
       draggingCord = false;
       try { lampCord.releasePointerCapture(e.pointerId); } catch(err){}
 
+      // Jika pengunjung hanya mengklik tali tanpa menarik jauh, tetap menyalakan lampu
       if (!pulledThreshold && Math.abs(cordPull) < 10) {
         cordPull = 26;
         toggleLampLight();
@@ -2927,7 +2817,7 @@
       if (Math.abs(cordPull) > 0.05 || Math.abs(cordAngle) > 0.05 || draggingCord) {
         lampCord.style.transform = "translate3d(0," + (cordPull * 0.35).toFixed(2) + "px,0) rotate(" + cordAngle.toFixed(2) + "deg)";
         if (lampCordString) {
-          var sScale = 1 + (cordPull / 86);
+          var sScale = 1 + (cordPull / 88);
           lampCordString.style.transform = "scaleY(" + sScale.toFixed(3) + ")";
         }
       }
@@ -2959,6 +2849,7 @@
     var tilt = isDragging ? 0 : Math.cos(floatPhase * 0.7) * 3.5;
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
 
+    // Perbarui posisi senter kecil robot pada overlay gelap About
     if (isAboutInView && !isAboutLit && darkVeil) {
       var cx = pos.x + BOT_SIZE * 0.5;
       var cy = pos.y + bobY + BOT_SIZE * 0.5;
@@ -3000,7 +2891,7 @@
         hub.classList.remove("is-happy", "is-hyped");
         hub.classList.add("is-dragging");
         if (menuOpen) setMenuOpen(false);
-        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400);
+        showBubble(isAboutInView && !isAboutLit ? "Arahkan senterku! 🔦" : "Weee! Terbang~ 🛸", "reaction", 1400, false);
       }
       var next = clampPosition(e.clientX - grabOffset.x, e.clientY - grabOffset.y);
       pos.x = target.x = next.x;
@@ -3012,3 +2903,147 @@
     if (!isPointerDown) return;
     isPointerDown = false;
     try { bot.releasePointerCapture(e.pointerId); } catch(err){}
+
+    if (isDragging) {
+      isDragging = false;
+      hub.classList.remove("is-dragging");
+      hub.classList.add("is-happy");
+      showBubble("Yeay mendarat! ✨", "reaction", 1500, false);
+      setTimeout(function(){
+        if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
+      }, 1100);
+      scheduleRoam();
+    } else if (!hasMoved) {
+      var nextState = !menuOpen;
+      setMenuOpen(nextState);
+      showBubble(getNextReaction(), "reaction", 1800, false);
+    }
+  }
+
+  bot.addEventListener("pointerup", releasePointer);
+  bot.addEventListener("pointercancel", releasePointer);
+
+  bot.addEventListener("mouseenter", function(){
+    if (!isDragging && hasEverTouched && !(isAboutInView && !isAboutLit)) {
+      hub.classList.add("is-happy");
+      showBubble(getNextReaction(), "reaction", 1400, false);
+    }
+  });
+  bot.addEventListener("mouseleave", function(){
+    if (!isDragging && !menuOpen) {
+      hub.classList.remove("is-happy", "is-hyped");
+    }
+  });
+
+  document.addEventListener("pointerdown", function(e){
+    if (menuOpen && !hub.contains(e.target)) {
+      setMenuOpen(false);
+      hub.classList.remove("is-happy", "is-hyped");
+    }
+  });
+
+  window.addEventListener("resize", function(){
+    var clamped = clampPosition(pos.x, pos.y);
+    pos.x = target.x = clamped.x;
+    pos.y = target.y = clamped.y;
+    updateBubblePlacement();
+    if (menuOpen) layoutRadialItems();
+  }, {passive: true});
+
+  /* Pantau posisi scroll untuk mendeteksi saat masuk/keluar menu About */
+  var sections = ["home", "about", "portfolio", "contact"].map(function(id){
+    return document.getElementById(id);
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        items.forEach(function(a){
+          a.classList.toggle("active", a.dataset.sec === entry.target.id);
+        });
+      }
+      if (entry.target.id === "about") {
+        isAboutInView = entry.isIntersecting;
+        syncDarkModeState();
+        if (isAboutInView && !isAboutLit) {
+          pickNextRoamTarget();
+          showBubble(lampGuideLines[0], "lamp-guide", 0, true);
+        } else if (!isAboutInView && !hasEverTouched) {
+          showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
+        }
+      }
+    });
+  }, {rootMargin: "-32% 0px -38% 0px"});
+  sections.forEach(function(s){ if (s) io.observe(s); });
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor){
+    anchor.addEventListener("click", function(e){
+      var targetId = this.getAttribute("href");
+      var targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+      e.preventDefault();
+
+      if (menuOpen) setMenuOpen(false);
+      hub.classList.remove("is-happy", "is-hyped");
+      showBubble("Meluncur! 🚀", "reaction", 1200, false);
+
+      wipe.classList.add("active");
+      setTimeout(function(){
+        targetEl.scrollIntoView({behavior: "smooth", block: "start"});
+        setTimeout(function(){
+          wipe.classList.remove("active");
+        }, 260);
+      }, 160);
+    });
+  });
+
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+      }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll(".reveal-section").forEach(function(sec){
+    revealObserver.observe(sec);
+  });
+
+  showBubble("Tangkap aku untuk memilih menu!", "invite", 0, false);
+  setTimeout(pickNextRoamTarget, 1200);
+  scheduleRoam();
+  requestAnimationFrame(animatePet);
+})();
+
+/* =========================================================================
+   6. TAB PORTFOLIO + TOMBOL FOLDER
+   ========================================================================= */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
+  function show(id){
+    tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.panel===id?"true":"false");});
+    ["projects","skills","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
+  }
+  tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
+  document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
+})();
+
+/* =========================================================================
+   7. PANAH CAROUSEL
+   ========================================================================= */
+document.querySelectorAll(".car").forEach(function(c){
+  var rail=c.querySelector(".rail");
+  c.querySelector(".arrow.l").addEventListener("click",function(){rail.scrollBy({left:-360,behavior:"smooth"});});
+  c.querySelector(".arrow.r").addEventListener("click",function(){rail.scrollBy({left:360,behavior:"smooth"});});
+});
+
+/* =========================================================================
+   8. FORM KONTAK
+   ========================================================================= */
+document.getElementById("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=document.getElementById("f-name").value,m=document.getElementById("f-mail").value,t=document.getElementById("f-msg").value;
+  location.href="mailto:soffinizzulmusliminalfatah@gmail.com?subject="+encodeURIComponent("Pesan dari portofolio: "+n)+
+    "&body="+encodeURIComponent(t+"\n\n"+n+" ("+m+")");
+});
+</script>
+</body>
+</html>
