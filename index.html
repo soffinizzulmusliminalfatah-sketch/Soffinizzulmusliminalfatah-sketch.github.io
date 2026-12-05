@@ -3469,7 +3469,8 @@ window.RobotAudio = { say: function(){}, sfx: function(){}, move: function(){}, 
     if (!(isAboutInView && !isAboutLit && lampCord)) return null;
     var cordRect = lampCord.getBoundingClientRect();
     var ax = cordRect.left + cordRect.width * 0.5 - BOT_SIZE * 0.5;
-    var ay = Math.max(105, Math.min(window.innerHeight * 0.58, cordRect.bottom + 36));
+    /* robot agak lebih rendah supaya gelembung pesan (tumbuh ke atas) tidak menutupi tali dan tulisan "Tarik tali lampu" */
+    var ay = Math.max(105, Math.min(window.innerHeight * 0.7, cordRect.bottom + 36 + 90));
     var side = (ax + 150 < window.innerWidth - MARGIN - BOT_SIZE) ? 150 : -150;
     return clampPosition(ax + side, ay);
   }
