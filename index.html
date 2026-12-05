@@ -402,7 +402,7 @@
     inset:-4%;
     width:108%;
     height:108%;
-    background:url("Foto_Latar.jpeg") center 38%/cover no-repeat;
+    background:url("Foto_Latar.jpeg") center 38%/cover no-repeat, linear-gradient(180deg,#0b1a3a 0%,#07111f 70%);
     will-change:transform;
     transform:translate3d(0,0,0) scale(1);
     backface-visibility:hidden;
@@ -1393,6 +1393,316 @@
     color:var(--muted);font-size:.85rem;z-index:10;border-top:1px solid rgba(255,255,255,.08);
   }
 
+  /* =====================================================================
+     MENU HOBI + GALERI + LIGHTBOX + CHAT ROBOT + FORM SARAN
+     (ditambahkan; tidak mengubah gaya yang sudah ada)
+     ===================================================================== */
+  .tabs{max-width:700px}
+  .tabs button{min-width:0}
+
+  /* ---------- Hobi: kartu ---------- */
+  .hobi-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .hobi-head{text-align:center;margin:0 auto 30px;max-width:62ch}
+  .hobi-head h3{font-size:clamp(1.6rem,3.6vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+  .hobi-head p{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hobi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+
+  .hb-card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
+    background:linear-gradient(155deg, rgba(22,34,64,.82) 0%, rgba(10,16,34,.92) 100%);
+    border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);
+    box-shadow:var(--glass-shadow);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .hb-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(96,165,250,.55);
+    box-shadow:0 20px 42px rgba(0,0,0,.55), 0 0 26px rgba(56,189,248,.22);
+  }
+  .hb-card.is-main{border-color:rgba(56,189,248,.42)}
+  .hb-card.featured{grid-column:1 / -1}
+
+  .hb-cover{
+    position:relative;height:168px;overflow:hidden;display:grid;place-items:center;
+    border-bottom:1px solid rgba(255,255,255,.14);
+  }
+  .hb-card.featured .hb-cover{height:236px}
+  .hb-photo{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .6s ease, transform .6s ease;
+  }
+  .hb-photo.on{opacity:.8}
+  .hb-card:hover .hb-photo{transform:scale(1.06)}
+  .hb-cover::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg, rgba(4,7,15,.04) 30%, rgba(4,7,15,.7) 100%);
+  }
+  .hb-ico{
+    position:relative;z-index:1;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;
+    background:rgba(4,7,15,.55);border:1px solid rgba(255,255,255,.34);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 1px rgba(255,255,255,.3);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .hb-ico svg{width:40px;height:40px}
+  .hb-card:hover .hb-ico{transform:scale(1.1) rotate(-6deg)}
+
+  .hb-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .hb-body h3{font-size:1.2rem;font-weight:800;color:#fff;line-height:1.25}
+  .hb-body>p{color:var(--muted);font-size:.9rem}
+  .hb-body>.btn{align-self:flex-start;margin-top:auto}
+
+  .hb-badges{display:flex;flex-wrap:wrap;gap:6px}
+  .hb-badge{
+    font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;border:1px solid;
+  }
+  .hb-badge.main{color:#fde68a;background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.5)}
+  .hb-badge.casual{color:#bae6fd;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4)}
+  .hb-badge.skill{color:#a7f3d0;background:rgba(16,185,129,.14);border-color:rgba(52,211,153,.45)}
+  .hb-badge.award{color:#fecdd3;background:rgba(244,63,94,.15);border-color:rgba(251,113,133,.5)}
+
+  .hb-note{
+    display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;
+    background:rgba(244,63,94,.1);border:1px solid rgba(251,113,133,.32);color:#ffe4e6;font-size:.84rem;
+  }
+  .hb-note svg{width:18px;height:18px;flex:none;margin-top:2px}
+
+  .hb-stats{display:flex;flex-wrap:wrap;gap:10px}
+  .hb-stat{
+    padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);font-size:.8rem;color:var(--muted);
+  }
+  .hb-stat b{display:block;color:#fff;font-size:1.15rem;line-height:1.2}
+
+  .mtn-label{font-size:.85rem;font-weight:700;color:var(--cyan);margin-top:4px}
+  .mtn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .mtn{
+    display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+    transition:border-color .25s, background .25s, transform .25s;
+  }
+  .mtn:hover{background:rgba(255,255,255,.07);border-color:rgba(56,189,248,.4);transform:translateY(-3px)}
+  .mtn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .mtn-head h4{font-size:1.05rem;font-weight:800;color:#fff;line-height:1.3}
+  .mtn-times{
+    flex:none;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;
+    background:linear-gradient(135deg, rgba(37,99,235,.7), rgba(56,189,248,.5));
+    border:1px solid rgba(255,255,255,.3);
+  }
+  .mtn dl{display:grid;gap:9px;font-size:.82rem;color:var(--muted)}
+  .mtn dt{color:var(--cyan);font-weight:700;font-size:.76rem}
+  .mtn dd{margin:0}
+  .mtn .btn{margin-top:auto;justify-content:center;text-align:center}
+
+  /* ---------- Galeri (modal) ---------- */
+  html.gal-lock, html.gal-lock body{overflow:hidden}
+  .gal{
+    position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;
+    opacity:0;visibility:hidden;transition:opacity .28s ease, visibility 0s linear .28s;
+  }
+  .gal.open{opacity:1;visibility:visible;transition:opacity .28s ease}
+  .gal-backdrop{
+    position:absolute;inset:0;background:rgba(3,6,14,.82);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .gal-sheet{
+    position:relative;width:min(960px,100%);max-height:100%;display:flex;flex-direction:column;
+    border-radius:24px;overflow:hidden;
+    background:linear-gradient(155deg, rgba(18,30,58,.97), rgba(8,13,28,.99));
+    border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);
+    box-shadow:0 30px 80px rgba(0,0,0,.65);
+    transform:translateY(16px) scale(.97);
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .gal.open .gal-sheet{transform:none}
+  .gal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .gal-head h3{font-size:1.2rem;font-weight:800;line-height:1.3}
+  .gal-head p{color:var(--muted);font-size:.82rem}
+  .gal-x,.lb-x{
+    width:42px;height:42px;border-radius:50%;flex:none;cursor:pointer;color:#fff;
+    border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);
+    display:grid;place-items:center;transition:background .2s, transform .25s;
+  }
+  .gal-x:hover,.lb-x:hover{background:rgba(239,68,68,.78);transform:rotate(90deg)}
+  .gal-x svg,.lb-x svg{width:18px;height:18px}
+  .gal-scroll{overflow-y:auto;padding:20px 22px 24px;-webkit-overflow-scrolling:touch}
+  .gal-grid{columns:2;column-gap:14px}
+  .gal-tile{
+    position:relative;display:block;width:100%;margin:0 0 14px;padding:0;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);border-radius:16px;cursor:pointer;
+    break-inside:avoid;background-color:#0b1530;color:#fff;font:inherit;
+    transition:border-color .25s, box-shadow .25s;
+  }
+  .gal-tile:hover{border-color:rgba(56,189,248,.6);box-shadow:0 10px 28px rgba(56,189,248,.2)}
+  .gal-tile img{display:block;width:100%;height:auto;transition:transform .45s ease}
+  .gal-tile:hover img{transform:scale(1.045)}
+  .gal-tile.loading::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg, transparent 20%, rgba(255,255,255,.09) 50%, transparent 80%);
+    background-size:200% 100%;animation:galShimmer 1.3s linear infinite;
+  }
+  @keyframes galShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+  .gal-tile.missing{cursor:default}
+
+  .ph-box{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    padding:14px;text-align:center;color:#dbeafe;
+  }
+  .ph-box svg{width:44px;height:44px;opacity:.85}
+  .ph-box b{font-size:.86rem}
+  .ph-box small{font-size:.72rem;color:rgba(219,234,254,.7);word-break:break-all}
+
+  /* ---------- Lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:rgba(2,4,10,.95);
+    opacity:0;visibility:hidden;transition:opacity .25s ease, visibility 0s linear .25s;
+  }
+  .lb.open{opacity:1;visibility:visible;transition:opacity .25s ease}
+  .lb-stage{
+    margin:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;padding:70px 84px 64px;min-height:0;
+  }
+  .lb-stage img{
+    max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);
+    width:auto;height:auto;object-fit:contain;border-radius:10px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+  }
+  .lb-stage img.swap{animation:lbIn .3s ease}
+  @keyframes lbIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+  .lb-ph{
+    position:relative;width:min(520px,100%);aspect-ratio:4/3;border-radius:14px;overflow:hidden;
+    background:linear-gradient(135deg, rgba(30,58,138,.9), rgba(14,116,144,.8));
+    border:1px solid rgba(255,255,255,.2);
+  }
+  .lb-stage figcaption{color:var(--muted);font-size:.85rem;text-align:center}
+  .lb-x{position:absolute;top:16px;right:16px}
+  .lb-count{
+    position:absolute;top:22px;left:50%;transform:translateX(-50%);
+    padding:5px 16px;border-radius:999px;font-weight:800;font-size:.9rem;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  }
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;cursor:pointer;color:#fff;
+    border:1px solid rgba(255,255,255,.3);background:rgba(37,99,235,.7);
+    display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);
+    transition:background .2s, transform .2s;
+  }
+  .lb-nav:hover{background:rgba(37,99,235,1);transform:translateY(-50%) scale(1.08)}
+  .lb-nav svg{width:22px;height:22px}
+  .lb-nav.prev{left:16px}.lb-nav.next{right:16px}
+  .lb-nav[disabled]{display:none}
+
+  /* ---------- Chat robot ---------- */
+  .radial-item{cursor:pointer;font:inherit;padding:0}
+  .pet-chat{
+    position:fixed;right:18px;bottom:18px;z-index:92;
+    width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 36px));
+    display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
+    background:linear-gradient(155deg, rgba(18,30,58,.97), rgba(8,13,28,.99));
+    border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);
+    box-shadow:0 24px 60px rgba(0,0,0,.65), 0 0 30px rgba(56,189,248,.18);
+    opacity:0;visibility:hidden;transform:translateY(18px) scale(.96);transform-origin:100% 100%;
+    transition:opacity .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1), visibility 0s linear .35s;
+  }
+  .pet-chat.open{
+    opacity:1;visibility:visible;transform:none;
+    transition:opacity .25s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .pc-head{
+    display:flex;align-items:center;gap:12px;padding:14px 16px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    background:linear-gradient(135deg, rgba(37,99,235,.35), rgba(56,189,248,.12));
+  }
+  .pc-av{
+    width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;
+    background:linear-gradient(145deg, rgba(30,58,138,.95), rgba(12,24,54,.98));
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .pc-av i{width:6px;height:9px;border-radius:4px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  .pc-head strong{display:block;font-size:.95rem;line-height:1.2}
+  .pc-head small{color:var(--muted);font-size:.74rem}
+  .pc-head>div{flex:1;min-width:0}
+  .pc-x{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);
+    color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .2s;
+  }
+  .pc-x:hover{background:rgba(239,68,68,.75)}
+  .pc-x svg{width:15px;height:15px}
+  .pc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+  .pc-msg{
+    max-width:90%;padding:9px 13px;border-radius:16px;font-size:.86rem;line-height:1.55;
+    white-space:pre-line;overflow-wrap:anywhere;
+  }
+  .pc-msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-bottom-left-radius:5px}
+  .pc-msg.me{align-self:flex-end;background:linear-gradient(135deg, rgba(37,99,235,.9), rgba(56,189,248,.65));border-bottom-right-radius:5px}
+  .pc-msg.typing{display:flex;gap:5px;align-items:center;padding:12px 14px}
+  .pc-msg.typing i{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pcDot 1s ease-in-out infinite}
+  .pc-msg.typing i:nth-child(2){animation-delay:.15s}
+  .pc-msg.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes pcDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .pc-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;white-space:normal}
+  .pc-act{
+    font:inherit;font-size:.76rem;font-weight:700;color:#fff;cursor:pointer;padding:6px 12px;border-radius:999px;
+    background:linear-gradient(135deg, rgba(37,99,235,.6), rgba(56,189,248,.4));
+    border:1px solid rgba(255,255,255,.28);transition:transform .2s, background .2s;
+  }
+  .pc-act:hover{transform:translateY(-1px);background:linear-gradient(135deg, rgba(37,99,235,.9), rgba(56,189,248,.6))}
+  .pc-sug{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none}
+  .pc-sug::-webkit-scrollbar{display:none}
+  .pc-sug button{
+    flex:none;font:inherit;font-size:.76rem;font-weight:600;color:#bae6fd;cursor:pointer;white-space:nowrap;
+    padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.32);
+    transition:background .2s;
+  }
+  .pc-sug button:hover{background:rgba(56,189,248,.22)}
+  .pc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.1)}
+  .pc-form input{
+    flex:1;min-width:0;font:inherit;font-size:.88rem;padding:10px 14px;border-radius:12px;color:var(--text);
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+  }
+  .pc-form input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+  .pc-form button{
+    width:42px;border-radius:12px;border:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;display:grid;place-items:center;
+    background:linear-gradient(135deg, rgba(37,99,235,.85), rgba(56,189,248,.55));
+  }
+  .pc-form button svg{width:18px;height:18px}
+
+  /* ---------- Form saran ---------- */
+  .form-status{margin-top:12px;font-size:.86rem;line-height:1.5;min-height:1.3em}
+  .form-status.ok{color:#6ee7b7}
+  .form-status.err{color:#fca5a5}
+  .form-status a{color:var(--cyan);text-decoration:underline}
+  .field .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .panelbox .btn[disabled]{opacity:.65;cursor:progress;transform:none}
+
+  /* ---------- Responsif ---------- */
+  @media (max-width:980px){
+    .hobi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mtn-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .hobi-grid{grid-template-columns:1fr}
+    .hb-card.featured .hb-cover{height:190px}
+    .tabs button{font-size:.72rem;padding:10px 4px}
+    .tabs button svg{width:16px;height:16px}
+    .gal{padding:0}
+    .gal-sheet{width:100%;height:100%;border-radius:0;border:0}
+    .gal-head{padding:14px 16px}
+    .gal-scroll{padding:14px 14px 20px}
+    .gal-grid{column-gap:10px}
+    .gal-tile{margin-bottom:10px;border-radius:12px}
+    .lb-stage{padding:64px 12px 84px}
+    .lb-nav{top:auto;bottom:18px;transform:none;width:48px;height:48px}
+    .lb-nav:hover{transform:scale(1.06)}
+    .lb-nav.prev{left:calc(50% - 64px)}
+    .lb-nav.next{right:calc(50% - 64px)}
+    .pet-chat{right:12px;left:12px;bottom:12px;width:auto;height:min(76vh,540px)}
+  }
+
   @media (max-width:860px){
     .about-grid{grid-template-columns:1fr;text-align:center;gap:28px}
     .about-copy p{margin-left:auto;margin-right:auto}
@@ -1453,11 +1763,34 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
     <span>Portfolio</span>
   </a>
+  <a href="#portfolio" class="radial-item" data-tab="hobi" aria-label="Hobi">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg>
+    <span>Hobi</span>
+  </a>
   <a href="#contact" class="radial-item" data-sec="contact" aria-label="Contact">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
     <span>Contact</span>
   </a>
+  <button type="button" class="radial-item" id="petChatBtn" aria-label="Tanya robot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+    <span>Tanya</span>
+  </button>
 </aside>
+
+<!-- CHAT ROBOT: TANYA JAWAB SEPUTAR HOBI -->
+<section class="pet-chat" id="petChat" role="dialog" aria-label="Asisten Soffin" aria-hidden="true">
+  <header class="pc-head">
+    <span class="pc-av" aria-hidden="true"><i></i><i></i></span>
+    <div><strong>Asisten Soffin</strong><small>Tanya seputar hobi dan profil</small></div>
+    <button type="button" class="pc-x" id="pcClose" aria-label="Tutup chat"></button>
+  </header>
+  <div class="pc-log" id="pcLog" aria-live="polite"></div>
+  <div class="pc-sug" id="pcSug"></div>
+  <form class="pc-form" id="pcForm" autocomplete="off">
+    <input id="pcInput" type="text" placeholder="Tanya soal hobi..." maxlength="200" aria-label="Pertanyaan untuk asisten">
+    <button type="submit" aria-label="Kirim pertanyaan"></button>
+  </form>
+</section>
 
 <main>
   <!-- HOME (SMOOTH GPU PARALLAX + POHON BERGERAK + KELELAWAR TERBANG INTERAKTIF) -->
@@ -1539,12 +1872,6 @@
         <div class="about-name">
           <p class="hi">Hi, I’m</p>
           <h2>Soffin Izzul Muslimin Alfatah</h2>
-          <div class="btn-row">
-            <a class="btn" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-              GitHub
-            </a>
-          </div>
         </div>
 
         <!-- KARTU KOKARD GANTUNG 3D DI ABOUT -->
@@ -1565,7 +1892,7 @@
                 </div>
                 <div class="id-role-big">INFORMATICS</div>
                 <div class="id-photo-area">
-                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400" onerror="this.onerror=null;this.src='foto-soffin.jpg';">
+                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
                   <div class="id-side-strip">ENGINEERING</div>
                   <div class="id-name-plate">
                     <strong>Soffin Izzul Muslimin Alfatah</strong>
@@ -1617,12 +1944,6 @@
             praktikum sistem operasi, serta mempelajari teori bahasa dan automata.</p>
           <p>Di luar kuliah, saya mengeksplorasi Python dengan OpenCV dan MediaPipe, belajar Git dan GitHub untuk menyimpan serta mempublikasikan
             karya, dan tertarik pada desain grafis, terutama poster iklan.</p>
-          <div class="btn-row" style="margin-top:20px">
-            <a class="btn" href="#portfolio" data-tab="projects">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              Lihat Projects
-            </a>
-          </div>
         </div>
       </div>
 
@@ -1759,6 +2080,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Projects</button>
       <button role="tab" aria-selected="false" data-panel="skills">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>Keahlian</button>
+      <button role="tab" aria-selected="false" data-panel="hobi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg>Hobi</button>
       <button role="tab" aria-selected="false" data-panel="social">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Social Media</button>
     </div>
@@ -1894,39 +2217,26 @@
       </div>
     </div>
 
+    <!-- Hobi -->
+    <div class="panel" id="panel-hobi" hidden>
+      <div class="hobi-wrap">
+        <div class="hobi-head">
+          <h3>Hobi Saya</h3>
+          <p>Di luar kuliah dan coding, saya lebih sering berada di alam terbuka dan lapangan. Pilih hobi, lalu buka galerinya.</p>
+        </div>
+        <div class="hobi-grid" id="hobiGrid"></div>
+      </div>
+    </div>
+
     <!-- Social Media -->
     <div class="panel" id="panel-social" hidden>
       <div class="car">
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
           <article class="pcard">
-            <div class="pthumb g6">
-              <span class="fallback-label">Instagram</span>
-              <img class="cover" src="ig1.jpeg" alt="Instagram @soppinpen_" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="pbody">
-              <h3>Instagram</h3><small>@soppinpen_</small>
-              <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
-              <div class="social-stats"><div><strong>673</strong><span>Followers</span></div><div><strong>9</strong><span>Posts</span></div></div>
-              <a class="btn" href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Kunjungi</a>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pthumb g3">
-              <span class="fallback-label">TikTok Pendakian</span>
-              <img class="cover" src="tt1.jpeg" alt="TikTok Pendakian @ezpenmount" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="pbody">
-              <h3>TikTok Pendakian</h3><small>@ezpenmount</small>
-              <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
-              <div class="social-stats"><div><strong>945</strong><span>Followers</span></div><div><strong>98,9K</strong><span>Likes</span></div></div>
-              <a class="btn" href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">Kunjungi</a>
-            </div>
-          </article>
-          <article class="pcard">
             <div class="pthumb g1">
               <span class="fallback-label">TikTok Konser</span>
-              <img class="cover" src="tt2.jpeg" alt="TikTok Konser @lionelpen_" loading="lazy" onerror="this.style.display='none'">
+              <img class="cover" src="tt2.jpeg" alt="TikTok Konser @lionelpen_" loading="lazy">
             </div>
             <div class="pbody">
               <h3>TikTok Konser</h3><small>@lionelpen_</small>
@@ -1936,15 +2246,39 @@
             </div>
           </article>
           <article class="pcard">
+            <div class="pthumb g3">
+              <span class="fallback-label">TikTok Pendakian</span>
+              <img class="cover" src="tt1.jpeg" alt="TikTok Pendakian @ezpenmount" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>TikTok Pendakian</h3><small>@ezpenmount</small>
+              <p>Konten seputar pendakian gunung, alam, dan petualangan.</p>
+              <div class="social-stats"><div><strong>945</strong><span>Followers</span></div><div><strong>98,9K</strong><span>Likes</span></div></div>
+              <a class="btn" href="https://www.tiktok.com/@ezpenmount?_r=1&_t=ZS-9BvQabOKY9V" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+          <article class="pcard">
             <div class="pthumb g7">
               <span class="fallback-label">TikTok Gaming</span>
-              <img class="cover" src="tt3.jpeg" alt="TikTok Gaming @ezpenbaik" loading="lazy" onerror="this.style.display='none'">
+              <img class="cover" src="tt3.jpeg" alt="TikTok Gaming @ezpenbaik" loading="lazy">
             </div>
             <div class="pbody">
               <h3>TikTok Gaming</h3><small>@ezpenbaik</small>
               <p>Klip gameplay, hiburan, dan konten seputar dunia gaming.</p>
               <div class="social-stats"><div><strong>2.080</strong><span>Followers</span></div><div><strong>91,6K</strong><span>Likes</span></div></div>
               <a class="btn" href="https://www.tiktok.com/@ezpenbaik?_r=1&_t=ZS-9BvQZOTKXm0" target="_blank" rel="noopener">Kunjungi</a>
+            </div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g6">
+              <span class="fallback-label">Instagram</span>
+              <img class="cover" src="ig1.jpeg" alt="Instagram @soppinpen_" loading="lazy">
+            </div>
+            <div class="pbody">
+              <h3>Instagram</h3><small>@soppinpen_</small>
+              <p>Akun pribadi dan dokumentasi aktivitas sehari-hari.</p>
+              <div class="social-stats"><div><strong>673</strong><span>Followers</span></div><div><strong>9</strong><span>Posts</span></div></div>
+              <a class="btn" href="https://www.instagram.com/soppinpen_?bqrl=MTlyNHNxbTFpY3Qybw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Kunjungi</a>
             </div>
           </article>
         </div>
@@ -1959,13 +2293,14 @@
       <h2 class="section-title">Hubungi saya</h2>
       <div class="contact-grid">
         <div class="panelbox">
-          <h3>Kirim pesan</h3>
-          <p>Terbuka untuk belajar bersama dan kolaborasi. Tulis pesanmu, lalu aplikasi email akan terbuka.</p>
+          <h3>Kirim saran</h3>
+          <p>Terbuka untuk belajar bersama dan kolaborasi. Tulis pesanmu.</p>
           <form id="form">
-            <label class="field"><input type="text" id="f-name" placeholder="Nama Anda" required></label>
-            <label class="field"><input type="email" id="f-mail" placeholder="Email Anda" required></label>
-            <label class="field"><textarea id="f-msg" placeholder="Pesan Anda" required></textarea></label>
-            <button class="btn" type="submit">Kirim pesan</button>
+            <label class="field"><input type="text" id="f-name" placeholder="Nama (boleh dikosongkan)" maxlength="60" autocomplete="name"></label>
+            <label class="field"><textarea id="f-msg" placeholder="Tulis pesanmu di sini" maxlength="1500" required></textarea></label>
+            <label class="field"><input class="hp" type="text" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+            <button class="btn" type="submit" id="f-btn">Kirim saran</button>
+            <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
           </form>
         </div>
         <div class="panelbox find">
@@ -2020,6 +2355,29 @@
 </main>
 
 <footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
+
+<!-- GALERI HOBI + LIGHTBOX -->
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle" aria-hidden="true">
+  <div class="gal-backdrop"></div>
+  <div class="gal-sheet">
+    <header class="gal-head">
+      <div><h3 id="galTitle"></h3><p id="galSub"></p></div>
+      <button type="button" class="gal-x" id="galClose" aria-label="Tutup galeri"></button>
+    </header>
+    <div class="gal-scroll"><div class="gal-grid" id="galGrid"></div></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Penampil foto" aria-hidden="true">
+  <button type="button" class="lb-x" id="lbClose" aria-label="Tutup foto"></button>
+  <div class="lb-count" id="lbCount">1/4</div>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto sebelumnya"></button>
+  <figure class="lb-stage">
+    <img id="lbImg" alt="" hidden>
+    <div class="lb-ph" id="lbPh" hidden></div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Foto berikutnya"></button>
+</div>
 
 <script>
 /* =========================================================================
@@ -2752,12 +3110,12 @@
     var cy = pos.y + BOT_SIZE / 2;
     var w = window.innerWidth;
     var h = window.innerHeight;
-    var radius = 92;
+    var radius = items.length > 5 ? 108 : 92;
 
     var dirX = cx < w * 0.5 ? 1 : -1;
     var dirY = cy < h * 0.5 ? 1 : -1;
     var centerAngle = Math.atan2(dirY, dirX);
-    var spread = Math.PI * 0.72;
+    var spread = Math.PI * (items.length > 5 ? 0.9 : 0.72);
 
     items.forEach(function(item, idx){
       if (!menuOpen) {
@@ -2768,6 +3126,9 @@
       var ang = centerAngle + ratio * spread;
       var ix = Math.cos(ang) * radius;
       var iy = Math.sin(ang) * radius;
+      /* jaga agar ikon menu tidak keluar dari layar */
+      ix = Math.min(Math.max(cx + ix, 30), w - 30) - cx;
+      iy = Math.min(Math.max(cy + iy, 30), h - 30) - cy;
       item.style.transform = "translate3d(" + ix.toFixed(1) + "px," + iy.toFixed(1) + "px,0) scale(1)";
     });
   }
@@ -2782,6 +3143,8 @@
     }
     layoutRadialItems();
   }
+
+  window.__petCloseMenu = function(){ if (menuOpen) setMenuOpen(false); };
 
   /* ---------- Interaksi Tali Lampu Estetik di Menu About ---------- */
   (function initAestheticLamp(){
@@ -3076,7 +3439,7 @@
   var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
   function show(id){
     tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.panel===id?"true":"false");});
-    ["projects","skills","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
+    ["projects","skills","hobi","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
   }
   tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
   document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
@@ -3094,12 +3457,625 @@ document.querySelectorAll(".car").forEach(function(c){
 /* =========================================================================
    8. FORM KONTAK
    ========================================================================= */
-document.getElementById("form").addEventListener("submit",function(e){
-  e.preventDefault();
-  var n=document.getElementById("f-name").value,m=document.getElementById("f-mail").value,t=document.getElementById("f-msg").value;
-  location.href="mailto:soffinizzulmusliminalfatah@gmail.com?subject="+encodeURIComponent("Pesan dari portofolio: "+n)+
-    "&body="+encodeURIComponent(t+"\n\n"+n+" ("+m+")");
+(function(){
+  var form = document.getElementById("form");
+  var btn = document.getElementById("f-btn");
+  var st = document.getElementById("f-status");
+  var MAIL = "soffinizzulmusliminalfatah@gmail.com";
+  var last = 0;
+
+  function status(cls, html){ st.className = "form-status " + cls; st.innerHTML = html; }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var msg  = document.getElementById("f-msg").value.trim();
+    if (document.getElementById("f-honey").value) return;          /* jebakan bot */
+    if (!msg) { status("err", "Tulis pesanmu dulu ya."); return; }
+    if (Date.now() - last < 20000) { status("err", "Tunggu sebentar sebelum mengirim lagi."); return; }
+
+    btn.disabled = true; btn.textContent = "Mengirim...";
+    status("", "");
+
+    fetch("https://formsubmit.co/ajax/" + MAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name || "Anonim",
+        message: msg,
+        _subject: "Saran baru dari website portofolio",
+        _template: "table",
+        _captcha: "false"
+      })
+    }).then(function(r){
+      return r.json().then(function(d){ return { ok: r.ok, d: d }; });
+    }).then(function(res){
+      var okFlag = res.ok && (res.d.success === true || res.d.success === "true");
+      if (!okFlag) throw new Error("gagal");
+      last = Date.now();
+      form.reset();
+      status("ok", "Terima kasih! Sarannya sudah terkirim.");
+    }).catch(function(){
+      var mailto = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Saran untuk portofolio") +
+                   "&body=" + encodeURIComponent(msg);
+      status("err", "Pesan belum terkirim. Coba lagi sebentar lagi, atau <a href=\"" + mailto + "\">kirim lewat aplikasi email</a>.");
+    }).then(function(){
+      btn.disabled = false; btn.textContent = "Kirim saran";
+    });
+  });
+})();
+
+/* =========================================================================
+   9. GAMBAR TAHAN SALAH NAMA + MENU HOBI + GALERI + LIGHTBOX + ROBOT TANYA
+   ========================================================================= */
+(function(){
+"use strict";
+
+function $(id){ return document.getElementById(id); }
+
+/* ---------- 9a. Pemuat gambar: coba variasi huruf besar/kecil & ekstensi ---------- */
+var found = {};     /* path asli -> {src,w,h} atau false */
+var waiting = {};   /* path asli -> daftar callback yang menunggu */
+
+function splitPath(p){
+  var i = p.lastIndexOf("/"), file = i >= 0 ? p.slice(i + 1) : p, dir = i >= 0 ? p.slice(0, i + 1) : "";
+  var d = file.lastIndexOf(".");
+  return { dir: dir, base: d > 0 ? file.slice(0, d) : file, ext: d > 0 ? file.slice(d + 1) : "" };
+}
+function candidates(path){
+  var s = splitPath(path), out = [], seen = {};
+  function add(v){ if (!seen[v]) { seen[v] = 1; out.push(v); } }
+  var title = s.base.replace(/(^|[_\-\s])([a-z])/g, function(m, a, b){ return a + b.toUpperCase(); });
+  var swap = s.base.indexOf("_") >= 0 ? s.base.replace(/_/g, "-") : s.base.replace(/-/g, "_");
+  var exts = [s.ext, "jpg", "jpeg", "png"];
+  [s.base, s.base.toLowerCase(), title, s.base.toUpperCase()].forEach(function(b){
+    exts.forEach(function(e){ if (e) add(s.dir + b + "." + e); });
+  });
+  if (s.ext) add(s.dir + s.base + "." + s.ext.toUpperCase());
+  if (swap !== s.base) { add(s.dir + swap + "." + s.ext); add(s.dir + swap.toLowerCase() + "." + s.ext); }
+  return out;
+}
+function probe(list, i, done){
+  if (i >= list.length) { done(null); return; }
+  var im = new Image();
+  im.onload = function(){ done({ src: list[i], w: im.naturalWidth, h: im.naturalHeight }); };
+  im.onerror = function(){ probe(list, i + 1, done); };
+  im.src = list[i];
+}
+function resolveImg(path, cb){
+  if (Object.prototype.hasOwnProperty.call(found, path)) { cb(found[path] || null); return; }
+  if (waiting[path]) { waiting[path].push(cb); return; }
+  waiting[path] = [cb];
+  probe(candidates(path), 0, function(res){
+    found[path] = res || false;
+    var q = waiting[path]; delete waiting[path];
+    q.forEach(function(f){ f(res); });
+  });
+}
+
+/* Placeholder estetik untuk gambar statis yang tidak ditemukan */
+var PH = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>' +
+  '<rect width="120" height="90" fill="url(#g)"/><path d="M14 70l26-28 17 17 11-11 38 22z" fill="rgba(255,255,255,.26)"/>' +
+  '<circle cx="86" cy="26" r="7" fill="rgba(255,255,255,.4)"/></svg>');
+
+function fixStatic(img){
+  var src = img.getAttribute("src");
+  if (!src || /^(https?:|data:|blob:)/i.test(src) || img.getAttribute("data-fixed")) return;
+  img.setAttribute("data-fixed", "1");
+  function run(){
+    resolveImg(src, function(res){
+      if (res) { if (res.src !== src) img.src = res.src; }
+      else if (img.classList.contains("cover")) { img.style.display = "none"; }
+      else { img.src = PH; img.classList.add("img-missing"); }
+    });
+  }
+  if (img.complete) { if (img.naturalWidth === 0) run(); }
+  else img.addEventListener("error", run, { once: true });
+}
+[].slice.call(document.querySelectorAll("img")).forEach(fixStatic);
+
+/* Foto latar halaman Home (CSS) ikut dicek */
+var homeBg = $("photoBg");
+if (homeBg) {
+  resolveImg("Foto_Latar.jpeg", function(res){
+    if (res && res.src !== "Foto_Latar.jpeg") homeBg.style.backgroundImage = 'url("' + res.src + '")';
+  });
+}
+
+/* ---------- 9b. Data hobi (sumber tunggal untuk kartu, galeri, dan robot) ---------- */
+function svg(inner){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+}
+var RUNNER = '<circle cx="15" cy="4.2" r="1.9"/><path d="M13 8.2 11 14l3.2 3-1 4.2"/><path d="M11 14l-3.2 2.4L5 16"/>' +
+             '<path d="M13 8.2l3.2 2.4 2.6-1.2"/><path d="M13 8.2 9.8 9.6 8 8.4"/>';
+var ICON = {
+  hiking: svg('<path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/>'),
+  trail:  svg(RUNNER + '<path d="M16.5 21.5l2.8-5 2.7 5"/>'),
+  run:    svg(RUNNER + '<path d="M2.5 11h3M1.5 13.5H5"/>'),
+  silat:  svg('<circle cx="9" cy="4.2" r="1.9"/><path d="M9 7.6 10.2 13"/><path d="M9 7.6 5.4 9.6l.8 2.8"/><path d="M9 7.6l4 .8 1.4-2.6"/><path d="M10.2 13 8.8 17l.6 4.2"/><path d="M10.2 13h6l3.8-3"/>'),
+  futsal: svg('<circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4.1H9.8L8.5 10.5z"/><path d="M12 8V3.2M15.5 10.5l4.3-1.4M14.2 14.6l2.6 3.6M9.8 14.6l-2.6 3.6M8.5 10.5 4.2 9.1"/>'),
+  tenis:  svg('<circle cx="9.8" cy="9.8" r="6.3"/><path d="M14.3 14.3l4.6 4.6a1.7 1.7 0 0 1-2.4 2.4l-4.6-4.6"/><circle cx="19" cy="5" r="1.7"/>'),
+  catur:  svg('<path d="M12 2.5v4M10 4.5h4"/><path d="M12 6.5c-2.6 0-4.5 1.7-4.5 4 0 1.6.8 2.7 2 3.6L8.5 19h7l-1-4.9c1.2-.9 2-2 2-3.6 0-2.3-1.9-4-4.5-4z"/><path d="M6.5 21.5h11"/>'),
+  trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  camera: svg('<path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/>'),
+  close:  svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+  prev:   svg('<path d="M15 18l-6-6 6-6"/>'),
+  next:   svg('<path d="M9 18l6-6-6-6"/>'),
+  send:   svg('<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>')
+};
+
+var BADGE = {
+  utama:    ["Hobi Utama", "main"],
+  sekadar:  ["Sekadar Hobi", "casual"],
+  mahir:    ["Mahir", "skill"],
+  prestasi: ["Berprestasi", "award"]
+};
+
+var MOUNTAINS = [
+  { key: "slamet", name: "Gunung Slamet", n: 2, alt: "±3.428 mdpl, tertinggi di Jawa Tengah",
+    loc: "Jawa Tengah, di wilayah Banyumas, Purbalingga, Brebes, Tegal, dan Pemalang.",
+    char: "Gunung api strato aktif berbentuk kerucut besar yang berdiri sendiri, dengan kawah di puncak dan lereng pasir-batu vulkanik di bagian atas.",
+    view: "Jalur populer seperti Bambangan menembus hutan tropis lalu terbuka menjelang puncak; dari atas tampak lautan awan, sunrise, dan siluet gunung di sekitarnya.",
+    chal: "Tanjakan panjang yang nyaris tanpa jeda, suhu dingin, angin kencang, dan medan berpasir di dekat puncak menuntut stamina serta pengelolaan tenaga.",
+    files: ["selamet1.jpg", "selamet2.jpg", "selamet3.jpg", "selamet4.jpg"] },
+  { key: "sumbing", name: "Gunung Sumbing", n: 2, alt: "±3.371 mdpl, salah satu tertinggi di Pulau Jawa",
+    loc: "Jawa Tengah, di perbatasan Magelang, Wonosobo, dan Temanggung.",
+    char: "Gunung api strato berlereng lebar dan terbuka; bagian atasnya minim pepohonan sehingga jalur terasa panas di siang hari dan dingin di malam hari.",
+    view: "Lereng bawahnya berselimut ladang tembakau, dan saat cerah dari atas tampak Sindoro, Merbabu, Merapi, serta lautan awan.",
+    chal: "Tanjakan curam berdebu dan berbatu, minim tempat berteduh, serta cuaca yang cepat berubah; Sumbing dikenal sebagai kembaran Sindoro.",
+    files: ["sumbing1.jpg", "sumbing2.jpg", "sumbing3.jpg", "sumbing4.jpg"] },
+  { key: "sindoro", name: "Gunung Sindoro", n: 2, alt: "±3.150 mdpl",
+    loc: "Jawa Tengah, di perbatasan Temanggung dan Wonosobo.",
+    char: "Gunung api strato berbentuk kerucut dengan jalur populer lewat Kledung, Temanggung; lebih rendah dari Sumbing namun tetap menantang dengan tanjakan terbuka berdebu dan berbatu.",
+    view: "Terlihat Sumbing berdiri berdampingan, hamparan kebun tembakau, serta Merbabu, Merapi, dan Slamet saat langit cerah.",
+    chal: "Jalur terbuka yang terpapar matahari dan angin, serta kawah berbau belerang di puncak; unik karena berpasangan dengan Sumbing sebagai dua gunung kembar.",
+    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] }
+];
+
+var HOBBIES = [
+  { id: "hiking", icon: "hiking", cls: "g3", feat: true, title: "Hiking / Pendakian Gunung", badges: ["utama"],
+    desc: "Hiking adalah hobi utama saya, khususnya mendaki gunung dan menikmati keindahan alam. Berikut gunung yang pernah saya capai." },
+  { id: "trailrun", icon: "trail", cls: "g4", title: "Trail Running", badges: ["utama"],
+    desc: "Salah satu hobi utama saya: berlari di jalur alam, pegunungan, dan medan yang menantang, tempat napas, kaki, dan fokus diuji di setiap langkah.",
+    btn: "Buka Galeri Trail Running", files: ["trailrun1.jpg", "trailrun2.jpg", "trailrun3.jpg", "trailrun4.jpg"] },
+  { id: "running", icon: "run", cls: "g2", title: "Running / Lari", badges: ["sekadar", "mahir"],
+    desc: "Berlari saya jalani untuk menjaga kebugaran tubuh, meningkatkan stamina, melatih konsistensi, dan menjaga kesehatan.",
+    btn: "Buka Galeri Running", files: ["run1.jpg", "run2.jpg", "run3.jpg", "run4.jpg"] },
+  { id: "silat", icon: "silat", cls: "g6", title: "Pencak Silat", badges: ["sekadar", "prestasi"],
+    desc: "Seni bela diri tradisional Indonesia yang melatih kedisiplinan, kekuatan fisik, konsentrasi, keberanian, dan kemampuan bela diri.",
+    note: "Memiliki pengalaman dan prestasi di bidang pencak silat.",
+    btn: "Buka Galeri Pencak Silat", files: ["silat1.jpg", "silat2.jpg", "silat3.jpg", "silat4.jpg"] },
+  { id: "futsal", icon: "futsal", cls: "g7", title: "Futsal / Sepak Bola", badges: ["sekadar", "mahir"],
+    desc: "Olahraga yang melatih kerja sama tim, strategi, kecepatan, ketangkasan, dan kekuatan fisik.",
+    btn: "Buka Galeri Futsal / Sepak Bola", files: ["futsal1.jpg", "futsal2.jpg", "futsal3.jpg", "futsal4.jpg"] },
+  { id: "tenismeja", icon: "tenis", cls: "g1", title: "Tenis Meja", badges: ["sekadar", "mahir"],
+    desc: "Olahraga yang menuntut kecepatan reaksi, ketepatan, konsentrasi, koordinasi mata dan tangan, serta strategi permainan.",
+    btn: "Buka Galeri Tenis Meja", files: ["tenismeja1.jpg", "tenismeja2.jpg", "tenismeja3.jpg", "tenismeja4.jpg"] },
+  { id: "catur", icon: "catur", cls: "g5", title: "Catur", badges: ["sekadar", "mahir"],
+    desc: "Permainan strategi yang melatih berpikir kritis, logika, konsentrasi, perencanaan, dan pengambilan keputusan.",
+    btn: "Buka Galeri Catur", files: ["catur1.jpg", "catur2.jpg", "catur3.jpg", "catur4.jpg"] }
+];
+
+function byId(id){ for (var i = 0; i < HOBBIES.length; i++) if (HOBBIES[i].id === id) return HOBBIES[i]; return null; }
+function mtn(key){ for (var i = 0; i < MOUNTAINS.length; i++) if (MOUNTAINS[i].key === key) return MOUNTAINS[i]; return null; }
+function badgeNames(h){ return h.badges.map(function(k){ return BADGE[k][0]; }).join(", "); }
+
+/* Daftar galeri: setiap hobi/gunung punya galeri sendiri, tidak tercampur */
+var GALS = {};
+MOUNTAINS.forEach(function(m){
+  GALS[m.key] = { title: "Galeri " + m.name, sub: m.n + " kali pendakian · " + m.files.length + " foto", files: m.files, icon: "hiking", cls: "g3" };
 });
+HOBBIES.forEach(function(h){
+  if (h.files) GALS[h.id] = { title: "Galeri " + h.title, sub: badgeNames(h) + " · " + h.files.length + " foto", files: h.files, icon: h.icon, cls: h.cls };
+});
+
+/* ---------- 9c. Render kartu hobi ---------- */
+function badgesHTML(keys){
+  return '<div class="hb-badges">' + keys.map(function(k){
+    return '<span class="hb-badge ' + BADGE[k][1] + '">' + BADGE[k][0] + "</span>";
+  }).join("") + "</div>";
+}
+function coverHTML(h, photo){
+  return '<div class="hb-cover ' + h.cls + '" data-photo="' + photo + '"><img class="hb-photo" alt="" decoding="async">' +
+         '<span class="hb-ico">' + ICON[h.icon] + "</span></div>";
+}
+function mtnHTML(m){
+  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + m.n + ' kali pendakian</span></div>' +
+    "<dl>" +
+    "<div><dt>Lokasi</dt><dd>" + m.loc + "</dd></div>" +
+    "<div><dt>Ketinggian</dt><dd>" + m.alt + "</dd></div>" +
+    "<div><dt>Karakter</dt><dd>" + m.char + "</dd></div>" +
+    "<div><dt>Pemandangan</dt><dd>" + m.view + "</dd></div>" +
+    "<div><dt>Tantangan</dt><dd>" + m.chal + "</dd></div>" +
+    '</dl><button type="button" class="btn" data-gal="' + m.key + '">Buka Galeri ' + m.name + "</button></section>";
+}
+function cardHTML(h){
+  if (h.feat) {
+    return '<article class="hb-card featured is-main" id="hobi-' + h.id + '">' + coverHTML(h, MOUNTAINS[0].files[0]) +
+      '<div class="hb-body">' + badgesHTML(h.badges) + "<h3>" + h.title + "</h3><p>" + h.desc + "</p>" +
+      '<div class="hb-stats"><div class="hb-stat"><b>3</b>gunung</div><div class="hb-stat"><b>6</b>kali pendakian</div><div class="hb-stat"><b>2×</b>tiap gunung</div></div>' +
+      '<div class="mtn-label">Gunung yang pernah saya capai</div>' +
+      '<div class="mtn-grid">' + MOUNTAINS.map(mtnHTML).join("") + "</div></div></article>";
+  }
+  var main = h.badges.indexOf("utama") >= 0;
+  return '<article class="hb-card' + (main ? " is-main" : "") + '" id="hobi-' + h.id + '">' + coverHTML(h, h.files[0]) +
+    '<div class="hb-body">' + badgesHTML(h.badges) + "<h3>" + h.title + "</h3><p>" + h.desc + "</p>" +
+    (h.note ? '<div class="hb-note">' + ICON.trophy + "<span>" + h.note + "</span></div>" : "") +
+    '<button type="button" class="btn" data-gal="' + h.id + '">' + h.btn + "</button></div></article>";
+}
+
+var grid = $("hobiGrid");
+grid.innerHTML = HOBBIES.map(cardHTML).join("");
+
+/* Foto sampul dimuat hanya saat kartu terlihat, supaya halaman tetap ringan */
+var coverIO = "IntersectionObserver" in window ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (!en.isIntersecting) return;
+    coverIO.unobserve(en.target);
+    var img = en.target.querySelector(".hb-photo");
+    resolveImg(en.target.getAttribute("data-photo"), function(res){
+      if (!res) return;
+      img.onload = function(){ img.classList.add("on"); };
+      img.src = res.src;
+    });
+  });
+}, { rootMargin: "240px" }) : null;
+[].slice.call(grid.querySelectorAll(".hb-cover")).forEach(function(c){ if (coverIO) coverIO.observe(c); });
+
+grid.addEventListener("click", function(e){
+  var b = e.target.closest("[data-gal]");
+  if (b) openGallery(b.getAttribute("data-gal"), b);
+});
+
+/* ---------- 9d. Galeri + Lightbox ---------- */
+var galEl = $("gal"), galGrid = $("galGrid"), galTitle = $("galTitle"), galSub = $("galSub");
+var lbEl = $("lb"), lbImg = $("lbImg"), lbPh = $("lbPh"), lbCount = $("lbCount"), lbCap = $("lbCap");
+var lbPrev = $("lbPrev"), lbNext = $("lbNext");
+var current = null, items = [], idx = 0, lastFocus = null, lbFocus = null;
+var RATIOS = ["4 / 5", "1 / 1", "4 / 3", "3 / 4"];
+
+$("galClose").innerHTML = ICON.close;
+$("lbClose").innerHTML = ICON.close;
+lbPrev.innerHTML = ICON.prev;
+lbNext.innerHTML = ICON.next;
+
+function phInner(g, file, loading){
+  if (loading) return '<span class="ph-box"><b>Memuat foto…</b></span>';
+  return '<span class="ph-box">' + ICON[g.icon] + "<b>Foto belum tersedia</b><small>" + file + "</small></span>";
+}
+
+function openGallery(key, trigger){
+  var g = GALS[key];
+  if (!g) return;
+  current = g;
+  lastFocus = trigger || document.activeElement;
+  items = g.files.map(function(f){ return { file: f, src: null, state: "loading" }; });
+  galTitle.textContent = g.title;
+  galSub.textContent = g.sub;
+  galGrid.innerHTML = "";
+
+  items.forEach(function(it, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "gal-tile loading " + g.cls;
+    b.style.aspectRatio = RATIOS[i % RATIOS.length];
+    b.setAttribute("data-i", i);
+    b.setAttribute("aria-label", "Buka foto " + (i + 1) + " dari " + items.length);
+    galGrid.appendChild(b);
+
+    resolveImg(it.file, function(res){
+      if (current !== g) return;
+      b.classList.remove("loading");
+      if (res) {
+        it.src = res.src; it.state = "ok";
+        var im = document.createElement("img");
+        im.alt = g.title + " – foto " + (i + 1);
+        im.decoding = "async";
+        im.width = res.w; im.height = res.h;
+        im.src = res.src;
+        b.appendChild(im);
+        b.style.aspectRatio = "";
+      } else {
+        it.state = "missing";
+        b.classList.add("missing");
+        b.innerHTML = phInner(g, it.file, false);
+      }
+      if (lbEl.classList.contains("open") && idx === i) renderLB();
+    });
+  });
+
+  galEl.scrollTop = 0;
+  var sc = galEl.querySelector(".gal-scroll"); if (sc) sc.scrollTop = 0;
+  galEl.classList.add("open");
+  galEl.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("gal-lock");
+  setTimeout(function(){ $("galClose").focus(); }, 60);
+}
+function closeGallery(){
+  galEl.classList.remove("open");
+  galEl.setAttribute("aria-hidden", "true");
+  document.documentElement.classList.remove("gal-lock");
+  current = null;
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+
+galGrid.addEventListener("click", function(e){
+  var t = e.target.closest(".gal-tile");
+  if (!t || t.classList.contains("loading")) return;
+  openLB(parseInt(t.getAttribute("data-i"), 10), t);
+});
+$("galClose").addEventListener("click", closeGallery);
+galEl.querySelector(".gal-backdrop").addEventListener("click", closeGallery);
+
+function renderLB(){
+  var it = items[idx];
+  if (!it) return;
+  lbCount.textContent = (idx + 1) + "/" + items.length;
+  lbCap.textContent = current.title;
+  var multi = items.length > 1;
+  lbPrev.disabled = !multi; lbNext.disabled = !multi;
+  if (it.state === "ok") {
+    lbPh.hidden = true; lbImg.hidden = false;
+    lbImg.alt = current.title + " – foto " + (idx + 1) + " dari " + items.length;
+    lbImg.src = it.src;
+    lbImg.classList.remove("swap"); void lbImg.offsetWidth; lbImg.classList.add("swap");
+  } else {
+    lbImg.hidden = true; lbImg.removeAttribute("src");
+    lbPh.hidden = false;
+    lbPh.innerHTML = phInner(current, it.file, it.state === "loading");
+  }
+}
+function openLB(i, trigger){
+  idx = i; lbFocus = trigger || null;
+  renderLB();
+  lbEl.classList.add("open");
+  lbEl.setAttribute("aria-hidden", "false");
+  setTimeout(function(){ $("lbClose").focus(); }, 40);
+}
+function closeLB(){
+  lbEl.classList.remove("open");
+  lbEl.setAttribute("aria-hidden", "true");
+  if (lbFocus && lbFocus.focus) { try { lbFocus.focus(); } catch (e) {} }
+}
+function stepLB(d){
+  if (!items.length) return;
+  idx = (idx + d + items.length) % items.length;
+  renderLB();
+}
+$("lbClose").addEventListener("click", closeLB);
+lbPrev.addEventListener("click", function(){ stepLB(-1); });
+lbNext.addEventListener("click", function(){ stepLB(1); });
+lbEl.addEventListener("click", function(e){
+  if (e.target === lbEl || e.target.classList.contains("lb-stage")) closeLB();
+});
+
+var tx = null;
+lbEl.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, { passive: true });
+lbEl.addEventListener("touchend", function(e){
+  if (tx === null) return;
+  var dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) stepLB(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+function trapTab(e, root){
+  if (e.key !== "Tab") return;
+  var f = [].slice.call(root.querySelectorAll("button:not([disabled]),a[href],input,textarea")).filter(function(x){
+    return x.getClientRects().length > 0;
+  });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+/* ---------- 9e. Robot: menu Hobi + chat tanya jawab ---------- */
+var chat = $("petChat"), pcLog = $("pcLog"), pcSug = $("pcSug"), pcForm = $("pcForm"), pcInput = $("pcInput");
+$("pcClose").innerHTML = ICON.close;
+pcForm.querySelector("button").innerHTML = ICON.send;
+
+function openChat(){
+  if (window.__petCloseMenu) window.__petCloseMenu();
+  chat.classList.add("open");
+  chat.setAttribute("aria-hidden", "false");
+  if (!pcLog.children.length) {
+    say("Halo! Aku asisten di website Soffin 👋\nTanya apa saja soal hobi dan profilnya, misalnya hobi utama, gunung yang pernah didaki, atau prestasi pencak silat.");
+  }
+  setTimeout(function(){ pcInput.focus(); }, 80);
+}
+function closeChat(){
+  chat.classList.remove("open");
+  chat.setAttribute("aria-hidden", "true");
+}
+$("petChatBtn").addEventListener("click", function(){ chat.classList.contains("open") ? closeChat() : openChat(); });
+$("pcClose").addEventListener("click", closeChat);
+
+function scrollLog(){ pcLog.scrollTop = pcLog.scrollHeight; }
+function addMsg(who, text, acts){
+  var d = document.createElement("div");
+  d.className = "pc-msg " + who;
+  d.appendChild(document.createTextNode(text));
+  if (acts && acts.length) {
+    var w = document.createElement("div"); w.className = "pc-acts";
+    acts.forEach(function(a){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pc-act"; b.textContent = a.l;
+      b.addEventListener("click", function(){ doAction(a); });
+      w.appendChild(b);
+    });
+    d.appendChild(w);
+  }
+  pcLog.appendChild(d); scrollLog();
+  return d;
+}
+function say(text, acts){ return addMsg("bot", text, acts); }
+
+function clickEl(sel){ var el = document.querySelector(sel); if (el) el.click(); }
+function doAction(a){
+  if (a.gal) { openGallery(a.gal); return; }
+  if (a.go) {
+    closeChat();
+    if (a.go === "hobi") clickEl('.radial-item[data-tab="hobi"]');
+    else if (a.go === "social") clickEl('.folder[data-tab="social"]');
+    else if (a.go === "contact") clickEl('.radial-item[data-sec="contact"]');
+  }
+}
+
+pcSug.innerHTML = "";
+["Apa saja hobinya?", "Hobi utamanya apa?", "Gunung apa saja yang pernah didaki?",
+ "Berapa kali mendaki Slamet, Sumbing, dan Sindoro?", "Bagaimana pengalaman hiking dan trail running?",
+ "Olahraga apa saja yang dikuasai?", "Apakah berprestasi di pencak silat?"].forEach(function(q){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = q;
+  b.addEventListener("click", function(){ ask(q); });
+  pcSug.appendChild(b);
+});
+
+pcForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  var q = pcInput.value.trim();
+  if (!q) return;
+  pcInput.value = "";
+  ask(q);
+});
+
+var busy = false;
+function ask(q){
+  if (busy) return;
+  busy = true;
+  addMsg("me", q);
+  var t = document.createElement("div");
+  t.className = "pc-msg bot typing"; t.innerHTML = "<i></i><i></i><i></i>";
+  pcLog.appendChild(t); scrollLog();
+  var res = answer(q);
+  setTimeout(function(){
+    t.remove();
+    say(res.t, res.a);
+    busy = false;
+  }, 420);
+}
+
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
+function galActs(keys){ return keys.map(function(k){ var g = GALS[k]; return { l: "Buka " + g.title, gal: k }; }); }
+function mtnAnswer(m){
+  return m.name + " sudah didaki Soffin sebanyak " + m.n + " kali.\n" +
+    "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
+}
+
+function answer(raw){
+  var q = " " + norm(raw) + " ";
+  function has(re){ return re.test(q); }
+  var HOBI_GO = { l: "Lihat menu Hobi", go: "hobi" };
+
+  var hit = [];
+  if (has(/ (slamet|selamet)/)) hit.push("slamet");
+  if (has(/ sumbing/)) hit.push("sumbing");
+  if (has(/ (sindoro|sindara)/)) hit.push("sindoro");
+  var count = has(/ (berapa|brp) (kali|x)| jumlah| sering| pernah berapa/);
+  var gunung = has(/ (gunung|daki|didaki|mendaki|pendakian|hiking|puncak)/);
+
+  if (has(/ (halo|hai|hi|hallo|assalamualaikum) | selamat (pagi|siang|sore|malam) /) && q.split(" ").length < 6) {
+    return { t: "Halo! Senang bertemu 😊 Mau tahu apa tentang hobi Soffin? Hiking, trail running, atau olahraga lainnya?", a: [HOBI_GO] };
+  }
+  if (has(/ (terima kasih|makasih|thanks|thank you|mantap|keren)/)) {
+    return { t: "Sama-sama! Kalau masih penasaran, tanya saja atau buka galerinya langsung ya 🙌", a: [HOBI_GO] };
+  }
+
+  /* Gunung tertentu */
+  if (hit.length) {
+    if (count) {
+      return { t: hit.map(function(k){ return mtn(k).name + ": " + mtn(k).n + " kali pendakian"; }).join("\n") +
+        (hit.length < 3 ? "\n\nTotalnya, Soffin sudah mendaki Slamet, Sumbing, dan Sindoro masing-masing 2 kali." : "\n\nTotalnya 6 kali pendakian."),
+        a: galActs(hit).concat([HOBI_GO]) };
+    }
+    if (hit.length === 1) return { t: mtnAnswer(mtn(hit[0])), a: galActs(hit).concat([HOBI_GO]) };
+    return { t: hit.map(function(k){ var m = mtn(k); return m.name + " (" + m.alt + "), " + m.n + " kali pendakian."; }).join("\n"),
+             a: galActs(hit) };
+  }
+  if (count && gunung) {
+    return { t: "Gunung Slamet, Sumbing, dan Sindoro masing-masing didaki 2 kali, jadi totalnya 6 kali pendakian.", a: galActs(["slamet", "sumbing", "sindoro"]) };
+  }
+
+  /* Pencak silat & prestasi */
+  if (has(/ (silat|bela diri)/) || has(/ (prestasi|berprestasi|juara|medali|piala|kejuaraan|lomba)/)) {
+    return { t: "Ya! Pencak silat berstatus Berprestasi: Soffin memiliki pengalaman dan prestasi di bidang ini.\n\n" + byId("silat").desc,
+             a: galActs(["silat"]).concat([HOBI_GO]) };
+  }
+
+  /* Pengalaman hiking + trail running */
+  if (has(/ (pengalaman|cerita)/) && (gunung || has(/ (trail|lari|running)/))) {
+    return { t: "Hiking adalah hobi utama Soffin: tiga gunung di Jawa Tengah, yaitu Slamet, Sumbing, dan Sindoro, masing-masing didaki 2 kali. Tantangannya antara lain tanjakan panjang, cuaca dingin, dan medan terbuka.\n\n" +
+                "Trail running juga hobi utama: berlari di jalur alam, pegunungan, dan medan menantang. Keduanya sama-sama melatih stamina dan ketahanan.",
+             a: galActs(["trailrun", "slamet"]).concat([HOBI_GO]) };
+  }
+  if (has(/ trail/)) {
+    return { t: "Trail running adalah salah satu hobi utama Soffin.\n" + byId("trailrun").desc, a: galActs(["trailrun"]).concat([HOBI_GO]) };
+  }
+  if (gunung && !has(/ (olahraga|futsal|catur|tenis|silat)/)) {
+    return { t: "Gunung yang pernah Soffin capai:\n• Gunung Slamet (" + MOUNTAINS[0].alt + ")\n• Gunung Sumbing (" + MOUNTAINS[1].alt + ")\n• Gunung Sindoro (" + MOUNTAINS[2].alt + ")\n\nKetiganya di Jawa Tengah dan masing-masing didaki 2 kali.",
+             a: galActs(["slamet", "sumbing", "sindoro"]) };
+  }
+
+  /* Hobi lain */
+  if (has(/ (futsal|sepak ?bola|sepakbola|bola)/)) return { t: "Futsal / Sepak Bola (" + badgeNames(byId("futsal")) + ").\n" + byId("futsal").desc, a: galActs(["futsal"]).concat([HOBI_GO]) };
+  if (has(/ (tenis meja|pingpong|ping pong|tenis)| bet /)) return { t: "Tenis Meja (" + badgeNames(byId("tenismeja")) + ").\n" + byId("tenismeja").desc, a: galActs(["tenismeja"]).concat([HOBI_GO]) };
+  if (has(/ (catur|chess)/)) return { t: "Catur (" + badgeNames(byId("catur")) + ").\n" + byId("catur").desc, a: galActs(["catur"]).concat([HOBI_GO]) };
+  if (has(/ (lari|running|jogging|marathon)/)) return { t: "Running / Lari (" + badgeNames(byId("running")) + ").\n" + byId("running").desc, a: galActs(["running"]).concat([HOBI_GO]) };
+
+  /* Olahraga yang dikuasai */
+  if (has(/ (olahraga|kuasai|dikuasai|menguasai|mahir|jago|bisa main)/)) {
+    return { t: "Soffin mahir di running/lari, futsal/sepak bola, tenis meja, dan catur (permainan strategi), serta berprestasi di pencak silat. Hiking dan trail running adalah hobi utamanya.",
+             a: [HOBI_GO] };
+  }
+
+  /* Hobi utama */
+  if (has(/ (utama|favorit|paling suka|andalan)/)) {
+    return { t: "Hobi utama Soffin ada dua: hiking (pendakian gunung) dan trail running. Soffin sudah mendaki Gunung Slamet, Sumbing, dan Sindoro masing-masing 2 kali, dan menyukai berlari di jalur alam, pegunungan, serta medan yang menantang.",
+             a: galActs(["slamet", "trailrun"]).concat([HOBI_GO]) };
+  }
+
+  /* Daftar hobi / galeri */
+  if (has(/ (hobi|hobby|kegemaran|kesukaan|suka apa|kegiatan|aktivitas|galeri|foto|dokumentasi)/)) {
+    var list = HOBBIES.map(function(h, i){ return (i + 1) + ". " + h.title + " (" + badgeNames(h) + ")"; }).join("\n");
+    return { t: "Soffin punya 7 hobi seputar alam dan olahraga:\n" + list + "\n\nSetiap hobi punya galeri fotonya sendiri.", a: [HOBI_GO] };
+  }
+
+  /* Profil singkat */
+  if (has(/ (siapa|nama|kenalan|perkenalan)/)) {
+    return { t: "Soffin Izzul Muslimin Alfatah, mahasiswa Informatics Engineering di Universitas Muhammadiyah Surakarta (semester 3). Di luar kuliah, Soffin suka alam dan olahraga.", a: [HOBI_GO] };
+  }
+  if (has(/ (kuliah|kampus|jurusan|universitas|semester|prodi|skill|keahlian|belajar|java|python|coding)/)) {
+    return { t: "Soffin kuliah Informatics Engineering di Universitas Muhammadiyah Surakarta. Yang sedang dipelajari: Java OOP, Python & Computer Vision, HTML & CSS, Git & GitHub, sistem operasi, dan jaringan komputer." };
+  }
+  if (has(/ (sosmed|sosial media|medsos|instagram|tiktok|akun)/)) {
+    return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
+  }
+  if (has(/ (kontak|hubungi|email|saran|pesan|kolaborasi)/)) {
+    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa kirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
+  }
+
+  return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku paling tahu soal hobi Soffin: hiking, trail running, running, pencak silat, futsal/sepak bola, tenis meja, dan catur. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO] };
+}
+
+/* ---------- Keyboard global ---------- */
+document.addEventListener("keydown", function(e){
+  if (lbEl.classList.contains("open")) {
+    if (e.key === "Escape") { closeLB(); e.stopPropagation(); }
+    else if (e.key === "ArrowLeft") stepLB(-1);
+    else if (e.key === "ArrowRight") stepLB(1);
+    else trapTab(e, lbEl);
+    return;
+  }
+  if (galEl.classList.contains("open")) {
+    if (e.key === "Escape") closeGallery(); else trapTab(e, galEl);
+    return;
+  }
+  if (chat.classList.contains("open") && e.key === "Escape") closeChat();
+});
+
+window.Hobi = { openGallery: openGallery, openChat: openChat };
+})();
 </script>
 </body>
 </html>
