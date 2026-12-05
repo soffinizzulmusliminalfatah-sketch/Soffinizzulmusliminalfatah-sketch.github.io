@@ -1742,6 +1742,7 @@
   .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .pgroup[hidden]{display:none}
   .pthumb.has-photo{cursor:zoom-in}
+  html.about-lock, html.about-lock body{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1914,7 +1915,7 @@
                 </div>
                 <div class="id-role-big">INFORMATICS</div>
                 <div class="id-photo-area">
-                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
+                  <img src="foto-soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
                   <div class="id-side-strip">ENGINEERING</div>
                   <div class="id-name-plate">
                     <strong>Soffin Izzul Muslimin Alfatah</strong>
@@ -2080,8 +2081,8 @@
         <a class="folder" href="#portfolio" data-tab="hobi">
           <div class="folder-files" aria-hidden="true">
             <div class="ffile"><img src="selamet1.jpg" alt=""></div>
-            <div class="ffile"><img src="trailrun1.jpg" alt=""></div>
-            <div class="ffile"><img src="silat1.jpg" alt=""></div>
+            <div class="ffile"><img src="sumbing1.jpg" alt=""></div>
+            <div class="ffile"><img src="sindoro1.jpg" alt=""></div>
           </div>
           <strong>7</strong><span>Hobi</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2089,7 +2090,7 @@
 
         <a class="folder" href="#portfolio" data-tab="social">
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="foto_soffin.jpg" alt=""></div>
+            <div class="ffile"><img src="foto-soffin.jpg" alt=""></div>
             <div class="ffile"><img src="tt2.jpeg" alt=""></div>
             <div class="ffile"><img src="tt3.jpeg" alt=""></div>
           </div>
@@ -3111,6 +3112,67 @@
   var isAboutLit = false;
   var lampGuideStep = 0;
 
+  /* ---------- Gerbang About: menu lain harus lewat About dulu bila lampu belum menyala ---------- */
+  var gatePending = null;        /* elemen tujuan yang diklik pengunjung */
+  var gateName = "";
+  var gateLocked = false;        /* true setelah robot/halaman tiba di About */
+  var gateArriveTimer = null;
+  var gateGoTimer = null;
+  var SEC_NAMES = { portfolio: "Portfolio", contact: "Contact", home: "Home", about: "About" };
+
+  function gateBlock(e){
+    if (!gatePending) return;
+    if (e.type === "keydown") {
+      var k = e.key;
+      if (!(k === " " || k === "PageDown" || k === "PageUp" || k === "End" || k === "Home" || k === "ArrowDown" || k === "ArrowUp" || k === "Spacebar")) return;
+      var t = e.target && e.target.tagName;
+      if (t === "INPUT" || t === "TEXTAREA") return;
+    }
+    if (e.cancelable) e.preventDefault();
+  }
+  function gateLine(){
+    return "Gelap dulu! Tarik tali lampu di atas, nanti langsung aku antar ke " + gateName + " 💡";
+  }
+  function startGate(targetEl, id){
+    gatePending = targetEl;
+    gateName = SEC_NAMES[id] || "tujuanmu";
+    clearTimeout(gateArriveTimer);
+    clearTimeout(gateGoTimer);
+    window.addEventListener("wheel", gateBlock, {passive: false});
+    window.addEventListener("touchmove", gateBlock, {passive: false});
+    window.addEventListener("keydown", gateBlock, {passive: false});
+    /* kunci penuh setelah scroll halus ke About selesai */
+    gateArriveTimer = setTimeout(function(){
+      if (!gatePending) return;
+      gateLocked = true;
+      document.documentElement.classList.add("about-lock");
+      showBubble(gateLine(), "lamp-guide", 0, true);
+    }, 1100);
+  }
+  function endGate(){
+    gatePending = null;
+    gateLocked = false;
+    clearTimeout(gateArriveTimer);
+    document.documentElement.classList.remove("about-lock");
+    window.removeEventListener("wheel", gateBlock, {passive: false});
+    window.removeEventListener("touchmove", gateBlock, {passive: false});
+    window.removeEventListener("keydown", gateBlock, {passive: false});
+  }
+  function releaseGate(){
+    if (!gatePending) return;
+    var dest = gatePending, name = gateName;
+    endGate();
+    showBubble("Terang! Aku antar ke " + name + " sekarang 🚀", "reaction", 1600, false);
+    clearTimeout(gateGoTimer);
+    gateGoTimer = setTimeout(function(){
+      wipe.classList.add("active");
+      setTimeout(function(){
+        dest.scrollIntoView({behavior: "smooth", block: "start"});
+        setTimeout(function(){ wipe.classList.remove("active"); }, 260);
+      }, 160);
+    }, 1300);
+  }
+
   var bubbleTimer = null;
   var inviteTimer = null;
   var squishTimer = null;
@@ -3175,7 +3237,7 @@
         if (menuOpen && !isDragging) {
           showBubble(MENU_PROMPT, "invite", 0, true);
         } else if (isAboutInView && !isAboutLit && !isDragging) {
-          showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
+          showBubble((gatePending ? gateLine() : lampGuideLines[lampGuideStep % lampGuideLines.length]), "lamp-guide", 0, true);
         } else if (!hasEverTouched && !isDragging && introState === "done") {
           showBubble(inviteLines[0], "invite", 0, false);
         } else {
@@ -3310,7 +3372,7 @@
     if (isDragging || menuOpen || introState !== "done") return;
     if (isAboutInView && !isAboutLit) {
       lampGuideStep++;
-      showBubble(lampGuideLines[lampGuideStep % lampGuideLines.length], "lamp-guide", 0, true);
+      showBubble((gatePending ? gateLine() : lampGuideLines[lampGuideStep % lampGuideLines.length]), "lamp-guide", 0, true);
     } else if (!hasEverTouched) {
       lastInviteIdx = (lastInviteIdx + 1) % inviteLines.length;
       showBubble(inviteLines[lastInviteIdx], "invite", 0, false);
@@ -3372,7 +3434,8 @@
         if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
         hub.classList.add("is-happy");
-        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
+        if (gatePending) releaseGate();
+        else showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
       } else {
         if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
         hub.classList.remove("is-happy");
@@ -3625,7 +3688,7 @@
         syncDarkModeState();
         if (introState !== "done" || menuOpen) return;
         if (isAboutInView && !isAboutLit) {
-          showBubble(lampGuideLines[0], "lamp-guide", 0, true);
+          showBubble(gatePending ? gateLine() : lampGuideLines[0], "lamp-guide", 0, true);
         } else if (!isAboutInView && !hasEverTouched) {
           showBubble(inviteLines[0], "invite", 0, false);
         }
@@ -3645,7 +3708,24 @@
       cancelIntro();
       if (menuOpen) setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
-      showBubble("Meluncur! 🚀", "reaction", 1200, false);
+
+      var id = targetId.replace("#", "");
+      var needLamp = !isAboutLit && id !== "home" && id !== "about";
+
+      if (id === "home" || id === "about") {
+        /* Home membatalkan tujuan yang tertunda; About tetap menjaga tujuan tertunda */
+        if (id === "home") { clearTimeout(gateGoTimer); endGate(); }
+      }
+
+      if (needLamp) {
+        startGate(targetEl, id);
+        targetEl = aboutSec;
+        showBubble("Eits, lewat About dulu ya! Nyalakan lampunya 💡", "lamp-guide", 0, true);
+      } else if (gatePending && id === "about") {
+        showBubble(gateLine(), "lamp-guide", 0, true);
+      } else if (!gatePending) {
+        showBubble("Meluncur! 🚀", "reaction", 1200, false);
+      }
 
       wipe.classList.add("active");
       setTimeout(function(){
