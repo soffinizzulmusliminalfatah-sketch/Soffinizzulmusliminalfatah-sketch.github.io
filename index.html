@@ -2540,6 +2540,16 @@
     .tour-chip b{display:none}
     .tour-chip.on b{display:inline}
   }
+  /* Tur terang: tanpa layar gelap, hanya cincin sorot */
+  .tour-dim{background:none!important}
+  .tour-spot{box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 30px 6px rgba(56,189,248,.5)!important}
+  .tour-spot.on{animation:tourRing2 1.8s ease-in-out infinite}
+  @keyframes tourRing2{0%,100%{box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 26px 4px rgba(56,189,248,.45)}50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 40px 10px rgba(244,114,182,.6)}}
+  .pet-bubble.tour{background:linear-gradient(145deg,rgba(14,24,52,.96),rgba(8,14,32,.97))}
+  .pet-bubble.tour.pop{animation:tourPop .38s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes tourPop{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
+  html.tour-lock #bgRoot{pointer-events:none}
+  html.tour-chat .pet-chat{height:min(44vh,330px)}
 </style>
 </head>
 <body>
@@ -4551,17 +4561,45 @@
   var sr = { x: 0, y: 0, w: 0, h: 0, init: false };
   /* Setiap babak: ms (total tepat 40.000), chip, sfx, teks, scroll (tujuan), spot (elemen disorot), delay (ms sebelum sorotan muncul).
      Teks hanya menjelaskan FUNGSI halaman, bukan isinya. */
+  var tourMode = "menu", tourBase = null, tourLit = false, tourTyped = false, tourChatUsed = false, tourTabbed = false;
+  function tqs(sel){ return document.querySelector(sel); }
+  function tabClick(n){ var t = tqs('button[data-panel="' + n + '"]'); if (t) { t.click(); tourTabbed = true; } sfx("pop"); }
+  function typeInto(el, text, step){ if (!el) return; text.split("").forEach(function(c, k){ later(function(){ if (tourOn) el.value = text.slice(0, k + 1); }, k * step); }); }
   var TOUR = [
-    { ms: 3500, chip: -1, sfx: "hello",   t: "Halo! Aku robot asisten Soffin 🤖 Ini menu ajaibku. Dalam 40 detik, kuajak kamu kenalan dengan semua fitur website ini. Gas! 🚀" },
-    { ms: 3500, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: '.radial-item[data-sec="home"]', delay: 500 },
-    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap penuh misteri. Tarik tali lampunya, lihat apa yang muncul... ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: '.radial-item[data-sec="about"]', delay: 500 },
-    { ms: 5500, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin, dengan 4 tab: Projects, Keahlian, Hobi, dan Social Media.", scroll: "#portfolio .tabs", spot: '.radial-item[data-sec="portfolio"]', delay: 500 },
-    { ms: 4500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri. Dijamin bikin pengen ikut! 🏔️", spot: '.radial-item[data-tab="hobi"]', delay: 500 },
-    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: kirim saran langsung ke Soffin dan temukan jalur untuk terhubung dengannya.", scroll: "#contact .section-title", spot: '.radial-item[data-sec="contact"]', delay: 500 },
-    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia yang dibuka lewat aku. Berani coba? 🤫", scroll: "top", spot: "#petGameBtn", delay: 500 },
-    { ms: 4000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal Soffin, kapan saja. Ada efek suara juga lho 🔊", spot: "#petChatBtn", delay: 500 },
-    { ms: 5000, chip: -1, sfx: "combo",   t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu di sekelilingku dan buktikan sendiri! 🚀", nospot: true }
+    { ms: 4000, chip: -1, mode: "menu", sfx: "hello", scroll: "top", t: "Halo! Aku robot asisten Soffin 🤖 Ini menu ajaibku. Dalam 40 detik, kuajak kamu kenalan dengan semua fitur website ini. Gas! 🚀" },
+    { ms: 3000, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: "#heroText", delay: 500 },
+    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap misterius. Lihat, lampunya kunyalakan, dan profil Soffin pun terlihat! Ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: "#lampRig", delay: 300,
+      acts: [[1400, function(){ if (window.__petLamp) { window.__petLamp(true, false); tourLit = true; } }],
+             [2200, function(){ tourScrollTo(".about-grid"); }],
+             [2600, function(){ var e = tqs(".about-grid"); if (e) tourSetSpot(e); }]] },
+    { ms: 6000, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin. Intip isinya: Projects, Keahlian, sampai Social Media!", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 600,
+      acts: [[1200, function(){ tabClick("projects"); tourSetSpot(tqs("#panel-projects")); }],
+             [3000, function(){ tabClick("skills"); tourSetSpot(tqs("#panel-skills")); }],
+             [4600, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
+    { ms: 3500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto. Dijamin bikin pengen ikut! 🏔️", scroll: "#portfolio .tabs",
+      acts: [[200, function(){ tabClick("hobi"); }], [700, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
+    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: tulis saran untuk Soffin di sini, dan temukan akun-akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 800,
+      acts: [[1000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! 🔥", 70); } }]] },
+    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia di dalam website ini. Intip sebentar ya!", scroll: "top",
+      acts: [[1700, function(){ if (window.openBatGame) window.openBatGame(); }]] },
+    { ms: 5000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal profil, hobi, project, sampai keahlian Soffin. Lihat nih!", scroll: "top", mode: "chat",
+      acts: [[400, function(){ document.documentElement.classList.add("tour-chat"); tourChatUsed = true; if (window.__tourChat) window.__tourChat.open(); }],
+             [1300, function(){ if (window.__tourChat) typeInto(window.__tourChat.input, "Apa hobi Soffin?", 80); }],
+             [2800, function(){ var c = window.__tourChat; if (c) { c.input.value = ""; c.ask("Apa hobi Soffin?"); } }]] },
+    { ms: 4500, chip: -1, mode: "menu", menu: true, sfx: "combo", scroll: "top", t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu yang berputar di sekelilingku dan buktikan sendiri! 🚀" }
   ];
+
+  /* Bereskan semua yang dibuka tur (game, chat, lampu, isian form, tab) */
+  function tourCleanup(full){
+    try {
+      if (window.__bgOpen && window.closeBatGame) window.closeBatGame();
+      document.documentElement.classList.remove("tour-chat");
+      if (window.__tourChat) { window.__tourChat.close(); if (tourChatUsed) { window.__tourChat.reset(); tourChatUsed = false; } }
+      if (tourLit && window.__petLamp) { window.__petLamp(false, true); tourLit = false; }
+      var fm = tqs("#f-msg"); if (tourTyped && fm) { fm.value = ""; tourTyped = false; }
+      if (full && tourTabbed) { var pt = tqs('button[data-panel="projects"]'); if (pt) pt.click(); tourTabbed = false; }
+    } catch (e) {}
+  }
 
   /* Gelembung tur dikunci di layar (bukan menempel robot): selalu utuh, di bawah HUD, robot + menu di bawahnya */
   var tourBub = null;
@@ -4569,7 +4607,7 @@
     if (!tourBub) return;
     tourBub = null;
     bubble.classList.remove("tourfix");
-    ["left","top","bottom","right","transform","transition","maxWidth"].forEach(function(k){ bubble.style[k] = ""; });
+    ["left","top","bottom","right","transform","transformOrigin","transition","maxWidth"].forEach(function(k){ bubble.style[k] = ""; });
   }
   function tourLayout(){
     var w = window.innerWidth, h = window.innerHeight, gap = 14;
@@ -4579,7 +4617,11 @@
     bubble.classList.remove("bottom", "align-left", "align-right");
     bubble.style.maxWidth = Math.min(360, w - 24) + "px";
     var bw = bubble.offsetWidth, bh = bubble.offsetHeight, cx = w / 2, cy, bl, bt;
-    if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: pesan di atas, robot + menu di bawahnya */
+    if (tourMode !== "menu") {                               /* menu tertutup: pesan di atas, robot berkeliling di bawah agar isi halaman terlihat */
+      bl = (w - bw) / 2; bt = top0;
+      cx = tourMode === "chat" ? w - 48 : w - BOT_SIZE / 2 - 22;
+      cy = tourMode === "chat" ? bt + bh + gap + 44 : h - BOT_SIZE / 2 - 24;
+    } else if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: pesan di atas, robot + menu di bawahnya */
       bl = (w - bw) / 2; bt = top0; cy = bt + bh + gap + MENU_R + 30;
     } else if (w >= 560 && w > h) {                          /* HP landscape: pesan di kiri, menu di kanan */
       cx = w * 0.68;
@@ -4594,16 +4636,21 @@
     bl = Math.min(Math.max(8, bl), w - bw - 8);
     tourBub = { l: bl, t: bt };
     bubble.style.setProperty("bottom", "auto"); bubble.style.setProperty("right", "auto");
-    bubble.style.setProperty("transform", "none", "important");
+    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
     bubble.style.setProperty("transition", "opacity .22s ease, border-color .2s");
     var p = clampPosition(cx - BOT_SIZE / 2, cy - BOT_SIZE / 2);
-    target.x = p.x; target.y = p.y;
+    target.x = p.x; target.y = p.y; tourBase = { x: p.x, y: p.y };
     tourBubbleFollow();
   }
+  var tourTilt = 0, tourBob = 0;
   function tourBubbleFollow(){
     if (!tourBub) return;
-    bubble.style.left = (tourBub.l - pos.x).toFixed(1) + "px";
-    bubble.style.top = (tourBub.t - pos.y).toFixed(1) + "px";
+    /* Pesan ikut melayang dan miring bersama robot (goyangan asli dipertahankan).
+       Offset pos dihitung di frame yang sama dengan gerak robot, jadi tidak ada getaran/tertinggal. */
+    bubble.style.left = (tourBub.l - pos.x).toFixed(2) + "px";
+    bubble.style.top = (tourBub.t - pos.y).toFixed(2) + "px";
+    bubble.style.setProperty("transform", "none", "important");
+    bubble.style.removeProperty("transform-origin");
   }
   window.addEventListener("resize", function(){ if (tourOn && tourBub) tourLayout(); }, { passive: true });
 
@@ -4624,10 +4671,15 @@
   function spotLoop(){
     spotRaf = 0;
     if (!tourOn) return;
-    tourBubbleFollow();
+    if (tourMode !== "menu" && tourBase && !isDragging) {
+      var tt = performance.now() / 1000, amp = Math.min(window.innerWidth * 0.3, 150) * (tourMode === "chat" ? 0.8 : 1);
+      var rp = clampPosition(tourBase.x - (0.5 - 0.5 * Math.cos(tt * 1.2)) * amp * 1.8, tourBase.y - Math.abs(Math.sin(tt * 2.4)) * 12);
+      target.x = rp.x; target.y = rp.y;
+    }
     if (tourSpotEl) {
       var r = tourSpotEl.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, pad = 10;
-      var x0 = Math.max(8, r.left - pad), y0 = Math.max(8, r.top - pad);
+      var minY = tourBub ? tourBub.t + bubble.offsetHeight + 8 : 8;
+      var x0 = Math.max(8, r.left - pad), y0 = Math.max(minY, r.top - pad);
       var x1 = Math.min(w - 8, r.right + pad), y1 = Math.min(h - 8, r.bottom + pad);
       var tx = x0, ty = y0, tw = Math.max(40, x1 - x0), th = Math.max(40, y1 - y0);
       if (!sr.init) { sr.x = tx + tw / 2 - 20; sr.y = ty + th / 2 - 20; sr.w = 40; sr.h = 40; sr.init = true; }
@@ -4660,12 +4712,17 @@
       var el = document.querySelector(sel);
       if (!el) return;
       var rs = el.closest && el.closest(".reveal-section"); if (rs) rs.classList.add("is-visible");
-      y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3);
+      var padTop = (tourBub ? tourBub.t + bubble.offsetHeight : 170) + 18;
+      y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - padTop);
     }
     window.scrollTo({ top: y, behavior: "smooth" });
   }
   function tourPlayBeat(i){
     var b = TOUR[i];
+    tourCleanup(false);
+    tourMode = b.mode || "free";
+    if (b.menu) { if (!menuOpen) setMenuOpen(true); }
+    else if (i > 0 && menuOpen) setMenuOpen(false);
     showBubble(b.t, "tour", 0, true);
     tourLayout();
     tourSetChip(b.chip);
@@ -4677,6 +4734,7 @@
 
     tourSetSpot(null);
     if (b.scroll) tourScrollTo(b.scroll);
+    if (b.acts) b.acts.forEach(function(a){ later(function(){ if (tourOn) a[1](); }, a[0]); });
     if (b.spot) {
       later(function(){
         if (!tourOn) return;
@@ -4702,6 +4760,8 @@
     tourSpotEl = null; sr.init = false;
     tourSpot.classList.remove("on");
     tourShowUI(false);
+    tourCleanup(true);
+    tourMode = "menu";
     tourSetChip(-2);
   }
   function startTour(){
@@ -4818,23 +4878,24 @@
     var cordStartY = 0, cordStartX = 0;
     var pulledThreshold = false;
 
-    function toggleLampLight(forceState){
+    function toggleLampLight(forceState, silent){
       isAboutLit = typeof forceState === "boolean" ? forceState : !isAboutLit;
       aboutSec.classList.toggle("is-lit", isAboutLit);
       syncDarkModeState();
 
-      sfx(isAboutLit ? "lampOn" : "lampOff");
+      if (!silent) sfx(isAboutLit ? "lampOn" : "lampOff");
       if (isAboutLit) {
         if (lampPullTag) lampPullTag.textContent = "Lampu menyala ✨";
         hub.classList.remove("is-hyped", "is-dragging");
         hub.classList.add("is-happy");
-        showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
+        if (!silent && !window.__tourOn) showBubble("Yey sudah terang kali! Selamat anda sudah bisa melihat tetang saya 🎉", "reaction", 5200, true);
       } else {
         if (lampPullTag) lampPullTag.textContent = "Tarik tali lampu ↓";
         hub.classList.remove("is-happy");
-        showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
+        if (!silent && !window.__tourOn) showBubble("Lampu dimatikan! Tarik tali lampu lagi untuk menerangi 💡", "lamp-guide", 3600, true);
       }
     }
+    window.__petLamp = toggleLampLight;
 
     lampCord.addEventListener("pointerdown", function(e){
       if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -4931,7 +4992,7 @@
     var goalP = menuOpen ? 1 : 0;
     orbitP += (goalP - orbitP) * Math.min(1, 0.16 * dt);
     if (Math.abs(goalP - orbitP) < 0.003) orbitP = goalP;
-    if (menuOpen && !orbitHover && !isDragging && !tourOn) orbitAngle += 0.009 * dt;
+    if (menuOpen && !orbitHover && !isDragging) orbitAngle += (tourOn ? 0.016 : 0.009) * dt;
     if (menuOpen || orbitP > 0) layoutRadialItems();
 
     updateBubblePlacement();
@@ -4939,6 +5000,7 @@
     var bobY = isDragging ? 0 : Math.sin(floatPhase) * 4.5;
     var tilt = isDragging ? 0 : Math.cos(floatPhase * 0.7) * 3.5;
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
+    if (tourBub) { tourTilt = tilt; tourBob = bobY; tourBubbleFollow(); }
 
     if (isAboutInView && !isAboutLit && darkVeil) {
       if (lampRig) {
@@ -5831,19 +5893,20 @@ $("pcClose").innerHTML = ICON.close;
 pcForm.querySelector("button").innerHTML = ICON.send;
 
 function openChat(){
-  if (window.__petCloseMenu) window.__petCloseMenu();
+  if (window.__petCloseMenu && !window.__tourOn) window.__petCloseMenu();
   chat.classList.add("open");
   if (window.sfx) window.sfx("pop");
   chat.setAttribute("aria-hidden", "false");
   if (!pcLog.children.length) {
     say("Halo! Aku asisten di website Soffin 👋\nTanya seputar Soffin: profil, hobi, project (IT, desain, video), atau keahliannya. Pertanyaan di luar tentang Soffin tidak bisa aku jawab ya.");
   }
-  setTimeout(function(){ pcInput.focus(); }, 80);
+  if (!window.__tourOn) setTimeout(function(){ pcInput.focus(); }, 80);
 }
 function closeChat(){
   chat.classList.remove("open");
   chat.setAttribute("aria-hidden", "true");
 }
+window.__tourChat = { open: openChat, close: closeChat, ask: function(q){ ask(q); }, input: pcInput, reset: function(){ pcLog.innerHTML = ""; pcInput.value = ""; } };
 $("petChatBtn").addEventListener("click", function(){ chat.classList.contains("open") ? closeChat() : openChat(); });
 $("pcClose").addEventListener("click", closeChat);
 
@@ -6760,7 +6823,7 @@ function close(){
   halt();clr();root.className="";document.documentElement.classList.remove("bg-on");window.__bgOpen=false;keys={};
   removeEventListener("keydown",kd);removeEventListener("keyup",kd);if(window.__batResume)window.__batResume()
 }
-window.openBatGame=open;
+window.openBatGame=open;window.closeBatGame=close;
 
 root.addEventListener("click",function(e){
   var el=e.target.closest("button");
