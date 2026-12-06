@@ -2314,6 +2314,176 @@
     #sdStory *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
     .sd-scroll{scroll-behavior:auto}
   }
+
+  /* =====================================================================
+     CERITA GUNUNG SLAMET — tema malam, fajar di atas awan, kabut, dan sprint turun
+     ===================================================================== */
+  html.sl-lock, html.sl-lock body{overflow:hidden}
+
+  #slStory{
+    --sl-ink:#f6efe6;--sl-soft:rgba(246,239,230,.78);--sl-accent:#ffc27a;
+    position:fixed;inset:0;z-index:140;display:none;color:var(--sl-ink);
+    background:#0b1020;opacity:0;transition:opacity .9s ease;
+    font-family:"Lora",Georgia,"Times New Roman",serif;
+  }
+  #slStory.on{display:block}
+  #slStory.show{opacity:1}
+  #slStory .sl-sky,#slStory .sl-glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+  .sl-glow{background:radial-gradient(ellipse 60% 38% at 50% 100%,rgba(255,176,92,.55),transparent 70%)}
+
+  .sl-stars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+  .sl-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:slTw 3.2s ease-in-out infinite alternate}
+  @keyframes slTw{from{opacity:.2}to{opacity:1}}
+
+  .sl-mount{position:absolute;left:0;right:0;bottom:0;height:58vh;min-height:300px;pointer-events:none;
+    color:#2b2147;transition:color 1.6s ease,transform .2s linear;will-change:transform}
+  .sl-mount svg{width:100%;height:100%;display:block}
+
+  .sl-fog{position:absolute;left:0;width:200%;pointer-events:none;
+    background-repeat:repeat-x;background-size:50% 100%;
+    background-image:radial-gradient(ellipse 34% 55% at 20% 55%,rgba(255,255,255,.55),transparent 70%),
+                     radial-gradient(ellipse 30% 45% at 62% 40%,rgba(255,255,255,.45),transparent 70%),
+                     radial-gradient(ellipse 26% 50% at 90% 65%,rgba(255,255,255,.5),transparent 70%);
+    transition:opacity 1.6s ease}
+  .sl-fog.f1{bottom:6%;height:44vh;opacity:.34;animation:slFog 70s linear infinite}
+  .sl-fog.f2{bottom:22%;height:38vh;opacity:.26;animation:slFog 105s linear infinite reverse}
+  .sl-fog.f3{bottom:-4%;height:30vh;opacity:.4;animation:slFog 50s linear infinite}
+  @keyframes slFog{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  #slRain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .sl-veil{position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;
+    background:radial-gradient(circle at 50% 60%,rgba(235,240,246,.96),rgba(180,196,214,.9) 60%,rgba(120,140,170,.85))}
+  #slStory.show .sl-veil{animation:slVeil 2.2s ease-out both}
+  @keyframes slVeil{0%{opacity:1}100%{opacity:0}}
+
+  .sl-bar{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;
+    padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));
+    padding-top:max(12px,env(safe-area-inset-top));
+    background:linear-gradient(180deg,rgba(3,6,12,.62),transparent);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .sl-bar button{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#fff;font:inherit;font-size:.82rem;font-weight:700;
+    padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);
+    background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transition:background .2s,transform .2s}
+  .sl-bar button:hover{background:rgba(255,255,255,.22)}
+  .sl-bar button:active{transform:scale(.96)}
+  .sl-bar svg{width:16px;height:16px}
+  .sl-bar .sl-spacer{flex:1}
+  .sl-bar #slSnd[aria-pressed="true"] .eq{display:inline-flex}
+  .sl-bar .eq{display:none;gap:2px;align-items:flex-end;height:12px}
+  .sl-bar .eq i{width:2px;background:var(--sl-accent);border-radius:1px;animation:slEq .9s ease-in-out infinite alternate}
+  .sl-bar .eq i:nth-child(1){height:5px}.sl-bar .eq i:nth-child(2){height:11px;animation-delay:.2s}.sl-bar .eq i:nth-child(3){height:7px;animation-delay:.4s}
+  @keyframes slEq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  .sl-prog{position:absolute;left:0;top:0;height:3px;z-index:7;width:100%;transform-origin:left;transform:scaleX(0);
+    background:linear-gradient(90deg,#f4b183,#e879a9,#7aa2f7)}
+  .sl-toast{position:absolute;z-index:8;left:50%;top:70px;transform:translate(-50%,-10px);max-width:min(92vw,420px);
+    padding:10px 16px;border-radius:14px;font:600 .8rem/1.5 "Plus Jakarta Sans",system-ui,sans-serif;text-align:center;
+    background:rgba(20,10,20,.82);border:1px solid rgba(244,177,131,.5);opacity:0;pointer-events:none;transition:.35s}
+  .sl-toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .sl-scroll{position:absolute;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sl-ch{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    padding:96px 20px 56px;text-align:left}
+  .sl-card,.sl-hero{width:min(680px,100%);opacity:0;transform:translate3d(0,34px,0);
+    transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1)}
+  .sl-ch.in .sl-card,.sl-ch.in .sl-hero{opacity:1;transform:none}
+  .sl-hero{text-align:center}
+  .sl-eyebrow{font:700 .72rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--sl-accent)}
+  .sl-hero h2{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(2.3rem,8vw,4.4rem);line-height:1.08;margin:16px 0 14px;
+    text-shadow:0 4px 30px rgba(0,0,0,.45)}
+  .sl-hero h2 em{font-style:italic;font-weight:500;color:#ffd9b5}
+  .sl-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;font:600 .76rem "Plus Jakarta Sans",system-ui,sans-serif}
+  .sl-meta span{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .sl-hint{margin-top:38px;font:600 .74rem "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sl-soft);animation:slBob 2.2s ease-in-out infinite}
+  .sl-hint::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--sl-accent),transparent)}
+  @keyframes slBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  .sl-card{padding:clamp(22px,4.5vw,38px);border-radius:26px;
+    background:linear-gradient(150deg,rgba(18,14,30,.58),rgba(10,12,22,.42));
+    border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.3);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.2)}
+  .sl-num{font:700 .72rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--sl-accent);margin-bottom:14px}
+  .sl-card p{font-size:clamp(1.02rem,2.3vw,1.16rem);line-height:1.9;color:var(--sl-ink)}
+  .sl-card p+p{margin-top:1.1em}
+  .sl-card p.q{font-style:italic;color:var(--sl-soft)}
+  .sl-card strong{color:#ffd9b5;font-weight:600}
+  .sl-card .big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;color:#ffd9b5;text-align:center;margin:.55em 0 .1em;letter-spacing:.04em}
+  .sl-card .big small{display:block;font:600 .7rem "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--sl-soft);margin-top:6px}
+
+  .sl-crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 4px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .sl-crew h5{grid-column:1/-1;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sl-accent)}
+  .sl-pax{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.82rem;font-weight:700}
+  .sl-pax .lamp{flex:none;width:12px;height:12px;border-radius:50%;background:#ffd98a;box-shadow:0 0 12px 3px rgba(255,217,138,.75)}
+  .sl-pax.zz .lamp{background:#9fb4ff;box-shadow:0 0 12px 3px rgba(159,180,255,.6)}
+  .sl-pax.pos .lamp{background:#7bdcb5;box-shadow:0 0 12px 3px rgba(123,220,181,.55)}
+  .sl-pax small{display:block;font-weight:500;font-size:.7rem;color:var(--sl-soft);margin-top:1px}
+  .sl-pax.wide{grid-column:1/-1}
+
+  .sl-end{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .sl-end button{cursor:pointer;color:#fff;font:700 .84rem "Plus Jakarta Sans",system-ui,sans-serif;padding:11px 20px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);transition:.2s}
+  .sl-end button:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+  .sl-end button.pri{background:linear-gradient(135deg,#f4a261,#c8577f);border-color:rgba(255,226,190,.6)}
+
+  @media (max-width:560px){
+    .sl-ch{padding:84px 14px 44px}
+    .sl-bar button span.lbl{display:none}
+    .sl-crew{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #slStory *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+    .sl-scroll{scroll-behavior:auto}
+  }
+
+  /* ----- suasana (mood) Gunung Slamet ----- */
+  #slStory[data-mood="night"]  .sl-sky.night,
+  #slStory[data-mood="sleep"]  .sl-sky.sleep,
+  #slStory[data-mood="dawn"]   .sl-sky.dawn,
+  #slStory[data-mood="summit"] .sl-sky.summit,
+  #slStory[data-mood="fog"]    .sl-sky.fog,
+  #slStory[data-mood="run"]    .sl-sky.run,
+  #slStory[data-mood="end"]    .sl-sky.end{opacity:1}
+  .sl-sky.night{background:linear-gradient(180deg,#02040c 0%,#070d24 55%,#14213d 100%)}
+  .sl-sky.sleep{background:linear-gradient(180deg,#050420 0%,#161246 50%,#2c2466 100%)}
+  .sl-sky.dawn{background:linear-gradient(180deg,#0d1a3d 0%,#4b4f8f 34%,#e58f7a 68%,#ffc86b 100%)}
+  .sl-sky.summit{background:linear-gradient(180deg,#2a6fb8 0%,#6fb0e6 46%,#bfe0f2 80%,#ffe3ae 100%)}
+  .sl-sky.fog{background:linear-gradient(180deg,#56616b 0%,#85909a 50%,#b6bdc3 100%)}
+  .sl-sky.run{background:linear-gradient(180deg,#2a1030 0%,#8a2f3f 45%,#e0683a 80%,#ffb25a 100%)}
+  .sl-sky.end{background:linear-gradient(180deg,#150f2e 0%,#5a2d5c 45%,#d46a6a 78%,#ffc27a 100%)}
+  #slStory[data-mood="night"] .sl-glow{opacity:.45}
+  #slStory[data-mood="sleep"] .sl-glow{opacity:.3;background:radial-gradient(ellipse 60% 38% at 50% 100%,rgba(140,110,255,.5),transparent 70%)}
+  #slStory[data-mood="dawn"] .sl-glow{opacity:1}
+  #slStory[data-mood="summit"] .sl-glow{opacity:.55}
+  #slStory[data-mood="run"] .sl-glow{opacity:.8}
+  #slStory[data-mood="end"] .sl-glow{opacity:.6}
+  #slStory[data-mood="night"] .sl-stars,#slStory[data-mood="sleep"] .sl-stars{opacity:1}
+  #slStory[data-mood="dawn"] .sl-stars,#slStory[data-mood="end"] .sl-stars{opacity:.3}
+  #slStory[data-mood="night"]  .sl-mount{color:#03050c}
+  #slStory[data-mood="sleep"]  .sl-mount{color:#05041a}
+  #slStory[data-mood="dawn"]   .sl-mount{color:#1b1a3a}
+  #slStory[data-mood="summit"] .sl-mount{color:#1d3550}
+  #slStory[data-mood="fog"]    .sl-mount{color:#4a545c}
+  #slStory[data-mood="run"]    .sl-mount{color:#1d0c1c}
+  #slStory[data-mood="end"]    .sl-mount{color:#1f1233}
+  #slStory[data-mood="night"] .sl-fog{opacity:.1}
+  #slStory[data-mood="sleep"] .sl-fog{opacity:.18}
+  #slStory[data-mood="dawn"] .sl-fog.f1{opacity:.8}
+  #slStory[data-mood="dawn"] .sl-fog.f2{opacity:.55}
+  #slStory[data-mood="dawn"] .sl-fog.f3{opacity:.85}
+  #slStory[data-mood="summit"] .sl-fog{opacity:.28}
+  #slStory[data-mood="fog"] .sl-fog.f1{opacity:.85}
+  #slStory[data-mood="fog"] .sl-fog.f2{opacity:.7}
+  #slStory[data-mood="fog"] .sl-fog.f3{opacity:.9}
+  #slStory[data-mood="run"] .sl-fog{opacity:.25}
+  #slStory[data-mood="end"] .sl-fog{opacity:.2}
+  #slStory[data-mood="run"] .sl-card .big{animation:slPulse 1s ease-in-out infinite alternate}
+  @keyframes slPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+  #slRain{display:none}
+  .sl-time{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 2px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .sl-time span{padding:7px 13px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+  .sl-time b{color:var(--sl-accent);margin-right:6px}
+  .sl-card.fogcard{background:linear-gradient(150deg,rgba(20,26,32,.66),rgba(14,18,24,.5))}
 </style>
 </head>
 <body>
@@ -3107,6 +3277,107 @@
 </main>
 
 <footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah</div></footer>
+
+<!-- CERITA GUNUNG SLAMET: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Slamet (menu Hobi) -->
+<div id="slStory" role="dialog" aria-modal="true" aria-labelledby="slTitle" aria-hidden="true" data-mood="night">
+  <div class="sl-sky night"></div><div class="sl-sky sleep"></div><div class="sl-sky dawn"></div><div class="sl-sky summit"></div><div class="sl-sky fog"></div><div class="sl-sky run"></div><div class="sl-sky end"></div>
+  <div class="sl-glow"></div>
+  <div class="sl-stars" id="slStars"></div>
+  <div class="sl-mount" id="slMount" aria-hidden="true">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" fill="currentColor">
+      <path opacity=".3" d="M0 400V270C100 240 190 262 290 238C400 210 480 250 590 228C700 206 800 246 900 226C1000 208 1100 238 1200 220V400Z"/>
+      <path opacity=".6" d="M-60 400C140 380 300 330 420 270C500 230 540 190 590 150L640 108L672 124L712 98L760 130C820 172 880 240 980 300C1060 345 1160 380 1290 400Z"/>
+      <path d="M170 400C330 372 470 322 560 262C640 210 700 150 748 126C780 112 800 120 826 138C880 182 940 262 1060 330C1120 362 1190 384 1260 400Z"/>
+      <path d="M0 400V356C90 342 150 368 240 352C330 338 380 362 470 350C560 338 640 366 740 350C850 332 930 366 1040 348C1110 338 1160 350 1200 346V400Z"/>
+    </svg>
+  </div>
+  <div class="sl-fog f2"></div><div class="sl-fog f1"></div>
+  <canvas id="slRain" aria-hidden="true"></canvas>
+  <div class="sl-fog f3"></div>
+  <div class="sl-veil"></div>
+  <div class="sl-prog" id="slProg"></div>
+
+  <div class="sl-bar">
+    <button type="button" id="slBack" aria-label="Tutup cerita dan kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Kembali</span></button>
+    <span class="sl-spacer"></span>
+    <button type="button" id="slSnd" aria-pressed="false" aria-label="Putar atau jeda musik The Cure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="lbl" id="slSndLbl">The Cure</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="sl-toast" id="slToast" role="status"></div>
+
+  <div class="sl-scroll" id="slScroll" tabindex="-1">
+    <section class="sl-ch" data-mood="night">
+      <div class="sl-hero">
+        <div class="sl-eyebrow">Cerita Pendakian</div>
+        <h2 id="slTitle">Semalam Menuju <em>Slamet</em></h2>
+        <div class="sl-meta"><span>⛰ ±3.428 mdpl</span><span>📍 Jalur Dipajaya, Pemalang</span><span>🔦 4 pendaki</span></div>
+        <div class="sl-hint">Gulir untuk mulai</div>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="night">
+      <div class="sl-card">
+        <div class="sl-num">Prolog · Malam di Dipajaya</div>
+        <p>Perjalanan dari Solo menuju Basecamp Dipajaya di Pemalang malam itu benar-benar menguji ketahanan fisik kami. Berangkat bersama Dafa, Daus, dan Uji, kami tiba di basecamp tepat pukul 09.00 malam tanpa ada kesempatan untuk memejamkan mata sedetik pun di jalan. Setibanya di sana, rasa lelah langsung ditepis oleh rentetan urusan administratif: mulai dari registrasi, pemeriksaan logistik, hingga briefing pendakian yang dijadwalkan tepat pukul 11 malam. Tanpa jeda istirahat, kaki kami langsung melangkah menembus pekatnya malam menyusuri gerbang awal jalur Dipajaya.</p>
+        <div class="sl-time"><span><b>21.00</b>tiba di basecamp</span><span><b>23.00</b>briefing</span><span><b>→</b>mulai mendaki</span></div>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="sleep">
+      <div class="sl-card">
+        <div class="sl-num">I · Batas tubuh</div>
+        <p>Namun, tubuh manusia punya batasnya. Di tengah perjalanan pendakian, serangan kantuk yang luar biasa mendera saya dan teman-teman. Kombinasi perjalanan jauh dari Solo, minimnya waktu istirahat, serta beban fisik membuat kesadaran perlahan meredup. Kami akhirnya memutuskan untuk beristirahat dan terlelap di jalur—tidur lelap di alam terbuka hingga fajar menyingsing.</p>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="dawn">
+      <div class="sl-card">
+        <div class="sl-num">II · Fajar di atas awan</div>
+        <p>Seketika mata terbuka, kantuk itu langsung menguap, tergantikan oleh rasa dingin yang menusuk tulang. Tapi, di detik yang sama, pemandangan di hadapan kami membayar lunas segalanya: <strong>lautan awan yang terbentang luas bermandikan cahaya keemasan matahari terbit.</strong></p>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="summit">
+      <div class="sl-card">
+        <div class="sl-num">III · Atap Jawa Tengah</div>
+        <p>Sadar bahwa puncak Atap Jawa Tengah sudah di depan mata, saya bersama Dafa, Daus, dan Uji melanjutkan sisa pendakian dengan sisa tenaga yang ada. Sesampainya di puncak Gunung Slamet, rasa penat seketika runtuh. Kami bergantian mengambil foto lanskap, lalu mengabadikan momen kebersamaan kami berempat lewat tawa dan latar langit puncak yang megah.</p>
+        <div class="sl-crew" aria-label="Empat pendaki di puncak">
+          <h5>Berempat di puncak</h5>
+          <div class="sl-pax"><i class="lamp"></i><span>Saya</span></div>
+          <div class="sl-pax"><i class="lamp"></i><span>Dafa</span></div>
+          <div class="sl-pax"><i class="lamp"></i><span>Daus</span></div>
+          <div class="sl-pax"><i class="lamp"></i><span>Uji</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="fog">
+      <div class="sl-card fogcard">
+        <div class="sl-num">IV · Sunyi di Pelawangan</div>
+        <p>Perjalanan turun menyimpan cerita dramatisnya sendiri. Setibanya di area Pelawangan, kabut tebal tiba-tiba turun menyelimuti jalur, menciptakan suasana sunyi yang kontras. Di sanalah saya sempat tertegun sejenak, merenung menikmati magisnya kabut tebal yang menyelimuti punggung gunung.</p>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="run">
+      <div class="sl-card">
+        <div class="sl-num">V · Kejar-kejaran dengan waktu</div>
+        <p>Namun, lamunan itu harus segera usai. Menyadari waktu yang semakin sore dan jarak yang masih jauh, kami mengambil keputusan nekat: turun dengan cara berlari dari Pelawangan sampai kembali ke basecamp. Dengan kaki yang sudah gemetar dan kelelahan luar biasa, kami terus memacu langkah di bawah bayang-bayang waktu.</p>
+        <div class="big">LARI!<small>Pelawangan → Basecamp</small></div>
+      </div>
+    </section>
+
+    <section class="sl-ch" data-mood="end">
+      <div class="sl-card">
+        <div class="sl-num">Epilog · Kembali dengan selamat</div>
+        <p>Singkat cerita, aksi kejar-kejaran dengan waktu itu sukses mengantarkan kami kembali ke basecamp dengan selamat. Sebuah penutup pendakian yang melelahkan, penuh peluh, tetapi menyisakan cerita seru yang akan selalu dirindukan bersama Dafa, Daus, dan Uji.</p>
+        <div class="sl-end">
+          <button type="button" class="pri" id="slGal">Lihat galeri Slamet</button>
+          <button type="button" id="slAgain">Baca dari awal</button>
+          <button type="button" id="slDone">Tutup</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
 
 <!-- CERITA GUNUNG SINDORO: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Sindoro (menu Hobi) -->
 <div id="sdStory" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true" data-mood="dusk">
@@ -4977,6 +5248,7 @@ var MOUNTAINS = [
     char: "Gunung api strato aktif berbentuk kerucut besar yang berdiri sendiri, dengan kawah di puncak dan lereng pasir-batu vulkanik di bagian atas.",
     view: "Jalur populer seperti Bambangan menembus hutan tropis lalu terbuka menjelang puncak; dari atas tampak lautan awan, sunrise, dan siluet gunung di sekitarnya.",
     chal: "Tanjakan panjang yang nyaris tanpa jeda, suhu dingin, angin kencang, dan medan berpasir di dekat puncak menuntut stamina serta pengelolaan tenaga.",
+    story: true,
     files: ["selamet1.jpg", "selamet2.jpg", "selamet3.jpg", "selamet4.jpg"] },
   { key: "sumbing", name: "Gunung Sumbing", n: 2, alt: "±3.371 mdpl, salah satu tertinggi di Pulau Jawa",
     loc: "Jawa Tengah, di perbatasan Magelang, Wonosobo, dan Temanggung.",
@@ -6459,6 +6731,237 @@ document.addEventListener("keydown", function(e){
 }, true);
 
 window.SindoroStory = { open: openStory, close: closeStory };
+})();
+
+/* =========================================================================
+   CERITA GUNUNG SLAMET — overlay bertema + musik "thecure.mp3"
+   ========================================================================= */
+(function(){
+"use strict";
+var root = document.getElementById("slStory");
+if (!root) return;
+var scroller = document.getElementById("slScroll");
+var prog = document.getElementById("slProg");
+var mount = document.getElementById("slMount");
+var sndBtn = document.getElementById("slSnd");
+var sndLbl = document.getElementById("slSndLbl");
+var toast = document.getElementById("slToast");
+var canvas = document.getElementById("slRain");
+var ctx = canvas.getContext("2d");
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var MUSIC_FILE = "thecure.mp3", MUSIC_VOL = 0.6;
+
+var isOpen = false, lastFocus = null, io = null, toastT = 0;
+
+/* ---------- bintang ---------- */
+(function(){
+  var box = document.getElementById("slStars"), h = "";
+  for (var i = 0; i < 70; i++) {
+    h += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;top:' + (Math.random()*62).toFixed(1) +
+         '%;animation-delay:' + (Math.random()*3).toFixed(1) + 's;transform:scale(' + (0.6 + Math.random()*1.1).toFixed(2) + ')"></i>';
+  }
+  box.innerHTML = h;
+})();
+
+/* ---------- musik ---------- */
+var audio = null, fadeT = 0, wantMusic = false, audioBad = false;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove("on"); }, 4200);
+}
+function setSndUI(on){
+  sndBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  sndLbl.textContent = on ? "The Cure · Putar" : "The Cure · Jeda";
+}
+function fadeTo(target, ms, done){
+  clearInterval(fadeT);
+  if (!audio) { if (done) done(); return; }
+  var from = audio.volume, t0 = performance.now();
+  fadeT = setInterval(function(){
+    var k = Math.min(1, (performance.now() - t0) / ms);
+    try { audio.volume = Math.max(0, Math.min(1, from + (target - from) * k)); } catch(e){}
+    if (k >= 1) { clearInterval(fadeT); if (done) done(); }
+  }, 40);
+}
+function ensureAudio(){
+  if (audio) return audio;
+  audio = new Audio(MUSIC_FILE);
+  audio.loop = true; audio.preload = "auto"; audio.volume = 0;
+  audio.addEventListener("error", function(){
+    audioBad = true; wantMusic = false; setSndUI(false);
+    showToast("File musik “" + MUSIC_FILE + "” tidak ditemukan. Letakkan di folder yang sama dengan index.html.");
+  });
+  return audio;
+}
+function playMusic(){
+  wantMusic = true;
+  var a = ensureAudio();
+  if (audioBad) return;
+  var p;
+  try { p = a.play(); } catch(e){ p = null; }
+  setSndUI(true);
+  if (p && p.then) {
+    p.then(function(){ fadeTo(MUSIC_VOL, 2200); }).catch(function(){
+      if (audioBad) return;
+      wantMusic = false; setSndUI(false);
+      showToast("Browser menahan suara otomatis. Ketuk tombol musik untuk memutar.");
+    });
+  } else fadeTo(MUSIC_VOL, 2200);
+}
+function pauseMusic(reset){
+  wantMusic = false; setSndUI(false);
+  if (!audio) return;
+  fadeTo(0, reset ? 1100 : 500, function(){
+    if (wantMusic) return;
+    try { audio.pause(); if (reset) audio.currentTime = 0; } catch(e){}
+  });
+}
+sndBtn.addEventListener("click", function(){
+  if (audioBad) { audioBad = false; audio = null; }
+  if (wantMusic) pauseMusic(false); else playMusic();
+});
+document.addEventListener("visibilitychange", function(){
+  if (!isOpen || !audio || audioBad) return;
+  if (document.hidden) { if (wantMusic) { try { audio.pause(); } catch(e){} } }
+  else if (wantMusic) { try { audio.play(); } catch(e){} }
+});
+
+/* ---------- suasana (mood) mengikuti bab yang sedang dibaca ---------- */
+var rainTarget = 0, rainLevel = 0, drops = [], raf = 0;
+function setMood(m){
+  root.setAttribute("data-mood", m);
+  rainTarget = 0;
+  startRain();
+}
+function observe(){
+  if (io) io.disconnect();
+  if (!("IntersectionObserver" in window)) {
+    [].forEach.call(root.querySelectorAll(".sl-ch"), function(c){ c.classList.add("in"); });
+    return;
+  }
+  io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("in"); setMood(e.target.getAttribute("data-mood")); }
+    });
+  }, { root: scroller, rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+  [].forEach.call(root.querySelectorAll(".sl-ch"), function(c){ io.observe(c); });
+  var first = root.querySelector(".sl-ch"); if (first) first.classList.add("in");
+}
+
+/* ---------- hujan (canvas) ---------- */
+function sizeCanvas(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(window.innerWidth * dpr);
+  canvas.height = Math.round(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var n = Math.round(Math.min(220, window.innerWidth / 5));
+  drops = [];
+  for (var i = 0; i < n; i++) drops.push({
+    x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+    l: 10 + Math.random() * 18, v: 11 + Math.random() * 12, a: 0.25 + Math.random() * 0.5
+  });
+}
+function frame(){
+  raf = 0;
+  if (!isOpen) return;
+  rainLevel += (rainTarget - rainLevel) * 0.035;
+  if (Math.abs(rainTarget - rainLevel) < 0.004) rainLevel = rainTarget;
+  var w = window.innerWidth, h = window.innerHeight;
+  ctx.clearRect(0, 0, w, h);
+  if (rainLevel > 0.01) {
+    ctx.lineWidth = 1.1; ctx.lineCap = "round";
+    var shown = Math.floor(drops.length * rainLevel);
+    for (var i = 0; i < shown; i++) {
+      var d = drops[i];
+      ctx.strokeStyle = "rgba(190,210,235," + (d.a * rainLevel).toFixed(3) + ")";
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * 0.22, d.y + d.l); ctx.stroke();
+      d.y += d.v; d.x -= d.v * 0.22;
+      if (d.y > h || d.x < -20) { d.y = -d.l; d.x = Math.random() * (w + 80); }
+    }
+  }
+  if (rainLevel > 0.01 || rainLevel !== rainTarget) raf = requestAnimationFrame(frame);
+}
+function startRain(){
+  if (reduce) { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); return; }
+  if (!raf && isOpen) raf = requestAnimationFrame(frame);
+}
+window.addEventListener("resize", function(){ if (isOpen) sizeCanvas(); });
+
+/* ---------- progres + paralaks ---------- */
+var ticking = false;
+scroller.addEventListener("scroll", function(){
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(function(){
+    ticking = false;
+    var max = scroller.scrollHeight - scroller.clientHeight;
+    var p = max > 0 ? scroller.scrollTop / max : 0;
+    prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    if (!reduce) mount.style.transform = "translate3d(0," + (p * 60).toFixed(1) + "px,0)";
+  });
+}, { passive: true });
+
+/* ---------- buka / tutup ---------- */
+function openStory(trigger){
+  if (isOpen) return;
+  isOpen = true;
+  lastFocus = trigger || document.activeElement;
+  root.classList.remove("show");
+  root.classList.add("on");
+  root.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("sl-lock");
+  [].forEach.call(root.querySelectorAll(".sl-ch"), function(c){ c.classList.remove("in"); });
+  scroller.style.scrollBehavior = "auto"; scroller.scrollTop = 0; scroller.style.scrollBehavior = "";
+  prog.style.transform = "scaleX(0)"; mount.style.transform = "";
+  rainLevel = 0; setMood("night");
+  sizeCanvas();
+  void root.offsetWidth;
+  root.classList.add("show");
+  observe();
+  playMusic();                 /* dipanggil dari klik pengguna, jadi autoplay diizinkan */
+  setTimeout(function(){ document.getElementById("slBack").focus(); }, 80);
+}
+function closeStory(){
+  if (!isOpen) return;
+  isOpen = false;
+  root.classList.remove("show");
+  pauseMusic(true);
+  if (io) io.disconnect();
+  setTimeout(function(){
+    if (isOpen) return;
+    root.classList.remove("on");
+    root.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("sl-lock");
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }, 900);
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-story]") : null;
+  if (t && t.getAttribute("data-story") === "slamet") openStory(t);
+});
+document.getElementById("slBack").addEventListener("click", closeStory);
+document.getElementById("slDone").addEventListener("click", closeStory);
+document.getElementById("slAgain").addEventListener("click", function(){ scroller.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+document.getElementById("slGal").addEventListener("click", function(){
+  var trg = lastFocus;
+  closeStory();
+  setTimeout(function(){ if (window.Hobi && window.Hobi.openGallery) window.Hobi.openGallery("slamet", trg); }, 450);
+});
+document.addEventListener("keydown", function(e){
+  if (!isOpen) return;
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeStory(); return; }
+  if (e.key === "Tab") {
+    var f = [].filter.call(root.querySelectorAll("button"), function(b){ return b.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+}, true);
+
+window.SlametStory = { open: openStory, close: closeStory };
 })();
 </script>
 </body>
