@@ -2654,6 +2654,57 @@
   .pet-bubble.tour.pop{animation:tourPop .38s cubic-bezier(.34,1.56,.64,1)}
   @keyframes tourPop{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
   html.tour-lock #bgRoot{pointer-events:none}
+  /* ===== HOLOGRAM PENJELAS TUR (gaya teknologi, teks diketik) ===== */
+  .tour-beam{position:fixed;left:0;top:0;width:100%;height:100%;z-index:89;pointer-events:none;opacity:0;transition:opacity .35s ease}
+  .tour-beam.on{opacity:1}
+  .tour-holo{position:fixed;left:0;top:0;z-index:93;width:min(380px,calc(100vw - 24px));padding:13px 18px 11px;
+    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;color:#e6fbff;
+    background:linear-gradient(180deg,rgba(6,26,48,.78),rgba(3,12,28,.86));
+    border:1px solid rgba(103,232,249,.55);border-radius:5px;
+    box-shadow:0 0 0 1px rgba(56,189,248,.12),0 0 30px rgba(34,211,238,.30),inset 0 0 32px rgba(34,211,238,.13);
+    -webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4);
+    opacity:0;visibility:hidden;pointer-events:none;transform:scale(.97,.04);cursor:pointer;
+    transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;overflow:hidden}
+  .tour-holo.snap{transition:none!important}
+  .tour-holo.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none;animation:holoBoot .6s steps(1,end) 1}
+  @keyframes holoBoot{
+    0%{opacity:0;transform:scale(.97,.03);filter:brightness(2.4)}
+    18%{opacity:1;transform:scale(1,.05)}
+    34%{opacity:.4;transform:scale(1,.92)}
+    48%{opacity:1;transform:scale(1,1.03);filter:brightness(1.7)}
+    62%{opacity:.65;transform:scale(1,1);filter:none}
+    78%{opacity:1}
+    100%{opacity:1;transform:none;filter:none}}
+  .th-c{position:absolute;width:11px;height:11px;border:2px solid #67e8f9;filter:drop-shadow(0 0 4px #22d3ee);pointer-events:none}
+  .th-c.tl{left:3px;top:3px;border-right:0;border-bottom:0}
+  .th-c.tr{right:3px;top:3px;border-left:0;border-bottom:0}
+  .th-c.bl{left:3px;bottom:3px;border-right:0;border-top:0}
+  .th-c.br{right:3px;bottom:3px;border-left:0;border-top:0}
+  .th-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px dashed rgba(103,232,249,.32);
+    font-size:.63rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#67e8f9}
+  .th-name{margin-left:auto;color:#f0abfc;text-shadow:0 0 8px rgba(240,171,252,.6)}
+  .th-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:thPulse 1.2s ease-in-out infinite}
+  @keyframes thPulse{50%{opacity:.25}}
+  .th-body{margin:10px 0 9px;font-size:.84rem;line-height:1.6;color:#e6fbff;text-shadow:0 0 9px rgba(103,232,249,.45);overflow-wrap:anywhere}
+  .th-body::before{content:"> ";color:#67e8f9}
+  #thRest{visibility:hidden}
+  .th-caret{position:relative;display:inline-block;width:0;height:1em;vertical-align:-.12em}
+  .th-caret::after{content:"";position:absolute;left:1px;top:0;width:.55em;height:1.05em;background:#67e8f9;box-shadow:0 0 9px #22d3ee;animation:thBlink .8s steps(1) infinite}
+  @keyframes thBlink{50%{opacity:0}}
+  .th-foot{display:flex;align-items:center;gap:10px;font-size:.56rem;letter-spacing:.18em;color:rgba(103,232,249,.62)}
+  .th-prog{flex:1;height:2px;background:rgba(103,232,249,.18);overflow:hidden}
+  .th-prog i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#22d3ee,#f0abfc);box-shadow:0 0 8px #22d3ee}
+  .th-scan{position:absolute;left:0;right:0;top:0;height:34%;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(103,232,249,.14),transparent);animation:thScan 2.6s linear infinite}
+  @keyframes thScan{from{transform:translateY(-110%)}to{transform:translateY(330%)}}
+  .tour-holo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+  .th-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:560px){.tour-holo{padding:11px 15px 9px}.th-body{font-size:.78rem}}
+  html.perf-low .tour-beam{display:none}
+  html.perf-low .tour-holo.on{animation:none}
+  html.perf-low .th-scan,html.perf-low .th-dot{animation:none}
+  html.perf-low .th-scan{display:none}
   /* ===== Mode ringan otomatis (perf-mid / perf-low) ===== */
   html.perf-mid .sd-fog,html.perf-mid .sl-fog,html.perf-mid .sd-stars i,html.perf-mid .sl-stars i{animation:none!important}
   html.perf-low *,html.perf-low *::before,html.perf-low *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -2745,6 +2796,15 @@
 <!-- TUR KILAT 40 DETIK -->
 <div class="tour-dim" id="tourDim" aria-hidden="true"></div>
 <div class="tour-spot" id="tourSpot" aria-hidden="true"></div>
+<svg class="tour-beam" id="tourBeam" aria-hidden="true"><defs><radialGradient id="tbGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="400"><stop offset="0" stop-color="#67e8f9" stop-opacity=".26"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".07"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><polygon id="tbPoly" points="" fill="url(#tbGrad)" stroke="rgba(103,232,249,.22)" stroke-width="1"/></svg>
+<div class="tour-holo" id="tourHolo" role="status" aria-live="polite">
+  <i class="th-c tl"></i><i class="th-c tr"></i><i class="th-c bl"></i><i class="th-c br"></i>
+  <div class="th-head"><span class="th-dot"></span><span id="thTag">MODUL 01/09</span><span class="th-name" id="thName">SYSTEM</span></div>
+  <p class="th-body" aria-hidden="true"><span id="thDone"></span><span class="th-caret"></span><span id="thRest"></span></p>
+  <span class="th-sr" id="thSr"></span>
+  <div class="th-foot"><span>// SOFFIN.OS</span><span class="th-prog"><i id="thProg"></i></span></div>
+  <span class="th-scan"></span>
+</div>
 <div class="tour-hud" id="tourHud" role="region" aria-label="Tur kilat 40 detik bersama robot">
   <div class="tour-chips" id="tourChips">
     <span class="tour-chip">🏠<b>Home</b></span>
@@ -4404,10 +4464,13 @@
     msgIn:function(t){tone("triangle",880,0,t,.06,.26);tone("triangle",1175,0,t+.07,.1,.26);},
     msgOut:function(t){tone("sine",1000,1350,t,.07,.24);},
     pop:function(t){tone("sine",420,760,t,.09,.28);},
+    /* hologram menyala + ketikan teknologi */
+    holoOn:function(t){tone("sine",300,1500,t,.22,.14);seq("triangle",[1175,1568,2093],t+.14,.05,.08,.1);},
+    tick:function(t){tone("square",2600,2200,t,.012,.045);},
     /* ajakan pelan saat robot menunggu disentuh */
     curious:function(t){seq("triangle",[784,988,880],t,.09,.1,.16);}
   };
-  var GAP={hover:140,chirp:140,press:30,msgIn:60,msgOut:60,curious:1500};
+  var GAP={hover:140,chirp:140,press:30,msgIn:60,msgOut:60,curious:1500,tick:48,holoOn:300};
 
   window.sfx=function(name,arg){
     if(muted||!unlocked||!S[name]||!init()) return;
@@ -4686,6 +4749,12 @@
   var tourFill = document.getElementById("tourFill");
   var tourLabel = document.getElementById("tourLabel");
   var tourReplay = document.getElementById("tourReplay");
+  var holo = document.getElementById("tourHolo"), thTag = document.getElementById("thTag"), thName = document.getElementById("thName");
+  var thDone = document.getElementById("thDone"), thRest = document.getElementById("thRest"), thSr = document.getElementById("thSr"), thProg = document.getElementById("thProg");
+  var beam = document.getElementById("tourBeam"), beamPoly = document.getElementById("tbPoly"), beamGrad = document.getElementById("tbGrad");
+  var holoBox = null, holoIsOn = false, typer = null, HOLO_DELAY = 800;
+  thDone.appendChild(document.createTextNode("")); thRest.appendChild(document.createTextNode(""));
+  function holoH(){ return holo ? holo.offsetHeight : 0; }
   var tourChips = [].slice.call(document.querySelectorAll("#tourChips .tour-chip"));
   var TOUR_MS = 40000;
   var sr = { x: 0, y: 0, w: 0, h: 0, init: false };
@@ -4695,28 +4764,29 @@
   function tqs(sel){ return document.querySelector(sel); }
   function tabClick(n){ var t = tqs('button[data-panel="' + n + '"]'); if (t) { t.click(); tourTabbed = true; } sfx("pop"); }
   function typeInto(el, text, step){ if (!el) return; text.split("").forEach(function(c, k){ later(function(){ if (tourOn) el.value = text.slice(0, k + 1); }, k * step); }); }
+  /* Urutan tiap babak: robot meluncur ke posisinya DULU, lalu hologram menyala dan teks diketik. tag = judul modul. */
   var TOUR = [
-    { ms: 4000, chip: -1, mode: "menu", sfx: "hello", scroll: "top", t: "Halo! Aku robot asisten Soffin 🤖 Ini menu ajaibku. Dalam 40 detik, kuajak kamu kenalan dengan semua fitur website ini. Gas! 🚀" },
-    { ms: 3000, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: "#heroText", delay: 500 },
-    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap misterius. Lihat, lampunya kunyalakan, dan profil Soffin pun terlihat! Ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: "#lampRig", delay: 300,
+    { ms: 4000, chip: -1, mode: "menu", sfx: "hello", tag: "System boot", scroll: "top", open: 500, t: "Halo! Aku SOFFIN-BOT. Aktifkan tur 40 detik: kita jelajahi semua modul website ini." },
+    { ms: 3500, chip: 0,  sfx: "chirp",   tag: "Home", t: "Pembukaan sinematik. Pohon bergoyang, dan kelelawar kabur saat disentuh.", scroll: "top", spot: "#heroText", delay: 500 },
+    { ms: 5000, chip: 1,  sfx: "curious", tag: "About", t: "Ruang gelap misterius. Nyalakan lampunya, profil Soffin pun muncul. Ada jaring Spider-Man juga.", scroll: "#lampRig", spot: "#lampRig", delay: 300,
       acts: [[1400, function(){ if (window.__petLamp) { window.__petLamp(true, false); tourLit = true; } }],
              [2200, function(){ tourScrollTo(".about-grid"); }],
              [2600, function(){ var e = tqs(".about-grid"); if (e) tourSetSpot(e); }]] },
-    { ms: 6000, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin. Intip isinya: Projects, Keahlian, sampai Social Media!", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 600,
+    { ms: 6000, chip: 2,  sfx: "chirp",   tag: "Portfolio", t: "Markas karya Soffin: Projects, Keahlian, hingga Social Media. Pindai tiap tab-nya.", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 600,
       acts: [[1200, function(){ tabClick("projects"); tourSetSpot(tqs("#panel-projects")); }],
              [3000, function(){ tabClick("skills"); tourSetSpot(tqs("#panel-skills")); }],
              [4600, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
-    { ms: 3500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto. Dijamin bikin pengen ikut! 🏔️", scroll: "#portfolio .tabs",
+    { ms: 3500, chip: 3,  sfx: "curious", tag: "Hobi", t: "Kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto.", scroll: "#portfolio .tabs",
       acts: [[200, function(){ tabClick("hobi"); }], [700, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
-    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: tulis saran untuk Soffin di sini, dan temukan akun-akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 800,
-      acts: [[1000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! 🔥", 70); } }]] },
-    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia di dalam website ini. Intip sebentar ya!", scroll: "top",
+    { ms: 4500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Kirim saran untuk Soffin lewat formulir ini, dan temukan akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 800,
+      acts: [[1000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! \uD83D\uDD25", 70); } }]] },
+    { ms: 4000, chip: 5,  sfx: "pop",     tag: "Game", t: "Arena hiburan rahasia di dalam website ini. Intip sebentar!", scroll: "top",
       acts: [[1700, function(){ if (window.openBatGame) window.openBatGame(); }]] },
-    { ms: 5000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal profil, hobi, project, sampai keahlian Soffin. Lihat nih!", scroll: "top", mode: "chat",
+    { ms: 5000, chip: 6,  sfx: "chirp",   tag: "Tanya", t: "Ngobrol langsung denganku soal profil, hobi, project, dan keahlian Soffin.", scroll: "top", mode: "chat",
       acts: [[400, function(){ document.documentElement.classList.add("tour-chat"); tourChatUsed = true; if (window.__tourChat) window.__tourChat.open(); }],
              [1300, function(){ if (window.__tourChat) typeInto(window.__tourChat.input, "Apa hobi Soffin?", 80); }],
              [2800, function(){ var c = window.__tourChat; if (c) { c.input.value = ""; c.ask("Apa hobi Soffin?"); } }]] },
-    { ms: 4500, chip: -1, mode: "menu", menu: true, sfx: "combo", scroll: "top", t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu yang berputar di sekelilingku dan buktikan sendiri! 🚀" }
+    { ms: 4500, chip: -1, mode: "menu", menu: true, sfx: "combo", tag: "Selesai", scroll: "top", t: "Tur selesai. Pilih menu yang berputar di sekelilingku dan jelajahi sendiri!" }
   ];
 
   /* Bereskan semua yang dibuka tur (game, chat, lampu, isian form, tab) */
@@ -4743,20 +4813,18 @@
     var w = window.innerWidth, h = window.innerHeight, gap = 14;
     var hudB = tourHud.offsetTop + tourHud.offsetHeight;
     var menuH = MENU_R * 2 + 86, top0 = hudB + 8;
-    bubble.classList.add("tourfix");
-    bubble.classList.remove("bottom", "align-left", "align-right");
-    bubble.style.maxWidth = Math.min(360, w - 24) + "px";
-    var bw = bubble.offsetWidth, bh = bubble.offsetHeight, cx = w / 2, cy, bl, bt;
-    if (tourMode !== "menu") {                               /* menu tertutup: pesan di atas, robot berkeliling di bawah agar isi halaman terlihat */
+    holo.style.width = Math.min(380, w - 24) + "px";
+    var bw = holo.offsetWidth, bh = holo.offsetHeight, cx = w / 2, cy, bl, bt;
+    if (tourMode !== "menu") {                               /* menu tertutup: hologram di atas, robot berkeliling di bawah agar isi halaman terlihat */
       bl = (w - bw) / 2; bt = top0;
       cx = tourMode === "chat" ? w - 48 : w - BOT_SIZE / 2 - 22;
       cy = tourMode === "chat" ? bt + bh + gap + 44 : h - BOT_SIZE / 2 - 24;
-    } else if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: pesan di atas, robot + menu di bawahnya */
+    } else if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: hologram di atas, robot + menu di bawahnya */
       bl = (w - bw) / 2; bt = top0; cy = bt + bh + gap + MENU_R + 30;
-    } else if (w >= 560 && w > h) {                          /* HP landscape: pesan di kiri, menu di kanan */
+    } else if (w >= 560 && w > h) {                          /* HP landscape: hologram di kiri, menu di kanan */
       cx = w * 0.68;
-      bubble.style.maxWidth = Math.max(150, cx - MENU_R - 50 - 12) + "px";
-      bw = bubble.offsetWidth; bh = bubble.offsetHeight;
+      holo.style.width = Math.min(380, Math.max(150, cx - MENU_R - 50 - 12)) + "px";
+      bw = holo.offsetWidth; bh = holo.offsetHeight;
       bl = Math.max(12, cx - MENU_R - 50 - bw);
       bt = Math.min(Math.max(top0, (hudB + h) / 2 - bh / 2), h - bh - 8);
       cy = Math.min(Math.max((hudB + h) / 2, hudB + MENU_R + 30), h - MENU_R - 56);
@@ -4765,23 +4833,13 @@
     }
     bl = Math.min(Math.max(8, bl), w - bw - 8);
     tourBub = { l: bl, t: bt };
-    bubble.style.setProperty("bottom", "auto"); bubble.style.setProperty("right", "auto");
-    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
-    bubble.style.setProperty("transition", "opacity .22s ease, border-color .2s");
+    holoBox = { l: bl, t: bt, w: bw, h: bh };
+    holo.style.left = bl.toFixed(1) + "px"; holo.style.top = bt.toFixed(1) + "px";
     var p = clampPosition(cx - BOT_SIZE / 2, cy - BOT_SIZE / 2);
     target.x = p.x; target.y = p.y; tourBase = { x: p.x, y: p.y };
-    tourBubbleFollow();
   }
   var tourTilt = 0, tourBob = 0;
-  function tourBubbleFollow(){
-    if (!tourBub) return;
-    /* Pesan ikut melayang dan miring bersama robot (goyangan asli dipertahankan).
-       Offset pos dihitung di frame yang sama dengan gerak robot, jadi tidak ada getaran/tertinggal. */
-    bubble.style.left = (tourBub.l - pos.x).toFixed(2) + "px";
-    bubble.style.top = (tourBub.t - pos.y).toFixed(2) + "px";
-    bubble.style.setProperty("transform", "none", "important");
-    bubble.style.removeProperty("transform-origin");
-  }
+  function tourBubbleFollow(){ /* hologram memakai posisi tetap di layar, tidak perlu mengikuti robot */ }
   window.addEventListener("resize", function(){ if (tourOn && tourBub) tourLayout(); }, { passive: true });
 
   function tourSetChip(idx){
@@ -4808,7 +4866,7 @@
     }
     if (tourSpotEl) {
       var r = tourSpotEl.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, pad = 10;
-      var minY = tourBub ? tourBub.t + bubble.offsetHeight + 8 : 8;
+      var minY = tourBub ? tourBub.t + holoH() + 8 : 8;
       var x0 = Math.max(8, r.left - pad), y0 = Math.max(minY, r.top - pad);
       var x1 = Math.min(w - 8, r.right + pad), y1 = Math.min(h - 8, r.bottom + pad);
       var tx = x0, ty = y0, tw = Math.max(40, x1 - x0), th = Math.max(40, y1 - y0);
@@ -4818,6 +4876,7 @@
       tourSpot.style.height = sr.h.toFixed(1) + "px";
       tourSpot.style.transform = "translate3d(" + sr.x.toFixed(1) + "px," + sr.y.toFixed(1) + "px,0)";
     }
+    holoStep();
     spotRaf = requestAnimationFrame(spotLoop);
   }
   function tourSetSpot(el){
@@ -4842,25 +4901,84 @@
       var el = document.querySelector(sel);
       if (!el) return;
       var rs = el.closest && el.closest(".reveal-section"); if (rs) rs.classList.add("is-visible");
-      var padTop = (tourBub ? tourBub.t + bubble.offsetHeight : 170) + 18;
+      var padTop = (tourBub ? tourBub.t + holoH() : 170) + 18;
       y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - padTop);
     }
     window.scrollTo({ top: y, behavior: "smooth" });
   }
+  /* ---------- Hologram: siapkan -> (robot tiba) -> menyala -> ketik ---------- */
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function holoPrep(b, i){
+    holo.classList.add("snap"); holo.classList.remove("on", "done"); void holo.offsetWidth; holo.classList.remove("snap");
+    beam.classList.remove("on"); holoIsOn = false; typer = null;
+    thTag.textContent = "MODUL " + pad2(i + 1) + "/" + pad2(TOUR.length);
+    thName.textContent = b.tag || "";
+    thDone.firstChild.data = ""; thRest.firstChild.data = b.t;      /* teks penuh tak terlihat: tinggi panel tetap, tidak loncat saat mengetik */
+    thSr.textContent = ""; thProg.style.transform = "scaleX(0)";
+  }
+  function holoOpen(b){
+    holo.classList.add("on"); holoIsOn = true;
+    beam.classList.add("on");
+    thSr.textContent = b.t;
+    sfx("holoOn");
+    var P = window.__perf || {}, chars = Array.from(b.t), n = chars.length;
+    if (P.reduce) { thDone.firstChild.data = b.t; thRest.firstChild.data = ""; thProg.style.transform = "scaleX(1)"; holo.classList.add("done"); return; }
+    var cum = [], tot = 0, c;
+    for (var k = 0; k < n; k++) { cum.push(tot); c = chars[k]; tot += /[.!?]/.test(c) ? 7 : /[,:;]/.test(c) ? 3.5 : 1; }
+    var avail = Math.max(600, b.ms - (b.open || HOLO_DELAY) - 300 - 800);
+    typer = { chars: chars, n: n, cum: cum, unit: Math.min(34, Math.max(10, avail / tot)), t0: performance.now() + 300, i: 0 };
+  }
+  function holoStop(){
+    typer = null; holoIsOn = false;
+    holo.classList.remove("on"); beam.classList.remove("on");
+  }
+  /* dipanggil tiap frame dari spotLoop: mengetik berbasis waktu + sorot cahaya dari robot ke hologram */
+  function holoStep(){
+    if (!holoIsOn) return;
+    if (typer) {
+      var el = performance.now() - typer.t0, k = typer.i;
+      while (k < typer.n && typer.cum[k] * typer.unit <= el) k++;
+      if (k !== typer.i) {
+        typer.i = k;
+        thDone.firstChild.data = typer.chars.slice(0, k).join("");
+        thRest.firstChild.data = typer.chars.slice(k).join("");
+        thProg.style.transform = "scaleX(" + (k / typer.n).toFixed(3) + ")";
+        sfx("tick");
+        if (k >= typer.n) { typer = null; holo.classList.add("done"); }
+      }
+    }
+    if (holoBox && (!window.__perf || __perf.tier !== "low")) {
+      var rx = pos.x + BOT_SIZE / 2, ry = pos.y + BOT_SIZE / 2, hb = holoBox;
+      var a0 = Math.atan2(hb.t + hb.h / 2 - ry, hb.l + hb.w / 2 - rx), mn = 0, mx = 0, pmn = null, pmx = null;
+      var cs = [[hb.l, hb.t], [hb.l + hb.w, hb.t], [hb.l + hb.w, hb.t + hb.h], [hb.l, hb.t + hb.h]];
+      for (var q = 0; q < 4; q++) {
+        var d = Math.atan2(cs[q][1] - ry, cs[q][0] - rx) - a0; d = Math.atan2(Math.sin(d), Math.cos(d));
+        if (d < mn) { mn = d; pmn = cs[q]; } if (d > mx) { mx = d; pmx = cs[q]; }
+      }
+      if (pmn && pmx) {
+        beamPoly.setAttribute("points", rx.toFixed(1) + "," + ry.toFixed(1) + " " + pmn[0] + "," + pmn[1] + " " + pmx[0] + "," + pmx[1]);
+        beamGrad.setAttribute("cx", rx.toFixed(1)); beamGrad.setAttribute("cy", ry.toFixed(1));
+        beamGrad.setAttribute("r", (Math.hypot(hb.l + hb.w / 2 - rx, hb.t + hb.h / 2 - ry) * 1.1 + 40).toFixed(0));
+      }
+    }
+  }
+  holo.addEventListener("click", function(){ if (typer) typer.t0 = performance.now() - 1e6; });   /* ketuk hologram = tampilkan teks langsung */
+
   function tourPlayBeat(i){
     var b = TOUR[i];
     tourCleanup(false);
     tourMode = b.mode || "free";
     if (b.menu) { if (!menuOpen) setMenuOpen(true); }
     else if (i > 0 && menuOpen) setMenuOpen(false);
-    showBubble(b.t, "tour", 0, true);
-    tourLayout();
+    bubble.classList.remove("show");
+    holoPrep(b, i);                                    /* 1) isi teks & ukur panel (masih tersembunyi) */
+    tourLayout();                                      /* 2) robot meluncur ke posisi babak ini */
     tourSetChip(b.chip);
     hub.classList.remove("is-happy", "is-hyped");
     hub.classList.add(i % 2 ? "is-hyped" : "is-happy");
     hub.classList.remove("is-squish"); void bot.offsetWidth; hub.classList.add("is-squish");
     setTimeout(function(){ hub.classList.remove("is-squish"); }, 220);
-    sfx(b.sfx);
+    sfx(b.sfx === "hello" || b.sfx === "combo" ? b.sfx : "whoosh");
 
     tourSetSpot(null);
     if (b.scroll) tourScrollTo(b.scroll);
@@ -4872,6 +4990,7 @@
         if (el) tourSetSpot(el);
       }, b.delay || 0);
     }
+    later(function(){ if (tourOn) holoOpen(b); }, b.open || HOLO_DELAY);   /* 3) robot sudah tiba -> hologram menyala -> teks diketik */
   }
   function tourShowUI(on){
     tourDim.classList.toggle("on", on);
@@ -4889,6 +5008,7 @@
     cancelAnimationFrame(spotRaf); spotRaf = 0;
     tourSpotEl = null; sr.init = false;
     tourSpot.classList.remove("on");
+    holoStop();
     tourShowUI(false);
     tourCleanup(true);
     tourMode = "menu";
