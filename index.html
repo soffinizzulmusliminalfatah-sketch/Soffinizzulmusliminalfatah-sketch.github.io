@@ -4,6 +4,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Informatics Engineering Universitas Muhammadiyah Surakarta.">
+<script>
+/* ADAPTIF PERFORMA v2
+   Membaca: core CPU, RAM, GPU (WebGL), hemat data/jaringan 2G, kurangi animasi, baterai lemah.
+   Lalu memantau FPS nyata dan menurunkan tier otomatis bila patah-patah.
+   Tier: high (normal) / mid (agak ringan) / low (ringan).
+   Uji manual: tambahkan ?perf=low | ?perf=mid | ?perf=high di URL. Tambahkan &perfdebug untuk log di console. */
+(function(){
+  var d = document.documentElement, n = navigator, c = n.connection || n.mozConnection || n.webkitConnection || {};
+  var cores = n.hardwareConcurrency || 4, mem = n.deviceMemory || 0;
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var save = !!c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+  var rank = { low: 0, mid: 1, high: 2 }, tier = "high", why = [];
+  function capTo(t, reason){ if (rank[t] < rank[tier]) { tier = t; why.push(reason); } }
+
+  /* 1) Spek dasar */
+  if (cores <= 2) capTo("low", "cpu<=2 core"); else if (cores <= 4) capTo("mid", "cpu<=4 core");
+  if (mem && mem <= 2) capTo("low", "ram<=2GB"); else if (mem && mem <= 4) capTo("mid", "ram<=4GB");
+  if (save) capTo("low", "hemat data / jaringan 2G");
+  if (reduce) capTo("low", "prefers-reduced-motion");
+
+  /* 2) GPU: terdeteksi software-rendering / GPU lawas -> ringan */
+  var gpu = "";
+  try {
+    var cv = document.createElement("canvas");
+    var gl = cv.getContext("webgl") || cv.getContext("experimental-webgl");
+    if (gl) {
+      var ext = gl.getExtension("WEBGL_debug_renderer_info");
+      gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "") : "";
+      var lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+    } else capTo("mid", "WebGL tidak tersedia");
+  } catch (e) {}
+  if (gpu) {
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) capTo("low", "GPU software: " + gpu);
+    else if (/mali-(400|450|t[2-7])|adreno[^0-9]*[23]\d\d\b|powervr|videocore|vivante/i.test(gpu)) capTo("low", "GPU lawas: " + gpu);
+    else if (/intel.*(hd graphics [0-9]{3,4}\b|gma)/i.test(gpu)) capTo("mid", "GPU Intel lawas: " + gpu);
+  }
+
+  /* 3) Ingat hasil kunjungan sebelumnya (12 jam) supaya pengunjung ulang langsung pas */
+  try {
+    var sv = (localStorage.getItem("perfTier") || "").split("|");
+    if (rank[sv[0]] !== undefined && Date.now() - (+sv[1] || 0) < 432e5) capTo(sv[0], "tersimpan dari sesi sebelumnya");
+  } catch (e) {}
+
+  var q = (location.search.match(/[?&]perf=(low|mid|high)/) || [])[1];
+  if (q) { tier = q; why = ["manual ?perf=" + q]; }
+
+  /* fps: batas frame rate per tier (0 = tanpa batas). dpr/bats/parts: skala resolusi canvas, kelelawar, partikel */
+  var SET = { high: [2, 1, 1, 0], mid: [1.5, .6, .7, 60], low: [1, .33, .4, 30] };
+  var P = window.__perf = { tier: tier, dpr: 2, bats: 1, parts: 1, cap: 0, cores: cores, mem: mem, gpu: gpu, reduce: reduce, save: save, why: why, locked: !!q };
+  function apply(t, live, store){
+    P.tier = t; P.dpr = SET[t][0]; P.bats = SET[t][1]; P.parts = SET[t][2]; P.cap = SET[t][3];
+    d.classList.remove("perf-high", "perf-mid", "perf-low"); d.classList.add("perf-" + t);
+    if (store) { try { localStorage.setItem("perfTier", t + "|" + Date.now()); } catch (e) {} }
+    if (live) { window.dispatchEvent(new Event("perfchange")); window.dispatchEvent(new Event("resize")); }
+    if (/[?&]perfdebug/.test(location.search)) console.info("[perf]", t, why.join("; ") || "spek mumpuni", P);
+  }
+  apply(tier, false, false);
+
+  /* Pembatas frame rate: tier low = 30fps, mid = 60fps (menahan layar 90/120Hz). high = tanpa batas.
+     Dibungkus di requestAnimationFrame supaya semua animasi di halaman ikut tanpa mengubah kodenya. */
+  var raf0 = window.requestAnimationFrame, caf0 = window.cancelAnimationFrame;
+  if (raf0 && caf0) {
+    var map = {}, nid = 0, gT = -1;
+    window.requestAnimationFrame = function(cb){
+      var id = ++nid;
+      function w(t){
+        if (!(id in map)) return;
+        var iv = P.cap ? 1000 / P.cap - 4.2 : 0;
+        if (!iv || t === gT || t - gT >= iv) { gT = t; delete map[id]; cb(t); }
+        else map[id] = raf0.call(window, w);
+      }
+      map[id] = raf0.call(window, w);
+      return id;
+    };
+    window.cancelAnimationFrame = function(id){ if (id in map) { caf0.call(window, map[id]); delete map[id]; } };
+  }
+
+  /* Baterai lemah (Chrome/Android): turunkan ke mid sementara, tidak disimpan */
+  try {
+    if (!q && n.getBattery) n.getBattery().then(function(b){
+      function chk(){ if (!b.charging && b.level <= 0.2 && rank[P.tier] > rank.mid) { why.push("baterai <=20%"); apply("mid", true, false); } }
+      chk(); b.addEventListener("levelchange", chk); b.addEventListener("chargingchange", chk);
+    });
+  } catch (e) {}
+
+  /* Pemantau FPS nyata: sering patah-patah -> turunkan tier (tidak pernah dinaikkan lagi agar stabil) */
+  if (q || !raf0) return;
+  var last = 0, frames = 0, slow = 0, winStart = 0, bad = 0, cool = 0;
+  function tick(now){
+    raf0.call(window, tick);
+    if (document.hidden) { last = 0; winStart = 0; return; }
+    if (!last) { last = now; winStart = now; frames = slow = 0; return; }
+    var dt = now - last; last = now;
+    if (dt > 400) { winStart = now; frames = slow = 0; return; }       /* abaikan jeda besar (ganti tab / loading) */
+    frames++; if (dt > 40) slow++;
+    if (now - winStart >= 1500) {
+      var ratio = slow / Math.max(1, frames);
+      if (now > cool && P.tier !== "low" && ratio > 0.45) bad++; else if (ratio < 0.25) bad = 0;
+      if (bad >= 2) { why.push("FPS rendah"); apply(P.tier === "high" ? "mid" : "low", true, true); bad = 0; cool = now + 2500; }
+      winStart = now; frames = slow = 0;
+    }
+  }
+  window.addEventListener("load", function(){ setTimeout(function(){ raf0.call(window, tick); }, 1000); });
+})();
+</script>
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2549,6 +2654,26 @@
   .pet-bubble.tour.pop{animation:tourPop .38s cubic-bezier(.34,1.56,.64,1)}
   @keyframes tourPop{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
   html.tour-lock #bgRoot{pointer-events:none}
+  /* ===== Mode ringan otomatis (perf-mid / perf-low) ===== */
+  html.perf-mid .sd-fog,html.perf-mid .sl-fog,html.perf-mid .sd-stars i,html.perf-mid .sl-stars i{animation:none!important}
+  html.perf-low *,html.perf-low *::before,html.perf-low *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html.perf-low .tree-sway,html.perf-low .scroll-hint::after,html.perf-low .chips .track,html.perf-low .sd-fog,html.perf-low .sl-fog,
+  html.perf-low .sd-stars i,html.perf-low .sl-stars i,html.perf-low .hbeam,html.perf-low .hbeam i,html.perf-low .hping,html.perf-low .hring,
+  html.perf-low .rbp svg,html.perf-low .rbp svg *,html.perf-low .gal-tile.loading::before,
+  html.perf-low #about.spidey-active.is-lit .about-lanyard-wrap::before{animation:none!important}
+  html.perf-low .sd-fog,html.perf-low .sl-fog{display:none}
+  html.perf-low #about.spidey-active .about-lanyard-wrap::before{filter:none!important}
+  html.perf-low *{will-change:auto!important}
+  /* ----- tambahan v2 ----- */
+  /* mid: efek kaca-cair (refraksi SVG, sangat berat & hanya Chromium) diganti blur biasa; blur besar dikecilkan */
+  html.perf-mid .tabs.lg-refract .tab-lens{-webkit-backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.7)!important;backdrop-filter:blur(1.5px) brightness(1.18) saturate(1.7)!important}
+  html.perf-mid .tabs.is-dragging.lg-refract .tab-lens{-webkit-backdrop-filter:blur(.4px) brightness(1.3) saturate(1.9)!important;backdrop-filter:blur(.4px) brightness(1.3) saturate(1.9)!important}
+  html.perf-mid #about.spidey-active .about-lanyard-wrap::before{filter:blur(8px)!important}
+  /* low: tanpa blur, jadi beri latar sedikit lebih pekat agar kaca tetap terbaca; transisi & scroll lebih ringan */
+  html.perf-low .tabs::before{background:rgba(10,18,38,.72)}
+  html.perf-low{scroll-behavior:auto}
+  html.perf-low .reveal-section{transition-duration:.25s;transform:none}
+  html.perf-low .page-wipe{transition-duration:.18s;transform:none}
   html.tour-chat .pet-chat{height:min(44vh,330px)}
 </style>
 </head>
@@ -3710,11 +3835,16 @@
   var rafId = null;
 
   var pointer = { x: -9999, y: -9999, active: false };
-  var BAT_COUNT = window.innerWidth < 768 ? 11 : 18;
+  var BAT_BASE = window.innerWidth < 768 ? 11 : 18;
+  var BAT_COUNT = Math.max(4, Math.round(BAT_BASE * (window.__perf ? __perf.bats : 1)));
+  window.addEventListener("perfchange", function(){
+    BAT_COUNT = Math.max(4, Math.round(BAT_BASE * (window.__perf ? __perf.bats : 1)));
+    if (bats.length > BAT_COUNT) bats.length = BAT_COUNT;
+  });
 
   function resize(){
     var rect = homeSticky.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.__perf ? __perf.dpr : 2);
     w = rect.width;
     h = rect.height;
     canvas.width = w * dpr;
@@ -5264,7 +5394,7 @@
     if(dragging) return;                    /* saat digeser, lensa dikendalikan jari */
     var b=selected(),to=box(b);
     if(!to.w) return;                       /* belum ter-layout */
-    if(chromium){buildMap(to.w,to.h);bar.classList.add("lg-refract");}
+    if(chromium&&(!window.__perf||__perf.tier==="high")){buildMap(to.w,to.h);bar.classList.add("lg-refract");}
     if(!placed||!animate||snapNext||reduced||!lens.animate){   /* ketuk = pindah langsung */
       lens.getAnimations&&lens.getAnimations().forEach(function(a){a.cancel();});
       apply(to);placed=true;snapNext=false;settleNext=false;lens.classList.add("ready");return;
@@ -6386,7 +6516,7 @@ function build(){
   for(i=0;i<7;i++){var fx=W*i/7+r()*60;[-W,0,W].forEach(function(o){var fg=f.createRadialGradient(fx+o,80,0,fx+o,80,95);fg.addColorStop(0,"rgba(150,180,230,.16)");fg.addColorStop(1,"rgba(150,180,230,0)");f.fillStyle=fg;f.fillRect(fx+o-95,0,190,140)})}
 }
 function size(){
-  W=root.clientWidth;H=root.clientHeight;dpr=mn(window.devicePixelRatio||1,1.5);
+  W=root.clientWidth;H=root.clientHeight;dpr=mn(window.devicePixelRatio||1,window.__perf?mn(1.5,__perf.dpr):1.5);
   if(W*H*dpr*dpr>2.2e6)dpr=mx(1,M.sqrt(2.2e6/(W*H)));
   cv.width=W*dpr|0;cv.height=H*dpr|0;g.setTransform(dpr,0,0,dpr,0,0);
   S=cl(mn(W,H)/640,.8,1.25);F={x0:0,y0:58,x1:W,y1:H-cl(H*.2,112,164)+18};build();
@@ -6887,7 +7017,7 @@ var isOpen = false, lastFocus = null, io = null, toastT = 0;
 /* ---------- bintang ---------- */
 (function(){
   var box = document.getElementById("sdStars"), h = "";
-  for (var i = 0; i < 70; i++) {
+  for (var i = 0, ns = Math.round(70 * (window.__perf ? __perf.parts : 1)); i < ns; i++) {
     h += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;top:' + (Math.random()*62).toFixed(1) +
          '%;animation-delay:' + (Math.random()*3).toFixed(1) + 's;transform:scale(' + (0.6 + Math.random()*1.1).toFixed(2) + ')"></i>';
   }
@@ -6981,11 +7111,11 @@ function observe(){
 
 /* ---------- hujan (canvas) ---------- */
 function sizeCanvas(){
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, window.__perf ? __perf.dpr : 2);
   canvas.width = Math.round(window.innerWidth * dpr);
   canvas.height = Math.round(window.innerHeight * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var n = Math.round(Math.min(220, window.innerWidth / 5));
+  var n = Math.round(Math.min(220, window.innerWidth / 5) * (window.__perf ? __perf.parts : 1));
   drops = [];
   for (var i = 0; i < n; i++) drops.push({
     x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
@@ -7118,7 +7248,7 @@ var isOpen = false, lastFocus = null, io = null, toastT = 0;
 /* ---------- bintang ---------- */
 (function(){
   var box = document.getElementById("slStars"), h = "";
-  for (var i = 0; i < 70; i++) {
+  for (var i = 0, ns = Math.round(70 * (window.__perf ? __perf.parts : 1)); i < ns; i++) {
     h += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;top:' + (Math.random()*62).toFixed(1) +
          '%;animation-delay:' + (Math.random()*3).toFixed(1) + 's;transform:scale(' + (0.6 + Math.random()*1.1).toFixed(2) + ')"></i>';
   }
@@ -7212,11 +7342,11 @@ function observe(){
 
 /* ---------- hujan (canvas) ---------- */
 function sizeCanvas(){
-  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var dpr = Math.min(window.devicePixelRatio || 1, window.__perf ? __perf.dpr : 2);
   canvas.width = Math.round(window.innerWidth * dpr);
   canvas.height = Math.round(window.innerHeight * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  var n = Math.round(Math.min(220, window.innerWidth / 5));
+  var n = Math.round(Math.min(220, window.innerWidth / 5) * (window.__perf ? __perf.parts : 1));
   drops = [];
   for (var i = 0; i < n; i++) drops.push({
     x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
