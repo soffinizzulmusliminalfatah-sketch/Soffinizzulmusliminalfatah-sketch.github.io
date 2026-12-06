@@ -2495,10 +2495,10 @@
   html.tour-lock, html.tour-lock body{overflow:hidden}
   .tour-spot{position:fixed;left:0;top:0;z-index:89;pointer-events:none;border-radius:22px;opacity:0;
     transition:opacity .45s ease;will-change:transform,width,height;
-    box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 30px 6px rgba(56,189,248,.5),0 0 0 200vmax rgba(3,6,14,.975)}
+    box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 30px 6px rgba(56,189,248,.5),0 0 0 200vmax rgba(3,6,14,.74)}
   .tour-spot.on{opacity:1;animation:tourRing 1.8s ease-in-out infinite}
-  @keyframes tourRing{0%,100%{box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 26px 4px rgba(56,189,248,.45),0 0 0 200vmax rgba(3,6,14,.975)}
-    50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 40px 10px rgba(244,114,182,.6),0 0 0 200vmax rgba(3,6,14,.975)}}
+  @keyframes tourRing{0%,100%{box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 26px 4px rgba(56,189,248,.45),0 0 0 200vmax rgba(3,6,14,.74)}
+    50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 40px 10px rgba(244,114,182,.6),0 0 0 200vmax rgba(3,6,14,.74)}}
   .tour-hud{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:92;
     width:min(540px,calc(100vw - 24px));transform:translate(-50%,-16px);opacity:0;pointer-events:none;
     transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
@@ -2532,7 +2532,10 @@
   .tour-replay.show{display:inline-flex}
   .tour-replay:hover{filter:brightness(1.12)}
   @keyframes tourNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .pet-bubble.tourfix{z-index:7}
+  .pet-bubble.tourfix::after{display:none}
   @media (max-width:560px){
+    .pet-bubble.tour{font-size:.84rem;padding:11px 15px}
     .tour-chip{padding:6px 9px}
     .tour-chip b{display:none}
     .tour-chip.on b{display:inline}
@@ -4391,6 +4394,7 @@
 
   function showBubble(text, type, duration, multiline){
     bubble.textContent = text;
+    if (typeof tourUnfix === "function") tourUnfix();
     bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline", "tour");
     if (type) bubble.classList.add(type);
     if (multiline) bubble.classList.add("multiline");
@@ -4548,17 +4552,60 @@
   /* Setiap babak: ms (total tepat 40.000), chip, sfx, teks, scroll (tujuan), spot (elemen disorot), delay (ms sebelum sorotan muncul).
      Teks hanya menjelaskan FUNGSI halaman, bukan isinya. */
   var TOUR = [
-    { ms: 3500, chip: -1, sfx: "hello",   t: "Halo! Aku robot asisten Soffin 🤖 Dalam 40 detik, kuajak kamu keliling semua fitur website ini. Siap? Gas! 🚀" },
-    { ms: 3500, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: "#heroText", delay: 700 },
-    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap penuh misteri. Tarik tali lampunya, lihat apa yang muncul... ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: "#lampRig", delay: 1100 },
-    { ms: 6000, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin. Ada Projects, Keahlian, Hobi, sampai Social Media. Kuncinya ada di tab ini!", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 1100,
-      sweep: ['button[data-panel="projects"]','button[data-panel="skills"]','button[data-panel="hobi"]','button[data-panel="social"]'], sweepAt: 2300, sweepStep: 900 },
-    { ms: 4500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri. Dijamin bikin pengen ikut! 🏔️", spot: 'button[data-panel="hobi"]', delay: 350 },
-    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: kirim saran langsung ke Soffin dan temukan jalur untuk terhubung dengannya.", scroll: "#contact .section-title", spot: "#contact .section-title", delay: 1100 },
-    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia yang dibuka lewat aku. Berani coba? 🤫", scroll: "top", menu: true, spot: "#petGameBtn", delay: 1700 },
-    { ms: 4000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal Soffin, kapan saja. Ada efek suara juga lho 🔊", spot: "#petChatBtn", delay: 300 },
-    { ms: 4500, chip: -1, sfx: "combo",   t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu di sekelilingku dan buktikan sendiri! 🚀", nospot: true }
+    { ms: 3500, chip: -1, sfx: "hello",   t: "Halo! Aku robot asisten Soffin 🤖 Ini menu ajaibku. Dalam 40 detik, kuajak kamu kenalan dengan semua fitur website ini. Gas! 🚀" },
+    { ms: 3500, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: '.radial-item[data-sec="home"]', delay: 500 },
+    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap penuh misteri. Tarik tali lampunya, lihat apa yang muncul... ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: '.radial-item[data-sec="about"]', delay: 500 },
+    { ms: 5500, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin, dengan 4 tab: Projects, Keahlian, Hobi, dan Social Media.", scroll: "#portfolio .tabs", spot: '.radial-item[data-sec="portfolio"]', delay: 500 },
+    { ms: 4500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri. Dijamin bikin pengen ikut! 🏔️", spot: '.radial-item[data-tab="hobi"]', delay: 500 },
+    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: kirim saran langsung ke Soffin dan temukan jalur untuk terhubung dengannya.", scroll: "#contact .section-title", spot: '.radial-item[data-sec="contact"]', delay: 500 },
+    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia yang dibuka lewat aku. Berani coba? 🤫", scroll: "top", spot: "#petGameBtn", delay: 500 },
+    { ms: 4000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal Soffin, kapan saja. Ada efek suara juga lho 🔊", spot: "#petChatBtn", delay: 500 },
+    { ms: 5000, chip: -1, sfx: "combo",   t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu di sekelilingku dan buktikan sendiri! 🚀", nospot: true }
   ];
+
+  /* Gelembung tur dikunci di layar (bukan menempel robot): selalu utuh, di bawah HUD, robot + menu di bawahnya */
+  var tourBub = null;
+  function tourUnfix(){
+    if (!tourBub) return;
+    tourBub = null;
+    bubble.classList.remove("tourfix");
+    ["left","top","bottom","right","transform","transition","maxWidth"].forEach(function(k){ bubble.style[k] = ""; });
+  }
+  function tourLayout(){
+    var w = window.innerWidth, h = window.innerHeight, gap = 14;
+    var hudB = tourHud.offsetTop + tourHud.offsetHeight;
+    var menuH = MENU_R * 2 + 86, top0 = hudB + 8;
+    bubble.classList.add("tourfix");
+    bubble.classList.remove("bottom", "align-left", "align-right");
+    bubble.style.maxWidth = Math.min(360, w - 24) + "px";
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight, cx = w / 2, cy, bl, bt;
+    if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: pesan di atas, robot + menu di bawahnya */
+      bl = (w - bw) / 2; bt = top0; cy = bt + bh + gap + MENU_R + 30;
+    } else if (w >= 560 && w > h) {                          /* HP landscape: pesan di kiri, menu di kanan */
+      cx = w * 0.68;
+      bubble.style.maxWidth = Math.max(150, cx - MENU_R - 50 - 12) + "px";
+      bw = bubble.offsetWidth; bh = bubble.offsetHeight;
+      bl = Math.max(12, cx - MENU_R - 50 - bw);
+      bt = Math.min(Math.max(top0, (hudB + h) / 2 - bh / 2), h - bh - 8);
+      cy = Math.min(Math.max((hudB + h) / 2, hudB + MENU_R + 30), h - MENU_R - 56);
+    } else {                                                 /* layar sangat pendek: tetap utuh, menu menempel bawah */
+      bl = (w - bw) / 2; bt = top0; cy = h - MENU_R - 56;
+    }
+    bl = Math.min(Math.max(8, bl), w - bw - 8);
+    tourBub = { l: bl, t: bt };
+    bubble.style.setProperty("bottom", "auto"); bubble.style.setProperty("right", "auto");
+    bubble.style.setProperty("transform", "none", "important");
+    bubble.style.setProperty("transition", "opacity .22s ease, border-color .2s");
+    var p = clampPosition(cx - BOT_SIZE / 2, cy - BOT_SIZE / 2);
+    target.x = p.x; target.y = p.y;
+    tourBubbleFollow();
+  }
+  function tourBubbleFollow(){
+    if (!tourBub) return;
+    bubble.style.left = (tourBub.l - pos.x).toFixed(1) + "px";
+    bubble.style.top = (tourBub.t - pos.y).toFixed(1) + "px";
+  }
+  window.addEventListener("resize", function(){ if (tourOn && tourBub) tourLayout(); }, { passive: true });
 
   function tourSetChip(idx){
     tourChips.forEach(function(c, i){
@@ -4577,6 +4624,7 @@
   function spotLoop(){
     spotRaf = 0;
     if (!tourOn) return;
+    tourBubbleFollow();
     if (tourSpotEl) {
       var r = tourSpotEl.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, pad = 10;
       var x0 = Math.max(8, r.left - pad), y0 = Math.max(8, r.top - pad);
@@ -4619,6 +4667,7 @@
   function tourPlayBeat(i){
     var b = TOUR[i];
     showBubble(b.t, "tour", 0, true);
+    tourLayout();
     tourSetChip(b.chip);
     hub.classList.remove("is-happy", "is-hyped");
     hub.classList.add(i % 2 ? "is-hyped" : "is-happy");
@@ -4626,28 +4675,13 @@
     setTimeout(function(){ hub.classList.remove("is-squish"); }, 220);
     sfx(b.sfx);
 
-    if (b.nospot || b.menu) tourSetSpot(null);
+    tourSetSpot(null);
     if (b.scroll) tourScrollTo(b.scroll);
-    if (b.sweep) b.sweep.forEach(function(sel, k){
-      later(function(){
-        if (!tourOn) return;
-        var te = document.querySelector(sel);
-        if (te) { tourSetSpot(te); sfx("pop"); }
-      }, (b.sweepAt || 0) + k * (b.sweepStep || 900));
-    });
-    if (b.menu) {
-      /* robot turun ke tengah-bawah dulu agar gelembung tidak menimpa panel atas, baru menu dibuka */
-      var mp = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.56);
-      target.x = mp.x; target.y = mp.y;
-      later(function(){ if (tourOn) setMenuOpen(true); }, Math.max(0, (b.delay || 0) - 500));
-    }
     if (b.spot) {
       later(function(){
         if (!tourOn) return;
         var el = document.querySelector(b.spot);
-        if (!el) return;
-        tourSetSpot(el);
-        if (!b.menu && !menuOpen) tourRobotNear(el);
+        if (el) tourSetSpot(el);
       }, b.delay || 0);
     }
   }
@@ -4683,6 +4717,14 @@
     introState = "talking";
     var acc = 0;
     TOUR.forEach(function(b, i){ later(function(){ tourPlayBeat(i); }, acc); acc += b.ms; });
+    /* Jeda 2 detik sambil robot memperkenalkan diri, lalu menu langsung mekar */
+    later(function(){
+      if (!tourOn) return;
+      if (!menuOpen) setMenuOpen(true);
+      tourLayout();
+      hub.classList.remove("is-squish"); void bot.offsetWidth; hub.classList.add("is-squish");
+      setTimeout(function(){ hub.classList.remove("is-squish"); }, 220);
+    }, 2000);
     later(function(){
       endTour();
       introState = "done";
@@ -4889,7 +4931,7 @@
     var goalP = menuOpen ? 1 : 0;
     orbitP += (goalP - orbitP) * Math.min(1, 0.16 * dt);
     if (Math.abs(goalP - orbitP) < 0.003) orbitP = goalP;
-    if (menuOpen && !orbitHover && !isDragging) orbitAngle += 0.009 * dt;
+    if (menuOpen && !orbitHover && !isDragging && !tourOn) orbitAngle += 0.009 * dt;
     if (menuOpen || orbitP > 0) layoutRadialItems();
 
     updateBubblePlacement();
@@ -5024,7 +5066,7 @@
       cancelIntro();
       if (!menuOpen) { bubble.classList.remove("show"); goHome(); }
     }
-    if (menuOpen && Math.abs(y - menuScrollY) > 140) {
+    if (menuOpen && !tourOn && Math.abs(y - menuScrollY) > 140) {
       setMenuOpen(false);
       hub.classList.remove("is-happy", "is-hyped");
     }
