@@ -2484,6 +2484,59 @@
   .sl-time span{padding:7px 13px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
   .sl-time b{color:var(--sl-accent);margin-right:6px}
   .sl-card.fogcard{background:linear-gradient(150deg,rgba(20,26,32,.66),rgba(14,18,24,.5))}
+
+  /* =====================================================================
+     TUR KILAT 40 DETIK — robot memperkenalkan seluruh isi website
+     ===================================================================== */
+  .tour-dim{position:fixed;inset:0;z-index:88;pointer-events:none;opacity:0;transition:opacity .6s ease;touch-action:none;
+    background:radial-gradient(circle at 50% 36%,rgba(4,7,15,.32),rgba(4,7,15,.82))}
+  .tour-dim.on{opacity:1;pointer-events:auto}
+  .tour-dim.on.hole{opacity:0}
+  html.tour-lock, html.tour-lock body{overflow:hidden}
+  .tour-spot{position:fixed;left:0;top:0;z-index:89;pointer-events:none;border-radius:22px;opacity:0;
+    transition:opacity .45s ease;will-change:transform,width,height;
+    box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 30px 6px rgba(56,189,248,.5),0 0 0 200vmax rgba(3,6,14,.975)}
+  .tour-spot.on{opacity:1;animation:tourRing 1.8s ease-in-out infinite}
+  @keyframes tourRing{0%,100%{box-shadow:0 0 0 2px rgba(244,114,182,.95),0 0 26px 4px rgba(56,189,248,.45),0 0 0 200vmax rgba(3,6,14,.975)}
+    50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 40px 10px rgba(244,114,182,.6),0 0 0 200vmax rgba(3,6,14,.975)}}
+  .tour-hud{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:92;
+    width:min(540px,calc(100vw - 24px));transform:translate(-50%,-16px);opacity:0;pointer-events:none;
+    transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+  .tour-hud.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .tour-chips{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
+  .tour-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;white-space:nowrap;
+    font-size:.7rem;font-weight:700;color:rgba(255,255,255,.55);
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+  .tour-chip.done{color:rgba(255,255,255,.9);border-color:rgba(56,189,248,.5)}
+  .tour-chip.on{color:#fff;transform:scale(1.1);border-color:rgba(255,255,255,.6);
+    background:linear-gradient(135deg,rgba(37,99,235,.85),rgba(236,72,153,.8));
+    box-shadow:0 0 22px rgba(236,72,153,.45)}
+  .tour-bar{margin-top:11px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+  .tour-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);
+    background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6)}
+  .tour-meta{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:.72rem;font-weight:600;color:rgba(255,255,255,.78)}
+  .tour-skip{cursor:pointer;color:#fff;font:inherit;font-weight:700;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);transition:background .2s}
+  .tour-skip:hover{background:rgba(255,255,255,.24)}
+  .pet-bubble.tour{max-width:min(340px,86vw);padding:13px 18px;font-size:.88rem;line-height:1.5;
+    border-color:rgba(244,114,182,.65);
+    box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 26px rgba(244,114,182,.28),inset 0 1px 1px rgba(255,255,255,.25)}
+  .tour-replay{position:fixed;left:68px;bottom:21px;z-index:91;display:none;align-items:center;gap:6px;cursor:pointer;
+    padding:9px 15px;border-radius:999px;color:#fff;font:700 .74rem inherit;font-family:inherit;
+    background:linear-gradient(135deg,rgba(37,99,235,.85),rgba(236,72,153,.8));
+    border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px rgba(236,72,153,.3);
+    animation:tourNudge 2.6s ease-in-out infinite}
+  .tour-replay.show{display:inline-flex}
+  .tour-replay:hover{filter:brightness(1.12)}
+  @keyframes tourNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @media (max-width:560px){
+    .tour-chip{padding:6px 9px}
+    .tour-chip b{display:none}
+    .tour-chip.on b{display:inline}
+  }
 </style>
 </head>
 <body>
@@ -2550,6 +2603,25 @@
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
 </button>
+
+<!-- TUR KILAT 40 DETIK -->
+<div class="tour-dim" id="tourDim" aria-hidden="true"></div>
+<div class="tour-spot" id="tourSpot" aria-hidden="true"></div>
+<div class="tour-hud" id="tourHud" role="region" aria-label="Tur kilat 40 detik bersama robot">
+  <div class="tour-chips" id="tourChips">
+    <span class="tour-chip">🏠<b>Home</b></span>
+    <span class="tour-chip">💡<b>About</b></span>
+    <span class="tour-chip">💻<b>Portfolio</b></span>
+    <span class="tour-chip">⛰️<b>Hobi</b></span>
+    <span class="tour-chip">📬<b>Contact</b></span>
+    <span class="tour-chip">🎮<b>Game</b></span>
+    <span class="tour-chip">💬<b>Tanya</b></span>
+  </div>
+  <div class="tour-bar" aria-hidden="true"><i id="tourFill"></i></div>
+  <div class="tour-meta"><span id="tourLabel">🎬 Tur kilat · 40 dtk</span><button type="button" class="tour-skip" id="tourSkip">Lewati ✕</button></div>
+</div>
+<button type="button" class="tour-replay" id="tourReplay" aria-label="Putar ulang tur kilat 40 detik bersama robot">▶ Tur 40 detik</button>
+
 
 <!-- CHAT ROBOT: TANYA JAWAB SEPUTAR HOBI -->
 <section class="pet-chat" id="petChat" role="dialog" aria-label="Asisten Soffin" aria-hidden="true">
@@ -4319,7 +4391,7 @@
 
   function showBubble(text, type, duration, multiline){
     bubble.textContent = text;
-    bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline");
+    bubble.classList.remove("invite", "reaction", "lamp-guide", "multiline", "tour");
     if (type) bubble.classList.add(type);
     if (multiline) bubble.classList.add("multiline");
     bubbleH = bubble.offsetHeight || bubbleH;
@@ -4434,6 +4506,7 @@
     introTimers.forEach(clearTimeout);
     introTimers = [];
     introState = "done";
+    if (typeof endTour === "function") endTour();
   }
   function startIntro(){
     if (window.scrollY > 120) {
@@ -4457,15 +4530,192 @@
     sfx("hello");
     hub.classList.remove("is-hyped");
     hub.classList.add("is-happy");
-    showBubble("Halo! Aku robot asisten Soffin 🤖 Aku bisa menampilkan menu website ini untuk kamu.", "invite", 0, true);
-    later(function(){
-      setMenuOpen(true);
-      later(function(){
-        showBubble(MENU_PROMPT, "invite", 0, true);
-        introState = "done";
-      }, 800);
-    }, 3200);
+    startTour();
   }
+
+
+  /* ---------- TUR KILAT 40 DETIK: robot memandu ke tiap halaman (tanpa membuka isinya) ---------- */
+  var tourOn = false, tourPinned = false, tourStart = 0, tourTick = 0, spotRaf = 0, tourSpotEl = null;
+  var tourDim = document.getElementById("tourDim");
+  var tourSpot = document.getElementById("tourSpot");
+  var tourHud = document.getElementById("tourHud");
+  var tourFill = document.getElementById("tourFill");
+  var tourLabel = document.getElementById("tourLabel");
+  var tourReplay = document.getElementById("tourReplay");
+  var tourChips = [].slice.call(document.querySelectorAll("#tourChips .tour-chip"));
+  var TOUR_MS = 40000;
+  var sr = { x: 0, y: 0, w: 0, h: 0, init: false };
+  /* Setiap babak: ms (total tepat 40.000), chip, sfx, teks, scroll (tujuan), spot (elemen disorot), delay (ms sebelum sorotan muncul).
+     Teks hanya menjelaskan FUNGSI halaman, bukan isinya. */
+  var TOUR = [
+    { ms: 3500, chip: -1, sfx: "hello",   t: "Halo! Aku robot asisten Soffin 🤖 Dalam 40 detik, kuajak kamu keliling semua fitur website ini. Siap? Gas! 🚀" },
+    { ms: 3500, chip: 0,  sfx: "chirp",   t: "🏠 Home: pembukaan sinematik. Pohon bergoyang, dan kelelawar yang kabur kalau kamu sentuh 🦇", scroll: "top", spot: "#heroText", delay: 700 },
+    { ms: 5000, chip: 1,  sfx: "curious", t: "💡 About: ruangan gelap penuh misteri. Tarik tali lampunya, lihat apa yang muncul... ada jaring Spider-Man juga 🕸️", scroll: "#lampRig", spot: "#lampRig", delay: 1100 },
+    { ms: 6000, chip: 2,  sfx: "chirp",   t: "💻 Portfolio: markas karya Soffin. Ada Projects, Keahlian, Hobi, sampai Social Media. Kuncinya ada di tab ini!", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 1100,
+      sweep: ['button[data-panel="projects"]','button[data-panel="skills"]','button[data-panel="hobi"]','button[data-panel="social"]'], sweepAt: 2300, sweepStep: 900 },
+    { ms: 4500, chip: 3,  sfx: "curious", t: "⛰️ Hobi: kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri. Dijamin bikin pengen ikut! 🏔️", spot: 'button[data-panel="hobi"]', delay: 350 },
+    { ms: 4500, chip: 4,  sfx: "msgIn",   t: "📬 Contact: kirim saran langsung ke Soffin dan temukan jalur untuk terhubung dengannya.", scroll: "#contact .section-title", spot: "#contact .section-title", delay: 1100 },
+    { ms: 4500, chip: 5,  sfx: "pop",     t: "🎮 Game: arena hiburan rahasia yang dibuka lewat aku. Berani coba? 🤫", scroll: "top", menu: true, spot: "#petGameBtn", delay: 1700 },
+    { ms: 4000, chip: 6,  sfx: "chirp",   t: "💬 Tanya: ngobrol langsung denganku soal Soffin, kapan saja. Ada efek suara juga lho 🔊", spot: "#petChatBtn", delay: 300 },
+    { ms: 4500, chip: -1, sfx: "combo",   t: "Itu tadi baru sekilas 🗺️ Sisanya? Pilih menu di sekelilingku dan buktikan sendiri! 🚀", nospot: true }
+  ];
+
+  function tourSetChip(idx){
+    tourChips.forEach(function(c, i){
+      c.classList.toggle("on", i === idx);
+      if (idx >= 0 && i < idx) c.classList.add("done");
+    });
+    if (idx === -2) tourChips.forEach(function(c){ c.classList.remove("on"); c.classList.add("done"); });
+  }
+  function tourUpdateHud(){
+    var el = Math.min(TOUR_MS, performance.now() - tourStart);
+    tourFill.style.transform = "scaleX(" + (el / TOUR_MS).toFixed(4) + ")";
+    tourLabel.textContent = "🎬 Tur kilat · " + Math.max(0, Math.ceil((TOUR_MS - el) / 1000)) + " dtk";
+  }
+
+  /* Sorotan mengikuti elemen tujuan (juga saat scroll / menu berputar) */
+  function spotLoop(){
+    spotRaf = 0;
+    if (!tourOn) return;
+    if (tourSpotEl) {
+      var r = tourSpotEl.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, pad = 10;
+      var x0 = Math.max(8, r.left - pad), y0 = Math.max(8, r.top - pad);
+      var x1 = Math.min(w - 8, r.right + pad), y1 = Math.min(h - 8, r.bottom + pad);
+      var tx = x0, ty = y0, tw = Math.max(40, x1 - x0), th = Math.max(40, y1 - y0);
+      if (!sr.init) { sr.x = tx + tw / 2 - 20; sr.y = ty + th / 2 - 20; sr.w = 40; sr.h = 40; sr.init = true; }
+      sr.x += (tx - sr.x) * 0.2; sr.y += (ty - sr.y) * 0.2; sr.w += (tw - sr.w) * 0.2; sr.h += (th - sr.h) * 0.2;
+      tourSpot.style.width = sr.w.toFixed(1) + "px";
+      tourSpot.style.height = sr.h.toFixed(1) + "px";
+      tourSpot.style.transform = "translate3d(" + sr.x.toFixed(1) + "px," + sr.y.toFixed(1) + "px,0)";
+    }
+    spotRaf = requestAnimationFrame(spotLoop);
+  }
+  function tourSetSpot(el){
+    tourSpotEl = el || null;
+    if (!el) { sr.init = false; }
+    tourSpot.classList.toggle("on", !!el);
+    tourDim.classList.toggle("hole", !!el);
+  }
+  /* Robot berdiri di dekat sorotan (di bawah atau di atasnya) agar tidak menutupi */
+  function tourRobotNear(el){
+    var r = el.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight;
+    var cx = r.left + r.width / 2 - BOT_SIZE / 2, y;
+    if (r.bottom + 190 + BOT_SIZE < h - 20) y = r.bottom + 190;
+    else if (r.top - 120 > 170) y = r.top - 120 - BOT_SIZE / 2;
+    else y = h * 0.32;
+    var p = clampPosition(cx, y);
+    target.x = p.x; target.y = p.y;
+  }
+  function tourScrollTo(sel){
+    var y = 0;
+    if (sel !== "top") {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      var rs = el.closest && el.closest(".reveal-section"); if (rs) rs.classList.add("is-visible");
+      y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3);
+    }
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  function tourPlayBeat(i){
+    var b = TOUR[i];
+    showBubble(b.t, "tour", 0, true);
+    tourSetChip(b.chip);
+    hub.classList.remove("is-happy", "is-hyped");
+    hub.classList.add(i % 2 ? "is-hyped" : "is-happy");
+    hub.classList.remove("is-squish"); void bot.offsetWidth; hub.classList.add("is-squish");
+    setTimeout(function(){ hub.classList.remove("is-squish"); }, 220);
+    sfx(b.sfx);
+
+    if (b.nospot || b.menu) tourSetSpot(null);
+    if (b.scroll) tourScrollTo(b.scroll);
+    if (b.sweep) b.sweep.forEach(function(sel, k){
+      later(function(){
+        if (!tourOn) return;
+        var te = document.querySelector(sel);
+        if (te) { tourSetSpot(te); sfx("pop"); }
+      }, (b.sweepAt || 0) + k * (b.sweepStep || 900));
+    });
+    if (b.menu) {
+      /* robot turun ke tengah-bawah dulu agar gelembung tidak menimpa panel atas, baru menu dibuka */
+      var mp = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.56);
+      target.x = mp.x; target.y = mp.y;
+      later(function(){ if (tourOn) setMenuOpen(true); }, Math.max(0, (b.delay || 0) - 500));
+    }
+    if (b.spot) {
+      later(function(){
+        if (!tourOn) return;
+        var el = document.querySelector(b.spot);
+        if (!el) return;
+        tourSetSpot(el);
+        if (!b.menu && !menuOpen) tourRobotNear(el);
+      }, b.delay || 0);
+    }
+  }
+  function tourShowUI(on){
+    tourDim.classList.toggle("on", on);
+    if (!on) tourDim.classList.remove("hole");
+    tourHud.classList.toggle("on", on);
+    tourDim.setAttribute("aria-hidden", on ? "false" : "true");
+    tourReplay.classList.toggle("show", !on);
+    document.documentElement.classList.toggle("tour-lock", on);
+    window.__tourOn = on;
+  }
+  function endTour(){
+    if (!tourOn) return;
+    tourOn = false; tourPinned = false;
+    clearInterval(tourTick);
+    cancelAnimationFrame(spotRaf); spotRaf = 0;
+    tourSpotEl = null; sr.init = false;
+    tourSpot.classList.remove("on");
+    tourShowUI(false);
+    tourSetChip(-2);
+  }
+  function startTour(){
+    tourOn = true; tourPinned = true;
+    tourStart = performance.now();
+    tourChips.forEach(function(c){ c.classList.remove("on", "done"); });
+    tourFill.style.transform = "scaleX(0)";
+    sr.init = false; tourSpotEl = null;
+    tourShowUI(true);
+    clearInterval(tourTick);
+    tourTick = setInterval(tourUpdateHud, 100);
+    if (!spotRaf) spotRaf = requestAnimationFrame(spotLoop);
+    introState = "talking";
+    var acc = 0;
+    TOUR.forEach(function(b, i){ later(function(){ tourPlayBeat(i); }, acc); acc += b.ms; });
+    later(function(){
+      endTour();
+      introState = "done";
+      if (!menuOpen) setMenuOpen(true);
+      later(function(){ showBubble(MENU_PROMPT, "invite", 0, true); }, 700);
+    }, acc);
+  }
+  function skipTour(){
+    if (!tourOn) return;
+    cancelIntro();                         /* menghentikan jadwal + menutup UI tur */
+    hasEverTouched = true;
+    if (!menuOpen) setMenuOpen(true);
+    showBubble(MENU_PROMPT, "invite", 0, true);
+  }
+  /* Putar ulang dari tombol / chat: robot terbang ke tengah, lalu tur dimulai */
+  window.__petStartTour = function(){
+    if (tourOn) return;
+    cancelIntro();
+    if (menuOpen) setMenuOpen(false);
+    tourPinned = true;
+    introState = "flying";
+    var s = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.34);
+    target.x = s.x; target.y = s.y;
+    hub.classList.add("is-hyped");
+    tourReplay.classList.remove("show");
+    showBubble("Wuusss~ 🚀", "reaction", 0, false);
+    sfx("whoosh");
+  };
+  document.getElementById("tourSkip").addEventListener("click", skipTour);
+  tourDim.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
+  tourReplay.addEventListener("click", function(){ window.__petStartTour(); });
+  document.addEventListener("keydown", function(e){ if (tourOn && e.key === "Escape") skipTour(); });
+  window.addEventListener("load", function(){ if (!tourOn) tourReplay.classList.add("show"); });
 
   inviteTimer = setInterval(function(){
     if (isDragging || menuOpen || introState !== "done") return;
@@ -4624,7 +4874,7 @@
     lastT = nowT;
 
     if (!isDragging) {
-      var speed = introState === "flying" ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
+      var speed = (introState === "flying" || tourOn) ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
       var k = Math.min(1, speed * dt);
       pos.x += (target.x - pos.x) * k;
       pos.y += (target.y - pos.y) * k;
@@ -4722,6 +4972,8 @@
       setTimeout(function(){
         if (!menuOpen) hub.classList.remove("is-happy", "is-hyped");
       }, 1100);
+    } else if (!hasMoved && tourOn) {
+      skipTour();
     } else if (!hasMoved) {
       var nextState = !menuOpen;
       setMenuOpen(nextState);
@@ -4768,7 +5020,7 @@
   /* Scroll jauh = pengunjung tidak memilih menu: tutup menu, robot kembali ke posisinya */
   window.addEventListener("scroll", function(){
     var y = window.scrollY;
-    if (introState !== "done" && y > 120) {
+    if (introState !== "done" && y > 120 && !tourPinned) {
       cancelIntro();
       if (!menuOpen) { bubble.classList.remove("show"); goHome(); }
     }
@@ -5577,6 +5829,7 @@ function say(text, acts){ return addMsg("bot", text, acts); }
 function clickEl(sel){ var el = document.querySelector(sel); if (el) el.click(); }
 function doAction(a){
   if (a.gal) { openGallery(a.gal); return; }
+  if (a.tour) { closeChat(); setTimeout(function(){ if (window.__petStartTour) window.__petStartTour(); }, 260); return; }
   if (a.go) {
     closeChat();
     if (a.go === "hobi") clickEl('.radial-item[data-tab="hobi"]');
@@ -5587,7 +5840,7 @@ function doAction(a){
 }
 
 pcSug.innerHTML = "";
-["Apa saja hobi Soffin?", "Apa saja project Soffin?", "Gunung apa saja yang pernah Soffin daki?",
+["Putar tur perkenalan 40 detik", "Apa saja hobi Soffin?", "Apa saja project Soffin?", "Gunung apa saja yang pernah Soffin daki?",
  "Apa saja project desain Soffin?", "Apa saja project video Soffin?", "Apa keahlian Soffin?",
  "Apakah Soffin berprestasi di pencak silat?"].forEach(function(q){
   var b = document.createElement("button");
@@ -5634,6 +5887,10 @@ function answer(raw){
   var q = " " + norm(raw) + " ";
   function has(re){ return re.test(q); }
   var HOBI_GO = { l: "Lihat menu Hobi", go: "hobi" };
+
+  if (has(/ (tur|tour|perkenalan|fitur|demo) /)) {
+    return { t: "Mau aku ajak keliling website ini dalam 40 detik? Aku tunjukkan fungsi tiap halaman: Home, About, Portfolio, Hobi, Contact, Game, sampai aku sendiri 🤖 Isinya tetap jadi kejutan!", a: [{ l: "▶ Putar tur 40 detik", tour: true }] };
+  }
 
   var hit = [];
   if (has(/ (slamet|selamet)/)) hit.push("slamet");
@@ -5831,7 +6088,7 @@ window.Hobi = { openGallery: openGallery, openChat: openChat };
   }
   function vis(el){var r=el.getBoundingClientRect(),vh=innerHeight,o=Math.min(r.bottom,vh)-Math.max(r.top,0);return o>0&&o>=Math.min(vh*.4,r.height*.5)}
   function tick(){
-    if(document.hidden||window.__bgOpen||cnt()===PG.length)return;
+    if(document.hidden||window.__bgOpen||window.__tourOn||cnt()===PG.length)return;
     var cur={},pf=document.getElementById("portfolio"),p,e;
     ["home","about","contact"].forEach(function(id){e=document.getElementById(id);if(e&&vis(e))cur[id]=1});
     if(pf&&vis(pf)){p=pf.querySelector(".panel:not([hidden])");if(p)cur[p.id.replace("panel-","")]=1}
