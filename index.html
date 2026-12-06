@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Portofolio Soffin Izzul Muslimin Alfatah, mahasiswa Informatics Engineering Universitas Muhammadiyah Surakarta.">
 <title>Soffin Izzul Muslimin Alfatah | Portofolio</title>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<script>
+/* Deteksi perangkat lemah SEBELUM render: CPU <=4 core, RAM <=3GB, Data Saver, atau jaringan 2G/3G.
+   Hasil watchdog FPS dari kunjungan sebelumnya juga diingat. */
+(function(){
+  var d=document.documentElement,n=navigator,c=n.connection||{},st="";
+  try{st=localStorage.getItem("perfTier")||""}catch(e){}
+  var low=st==="low"||(n.hardwareConcurrency||8)<=4||(n.deviceMemory||8)<=3||!!c.saveData||/(^|-)(2g|3g)$/.test(c.effectiveType||"");
+  window.__lowPerf=!!low;
+  d.setAttribute("data-perf",low?"low":"high");
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -2158,6 +2170,39 @@
   .bgbn.show{animation:bgPop 2.4s ease forwards}
   .bgbn.pr{color:#fde047;animation-duration:3.4s}
   @keyframes bgPop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.08)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+
+  /* =====================================================================
+     LAPISAN PERFORMA
+     ===================================================================== */
+  /* A. Animasi hanya memakai transform/opacity/translate (jalan di GPU, tanpa layout/paint ulang) */
+  @keyframes bubbleFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+  @keyframes bubbleFloatDown{0%,100%{translate:0 0}50%{translate:0 4px}}
+  @keyframes knobPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  .gal-tile.loading::before{
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.09) 50%,transparent 80%);
+    background-size:auto;animation:galShimmer2 1.3s linear infinite;will-change:transform}
+  @keyframes galShimmer2{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  /* B. Animasi tak-hingga dijeda otomatis saat section keluar dari layar */
+  .is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
+
+  /* C. Mode perangkat lemah: buang efek paling mahal, tampilan tetap mirip */
+  html[data-perf="low"] *,html[data-perf="low"] *::before,html[data-perf="low"] *::after{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-perf="low"] .tabs::before{background:rgba(14,24,48,.66)}
+  html[data-perf="low"] .pet-bubble{background:linear-gradient(145deg,rgba(30,41,82,.97),rgba(10,18,38,.98))}
+  html[data-perf="low"] .sfx-toggle,html[data-perf="low"] .hb-ico{background:rgba(10,18,38,.8)}
+  /* blur(18px) + animasi pada elemen besar = sangat berat -> ganti gradien radial statis */
+  html[data-perf="low"] .about-lanyard-wrap::before{
+    filter:none;background:radial-gradient(closest-side,rgba(239,68,68,.5),rgba(59,130,246,.32) 62%,transparent 100%)}
+  html[data-perf="low"] #about.spidey-active.is-lit .about-lanyard-wrap::before{animation:none}
+  html[data-perf="low"] .hbeam i{display:none}
+  html[data-perf="low"] .hpi::before{mix-blend-mode:normal;opacity:.5}
+  html[data-perf="low"] .rbp.alien svg{filter:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .is-off *,.is-off *::before,.is-off *::after{animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -2340,7 +2385,7 @@
                 </div>
                 <div class="id-role-big">INFORMATICS</div>
                 <div class="id-photo-area">
-                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
+                  <img decoding="async" loading="lazy" src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
                   <div class="id-side-strip">ENGINEERING</div>
                   <div class="id-name-plate">
                     <strong>Soffin Izzul Muslimin Alfatah</strong>
@@ -2486,9 +2531,9 @@
         <a class="folder" href="#portfolio" data-tab="projects">
           <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23a)'/%3E%3Ccircle cx='60' cy='45' r='22' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M48 45h24M60 33v24' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
-            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23b)'/%3E%3Crect x='20' y='18' width='80' height='54' rx='6' fill='rgba(255,255,255,.2)' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M30 35h35M30 47h55M30 58h25' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
-            <div class="ffile"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23c)'/%3E%3Cpath d='M42 32L26 45l16 13M78 32l16 13-16 13M65 28L55 62' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e3a8a'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23a)'/%3E%3Ccircle cx='60' cy='45' r='22' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M48 45h24M60 33v24' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23b)'/%3E%3Crect x='20' y='18' width='80' height='54' rx='6' fill='rgba(255,255,255,.2)' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M30 35h35M30 47h55M30 58h25' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f766e'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='90' fill='url(%23c)'/%3E%3Cpath d='M42 32L26 45l16 13M78 32l16 13-16 13M65 28L55 62' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt=""></div>
           </div>
           <strong>10</strong><span>Projects</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2497,9 +2542,9 @@
         <a class="folder" href="#portfolio" data-tab="skills">
           <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" style="padding:8px;background:#1e1b4b" alt=""></div>
-            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="padding:8px;background:#0f172a" alt=""></div>
-            <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" style="padding:8px;background:#1e293b" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" style="padding:8px;background:#1e1b4b" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="padding:8px;background:#0f172a" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" style="padding:8px;background:#1e293b" alt=""></div>
           </div>
           <strong>7</strong><span>Keahlian</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2508,9 +2553,9 @@
         <a class="folder" href="#portfolio" data-tab="hobi">
           <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="selamet1.jpg" alt=""></div>
-            <div class="ffile"><img src="trailrun1.jpg" alt=""></div>
-            <div class="ffile"><img src="silat1.jpg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="selamet1.jpg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="trailrun1.jpg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="silat1.jpg" alt=""></div>
           </div>
           <strong>7</strong><span>Hobi</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2519,9 +2564,9 @@
         <a class="folder" href="#portfolio" data-tab="social">
           <em class="f-back" aria-hidden="true"></em><em class="f-front" aria-hidden="true"></em>
           <div class="folder-files" aria-hidden="true">
-            <div class="ffile"><img src="foto_soffin.jpg" alt=""></div>
-            <div class="ffile"><img src="tt2.jpeg" alt=""></div>
-            <div class="ffile"><img src="tt3.jpeg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="foto_soffin.jpg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="tt2.jpeg" alt=""></div>
+            <div class="ffile"><img decoding="async" loading="lazy" src="tt3.jpeg" alt=""></div>
           </div>
           <strong>4</strong><span>Social Media</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
@@ -2564,7 +2609,7 @@
     </div>
 
     <!-- Projects (sub-menu: IT / Desain / Video).
-         Nama file gambar tiap project ada di atribut src="..." pada <img class="cover"> -->
+         Nama file gambar tiap project ada di atribut src="..." pada <img decoding="async" loading="lazy" class="cover"> -->
     <div class="panel" id="panel-projects">
       <div class="ptabs" role="tablist" aria-label="Kategori project">
         <button type="button" role="tab" aria-selected="true" data-group="it">Project IT <b>4</b></button>
@@ -2597,7 +2642,7 @@
                 <path d="M98 52c0-7 6-12 12-12 4 0 7 2 9 5 2-3 5-5 9-5 6 0 12 5 12 12 0 11-21 22-21 22S98 63 98 52z" fill="#fb7185" opacity=".85"/>
                 <path d="M210 38l-8 16h10l-6 18 16-20h-10z" fill="#facc15" opacity=".9"/>
               </svg>
-              <img class="cover" src="project-handeffects.jpg" alt="Project HandEffects" loading="lazy">
+              <img decoding="async" class="cover" src="project-handeffects.jpg" alt="Project HandEffects" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Hand Effects (Gesture AR)</h3>
@@ -2622,7 +2667,7 @@
                 <rect x="164" y="106" width="84" height="10" rx="4" fill="rgba(255,255,255,.35)"/>
                 <rect x="164" y="124" width="48" height="14" rx="7" fill="#38bdf8"/>
               </svg>
-              <img class="cover" src="project-website-portofolio.jpg" alt="Project Website Portofolio" loading="lazy">
+              <img decoding="async" class="cover" src="project-website-portofolio.jpg" alt="Project Website Portofolio" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Website Portofolio</h3>
@@ -2648,7 +2693,7 @@
                 <rect x="88" y="128" width="82" height="8" rx="4" fill="#fff"/>
                 <rect x="216" y="126" width="38" height="12" rx="6" fill="rgba(45,212,191,.3)"/>
               </svg>
-              <img class="cover" src="project-customerdata.jpg" alt="Project CustomerData" loading="lazy">
+              <img decoding="async" class="cover" src="project-customerdata.jpg" alt="Project CustomerData" loading="lazy">
             </div>
             <div class="pbody">
               <h3>CustomerData (Java)</h3>
@@ -2661,7 +2706,7 @@
           <article class="pcard">
             <div class="pthumb g4" data-gal="p-lirik">
               <span class="fallback-label">LirikNegoroAngin</span>
-              <img class="cover" src="project-liriknegoroangin.jpg" alt="LirikNegoroAngin" loading="lazy">
+              <img decoding="async" class="cover" src="project-liriknegoroangin.jpg" alt="LirikNegoroAngin" loading="lazy">
             </div>
             <div class="pbody">
               <h3>LirikNegoroAngin</h3>
@@ -2682,7 +2727,7 @@
           <article class="pcard">
             <div class="pthumb g6" data-gal="d-pdh">
               <span class="fallback-label">Desain PDH IPM Laweyan</span>
-              <img class="cover" src="desain-pdh-ipm-laweyan.jpg" alt="Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan" loading="lazy">
+              <img decoding="async" class="cover" src="desain-pdh-ipm-laweyan.jpg" alt="Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Desain PDH Pimpinan Cabang Ikatan Pelajar Muhammadiyah Laweyan</h3>
@@ -2695,7 +2740,7 @@
           <article class="pcard">
             <div class="pthumb g5" data-gal="d-hari-besar">
               <span class="fallback-label">Poster Hari Besar</span>
-              <img class="cover" src="desain-poster-hari-besar.jpg" alt="Poster Hari Besar" loading="lazy">
+              <img decoding="async" class="cover" src="desain-poster-hari-besar.jpg" alt="Poster Hari Besar" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Poster Hari Besar</h3>
@@ -2708,7 +2753,7 @@
           <article class="pcard">
             <div class="pthumb g7" data-gal="d-konser">
               <span class="fallback-label">Poster Iklan Konser</span>
-              <img class="cover" src="desain-poster-iklan-konser.jpg" alt="Poster Iklan Konser" loading="lazy">
+              <img decoding="async" class="cover" src="desain-poster-iklan-konser.jpg" alt="Poster Iklan Konser" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Poster Iklan Konser</h3>
@@ -2729,7 +2774,7 @@
           <article class="pcard">
             <div class="pthumb g2" data-gal="v-musyawarah">
               <span class="fallback-label">&#9654; Recap Musyawarah Cabang</span>
-              <img class="cover" src="video-recap-musyawarah-cabang.jpg" alt="Video Recap Musyawarah Cabang Muhammadiyah Surakarta" loading="lazy">
+              <img decoding="async" class="cover" src="video-recap-musyawarah-cabang.jpg" alt="Video Recap Musyawarah Cabang Muhammadiyah Surakarta" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Video Recap Musyawarah Cabang Muhammadiyah Surakarta</h3>
@@ -2742,7 +2787,7 @@
           <article class="pcard">
             <div class="pthumb g3" data-gal="v-tirakatan">
               <span class="fallback-label">&#9654; Recap Tirakatan Gg Kurma 4</span>
-              <img class="cover" src="video-recap-tirakatan-gg-kurma-4.jpg" alt="Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4" loading="lazy">
+              <img decoding="async" class="cover" src="video-recap-tirakatan-gg-kurma-4.jpg" alt="Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Video Recap Tirakatan Hari Kemerdekaan Gg Kurma 4</h3>
@@ -2755,7 +2800,7 @@
           <article class="pcard">
             <div class="pthumb g1" data-gal="v-pancasila">
               <span class="fallback-label">&#9654; Tugas Pancasila</span>
-              <img class="cover" src="video-tugas-pancasila.jpg" alt="Video Tugas Pancasila: Penyimpangan (Day in My Life)" loading="lazy">
+              <img decoding="async" class="cover" src="video-tugas-pancasila.jpg" alt="Video Tugas Pancasila: Penyimpangan (Day in My Life)" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Video Tugas Pancasila: Penyimpangan (Day in My Life)</h3>
@@ -2776,23 +2821,23 @@
         <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div class="rail">
           <article class="pcard">
-            <div class="pthumb g4"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java" loading="lazy"></div>
+            <div class="pthumb g4"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java" loading="lazy"></div>
             <div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g1"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python" loading="lazy"></div>
+            <div class="pthumb g1"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Logo Python" loading="lazy"></div>
             <div class="pbody"><h3>Python &amp; Computer Vision</h3><small>OpenCV &middot; MediaPipe &middot; NumPy</small><p>Deteksi gestur tangan dan segmentasi tubuh real-time melalui webcam dengan efek visual interaktif.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g2"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5" loading="lazy"></div>
+            <div class="pthumb g2"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="Logo HTML5" loading="lazy"></div>
             <div class="pbody"><h3>HTML &amp; CSS</h3><small>Web dasar</small><p>Menyusun halaman web statis dan mempublikasikannya lewat GitHub Pages.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g5"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Logo Git" loading="lazy"></div>
+            <div class="pthumb g5"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Logo Git" loading="lazy"></div>
             <div class="pbody"><h3>Git &amp; GitHub</h3><small>Version control</small><p>Membuat repository, commit, dan hosting website gratis.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g7"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux" loading="lazy"></div>
+            <div class="pthumb g7"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Logo Linux" loading="lazy"></div>
             <div class="pbody"><h3>Sistem Operasi</h3><small>Linux Ubuntu di VirtualBox</small><p>Praktikum perintah terminal, user dan permission, serta system call (fork, wait, exec).</p></div>
           </article>
           <article class="pcard">
@@ -2805,7 +2850,7 @@
             <div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
           </article>
           <article class="pcard">
-            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster" loading="lazy"></div>
+            <div class="pthumb g6"><img decoding="async" class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster" loading="lazy"></div>
             <div class="pbody"><h3>Desain Poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div>
           </article>
         </div>
@@ -2832,7 +2877,7 @@
           <article class="pcard">
             <div class="pthumb g1">
               <span class="fallback-label">TikTok Konser</span>
-              <img class="cover" src="tt2.jpeg" alt="TikTok Konser @lionelpen_" loading="lazy">
+              <img decoding="async" class="cover" src="tt2.jpeg" alt="TikTok Konser @lionelpen_" loading="lazy">
             </div>
             <div class="pbody">
               <h3>TikTok Konser</h3><small>@lionelpen_</small>
@@ -2844,7 +2889,7 @@
           <article class="pcard">
             <div class="pthumb g3">
               <span class="fallback-label">TikTok Pendakian</span>
-              <img class="cover" src="tt1.jpeg" alt="TikTok Pendakian @ezpenmount" loading="lazy">
+              <img decoding="async" class="cover" src="tt1.jpeg" alt="TikTok Pendakian @ezpenmount" loading="lazy">
             </div>
             <div class="pbody">
               <h3>TikTok Pendakian</h3><small>@ezpenmount</small>
@@ -2856,7 +2901,7 @@
           <article class="pcard">
             <div class="pthumb g7">
               <span class="fallback-label">TikTok Gaming</span>
-              <img class="cover" src="tt3.jpeg" alt="TikTok Gaming @ezpenbaik" loading="lazy">
+              <img decoding="async" class="cover" src="tt3.jpeg" alt="TikTok Gaming @ezpenbaik" loading="lazy">
             </div>
             <div class="pbody">
               <h3>TikTok Gaming</h3><small>@ezpenbaik</small>
@@ -2868,7 +2913,7 @@
           <article class="pcard">
             <div class="pthumb g6">
               <span class="fallback-label">Instagram</span>
-              <img class="cover" src="ig1.jpeg" alt="Instagram @soppinpen_" loading="lazy">
+              <img decoding="async" class="cover" src="ig1.jpeg" alt="Instagram @soppinpen_" loading="lazy">
             </div>
             <div class="pbody">
               <h3>Instagram</h3><small>@soppinpen_</small>
@@ -3107,11 +3152,11 @@
   var rafId = null;
 
   var pointer = { x: -9999, y: -9999, active: false };
-  var BAT_COUNT = window.innerWidth < 768 ? 11 : 18;
+  var BAT_COUNT = window.__lowPerf ? 7 : (window.innerWidth < 768 ? 11 : 18);
 
   function resize(){
     var rect = homeSticky.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.__lowPerf ? 1 : 2);
     w = rect.width;
     h = rect.height;
     canvas.width = w * dpr;
@@ -3278,6 +3323,9 @@
   window.addEventListener("resize", resize, {passive: true});
   window.__batResume = function(){ if (isVisible && !rafId && !window.__bgOpen) rafId = requestAnimationFrame(stepBats); };
   initBats();
+  (window.__perfCbs = window.__perfCbs || []).push(function(){   /* diturunkan otomatis oleh watchdog FPS */
+    BAT_COUNT = 7; bats.length = Math.min(bats.length, 7); resize();
+  });
   rafId = requestAnimationFrame(stepBats);
 })();
 
@@ -3410,11 +3458,13 @@
   var mouse = {x: -999, y: -999};
   var smooth = {x: -999, y: -999};
   var anchors = [];
+  var lastBox = null;   /* kotak area gambar terakhir (dirty rect) */
 
   function resize(){
     var rect = about.getBoundingClientRect();
     w = canvas.width = rect.width;
     h = canvas.height = rect.height;
+    lastBox = null;
     anchors = [
       {x: 0, y: 0}, {x: w * 0.35, y: 0}, {x: w * 0.7, y: 0}, {x: w, y: 0},
       {x: 0, y: h * 0.35}, {x: w, y: h * 0.35},
@@ -3428,7 +3478,12 @@
     smooth.x += (mouse.x - smooth.x) * 0.22;
     smooth.y += (mouse.y - smooth.y) * 0.22;
 
-    ctx.clearRect(0, 0, w, h);
+    /* kursor sudah diam & jaring sudah tergambar -> hentikan loop, mousemove akan membangunkannya lagi */
+    if (lastBox && Math.abs(mouse.x - smooth.x) < 0.08 && Math.abs(mouse.y - smooth.y) < 0.08) { rafId = null; return; }
+
+    if (lastBox) ctx.clearRect(lastBox[0], lastBox[1], lastBox[2], lastBox[3]);
+    else ctx.clearRect(0, 0, w, h);
+    lastBox = [smooth.x - 490, smooth.y - 490, 980, 980];
 
     var rings = [24, 48, 76, 108];
     var spokes = 10;
@@ -4072,7 +4127,10 @@
       }
     });
 
+    var cordRaf = 0;
+    function wakeCord(){ if (!cordRaf) cordRaf = requestAnimationFrame(animateCord); }
     function animateCord(){
+      cordRaf = 0;
       if (!draggingCord) {
         var forceY = (0 - cordPull) * 0.16;
         velCord = (velCord + forceY) * 0.78;
@@ -4091,19 +4149,27 @@
         }
       }
 
-      requestAnimationFrame(animateCord);
+      /* lanjut hanya selama masih bergerak; saat diam loop berhenti total (0% CPU) */
+      if (draggingCord || Math.abs(cordPull) > 0.05 || Math.abs(velCord) > 0.05 ||
+          Math.abs(cordAngle) > 0.05 || Math.abs(velCordAngle) > 0.05) wakeCord();
     }
-    requestAnimationFrame(animateCord);
+    ["pointerdown","pointermove","pointerup","pointercancel","keydown"].forEach(function(ev){
+      lampCord.addEventListener(ev, wakeCord);
+    });
   })();
 
   /* ---------- Loop Animasi Utama Robot + Sinkronisasi Cahaya Senter ---------- */
   var floatPhase = 0;
+  /* cache posisi lampu & veil: hanya tulis ke CSS bila benar-benar berubah (hindari repaint layar-penuh) */
+  var veilLampDirty = true, veilRX = -1, veilRY = -1, veilLX = -1, veilLY = -1;
+  window.addEventListener("scroll", function(){ veilLampDirty = true; }, {passive: true});
+  window.addEventListener("resize", function(){ veilLampDirty = true; }, {passive: true});
   function animatePet(){
-    floatPhase += 0.048;
 
     var nowT = performance.now();
     var dt = Math.min(50, nowT - lastT) / 16.67;
     lastT = nowT;
+    floatPhase += 0.048 * dt;   /* kecepatan melayang konsisten di 30/60/120 Hz */
 
     if (!isDragging) {
       var speed = introState === "flying" ? 0.05 : ((isAboutInView && !isAboutLit) ? 0.036 : 0.03);
@@ -4131,15 +4197,18 @@
     hub.style.transform = "translate3d(" + pos.x.toFixed(2) + "px," + (pos.y + bobY).toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg)";
 
     if (isAboutInView && !isAboutLit && darkVeil) {
-      if (lampRig) {
+      if (veilLampDirty && lampRig) {
+        veilLampDirty = false;
         var lr = lampRig.getBoundingClientRect();
-        darkVeil.style.setProperty("--lx", (lr.left + lr.width * 0.5).toFixed(1) + "px");
-        darkVeil.style.setProperty("--ly", (lr.top + 125).toFixed(1) + "px");
+        var lx = Math.round(lr.left + lr.width * 0.5), ly = Math.round(lr.top + 125);
+        if (lx !== veilLX) { veilLX = lx; darkVeil.style.setProperty("--lx", lx + "px"); }
+        if (ly !== veilLY) { veilLY = ly; darkVeil.style.setProperty("--ly", ly + "px"); }
       }
-      var cx = pos.x + BOT_SIZE * 0.5;
-      var cy = pos.y + bobY + BOT_SIZE * 0.5;
-      darkVeil.style.setProperty("--rx", cx.toFixed(1) + "px");
-      darkVeil.style.setProperty("--ry", cy.toFixed(1) + "px");
+      /* tanpa bobY: gelembung terang 145px tak terlihat beda, tapi saat robot diam tidak ada repaint sama sekali */
+      var cx = Math.round(pos.x + BOT_SIZE * 0.5);
+      var cy = Math.round(pos.y + BOT_SIZE * 0.5);
+      if (cx !== veilRX) { veilRX = cx; darkVeil.style.setProperty("--rx", cx + "px"); }
+      if (cy !== veilRY) { veilRY = cy; darkVeil.style.setProperty("--ry", cy + "px"); }
     }
 
     var dx = target.x - pos.x;
@@ -4347,7 +4416,7 @@
   bar.insertBefore(lens,bar.firstChild);
 
   var ua=navigator.userAgent;
-  var chromium=/Chrom(e|ium)|Edg\//.test(ua)&&!/CriOS|FxiOS|iPhone|iPad/.test(ua)&&matchMedia("(hover:hover) and (pointer:fine)").matches&&(navigator.hardwareConcurrency||8)>=4&&(navigator.deviceMemory||8)>=4; /* pembiasan hanya di perangkat kuat */
+  var chromium=/Chrom(e|ium)|Edg\//.test(ua)&&!/CriOS|FxiOS|iPhone|iPad/.test(ua)&&matchMedia("(hover:hover) and (pointer:fine)").matches&&(navigator.hardwareConcurrency||8)>=4&&(navigator.deviceMemory||8)>=4&&!window.__lowPerf; /* pembiasan hanya di perangkat kuat */
   var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* peta pembiasan: tepi lensa membelokkan cahaya, tengah sedikit memperbesar */
@@ -5502,7 +5571,7 @@ function build(){
   for(i=0;i<7;i++){var fx=W*i/7+r()*60;[-W,0,W].forEach(function(o){var fg=f.createRadialGradient(fx+o,80,0,fx+o,80,95);fg.addColorStop(0,"rgba(150,180,230,.16)");fg.addColorStop(1,"rgba(150,180,230,0)");f.fillStyle=fg;f.fillRect(fx+o-95,0,190,140)})}
 }
 function size(){
-  W=root.clientWidth;H=root.clientHeight;dpr=mn(window.devicePixelRatio||1,1.5);
+  W=root.clientWidth;H=root.clientHeight;dpr=mn(window.devicePixelRatio||1,window.__lowPerf?1:1.5);
   if(W*H*dpr*dpr>2.2e6)dpr=mx(1,M.sqrt(2.2e6/(W*H)));
   cv.width=W*dpr|0;cv.height=H*dpr|0;g.setTransform(dpr,0,0,dpr,0,0);
   S=cl(mn(W,H)/640,.8,1.25);F={x0:0,y0:58,x1:W,y1:H-cl(H*.2,112,164)+18};build();
@@ -5978,6 +6047,58 @@ function stick(el,o){
   el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)
 }
 stick($("bgSL"),sl);stick($("bgSR"),sr);
+})();
+</script>
+<script>
+/* =========================================================================
+   LAPISAN PERFORMA
+   1) Jeda animasi CSS di section yang tidak terlihat
+   2) Watchdog FPS: bila perangkat ternyata tersendat, otomatis pindah ke mode ringan
+   ========================================================================= */
+(function(){
+  var root = document.documentElement;
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle("is-off", !e.isIntersecting); });
+    }, {rootMargin: "120px 0px"});
+    ["home","about","portfolio","contact"].forEach(function(id){
+      var el = document.getElementById(id); if (el) io.observe(el);
+    });
+  }
+
+  function goLow(){
+    if (window.__lowPerf) return;
+    window.__lowPerf = true;
+    root.setAttribute("data-perf", "low");
+    try { localStorage.setItem("perfTier", "low"); } catch(e){}
+    (window.__perfCbs || []).forEach(function(f){ try { f(); } catch(e){} });
+  }
+
+  /* ukur n frame; abaikan frame saat tab tersembunyi / jeda panjang (>250ms) */
+  function sample(n, cb){
+    var cnt = 0, slow = 0, last = 0;
+    function f(t){
+      if (document.hidden) last = 0;
+      else {
+        if (last) { var d = t - last; if (d < 250) { cnt++; if (d > 24) slow++; } }
+        last = t;
+      }
+      if (cnt >= n) { if (slow / cnt > 0.5) cb(); return; }
+      requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+
+  if (!window.__lowPerf) {
+    addEventListener("load", function(){ setTimeout(function(){ if (!window.__lowPerf) sample(70, goLow); }, 2200); });
+    var scrolled = false;
+    addEventListener("scroll", function(){
+      if (scrolled || window.__lowPerf) return;
+      scrolled = true;
+      setTimeout(function(){ if (!window.__lowPerf) sample(50, goLow); }, 250);
+    }, {passive: true});
+  }
 })();
 </script>
 </body>
