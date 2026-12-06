@@ -2805,7 +2805,7 @@
   <div class="th-foot"><span>// SOFFIN.OS</span><span class="th-prog"><i id="thProg"></i></span></div>
   <span class="th-scan"></span>
 </div>
-<div class="tour-hud" id="tourHud" role="region" aria-label="Tur kilat 40 detik bersama robot">
+<div class="tour-hud" id="tourHud" role="region" aria-label="Tur kilat 60 detik bersama robot">
   <div class="tour-chips" id="tourChips">
     <span class="tour-chip">🏠<b>Home</b></span>
     <span class="tour-chip">💡<b>About</b></span>
@@ -2816,9 +2816,9 @@
     <span class="tour-chip">💬<b>Tanya</b></span>
   </div>
   <div class="tour-bar" aria-hidden="true"><i id="tourFill"></i></div>
-  <div class="tour-meta"><span id="tourLabel">🎬 Tur kilat · 40 dtk</span><button type="button" class="tour-skip" id="tourSkip">Lewati ✕</button></div>
+  <div class="tour-meta"><span id="tourLabel">🎬 Tur kilat · 60 dtk</span><button type="button" class="tour-skip" id="tourSkip">Lewati ✕</button></div>
 </div>
-<button type="button" class="tour-replay" id="tourReplay" aria-label="Putar ulang tur kilat 40 detik bersama robot">▶ Tur 40 detik</button>
+<button type="button" class="tour-replay" id="tourReplay" aria-label="Putar ulang tur kilat 60 detik bersama robot">▶ Tur 60 detik</button>
 
 
 <!-- CHAT ROBOT: TANYA JAWAB SEPUTAR HOBI -->
@@ -4752,13 +4752,13 @@
   var holo = document.getElementById("tourHolo"), thTag = document.getElementById("thTag"), thName = document.getElementById("thName");
   var thDone = document.getElementById("thDone"), thRest = document.getElementById("thRest"), thSr = document.getElementById("thSr"), thProg = document.getElementById("thProg");
   var beam = document.getElementById("tourBeam"), beamPoly = document.getElementById("tbPoly"), beamGrad = document.getElementById("tbGrad");
-  var holoBox = null, holoIsOn = false, typer = null, HOLO_DELAY = 800;
+  var holoBox = null, holoIsOn = false, typer = null, HOLO_DELAY = 1100;
   thDone.appendChild(document.createTextNode("")); thRest.appendChild(document.createTextNode(""));
   function holoH(){ return holo ? holo.offsetHeight : 0; }
   var tourChips = [].slice.call(document.querySelectorAll("#tourChips .tour-chip"));
-  var TOUR_MS = 40000;
+  var TOUR_MS = 60000;
   var sr = { x: 0, y: 0, w: 0, h: 0, init: false };
-  /* Setiap babak: ms (total tepat 40.000), chip, sfx, teks, scroll (tujuan), spot (elemen disorot), delay (ms sebelum sorotan muncul).
+  /* Setiap babak: ms (total tepat 60.000), chip, sfx, teks, scroll (tujuan), spot (elemen disorot), delay (ms sebelum sorotan muncul).
      Teks hanya menjelaskan FUNGSI halaman, bukan isinya. */
   var tourMode = "menu", tourBase = null, tourLit = false, tourTyped = false, tourChatUsed = false, tourTabbed = false;
   function tqs(sel){ return document.querySelector(sel); }
@@ -4766,27 +4766,27 @@
   function typeInto(el, text, step){ if (!el) return; text.split("").forEach(function(c, k){ later(function(){ if (tourOn) el.value = text.slice(0, k + 1); }, k * step); }); }
   /* Urutan tiap babak: robot meluncur ke posisinya DULU, lalu hologram menyala dan teks diketik. tag = judul modul. */
   var TOUR = [
-    { ms: 4000, chip: -1, mode: "menu", sfx: "hello", tag: "System boot", scroll: "top", open: 500, t: "Halo! Aku SOFFIN-BOT. Aktifkan tur 40 detik: kita jelajahi semua modul website ini." },
-    { ms: 3500, chip: 0,  sfx: "chirp",   tag: "Home", t: "Pembukaan sinematik. Pohon bergoyang, dan kelelawar kabur saat disentuh.", scroll: "top", spot: "#heroText", delay: 500 },
-    { ms: 5000, chip: 1,  sfx: "curious", tag: "About", t: "Ruang gelap misterius. Nyalakan lampunya, profil Soffin pun muncul. Ada jaring Spider-Man juga.", scroll: "#lampRig", spot: "#lampRig", delay: 300,
-      acts: [[1400, function(){ if (window.__petLamp) { window.__petLamp(true, false); tourLit = true; } }],
-             [2200, function(){ tourScrollTo(".about-grid"); }],
-             [2600, function(){ var e = tqs(".about-grid"); if (e) tourSetSpot(e); }]] },
-    { ms: 6000, chip: 2,  sfx: "chirp",   tag: "Portfolio", t: "Markas karya Soffin: Projects, Keahlian, hingga Social Media. Pindai tiap tab-nya.", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 600,
-      acts: [[1200, function(){ tabClick("projects"); tourSetSpot(tqs("#panel-projects")); }],
-             [3000, function(){ tabClick("skills"); tourSetSpot(tqs("#panel-skills")); }],
-             [4600, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
-    { ms: 3500, chip: 3,  sfx: "curious", tag: "Hobi", t: "Kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto.", scroll: "#portfolio .tabs",
-      acts: [[200, function(){ tabClick("hobi"); }], [700, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
-    { ms: 4500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Kirim saran untuk Soffin lewat formulir ini, dan temukan akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 800,
-      acts: [[1000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! \uD83D\uDD25", 70); } }]] },
-    { ms: 4000, chip: 5,  sfx: "pop",     tag: "Game", t: "Arena hiburan rahasia di dalam website ini. Intip sebentar!", scroll: "top",
-      acts: [[1700, function(){ if (window.openBatGame) window.openBatGame(); }]] },
-    { ms: 5000, chip: 6,  sfx: "chirp",   tag: "Tanya", t: "Ngobrol langsung denganku soal profil, hobi, project, dan keahlian Soffin.", scroll: "top", mode: "chat",
-      acts: [[400, function(){ document.documentElement.classList.add("tour-chat"); tourChatUsed = true; if (window.__tourChat) window.__tourChat.open(); }],
-             [1300, function(){ if (window.__tourChat) typeInto(window.__tourChat.input, "Apa hobi Soffin?", 80); }],
-             [2800, function(){ var c = window.__tourChat; if (c) { c.input.value = ""; c.ask("Apa hobi Soffin?"); } }]] },
-    { ms: 4500, chip: -1, mode: "menu", menu: true, sfx: "combo", tag: "Selesai", scroll: "top", t: "Tur selesai. Pilih menu yang berputar di sekelilingku dan jelajahi sendiri!" }
+    { ms: 5500, chip: -1, mode: "menu", sfx: "hello", tag: "System boot", scroll: "top", open: 700, t: "Halo! Aku SOFFIN-BOT. Aktifkan tur 60 detik: kita jelajahi semua modul website ini." },
+    { ms: 5000, chip: 0,  sfx: "chirp",   tag: "Home", t: "Pembukaan sinematik. Pohon bergoyang, dan kelelawar kabur saat disentuh.", scroll: "top", spot: "#heroText", delay: 900 },
+    { ms: 7500, chip: 1,  sfx: "curious", tag: "About", t: "Ruang gelap misterius. Nyalakan lampunya, profil Soffin pun muncul. Ada jaring Spider-Man juga.", scroll: "#lampRig", spot: "#lampRig", delay: 500,
+      acts: [[2200, function(){ if (window.__petLamp) { window.__petLamp(true, false); tourLit = true; } }],
+             [3800, function(){ tourScrollTo(".about-grid"); }],
+             [4400, function(){ var e = tqs(".about-grid"); if (e) tourSetSpot(e); }]] },
+    { ms: 9000, chip: 2,  sfx: "chirp",   tag: "Portfolio", t: "Markas karya Soffin: Projects, Keahlian, hingga Social Media. Pindai tiap tab-nya.", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 900,
+      acts: [[2000, function(){ tabClick("projects"); tourSetSpot(tqs("#panel-projects")); }],
+             [4600, function(){ tabClick("skills"); tourSetSpot(tqs("#panel-skills")); }],
+             [6900, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
+    { ms: 5000, chip: 3,  sfx: "curious", tag: "Hobi", t: "Kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto.", scroll: "#portfolio .tabs",
+      acts: [[300, function(){ tabClick("hobi"); }], [1500, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
+    { ms: 6500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Kirim saran untuk Soffin lewat formulir ini, dan temukan akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 1000,
+      acts: [[3000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! \uD83D\uDD25", 70); } }]] },
+    { ms: 6000, chip: 5,  sfx: "pop",     tag: "Game", t: "Arena hiburan rahasia di dalam website ini. Intip sebentar!", scroll: "top",
+      acts: [[3400, function(){ if (window.openBatGame) window.openBatGame(); }]] },
+    { ms: 7500, chip: 6,  sfx: "chirp",   tag: "Tanya", t: "Ngobrol langsung denganku soal profil, hobi, project, dan keahlian Soffin.", scroll: "top", mode: "chat",
+      acts: [[600, function(){ document.documentElement.classList.add("tour-chat"); tourChatUsed = true; if (window.__tourChat) window.__tourChat.open(); }],
+             [2400, function(){ if (window.__tourChat) typeInto(window.__tourChat.input, "Apa hobi Soffin?", 90); }],
+             [4400, function(){ var c = window.__tourChat; if (c) { c.input.value = ""; c.ask("Apa hobi Soffin?"); } }]] },
+    { ms: 8000, chip: -1, mode: "menu", menu: true, sfx: "combo", tag: "Selesai", scroll: "top", t: "Tur selesai. Pilih menu yang berputar di sekelilingku dan jelajahi sendiri!" }
   ];
 
   /* Bereskan semua yang dibuka tur (game, chat, lampu, isian form, tab) */
@@ -4861,7 +4861,7 @@
     if (!tourOn) return;
     if (tourMode !== "menu" && tourBase && !isDragging) {
       var tt = performance.now() / 1000, amp = Math.min(window.innerWidth * 0.3, 150) * (tourMode === "chat" ? 0.8 : 1);
-      var rp = clampPosition(tourBase.x - (0.5 - 0.5 * Math.cos(tt * 1.2)) * amp * 1.8, tourBase.y - Math.abs(Math.sin(tt * 2.4)) * 12);
+      var rp = clampPosition(tourBase.x - (0.5 - 0.5 * Math.cos(tt * 0.8)) * amp * 1.8, tourBase.y - Math.abs(Math.sin(tt * 1.6)) * 12);
       target.x = rp.x; target.y = rp.y;
     }
     if (tourSpotEl) {
@@ -4925,8 +4925,8 @@
     if (P.reduce) { thDone.firstChild.data = b.t; thRest.firstChild.data = ""; thProg.style.transform = "scaleX(1)"; holo.classList.add("done"); return; }
     var cum = [], tot = 0, c;
     for (var k = 0; k < n; k++) { cum.push(tot); c = chars[k]; tot += /[.!?]/.test(c) ? 7 : /[,:;]/.test(c) ? 3.5 : 1; }
-    var avail = Math.max(600, b.ms - (b.open || HOLO_DELAY) - 300 - 800);
-    typer = { chars: chars, n: n, cum: cum, unit: Math.min(34, Math.max(10, avail / tot)), t0: performance.now() + 300, i: 0 };
+    var avail = Math.max(700, b.ms - (b.open || HOLO_DELAY) - 300 - 1500);
+    typer = { chars: chars, n: n, cum: cum, unit: Math.min(46, Math.max(10, avail / tot)), t0: performance.now() + 300, i: 0 };
   }
   function holoStop(){
     typer = null; holoIsOn = false;
@@ -6195,7 +6195,7 @@ function doAction(a){
 }
 
 pcSug.innerHTML = "";
-["Putar tur perkenalan 40 detik", "Apa saja hobi Soffin?", "Apa saja project Soffin?", "Gunung apa saja yang pernah Soffin daki?",
+["Putar tur perkenalan 60 detik", "Apa saja hobi Soffin?", "Apa saja project Soffin?", "Gunung apa saja yang pernah Soffin daki?",
  "Apa saja project desain Soffin?", "Apa saja project video Soffin?", "Apa keahlian Soffin?",
  "Apakah Soffin berprestasi di pencak silat?"].forEach(function(q){
   var b = document.createElement("button");
@@ -6244,7 +6244,7 @@ function answer(raw){
   var HOBI_GO = { l: "Lihat menu Hobi", go: "hobi" };
 
   if (has(/ (tur|tour|perkenalan|fitur|demo) /)) {
-    return { t: "Mau aku ajak keliling website ini dalam 40 detik? Aku tunjukkan fungsi tiap halaman: Home, About, Portfolio, Hobi, Contact, Game, sampai aku sendiri 🤖 Isinya tetap jadi kejutan!", a: [{ l: "▶ Putar tur 40 detik", tour: true }] };
+    return { t: "Mau aku ajak keliling website ini dalam 60 detik? Aku tunjukkan fungsi tiap halaman: Home, About, Portfolio, Hobi, Contact, Game, sampai aku sendiri 🤖 Isinya tetap jadi kejutan!", a: [{ l: "▶ Putar tur 60 detik", tour: true }] };
   }
 
   var hit = [];
