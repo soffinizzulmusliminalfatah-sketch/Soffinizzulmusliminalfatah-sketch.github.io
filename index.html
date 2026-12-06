@@ -1932,6 +1932,159 @@
   #bgD{position:absolute;right:22px;bottom:26px;width:96px;height:96px;border-radius:50%;border:2px solid #fff;background:linear-gradient(145deg,#fbbf24,#ef4444);color:#fff;font-size:2rem;cursor:pointer;touch-action:none}
   #bgD.cd{opacity:.4}
   #bgRoot.net .bgst.r,#bgRoot.gun #bgD{display:none}
+
+
+  /* ---------- Menu Hologram dari tubuh robot ---------- */
+  #bgMenu{--rc:#38bdf8;overflow:hidden;background:#040812}
+  #bgMenu .hglow{position:absolute;left:50%;bottom:-18%;width:130vmax;height:70vmax;transform:translateX(-50%);background:radial-gradient(closest-side,var(--rc),transparent);opacity:.16;pointer-events:none;transition:opacity .5s}
+  #bgMenu.ho .hglow{opacity:.3}
+  #bgMenu .hgrid{position:absolute;left:-20%;right:-20%;bottom:0;height:46%;pointer-events:none;opacity:.7;
+    background:repeating-linear-gradient(90deg,rgba(125,211,252,.16) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,rgba(125,211,252,.16) 0 1px,transparent 1px 46px);
+    transform:perspective(320px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+  .hx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(10,18,38,.7);color:#fff;font:inherit;cursor:pointer}
+  .hscene{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:56px 14px 16px}
+  .hcol{display:flex;flex-direction:column;align-items:center;flex:none}
+  .hp{position:relative;width:min(94vw,420px);display:flex;flex-direction:column;min-height:0;flex:0 1 auto;transform-origin:50% 100%;
+    opacity:0;visibility:hidden;transform:translateY(46px) scale(.5,.08);
+    transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.25,1.15),visibility 0s .4s}
+  #bgMenu.ho .hp{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .12s,transform .55s cubic-bezier(.2,.9,.25,1.15) .12s,visibility 0s}
+  .hpi{position:relative;overflow-y:auto;min-height:0;touch-action:pan-y;overscroll-behavior:contain;padding:14px 14px 14px;border-radius:20px;
+    border:1.5px solid var(--rc);background:linear-gradient(165deg,rgba(18,36,72,.78),rgba(5,10,24,.86));
+    box-shadow:0 0 34px -6px var(--rc),inset 0 0 38px -14px var(--rc);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hpi::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);mix-blend-mode:screen}
+  #bgMenu.ho .hpi{animation:hoFlick .7s steps(1) .12s both}
+  .hp::before,.hp::after{content:"";position:absolute;width:20px;height:20px;border:3px solid var(--rc);pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px var(--rc))}
+  .hp::before{top:-5px;left:-5px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+  .hp::after{bottom:-5px;right:-5px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+  .hph{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--rc)}
+  .hph b{flex:1;color:#fff;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hph em{font-style:normal;opacity:.8}
+  .hdot{width:8px;height:8px;border-radius:50%;background:var(--rc);box-shadow:0 0 10px var(--rc);animation:rbGlow 1s ease-in-out infinite alternate}
+  .hpt{font-size:1.25rem;font-weight:800;margin:6px 0 4px;text-shadow:0 0 14px var(--rc)}
+  .hopt{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;margin-top:9px;padding:11px 12px;border-radius:15px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s,box-shadow .2s}
+  .hopt>i{font-style:normal;font-size:1.5rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid var(--rc);box-shadow:0 0 14px -3px var(--rc)}
+  .hopt b{display:block;font-size:.98rem}
+  .hopt small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:1px}
+  .hopt em{font-style:normal;font-size:.72rem;color:#fde047;font-weight:800}
+  .hopt:hover,.hopt:focus-visible{border-color:var(--rc);background:rgba(255,255,255,.13);transform:translateX(4px);box-shadow:0 0 22px -6px var(--rc)}
+  .hopt:active{transform:scale(.96)}
+  .hopt.hit{animation:hoHit .45s ease both}
+  .hrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .hopt.s{grid-template-columns:auto 1fr;padding:9px 10px;gap:9px}
+  .hopt.s>i{width:34px;height:34px;font-size:1.1rem}
+  .hopt.s b{font-size:.86rem}
+  #bgMenu.ho .hopt{animation:hoPop .45s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:calc(.35s + var(--i,0)*.09s)}
+  #bgMenu.ho .hopt.hit{animation:hoHit .45s ease both}
+  .hbeam{position:relative;flex:none;width:min(66vw,290px);height:clamp(28px,6vh,54px);margin:-1px 0 -12px;z-index:1;pointer-events:none;
+    clip-path:polygon(40% 100%,60% 100%,100% 0,0 0);background:linear-gradient(0deg,var(--rc),transparent);
+    opacity:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s ease .02s,opacity .3s}
+  #bgMenu.ho .hbeam{opacity:.5;transform:scaleY(1);animation:hoBeam 1.6s ease-in-out infinite alternate}
+  .hbeam i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;animation:hoRise 1.5s linear infinite}
+  .hbeam i:nth-child(1){left:44%}.hbeam i:nth-child(2){left:52%;animation-delay:.4s}.hbeam i:nth-child(3){left:48%;animation-delay:.9s}.hbeam i:nth-child(4){left:56%;animation-delay:1.2s}
+  .hr{position:relative;flex:none;width:clamp(120px,22vh,172px);height:clamp(120px,22vh,172px);padding:0;border:0;background:none;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;transform-origin:50% 90%}
+  .hr:focus-visible{outline:2px dashed var(--rc);outline-offset:6px;border-radius:50%}
+  .hr .hrb{width:100%;height:100%;display:block;position:relative}
+  .hr .hrb svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .12s}
+  .hr .hrb .sh{opacity:0}
+  .hr.hap .hrb .sn{opacity:0}.hr.hap .hrb .sh{opacity:1}
+  .hping,.hring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+  .hping{width:70%;height:70%;margin:-35% 0 0 -35%;border:2px solid var(--rc);animation:hoPing 1.7s ease-out infinite}
+  .hring{width:96%;height:96%;margin:-48% 0 0 -48%;border:1.5px dashed var(--rc);opacity:0;animation:hoSpin 9s linear infinite;transition:opacity .4s}
+  #bgMenu.ho .hping{display:none}
+  #bgMenu.ho .hring{opacity:.7}
+  .hr.chg{animation:hoCharge .6s cubic-bezier(.3,1.4,.5,1)}
+  .hr.bump{animation:hoBump .45s cubic-bezier(.3,1.5,.5,1)}
+  .hsay{margin-top:2px;min-height:34px;max-width:92vw;padding:7px 15px;border-radius:999px;font-size:.84rem;font-weight:700;text-align:center;color:#fff;background:rgba(10,18,38,.82);border:1px solid var(--rc);box-shadow:0 0 18px -6px var(--rc)}
+  .hsay.pp{animation:hoSay .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes hoPing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+  @keyframes hoSpin{to{transform:rotate(360deg)}}
+  @keyframes hoFlick{0%{opacity:0}15%{opacity:1}25%{opacity:.35}38%{opacity:1}52%{opacity:.6}66%,100%{opacity:1}}
+  @keyframes hoPop{0%{opacity:0;transform:translateY(14px) scale(.85)}100%{opacity:1;transform:none}}
+  @keyframes hoHit{0%{transform:scale(1)}30%{transform:scale(.94);background:rgba(255,255,255,.3);box-shadow:0 0 30px 0 var(--rc)}100%{transform:scale(1.02)}}
+  @keyframes hoBeam{from{opacity:.32}to{opacity:.55}}
+  @keyframes hoRise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}
+  @keyframes hoCharge{0%{transform:scale(1)}30%{transform:scale(1.14,.82)}60%{transform:scale(.9,1.18) translateY(-12px);filter:brightness(1.5)}100%{transform:scale(1)}}
+  @keyframes hoBump{0%{transform:scale(1)}35%{transform:scale(1.12,.88)}70%{transform:scale(.94,1.1) translateY(-8px)}100%{transform:scale(1)}}
+  @keyframes hoSay{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+  @media (max-height:700px){.hopt small{display:none}.hpt{font-size:1.05rem;margin:3px 0 0}.hopt{padding:8px 10px;margin-top:7px}.hopt>i{width:38px;height:38px;font-size:1.25rem}.hscene{padding-top:48px}}
+  @media (max-height:560px) and (orientation:landscape){
+    .hscene{flex-direction:row-reverse;gap:0;padding:46px 18px 10px}
+    .hp{width:min(58vw,430px);max-height:100%;transform-origin:0 50%;transform:translateX(-40px) scale(.08,.5)}
+    .hbeam{width:clamp(34px,8vw,72px);height:min(56vh,240px);margin:0 -10px 0 -4px;clip-path:polygon(0 40%,0 60%,100% 100%,100% 0);background:linear-gradient(90deg,var(--rc),transparent);transform:scaleX(0);transform-origin:0 50%}
+    #bgMenu.ho .hbeam{transform:scaleX(1)}
+    .hbeam i{display:none}
+    .hr{width:clamp(96px,32vh,150px);height:clamp(96px,32vh,150px)}
+  }
+  @media (prefers-reduced-motion:reduce){#bgMenu *{animation-duration:.01s!important}}
+
+  /* ---------- Halaman Pilih Robot ---------- */
+  #bgPick{position:absolute;inset:0;display:none;flex-direction:column;z-index:4;
+    background:radial-gradient(ellipse at 50% -10%,rgba(56,189,248,.22),transparent 55%),radial-gradient(ellipse at 90% 110%,rgba(168,85,247,.2),transparent 50%),#050914}
+  #bgRoot.pick #bgPick{display:flex}
+  .rbh{display:flex;align-items:center;gap:12px;padding:14px 16px 6px;padding-top:max(14px,env(safe-area-inset-top,0px))}
+  .rbh div{flex:1;min-width:0}
+  .rbh small{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:.68rem}
+  .rbh h2{font-size:clamp(1.15rem,4.6vw,1.6rem);line-height:1.2;margin-top:2px}
+  .rbh button{width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(10,18,38,.7);color:#fff;font:inherit;cursor:pointer;flex:none}
+  .rbgrid{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:10px 16px 18px;align-content:start;max-width:1000px;width:100%;margin:0 auto}
+  .rbc{--rc:#38bdf8;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 10px 12px;border-radius:20px;cursor:pointer;
+    background:var(--glass-bg),rgba(10,18,38,.88);border:1.5px solid var(--glass-border);box-shadow:var(--glass-shadow);
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s}
+  .rbc:hover{transform:translateY(-3px);border-color:var(--rc)}
+  .rbc.sel{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc),0 0 26px -2px var(--rc),var(--glass-shadow);transform:translateY(-3px) scale(1.02)}
+  .rbc.sel::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#04101f;background:var(--rc)}
+  .rbp{width:104px;height:104px;display:grid;place-items:center;position:relative}
+  .rbp::before{content:"";position:absolute;left:50%;bottom:4px;width:62px;height:10px;margin-left:-31px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+  .rbp::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,var(--rc),transparent 68%);opacity:.18;z-index:0}
+  .rbc.sel .rbp::after{opacity:.38}
+  .rbp svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible}
+  .rbc h3{font-size:1rem;margin-top:4px}
+  .rbc .tg{font-size:.72rem;font-weight:700;color:var(--rc);letter-spacing:.03em}
+  .rbc p{font-size:.78rem;color:var(--muted);margin:5px 0 10px;line-height:1.4;flex:1}
+  .rbpick{width:100%;padding:9px 10px;border-radius:12px;border:1px solid var(--glass-border);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .rbpick:hover,.rbpick:focus-visible{border-color:var(--rc);background:rgba(255,255,255,.14)}
+  .rbc.sel .rbpick{background:var(--rc);border-color:var(--rc);color:#04101f}
+  .rbf{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:rgba(5,9,20,.92);backdrop-filter:blur(10px)}
+  .rbf .rbs{flex:1;min-width:0;font-size:.85rem;color:var(--muted);line-height:1.3}
+  .rbf .rbs b{display:block;color:#fff;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rbgo{padding:13px 22px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;color:#04101f;background:linear-gradient(135deg,#7dd3fc,#38bdf8 55%,#fde047);box-shadow:0 8px 22px -6px rgba(56,189,248,.7);transition:transform .15s,opacity .2s,filter .2s}
+  .rbgo:hover:not(:disabled){transform:translateY(-1px)}
+  .rbgo:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.6);box-shadow:none}
+  .bgc .bgswap{display:flex;align-items:center;gap:12px;margin-top:14px;border-style:dashed}
+  .bgswap .rbm{width:44px;height:44px;flex:none}
+  .bgswap .rbm svg{width:100%;height:100%;overflow:visible}
+  .bgswap span{display:block;font-size:.8rem;font-weight:500;color:var(--muted)}
+  .bgh .bgrn{flex:none;min-width:0;font-size:.78rem;color:#fde047;white-space:nowrap}
+  /* animasi tiap robot */
+  .rbp svg,.rbm svg{transform-box:fill-box;transform-origin:50% 90%}
+  .rbp.bunny svg{animation:rbHop 1.15s ease-in-out infinite}
+  .rbp.cat svg{animation:rbSway 2.6s ease-in-out infinite}
+  .rbp.dino svg{animation:rbStomp 1s ease-in-out infinite}
+  .rbp.panda svg{animation:rbRoll 2.2s ease-in-out infinite}
+  .rbp.bee svg{animation:rbBuzz 1.3s ease-in-out infinite}
+  .rbp.alien svg{animation:rbFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(103,232,249,.55))}
+  .rbp.bear svg{animation:rbWave 1.8s ease-in-out infinite}
+  .rbp svg .ey{transform-box:fill-box;transform-origin:center;animation:rbBlink 4.2s infinite}
+  .rbp svg .ear{transform-box:fill-box;transform-origin:50% 100%;animation:rbEar 1.15s ease-in-out infinite}
+  .rbp svg .ear.r{animation-delay:.12s}
+  .rbp svg .wg{transform-box:fill-box;transform-origin:50% 100%;animation:rbWing .12s ease-in-out infinite alternate}
+  .rbp svg .gl{animation:rbGlow 1.4s ease-in-out infinite alternate}
+  @keyframes rbHop{0%,100%{transform:translateY(0) scale(1.06,.93)}45%{transform:translateY(-14px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.04,.96)}}
+  @keyframes rbSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  @keyframes rbStomp{0%,100%{transform:rotate(-5deg) scale(1.03,.97)}25%{transform:rotate(0) scale(.97,1.03) translateY(-5px)}50%{transform:rotate(5deg) scale(1.03,.97)}75%{transform:rotate(0) scale(.97,1.03) translateY(-5px)}}
+  @keyframes rbRoll{0%,100%{transform:translateX(-6px) rotate(-12deg)}50%{transform:translateX(6px) rotate(12deg)}}
+  @keyframes rbBuzz{0%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(5px,-7px) rotate(3deg)}50%{transform:translate(0,-3px) rotate(-3deg)}75%{transform:translate(-5px,-8px) rotate(3deg)}100%{transform:translate(0,0) rotate(-3deg)}}
+  @keyframes rbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.04)}}
+  @keyframes rbWave{0%,100%{transform:rotate(-5deg) scaleY(1)}50%{transform:rotate(5deg) scaleY(1.04)}}
+  @keyframes rbBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+  @keyframes rbEar{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+  @keyframes rbWing{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+  @keyframes rbGlow{from{opacity:.35}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.rbp svg,.rbp svg *{animation:none!important}}
+  @media (max-width:380px){.rbgrid{grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 10px 14px}.rbp{width:88px;height:88px}.rbc p{font-size:.72rem}}
   .bgbn{position:absolute;left:0;right:0;top:28%;padding:0 16px;text-align:center;font-size:clamp(1.6rem,6vw,2.8rem);font-weight:800;pointer-events:none;opacity:0;text-shadow:0 3px 14px #000}
   .bgbn small{display:block;font-size:.4em;font-weight:600;color:#e0f2fe;margin-top:4px}
   .bgbn.show{animation:bgPop 2.4s ease forwards}
@@ -2752,16 +2905,36 @@
 
 <!-- ARENA KELELAWAR: game rahasia, dibuka dengan mengetuk robot 5x cepat -->
 <div id="bgRoot" aria-label="Arena Kelelawar">
-  <div class="bgm" id="bgMenu" role="dialog" aria-modal="true" aria-label="Menu game"><div class="bgc">
-    <button type="button" class="bgx" data-x aria-label="Tutup">✕</button>
-    <small>🔓 MENU RAHASIA</small><h2>Arena Kelelawar</h2>
-    <button type="button" class="bgmode" data-m="net">🕸️ Tangkap Kelelawar<span>Bawa jaring, kejar semuanya. Habiskan dalam 10 detik untuk apresiasi!</span><em id="bgB1"></em></button>
-    <button type="button" class="bgmode" data-m="gun">🔫 Buru Kelelawar<span>Bidik dengan analog tembak, hindari serangan, kumpulkan power-up.</span><em id="bgB2"></em></button>
-  </div></div>
+  <div id="bgPick" role="dialog" aria-modal="true" aria-label="Pilih robot pendamping">
+    <div class="rbh"><div><small>🤖 LANGKAH 1 DARI 2</small><h2>Pilih Robot Pendampingmu</h2></div><button type="button" data-x aria-label="Tutup">✕</button></div>
+    <div class="rbgrid" id="rbGrid" role="listbox" aria-label="Daftar robot"></div>
+    <div class="rbf"><div class="rbs" id="rbSel">Belum ada robot dipilih<b>Ketuk salah satu robot</b></div><button type="button" class="rbgo" id="rbGo" data-go disabled>Lanjutkan ▶</button></div>
+  </div>
+  <div class="bgm" id="bgMenu" role="dialog" aria-modal="true" aria-label="Menu game hologram">
+    <div class="hglow" aria-hidden="true"></div><div class="hgrid" aria-hidden="true"></div>
+    <button type="button" class="hx" data-x aria-label="Tutup">✕</button>
+    <div class="hscene">
+      <div class="hp" id="hPanel" role="group" aria-label="Menu hologram"><div class="hpi">
+        <div class="hph"><span class="hdot"></span><b id="hName"></b><em>HOLO-MENU</em></div>
+        <div class="hpt">Arena Kelelawar</div>
+        <button type="button" class="hopt" style="--i:0" data-m="net" data-hs="Jaring siap! Ayo tangkap semuanya! 🕸️" data-hp="Jaring diluncurkan! 🚀"><i>🕸️</i><span><b>Tangkap Kelelawar</b><small>Kejar semuanya. Habis dalam 10 detik = bonus!</small></span><em id="bgB1"></em></button>
+        <button type="button" class="hopt" style="--i:1" data-m="gun" data-hs="Mode tembak! Bidik yang tepat ya 🎯" data-hp="Amunisi terisi! 🔫"><i>🔫</i><span><b>Buru Kelelawar</b><small>Bidik, hindari serangan, ambil power-up.</small></span><em id="bgB2"></em></button>
+        <div class="hrow">
+          <button type="button" class="hopt s" style="--i:2" data-pick data-hs="Mau ganti penampilan? 🤖" data-hp="Oke, ke ruang ganti! ✨"><i>🤖</i><span><b>Ganti Robot</b></span></button>
+          <button type="button" class="hopt s" style="--i:3" data-x data-hs="Yah, mau pergi? 🥺" data-hp="Dadah, sampai jumpa! 👋"><i>🚪</i><span><b>Keluar</b></span></button>
+        </div>
+      </div></div>
+      <div class="hbeam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hcol">
+        <button type="button" class="hr" id="hRobot" data-holo aria-expanded="false" aria-controls="hPanel" aria-label="Robot pendamping. Ketuk untuk membuka menu hologram"><span class="hping"></span><span class="hring"></span><span class="rbp hrb" id="hBody"></span></button>
+        <div class="hsay" id="hSay" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
   <div id="bgStage">
     <canvas id="bgC" aria-hidden="true"></canvas>
     <div class="bgbar"><i id="bgBar"></i></div>
-    <div class="bgh"><b id="bgS">0</b><span id="bgW"></span><span id="bgT"></span><span id="bgL"></span><i></i><button type="button" data-p aria-label="Jeda">⏸</button><button type="button" data-x aria-label="Keluar">✕</button></div>
+    <div class="bgh"><b id="bgS">0</b><span id="bgW"></span><span id="bgT"></span><span id="bgL"></span><span class="bgrn" id="bgRn"></span><i></i><button type="button" data-p aria-label="Jeda">⏸</button><button type="button" data-x aria-label="Keluar">✕</button></div>
     <div class="bgst l" id="bgSL"><i></i></div>
     <div class="bgst r" id="bgSR"><i></i></div>
     <button type="button" id="bgD" aria-label="Dash">⚡</button>
@@ -5063,12 +5236,123 @@ function sprites(){
   [["c","125,211,252"],["y","253,224,71"],["g","52,211,153"]].forEach(function(q){
     var k=mk(64,64),x=k.getContext("2d"),r=x.createRadialGradient(32,32,0,32,32,32);
     r.addColorStop(0,"rgba("+q[1]+",.9)");r.addColorStop(1,"rgba("+q[1]+",0)");x.fillStyle=r;x.fillRect(0,0,64,64);GL[q[0]]=k});
-  ROB=mk(160,160);var x=ROB.getContext("2d");x.scale(2,2);x.translate(40,40);
+  ROB=mk(160,160);ROBH=null;var x=ROB.getContext("2d");x.scale(2,2);x.translate(40,40);
   x.fillStyle="#3b82f6";x.strokeStyle="rgba(255,255,255,.4)";[-33,26].forEach(function(ex){x.fillRect(ex,-10,7,20);x.strokeRect(ex,-10,7,20)});
   x.fillStyle="#93c5fd";x.fillRect(-1.5,-39,3,12);
   var b=x.createRadialGradient(-8,-10,4,0,0,30);b.addColorStop(0,"#2f55b8");b.addColorStop(1,"#0c1836");
   x.fillStyle=b;x.beginPath();x.arc(0,0,28,0,TAU);x.fill();x.lineWidth=1.5;x.stroke();
   x.fillStyle="#040916";x.strokeStyle="rgba(56,189,248,.5)";x.beginPath();x.ellipse(0,1,19,14,0,0,TAU);x.fill();x.stroke()
+}
+
+
+/* ---------- Robot pendamping (SVG -> sprite canvas) ---------- */
+var CUR=null,SEL=null,ROBH=null;
+function bgd(u,a,b){return '<defs><radialGradient id="b'+u+'" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient></defs>'}
+function bgb(u){return '<circle r="26" fill="url(#b'+u+')" stroke="rgba(255,255,255,.65)" stroke-width="1.4"/>'}
+function bge(c,x,y,r,h){
+  if(h)return '<g class="ey" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round"><path d="M'+(-x-r)+' '+y+'a'+r+' '+r+' 0 0 1 '+2*r+' 0"/><path d="M'+(x-r)+' '+y+'a'+r+' '+r+' 0 0 1 '+2*r+' 0"/></g>';
+  var o='<g class="ey">';[-x,x].forEach(function(ex){o+='<circle cx="'+ex+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/><circle cx="'+(ex-r*.3)+'" cy="'+(y-r*.35)+'" r="'+(r*.32)+'" fill="#fff"/>'});return o+'</g>'}
+function bgs(c,y,w,h){var d=h?w*1.35:w;return '<path d="M'+(-d)+' '+y+'q'+d+' '+(h?d*1.15:d*.8)+' '+(2*d)+' 0'+(h?'z':'')+'" fill="'+(h?c:'none')+'" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}
+function bgk(c,y,x){x=x||14;return '<ellipse cx="'+(-x)+'" cy="'+y+'" rx="4.5" ry="3" fill="'+c+'" opacity=".6"/><ellipse cx="'+x+'" cy="'+y+'" rx="4.5" ry="3" fill="'+c+'" opacity=".6"/>'}
+var ST='stroke="rgba(255,255,255,.6)" stroke-width="1.2"';
+var RBD=[
+{id:"bunny",name:"Robo Bunny",emoji:"🐰",tag:"Imut & lincah",desc:"Kelinci mungil yang suka melompat riang ke mana-mana.",say:"Hop hop! Ayo kita mulai!",rc:"#f472b6",
+ svg:function(u,h){return bgd(u,"#fff1f6","#f9a8d4")+
+  '<g class="ear l"><ellipse cx="-11" cy="-25" rx="6.5" ry="13" fill="#fbcfe8" '+ST+' transform="rotate(-9 -11 -25)"/><ellipse cx="-11" cy="-24" rx="3" ry="8.5" fill="#f472b6" transform="rotate(-9 -11 -24)"/></g>'+
+  '<g class="ear r"><ellipse cx="11" cy="-25" rx="6.5" ry="13" fill="#fbcfe8" '+ST+' transform="rotate(9 11 -25)"/><ellipse cx="11" cy="-24" rx="3" ry="8.5" fill="#f472b6" transform="rotate(9 11 -24)"/></g>'+
+  bgb(u)+'<ellipse cx="0" cy="3" rx="18.5" ry="15" fill="#fff" opacity=".95"/>'+bge("#be185d",8,-1,3.4,h)+
+  '<path d="M-2 4.5h4l-2 2.4z" fill="#f43f5e"/><path d="M-4.5 9q2.2 3 4.5 0q2.3 3 4.5 0" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/>'+bgk("#fb7185",7,13)}},
+{id:"cat",name:"Robo Cat",emoji:"🐱",tag:"Manja & penasaran",desc:"Kucing menggemaskan dengan kumis sensor yang peka.",say:"Meow! Aku siap berburu!",rc:"#fb923c",
+ svg:function(u,h){return bgd(u,"#fed7aa","#f97316")+
+  '<path d="M-23 -9L-20 -31L-5 -21Z" fill="#fb923c" '+ST+' stroke-linejoin="round"/><path d="M-19 -14L-18 -25L-10 -19Z" fill="#fda4af"/>'+
+  '<path d="M23 -9L20 -31L5 -21Z" fill="#fb923c" '+ST+' stroke-linejoin="round"/><path d="M19 -14L18 -25L10 -19Z" fill="#fda4af"/>'+
+  bgb(u)+'<path d="M-4 -23v6M0 -24v7M4 -23v6" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="4" rx="18.5" ry="14.5" fill="#fff7ed" opacity=".96"/>'+
+  (h?bge("#15803d",8,-1,3.6,true):'<g class="ey">'+[-8,8].map(function(x){return '<ellipse cx="'+x+'" cy="-1" rx="3.6" ry="4.4" fill="#4ade80"/><ellipse cx="'+x+'" cy="-1" rx="1.2" ry="3.8" fill="#052e16"/><circle cx="'+(x-1.2)+'" cy="-3" r="1" fill="#fff"/>'}).join('')+'</g>')+
+  '<path d="M-2.2 4.5h4.4l-2.2 2.6z" fill="#f43f5e"/><path d="M0 7.2v1.2q-2.6 2.8-5 0M0 8.4q2.6 2.8 5 0" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>'+
+  '<path d="M-14 5l-10-2M-14 8l-10 2M14 5l10-2M14 8l10 2" stroke="#7c2d12" stroke-width="1.2" stroke-linecap="round"/>'+bgk("#fb7185",8,12)}},
+{id:"dino",name:"Robo Dino",emoji:"🦖",tag:"Gagah & ceria",desc:"Dinosaurus kecil bergigi imut yang langkahnya menghentak.",say:"Rawr! Tenang, aku ramah kok!",rc:"#4ade80",
+ svg:function(u,h){return bgd(u,"#bbf7d0","#22c55e")+
+  '<path d="M-15 -20L-11 -33L-5 -24L0 -35L5 -24L11 -33L15 -20Z" fill="#facc15" '+ST+' stroke-linejoin="round"/>'+
+  bgb(u)+'<circle cx="-20" cy="-9" r="3.2" fill="#15803d" opacity=".35"/><circle cx="21" cy="-13" r="2.6" fill="#15803d" opacity=".35"/><circle cx="22" cy="6" r="2" fill="#15803d" opacity=".35"/>'+
+  '<ellipse cx="0" cy="3" rx="18.5" ry="15" fill="#f0fdf4" opacity=".96"/>'+bge("#14532d",8,-2,3.6,h)+
+  '<circle cx="-3" cy="4" r="1" fill="#166534"/><circle cx="3" cy="4" r="1" fill="#166534"/>'+bgs("#166534",8.5,7,h)+
+  (h?'':'<path d="M-5 11.2l1.8 3l1.8-2.3zM3.4 12l1.8-2.8l1.8 2.3z" fill="#fff" stroke="#166534" stroke-width=".6" stroke-linejoin="round"/>')+bgk("#fca5a5",8,14)}},
+{id:"panda",name:"Robo Panda",emoji:"🐼",tag:"Santai & lucu",desc:"Panda gemuk yang hobi menggelinding sambil ngemil bambu.",say:"Nyam! Siap bantu sambil ngemil.",rc:"#e5e7eb",
+ svg:function(u,h){return bgd(u,"#ffffff","#cbd5e1")+
+  '<circle cx="-19" cy="-19" r="9" fill="#111827" '+ST+'/><circle cx="19" cy="-19" r="9" fill="#111827" '+ST+'/><circle cx="-19" cy="-19" r="4" fill="#4b5563"/><circle cx="19" cy="-19" r="4" fill="#4b5563"/>'+
+  '<path d="M16 -26q9 -8 15 -3q-6 9 -15 3z" fill="#4ade80" stroke="#15803d" stroke-width=".8"/>'+
+  bgb(u)+'<ellipse cx="-9" cy="0" rx="6.4" ry="8" fill="#111827" transform="rotate(22 -9 0)"/><ellipse cx="9" cy="0" rx="6.4" ry="8" fill="#111827" transform="rotate(-22 9 0)"/>'+
+  bge("#ffffff",9,-1,3,h)+'<ellipse cx="0" cy="7" rx="3.4" ry="2.4" fill="#111827"/>'+
+  '<path d="M0 9.4v1.2M-4 11q4 3 4 0q0 3 4 0" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>'+bgk("#fb7185",9,15)}},
+{id:"bee",name:"Robo Bee",emoji:"🐝",tag:"Cepat & rajin",desc:"Lebah mungil bersayap kilat yang tak pernah berhenti terbang.",say:"Bzzz! Madu menanti di depan!",rc:"#facc15",
+ svg:function(u,h){return bgd(u,"#fef9c3","#f59e0b")+
+  '<g class="wg"><ellipse cx="-19" cy="-19" rx="11" ry="6.5" fill="#bae6fd" opacity=".8" stroke="#fff" stroke-width="1" transform="rotate(-32 -19 -19)"/></g><g class="wg"><ellipse cx="19" cy="-19" rx="11" ry="6.5" fill="#bae6fd" opacity=".8" stroke="#fff" stroke-width="1" transform="rotate(32 19 -19)"/></g>'+
+  '<path d="M-6 -24q-1 -7 -7 -11M6 -24q1 -7 7 -11" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round"/><circle cx="-13" cy="-35" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.2"/><circle cx="13" cy="-35" r="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.2"/>'+
+  '<clipPath id="k'+u+'"><circle r="26"/></clipPath>'+bgb(u)+'<g clip-path="url(#k'+u+')" fill="#78350f"><rect x="-30" y="-26" width="60" height="6"/><rect x="-30" y="19" width="60" height="7"/></g>'+
+  '<circle r="26" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/><ellipse cx="0" cy="3" rx="17.5" ry="14" fill="#fffbeb" opacity=".97"/>'+bge("#1f2937",7.5,0,3.3,h)+bgs("#78350f",7.5,5,h)+bgk("#fb923c",6,12.5)}},
+{id:"alien",name:"Robo Alien",emoji:"👽",tag:"Misterius & canggih",desc:"Alien futuristik dengan mata neon dari galaksi yang jauh.",say:"Bip-bop! Sinyal bumi kuat sekali!",rc:"#22d3ee",
+ svg:function(u,h){return bgd(u,"#ddd6fe","#7c3aed")+
+  '<path d="M-8 -24q-1 -8 -6 -12M8 -24q1 -8 6 -12" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/><circle class="gl" cx="-14" cy="-36" r="6" fill="#67e8f9" opacity=".4"/><circle class="gl" cx="14" cy="-36" r="6" fill="#67e8f9" opacity=".4"/><circle cx="-14" cy="-36" r="3" fill="#67e8f9"/><circle cx="14" cy="-36" r="3" fill="#67e8f9"/>'+
+  '<rect x="-33" y="-6" width="7" height="14" rx="2.5" fill="#22d3ee" '+ST+'/><rect x="26" y="-6" width="7" height="14" rx="2.5" fill="#22d3ee" '+ST+'/>'+
+  bgb(u)+'<ellipse cx="0" cy="2" rx="19.5" ry="15" fill="#0b1226" stroke="rgba(103,232,249,.7)" stroke-width="1.2"/>'+
+  (h?bge("#67e8f9",8,0,4.2,true):'<g class="ey"><ellipse cx="-8.5" cy="-1" rx="5.6" ry="3.7" fill="#67e8f9" transform="rotate(-24 -8.5 -1)"/><ellipse cx="8.5" cy="-1" rx="5.6" ry="3.7" fill="#67e8f9" transform="rotate(24 8.5 -1)"/><ellipse cx="-8.5" cy="-1" rx="2" ry="1.4" fill="#0b1226" transform="rotate(-24 -8.5 -1)"/><ellipse cx="8.5" cy="-1" rx="2" ry="1.4" fill="#0b1226" transform="rotate(24 8.5 -1)"/></g>')+
+  bgs("#67e8f9",8,3.5,h)}},
+{id:"bear",name:"Robo Bear",emoji:"🐻",tag:"Ramah & hangat",desc:"Beruang berselendang merah yang selalu siap memeluk teman.",say:"Halo kawan! Yuk bermain bareng!",rc:"#d6a26a",
+ svg:function(u,h){return bgd(u,"#e6bf93","#8b5a2b")+
+  '<circle cx="-19" cy="-19" r="9" fill="#8b5a2b" '+ST+'/><circle cx="19" cy="-19" r="9" fill="#8b5a2b" '+ST+'/><circle cx="-19" cy="-19" r="4.2" fill="#fcd9b6"/><circle cx="19" cy="-19" r="4.2" fill="#fcd9b6"/>'+
+  bgb(u)+bge("#2b1608",9,-4,3.2,h)+'<ellipse cx="0" cy="7" rx="10" ry="7.5" fill="#f5deb3"/><ellipse cx="0" cy="4.2" rx="3.4" ry="2.3" fill="#3b2314"/>'+
+  '<path d="M0 6.5v2.2M-4.2 9.8q4.2 3 4.2 0q0 3 4.2 0" fill="none" stroke="#3b2314" stroke-width="1.6" stroke-linecap="round"/>'+bgk("#fb7185",5,16)+
+  '<path d="M-18 19Q0 29 18 19L17 25Q0 34 -17 25Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1"/>'}}
+];
+function rbFind(id){for(var i=0;i<RBD.length;i++)if(RBD[i].id==id)return RBD[i];return null}
+function rbSvg(r,h,u,cls){return '<svg viewBox="-40 -40 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+r.svg(u,h)+'</svg>'}
+function rbBake(r,h,cb){
+  var im=new Image();im.onload=function(){var c=mk(160,160);c.getContext("2d").drawImage(im,0,0,160,160);cb(c)};
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80" width="160" height="160">'+r.svg("s"+(h?1:0),h)+'</svg>')
+}
+function setRobot(id,done){
+  var r=rbFind(id);if(!r)return;sprites();
+  rbBake(r,0,function(c){ROB=c;CUR=r;if(done)done()});
+  rbBake(r,1,function(c){ROBH=c})
+}
+function rbIcon(){}
+function rbRender(){
+  var h="",i,r;
+  for(i=0;i<RBD.length;i++){r=RBD[i];var on=SEL==r.id;
+    h+='<div class="rbc'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" data-id="'+r.id+'" style="--rc:'+r.rc+'">'+
+      '<div class="rbp '+r.id+'" style="--d:'+(i*.37)+'s">'+rbSvg(r,on,"c"+i)+'</div>'+
+      '<h3>'+r.name+'</h3><div class="tg">'+r.tag+'</div><p>'+r.desc+'</p>'+
+      '<button type="button" class="rbpick" data-rb="'+r.id+'">'+(on?'✓ Dipilih':'Pilih robot')+'</button></div>'
+  }
+  $("rbGrid").innerHTML=h;
+  var s=rbFind(SEL);$("rbSel").innerHTML=s?'Robot pilihanmu<b>'+s.emoji+' '+s.name+'</b>':'Belum ada robot dipilih<b>Ketuk salah satu robot</b>';
+  $("rbGo").disabled=!s
+}
+function rbChoose(id){
+  if(SEL==id)return;SEL=id;var y=$("rbGrid").scrollTop;rbRender();$("rbGrid").scrollTop=y;sfx("pop");
+  var b=root.querySelector('.rbpick[data-rb="'+id+'"]');if(b)b.focus({preventScroll:true})
+}
+function rbGo(){
+  if(!SEL)return;sfx("hello");
+  try{localStorage.bgRobot=SEL}catch(e){}
+  setRobot(SEL,function(){rbIcon();menu()})
+}
+function pickPage(){
+  halt();root.className="on pick";rbRender();
+  var b=root.querySelector(".rbc.sel .rbpick")||root.querySelector(".rbpick");if(b)b.focus({preventScroll:true})
+}
+try{SEL=rbFind(localStorage.bgRobot)?localStorage.bgRobot:null}catch(e){}
+function ani(){
+  var id=CUR.id,s=sin,a=M.abs,S_=S;
+  switch(id){
+    case"bunny":return[0,-a(s(t*6))*8*S_,0,1,1];
+    case"cat":return[0,0,s(t*2.4)*.09,1,1];
+    case"dino":return[0,0,s(t*5)*.06,1+s(t*10)*.03,1-s(t*10)*.03];
+    case"panda":return[0,0,s(t*3)*.12,1,1];
+    case"bee":return[s(t*9)*1.6*S_,s(t*13)*2.2*S_,s(t*9)*.06,1,1];
+    case"alien":return[0,s(t*2.5)*4*S_,0,1+s(t*3)*.035,1+s(t*3)*.035];
+    default:return[0,0,s(t*3.6)*.07,1,1+s(t*7.2)*.025]
+  }
 }
 
 /* ---------- arena (dirender sekali per ukuran layar) ---------- */
@@ -5127,6 +5411,7 @@ function wave(n){
   G.wv=n;G.ph=1;G.wt=0;G.dm=0;G.cb=0;
   if(mode=="net"){var c=mn(14,4+2*n);G.lim=22+c*2.4;G.tot=c;spawn(c);banner("Gelombang "+n,"Tangkap "+c+" kelelawar. Habiskan dalam 10 detik untuk bonus ⚡")}
   else{G.tot=G.sp=mn(18,4+2*n);G.lim=1e9;G.stt=0;banner("Gelombang "+n,"Bidik &amp; tembak! Awas kelelawar yang menyerbu")}
+  if(n==1&&CUR)banner(CUR.emoji+" "+CUR.name+" ikut bermain!",CUR.say,1);
 }
 function clear(){
   G.ph=0;G.bt=2.6;var b;
@@ -5225,11 +5510,14 @@ function draw(){
     g.save();g.translate(x,y);g.rotate(rb.ga);var rc=rb.r*.6-G.rc*5;g.fillStyle="#cbd5e1";g.fillRect(rc,-4*k,26*k,8*k);g.fillStyle="#475569";g.fillRect(rc,-1,26*k,2);g.fillStyle="#38bdf8";g.fillRect(rc+24*k,-3*k,4*k,6*k);
     if(G.rc>.5)g.drawImage(GL.c,rc+16*k,-18*k,36*k,36*k);g.restore()
   }
-  g.drawImage(GL.c,x-18*k,y+20*k,36*k,36*k);g.drawImage(ROB,x-40*k,y-40*k,80*k,80*k);
+  g.drawImage(GL.c,x-18*k,y+20*k,36*k,36*k);
+  if(CUR){var an=ani(),rs=(G.hy>0&&ROBH)?ROBH:ROB;if(G.hy>0)g.drawImage(GL.g,x-54*k,y-54*k,108*k,108*k);
+    g.save();g.translate(x+an[0],y+an[1]);g.rotate(an[2]+cl(rb.vx*.0009,-.16,.16));g.scale(an[3],an[4]);g.drawImage(rs,-40*k,-40*k,80*k,80*k);g.restore()}
+  else{g.drawImage(ROB,x-40*k,y-40*k,80*k,80*k);
   g.drawImage(G.hy>0?GL.g:GL.c,x-10*k,y-51*k,20*k,20*k);
   var lx=cl(rb.vx*.012,-3,3);g.fillStyle="#38bdf8";g.strokeStyle="#38bdf8";g.lineWidth=2*k;
   if(G.hy>0){g.beginPath();g.arc(x-8*k+lx,y*1+0,3.5*k,PI,0);g.moveTo(x+4.5*k+lx,y);g.arc(x+8*k+lx,y,3.5*k,PI,0);g.stroke()}
-  else{g.beginPath();g.ellipse(x-8*k+lx,y-1*k,3.6*k,4.6*k,0,0,TAU);g.ellipse(x+8*k+lx,y-1*k,3.6*k,4.6*k,0,0,TAU);g.fill()}
+  else{g.beginPath();g.ellipse(x-8*k+lx,y-1*k,3.6*k,4.6*k,0,0,TAU);g.ellipse(x+8*k+lx,y-1*k,3.6*k,4.6*k,0,0,TAU);g.fill()}}
   g.globalAlpha=1;
   for(i=0;i<U.length;i++)if(U[i].l>0)g.drawImage(GL.c,U[i].x-12,U[i].y-12,24,24);
   for(i=0;i<P.length;i++){p=P[i];if(p.l>0){g.globalAlpha=mn(1,p.l/p.m);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)}}
@@ -5253,14 +5541,42 @@ function halt(){run=0;cancelAnimationFrame(raf)}
 
 /* ---------- alur menu ---------- */
 function start(m){
-  mode=m;sprites();root.className="on play "+m;$("bgEnd").className="bgm";size();
+  mode=m;sprites();$("bgRn").textContent=CUR?CUR.emoji+(innerWidth<480?"":" "+CUR.name.replace("Robo ","")):"";root.className="on play "+m;$("bgEnd").className="bgm";size();
   G={sc:0,ds:0,wv:0,ph:0,wt:0,bt:.4,cb:0,ct:0,lv:3,inv:0,tp:0,hy:0,sh:0,np:0,rc:0,dcd:0,dash:0,gc:0,sn:0,sp:0,fz:0,tot:1,lim:1e9,low:0,dm:0,stt:0};
   B=[];for(var i=0;i<P.length;i++)P[i].l=0;for(i=0;i<U.length;i++)U[i].l=0;
   rb.vx=rb.vy=0;rb.na=-PI/2;rb.ga=-PI/2;hc={};t=0;draw();play()
 }
-function menu(){
-  halt();root.className="on menu";$("bgB1").textContent=best.net?"Rekor: "+best.net:"";$("bgB2").textContent=best.gun?"Rekor: "+best.gun:"";
-  var f=root.querySelector(".bgmode");if(f)f.focus()
+/* ---------- Menu hologram: tubuh robot sebagai proyektor ---------- */
+var HO=0,HB=0,hapT=0;
+function hSay(t){var e=$("hSay");e.textContent=t;e.classList.remove("pp");void e.offsetWidth;e.classList.add("pp")}
+function hAnim(c){var e=$("hRobot");e.classList.remove("chg","bump");void e.offsetWidth;e.classList.add(c)}
+function hHappy(ms){var e=$("hRobot");e.classList.add("hap");clearTimeout(hapT);hapT=setTimeout(function(){e.classList.remove("hap")},ms)}
+function holo(on,kb){
+  HO=on?1:0;$("bgMenu").classList.toggle("ho",!!on);$("hRobot").setAttribute("aria-expanded",on?"true":"false");
+  if(on){hAnim("chg");hHappy(900);hSay("Menu hologram aktif! ✨");sfx("lampOn");
+    if(kb)setTimeout(function(){var b=root.querySelector(".hopt");if(b)b.focus({preventScroll:true})},560)}
+  else{hAnim("bump");hHappy(600);hSay("Panggil aku lagi ya! 👋");sfx("menuClose")}
+}
+function holoPress(el){
+  if(HB)return;HB=1;hAnim("bump");hHappy(800);sfx("combo");hSay(el.dataset.hp||"Siap! 🚀");el.classList.add("hit");
+  setTimeout(function(){HB=0;el.classList.remove("hit");
+    if(el.dataset.m)start(el.dataset.m);else if(el.hasAttribute("data-pick"))pickPage();else close()},520)
+}
+function holoHint(e){
+  var o=e.target.closest(".hopt");if(!o||!o.dataset.hs||HB)return;
+  if($("hSay").textContent!==o.dataset.hs){hSay(o.dataset.hs);hHappy(500)}
+}
+$("hPanel").addEventListener("pointerover",holoHint);$("hPanel").addEventListener("focusin",holoHint);
+function menu(auto){
+  halt();root.className="on menu";HB=0;clearTimeout(hapT);
+  var r=CUR||rbFind(SEL)||RBD[0],m=$("bgMenu");
+  m.style.setProperty("--rc",r.rc);m.classList.remove("ho");HO=0;
+  $("hBody").className="rbp hrb "+r.id;$("hBody").innerHTML=rbSvg(r,0,"h0","sn")+rbSvg(r,1,"h1","sh");
+  $("hRobot").classList.remove("hap","chg","bump");$("hName").textContent=r.emoji+" "+r.name.toUpperCase();
+  $("bgB1").textContent=best.net?"🏆 "+best.net:"";$("bgB2").textContent=best.gun?"🏆 "+best.gun:"";
+  hSay(auto?r.say:"Hai! Ketuk aku untuk membuka menu 👆");
+  if(auto)setTimeout(function(){if(root.classList.contains("menu"))holo(1)},350);
+  else $("hRobot").focus({preventScroll:true})
 }
 function pause(){
   if(!root.classList.contains("play")||G.ph==2)return;
@@ -5269,13 +5585,14 @@ function pause(){
 }
 function kd(e){
   var k=e.key.toLowerCase();
-  if(e.type=="keydown"&&k=="escape"){if(root.classList.contains("menu"))close();else pause();return}
+  if(e.type=="keydown"&&k=="escape"){if(root.classList.contains("menu")&&HO&&!HB)holo(0);else if(root.classList.contains("menu")||root.classList.contains("pick"))close();else pause();return}
+  if(!root.classList.contains("play"))return;
   if(k==" "||k.indexOf("arrow")==0||"wasd".indexOf(k)>=0&&k.length==1)e.preventDefault();
   keys[k]=e.type=="keydown"
 }
 function open(){
   sprites();document.documentElement.classList.add("bg-on");window.__bgOpen=true;
-  addEventListener("keydown",kd);addEventListener("keyup",kd);menu()
+  addEventListener("keydown",kd);addEventListener("keyup",kd);pickPage()
 }
 function close(){
   halt();root.className="";document.documentElement.classList.remove("bg-on");window.__bgOpen=false;keys={};
@@ -5284,15 +5601,22 @@ function close(){
 window.openBatGame=open;
 
 root.addEventListener("click",function(e){
-  var el=e.target.closest("button");if(!el)return;el.blur();
-  if(el.dataset.m)start(el.dataset.m);
+  var el=e.target.closest("button");
+  if(!el){var cd=e.target.closest(".rbc");if(cd)rbChoose(cd.dataset.id);return}
+  if(el.hasAttribute("data-holo")){holo(!HO,e.detail===0);return}
+  if(el.classList.contains("hopt")){holoPress(el);return}
+  if(el.dataset.rb){rbChoose(el.dataset.rb);return}
+  el.blur();
+  if(el.hasAttribute("data-go"))rbGo();
+  else if(el.hasAttribute("data-pick"))pickPage();
+  else if(el.dataset.m)start(el.dataset.m);
   else if(el.hasAttribute("data-x"))close();
   else if(el.hasAttribute("data-p"))pause();
   else if(el.dataset.r=="go")pause();
   else if(el.dataset.r=="again")start(mode);
-  else if(el.hasAttribute("data-menu"))menu()
+  else if(el.hasAttribute("data-menu"))menu(1)
 });
-root.addEventListener("wheel",function(e){e.preventDefault()},{passive:false});
+root.addEventListener("wheel",function(e){if(!e.target.closest("#rbGrid,.hpi"))e.preventDefault()},{passive:false});
 $("bgD").addEventListener("pointerdown",function(e){G.dq=1;e.preventDefault()});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&run)pause()});
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(root.classList.contains("play")){size();for(var i=0;i<B.length;i++){B[i].x=cl(B[i].x,F.x0+20,F.x1-20);B[i].y=cl(B[i].y,F.y0+20,F.y1-20)}if(!run)draw()}},150)},{passive:true});
