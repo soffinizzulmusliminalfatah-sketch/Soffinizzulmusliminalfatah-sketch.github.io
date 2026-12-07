@@ -1861,6 +1861,12 @@
   /* cincin berdenyut: suara sudah NYALA, tinggal menunggu ketukan pertama (browser menahan suara sebelum itu) */
   .sfx-toggle.wait::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(56,189,248,.8);animation:sfxWait 1.7s ease-out infinite;pointer-events:none}
   @keyframes sfxWait{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  /* tombol suara disorot saat robot memintanya ditekan */
+  .sfx-toggle.attn{width:52px;height:52px;left:12px;bottom:12px;border-color:#fde047;
+    box-shadow:0 0 0 3px rgba(253,224,71,.35),0 0 26px rgba(253,224,71,.75);
+    animation:sfxAttn 1s ease-in-out infinite alternate}
+  .sfx-toggle.attn svg{width:24px;height:24px}
+  @keyframes sfxAttn{from{transform:scale(1)}to{transform:scale(1.14)}}
 
   /* ---------- Chat robot ---------- */
   .radial-item{cursor:pointer;font:inherit;padding:0}
@@ -4055,7 +4061,10 @@
    ========================================================================= */
 (function(){
   var AC=window.AudioContext||window.webkitAudioContext;
-  var ctx=null,master=null,noiseBuf=null,unlocked=false,muted=false,lastAt={},lastChirp=-1,LOUD=1.7,pending=null;   /* LOUD = pengali kenceng suara (1 = standar lama ~0.6) */
+  var ctx=null,master=null,noiseBuf=null,unlocked=false,muted=false,lastAt={},lastChirp=-1,LOUD=1.7,pending=null;
+  var readyAt=0;
+  function fire(){ readyAt=performance.now(); window.dispatchEvent(new Event("sfxready")); }
+  window.__sfxState=function(){ return { unlocked:unlocked, muted:muted }; };   /* LOUD = pengali kenceng suara (1 = standar lama ~0.6) */
   /* Suara selalu NYALA saat website dibuka. Pilihan "mati" hanya berlaku selama tab ini terbuka (kunjungan berikutnya nyala lagi). */
   try{localStorage.removeItem("sfxMuted");}catch(e){}
   try{muted=sessionStorage.getItem("sfxMuted")==="1";}catch(e){}
@@ -4075,6 +4084,7 @@
   function unlock(){
     var first=!unlocked;
     unlocked=true;
+    if(first) fire();
     var tb=document.getElementById("sfxToggle"); if(tb) tb.classList.remove("wait");
     if(init()&&ctx.state==="suspended") ctx.resume().then(function(){ if(first) flush(); }).catch(function(){});
     else if(first) flush();
@@ -4181,6 +4191,7 @@
   function markRunning(){
     if(unlocked) return;
     unlocked=true;
+    fire();
     var tb=document.getElementById("sfxToggle"); if(tb) tb.classList.remove("wait");
     flush();
   }
@@ -4218,6 +4229,8 @@
     paint();
     if(!muted&&!unlocked) btn.classList.add("wait");
     btn.addEventListener("click",function(){
+      /* ketukan pertama yang baru membuka kunci audio: jangan dianggap "matikan" */
+      if(!muted && performance.now()-readyAt<800){ btn.classList.remove("attn"); window.sfx("chirp"); return; }
       muted=!muted;paint();
       try{sessionStorage.setItem("sfxMuted",muted?"1":"0");}catch(e){}
       if(!muted){unlock();window.sfx("chirp");}
@@ -4439,6 +4452,7 @@
     introTimers.forEach(clearTimeout);
     introTimers = [];
     introState = "done";
+    var sb = document.getElementById("sfxToggle"); if (sb) sb.classList.remove("attn");
     if (typeof endTour === "function") endTour();
   }
   /* Kembali dari game.html: tidak memutar tur lagi, scroll dipulihkan */
@@ -4455,6 +4469,42 @@
     }
     return back;
   }
+  function beginFly(){
+    if (introState !== "waiting") return;
+    var s0 = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.34);
+    target.x = s0.x;
+    target.y = s0.y;
+    introState = "flying";
+    hub.classList.remove("is-happy");
+    hub.classList.add("is-hyped");
+    showBubble("Wuusss~ 🚀", "reaction", 0, false);
+    sfx("whoosh");
+  }
+  function askSound(){
+    var btn = document.getElementById("sfxToggle");
+    var rep = document.getElementById("tourReplay");
+    function ready(){
+      window.removeEventListener("sfxready", ready);
+      if (btn) btn.classList.remove("attn");
+      if (introState !== "waiting") return;
+      hub.classList.add("is-happy");
+      showBubble("Suara menyala! 🎉 Ayo kita mulai!", "reaction", 0, false);
+      sfx("hello");
+      later(beginFly, 1300);
+    }
+    later(function(){
+      if (introState !== "waiting") return;
+      var st = window.__sfxState ? window.__sfxState() : { unlocked: true, muted: false };
+      if (st.unlocked || st.muted) { beginFly(); return; }   /* suara sempat terbuka otomatis */
+      var p = clampPosition(84, window.innerHeight - BOT_SIZE - 120);   /* dekat tombol suara (kiri bawah) */
+      target.x = p.x; target.y = p.y;
+      hub.classList.add("is-happy");
+      if (btn) btn.classList.add("attn");
+      if (rep) rep.classList.remove("show");
+      showBubble("Sebelum mulai, tekan tombol 🔊 di pojok kiri bawah untuk menyalakan suara ya! 👇", "lamp-guide", 0, true);
+      window.addEventListener("sfxready", ready);
+    }, 600);
+  }
   function startIntro(){
     var back = consumeReturn();
     if (back || window.scrollY > 120) {
@@ -4464,15 +4514,9 @@
       return;
     }
     introState = "waiting";
-    later(function(){
-      var s0 = menuSafeTarget(window.innerWidth / 2, window.innerHeight * 0.34);
-      target.x = s0.x;
-      target.y = s0.y;
-      introState = "flying";
-      hub.classList.add("is-hyped");
-      showBubble("Wuusss~ 🚀", "reaction", 0, false);
-      sfx("whoosh");
-    }, 700);
+    var st = window.__sfxState ? window.__sfxState() : { unlocked: true, muted: false };
+    if (st.unlocked || st.muted) later(beginFly, 700);   /* suara sudah siap / sengaja dimatikan: langsung mulai */
+    else askSound();
   }
   function introArrived(){
     introState = "talking";
@@ -4807,7 +4851,7 @@
   tourDim.addEventListener("pointerdown", function(e){ e.stopPropagation(); });
   tourReplay.addEventListener("click", function(){ window.__petStartTour(); });
   document.addEventListener("keydown", function(e){ if (tourOn && e.key === "Escape") skipTour(); });
-  window.addEventListener("load", function(){ if (!tourOn) tourReplay.classList.add("show"); });
+  window.addEventListener("load", function(){ if (!tourOn && introState !== "waiting") tourReplay.classList.add("show"); });
 
   inviteTimer = setInterval(function(){
     if (isDragging || menuOpen || introState !== "done") return;
