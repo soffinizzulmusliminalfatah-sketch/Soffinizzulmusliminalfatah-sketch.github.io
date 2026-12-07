@@ -2631,6 +2631,29 @@
   html.perf-low .sd-beam,html.perf-low .sd-pulse,html.perf-low .sd-cam{animation:none!important;mix-blend-mode:normal}
   html.perf-low .sd-card p{filter:none!important}
 
+  /* ===== Tanda "Paling Diunggulkan" ===== */
+  .mtn{position:relative}
+  .mtn.mtn-feat{border-color:rgba(251,191,36,.6);
+    background:linear-gradient(160deg,rgba(251,191,36,.09),rgba(255,255,255,.04) 45%);
+    box-shadow:0 0 0 1px rgba(251,191,36,.18),0 14px 38px rgba(245,158,11,.18);padding-top:30px}
+  .mtn.mtn-feat:hover{border-color:rgba(253,224,71,.85)}
+  .mtn-ribbon{position:absolute;top:-1px;left:16px;display:inline-flex;align-items:center;gap:6px;
+    padding:6px 13px 7px;border-radius:0 0 12px 12px;font:800 .68rem/1 "Plus Jakarta Sans",system-ui,sans-serif;
+    letter-spacing:.1em;text-transform:uppercase;color:#3b2200;overflow:hidden;
+    background:linear-gradient(135deg,#fde68a,#fbbf24 55%,#f59e0b);box-shadow:0 6px 16px rgba(245,158,11,.45)}
+  .mtn-ribbon i{font-style:normal;font-size:.8rem;display:inline-block;animation:featSpin 3.6s ease-in-out infinite}
+  .mtn-ribbon::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:featShine 3.8s ease-in-out infinite}
+  @keyframes featSpin{0%,70%,100%{transform:rotate(0) scale(1)}85%{transform:rotate(180deg) scale(1.3)}}
+  @keyframes featShine{0%,55%{left:-60%}100%{left:130%}}
+  .btn.btn-story.btn-feat{background:linear-gradient(135deg,#fbbf24,#f59e0b 50%,#c8577f);color:#2b1700;border-color:rgba(255,236,170,.8);
+    box-shadow:0 8px 24px rgba(245,158,11,.45),inset 0 1px 1px rgba(255,255,255,.5)}
+  .sd-star-tag{display:inline-flex;align-items:center;gap:7px;margin-bottom:16px;padding:7px 15px;border-radius:999px;
+    font:800 .7rem/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3b2200;
+    background:linear-gradient(135deg,#fde68a,#fbbf24 55%,#f59e0b);box-shadow:0 0 26px rgba(251,191,36,.55)}
+  .sd-star-tag i{font-style:normal;animation:featSpin 3.6s ease-in-out infinite}
+  html.perf-low .mtn-ribbon::after,html.perf-low .mtn-ribbon i,html.perf-low .sd-star-tag i{animation:none!important}
+
   @media (max-width:560px){.tour-holo{padding:11px 15px 9px}.th-body{font-size:.78rem}}
   html.perf-low .tour-beam{display:none}
   html.perf-low .tour-holo.on{animation:none}
@@ -3621,6 +3644,7 @@
   <div class="sd-scroll" id="sdScroll" tabindex="-1">
     <section class="sd-ch" data-mood="dusk" data-fx="" data-h="0" data-place="Kota Solo">
       <div class="sd-hero">
+        <div class="sd-star-tag"><i aria-hidden="true">★</i> Cerita Paling Diunggulkan</div>
         <div class="sd-eyebrow">Pendakian Gunung Sindoro via Kledung</div>
         <h2 id="sdTitle">Sindoro: Perjalanan yang Menghadirkan <em>Kenyamanan</em></h2>
         <div class="sd-meta"><span>⛰ ±3.150 mdpl</span><span>📍 Kledung, Temanggung</span><span>🔦 7 pendaki</span></div>
@@ -5939,7 +5963,7 @@ var MOUNTAINS = [
     char: "Gunung api strato berbentuk kerucut dengan jalur populer lewat Kledung, Temanggung; lebih rendah dari Sumbing namun tetap menantang dengan tanjakan terbuka berdebu dan berbatu.",
     view: "Terlihat Sumbing berdiri berdampingan, hamparan kebun tembakau, serta Merbabu, Merapi, dan Slamet saat langit cerah.",
     chal: "Jalur terbuka yang terpapar matahari dan angin, serta kawah berbau belerang di puncak; unik karena berpasangan dengan Sumbing sebagai dua gunung kembar.",
-    story: true,
+    story: true, featured: true,
     files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] }
 ];
 
@@ -6019,7 +6043,9 @@ function coverHTML(h, photo){
          '<span class="hb-ico">' + ICON[h.icon] + "</span></div>";
 }
 function mtnHTML(m){
-  return '<section class="mtn"><div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + m.n + ' kali pendakian</span></div>' +
+  return '<section class="mtn' + (m.featured ? ' mtn-feat' : '') + '">' +
+    (m.featured ? '<span class="mtn-ribbon" aria-label="Cerita paling diunggulkan"><i aria-hidden="true">★</i> Paling Diunggulkan</span>' : '') +
+    '<div class="mtn-head"><h4>' + m.name + '</h4><span class="mtn-times">' + m.n + ' kali pendakian</span></div>' +
     "<dl>" +
     "<div><dt>Lokasi</dt><dd>" + m.loc + "</dd></div>" +
     "<div><dt>Ketinggian</dt><dd>" + m.alt + "</dd></div>" +
@@ -6027,7 +6053,7 @@ function mtnHTML(m){
     "<div><dt>Pemandangan</dt><dd>" + m.view + "</dd></div>" +
     "<div><dt>Tantangan</dt><dd>" + m.chal + "</dd></div>" +
     '</dl><div class="mtn-actions">' +
-    (m.story ? '<button type="button" class="btn btn-story" data-story="' + m.key + '">📖 Lihat Cerita ' + m.name + "</button>" : "") +
+    (m.story ? '<button type="button" class="btn btn-story' + (m.featured ? ' btn-feat' : '') + '" data-story="' + m.key + '">' + (m.featured ? '⭐ Cerita Unggulan: ' : '📖 Lihat Cerita ') + m.name + "</button>" : "") +
     '<button type="button" class="btn" data-gal="' + m.key + '">Buka Galeri ' + m.name + "</button></div></section>";
 }
 function cardHTML(h){
