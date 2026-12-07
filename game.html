@@ -508,7 +508,7 @@
    ========================================================================= */
 (function(){
   var AC=window.AudioContext||window.webkitAudioContext;
-  var ctx=null,master=null,noiseBuf=null,unlocked=false,muted=false,lastAt={},lastChirp=-1;
+  var ctx=null,master=null,noiseBuf=null,unlocked=false,muted=false,lastAt={},lastChirp=-1,LOUD=1.7,pending=null;   /* LOUD = pengali kenceng suara (1 = standar lama ~0.6) */
   /* Suara selalu NYALA saat website dibuka. Pilihan "mati" hanya berlaku selama tab ini terbuka (kunjungan berikutnya nyala lagi). */
   try{localStorage.removeItem("sfxMuted");}catch(e){}
   try{muted=sessionStorage.getItem("sfxMuted")==="1";}catch(e){}
@@ -518,17 +518,19 @@
     if(!ctx){
       try{
         ctx=new AC();
-        master=ctx.createGain();master.gain.value=.55;
-        var comp=ctx.createDynamicsCompressor();
+        master=ctx.createGain();master.gain.value=1;
+        var comp=ctx.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=6;
         master.connect(comp);comp.connect(ctx.destination);
       }catch(e){ctx=null;return false;}
     }
     return true;
   }
   function unlock(){
+    var first=!unlocked;
     unlocked=true;
     var tb=document.getElementById("sfxToggle"); if(tb) tb.classList.remove("wait");
-    if(init()&&ctx.state==="suspended") ctx.resume().catch(function(){});
+    if(init()&&ctx.state==="suspended") ctx.resume().then(function(){ if(first) flush(); }).catch(function(){});
+    else if(first) flush();
   }
   ["pointerdown","pointerup","touchstart","touchend","mousedown","click","keydown"].forEach(function(ev){
     window.addEventListener(ev,unlock,{capture:true,passive:true});
@@ -545,7 +547,7 @@
     o.frequency.setValueAtTime(f0,t);
     if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(f1,t+dur*.92);
     g.gain.setValueAtTime(.0001,t);
-    g.gain.exponentialRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(vol*LOUD,t+.012);
     g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     if(vib){
       var l=ctx.createOscillator(),lg=ctx.createGain();
@@ -568,7 +570,7 @@
     if(f1) f.frequency.exponentialRampToValueAtTime(f1,t+dur);
     var g=ctx.createGain();
     g.gain.setValueAtTime(.0001,t);
-    g.gain.exponentialRampToValueAtTime(vol,t+dur*.35);
+    g.gain.exponentialRampToValueAtTime(vol*LOUD,t+dur*.35);
     g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     src.connect(f);f.connect(g);g.connect(master);
     src.start(t);src.stop(t+dur+.05);
@@ -625,8 +627,31 @@
   };
   var GAP={hover:140,chirp:140,press:30,msgIn:60,msgOut:60,curious:1500,tick:48,holoOn:300};
 
+  /* Coba menyalakan suara LANGSUNG saat halaman dibuka, tanpa menunggu ketukan. Berhasil bila browser mengizinkan
+     (mis. pengunjung sudah pernah berinteraksi dengan situs ini). Bila tidak, suara menyala pada ketukan / klik /
+     tombol pertama di mana pun di halaman, dan suara yang tertahan diputar saat itu juga. */
+  function flush(){ var p=pending; pending=null; if(p&&performance.now()-p.t<10000) window.sfx(p.n,p.a); }
+  function markRunning(){
+    if(unlocked) return;
+    unlocked=true;
+    var tb=document.getElementById("sfxToggle"); if(tb) tb.classList.remove("wait");
+    flush();
+  }
+  function tryAuto(){
+    if(!init()) return;
+    ctx.onstatechange=function(){ if(ctx.state==="running") markRunning(); };
+    try{ ctx.resume().then(function(){ if(ctx.state==="running") markRunning(); }).catch(function(){}); }catch(e){}
+    if(ctx.state==="running") markRunning();
+  }
+  tryAuto();
+
   window.sfx=function(name,arg){
-    if(muted||!unlocked||!S[name]||!init()) return;
+    if(muted||!S[name]) return;
+    if(!unlocked){                                   /* browser belum mengizinkan: ingat suara terakhir, putar saat izin turun */
+      if(name!=="tick"&&name!=="hover"&&name!=="press") pending={n:name,a:arg,t:performance.now()};
+      return;
+    }
+    if(!init()) return;
     var now=performance.now();
     if(now-(lastAt[name]||0)<(GAP[name]||40)) return;
     lastAt[name]=now;
