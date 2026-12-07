@@ -5148,7 +5148,11 @@
     hub.classList.remove("is-happy", "is-hyped", "is-squish");
     bubble.classList.remove("show");
     sfx("combo");
-    try { sessionStorage.setItem("skipIntro", "1"); sessionStorage.setItem("returnY", String(window.scrollY)); } catch (err) {}
+    try {
+      sessionStorage.setItem("skipIntro", "1");
+      sessionStorage.setItem("returnY", String(window.scrollY));
+      sessionStorage.setItem("returnUrl", location.href.split("#")[0].split("?")[0]);   /* game kembali ke file ini, apa pun namanya */
+    } catch (err) {}
     wipe.classList.add("active");
     setTimeout(function(){ window.location.href = "game.html"; }, 260);
   }
