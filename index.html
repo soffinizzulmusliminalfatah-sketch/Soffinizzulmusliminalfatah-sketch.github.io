@@ -1866,6 +1866,11 @@
     box-shadow:0 0 0 3px rgba(253,224,71,.35),0 0 26px rgba(253,224,71,.75);
     animation:sfxAttn 1s ease-in-out infinite alternate}
   .sfx-toggle.attn svg{width:24px;height:24px}
+  /* layar digelapkan, hanya tombol suara (kiri bawah) yang terang */
+  .sfx-dim{position:fixed;inset:0;z-index:89;pointer-events:none;opacity:0;transition:opacity .6s ease;
+    background:radial-gradient(circle 120px at 38px calc(100% - 38px),rgba(2,4,10,0) 0,rgba(2,4,10,0) 46px,rgba(2,4,10,.88) 120px)}
+  .sfx-dim.on{opacity:1;pointer-events:auto}
+  html.sfx-lock, html.sfx-lock body{overflow:hidden}
   @keyframes sfxAttn{from{transform:scale(1)}to{transform:scale(1.14)}}
 
   /* ---------- Chat robot ---------- */
@@ -2688,7 +2693,7 @@
                 </div>
                 <div class="id-role-big">INFORMATICS</div>
                 <div class="id-photo-area">
-                  <img src="foto_soffin.jpg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
+                  <img src="fotococard.jpeg" alt="Foto Soffin Izzul Muslimin Alfatah" width="300" height="400">
                   <div class="id-side-strip">ENGINEERING</div>
                   <div class="id-name-plate">
                     <strong>Soffin Izzul Muslimin Alfatah</strong>
@@ -4453,6 +4458,7 @@
     introTimers = [];
     introState = "done";
     var sb = document.getElementById("sfxToggle"); if (sb) sb.classList.remove("attn");
+    sfxDimOff();
     if (typeof endTour === "function") endTour();
   }
   /* Kembali dari game.html: tidak memutar tur lagi, scroll dipulihkan */
@@ -4480,12 +4486,25 @@
     showBubble("Wuusss~ 🚀", "reaction", 0, false);
     sfx("whoosh");
   }
+  function sfxDimOn(){
+    var d = document.getElementById("sfxDim");
+    if (!d) { d = document.createElement("div"); d.id = "sfxDim"; d.className = "sfx-dim"; d.setAttribute("aria-hidden", "true"); document.body.appendChild(d); }
+    void d.offsetWidth;
+    d.classList.add("on");
+    document.documentElement.classList.add("sfx-lock");
+  }
+  function sfxDimOff(){
+    var d = document.getElementById("sfxDim");
+    if (d) d.classList.remove("on");
+    document.documentElement.classList.remove("sfx-lock");
+  }
   function askSound(){
     var btn = document.getElementById("sfxToggle");
     var rep = document.getElementById("tourReplay");
     function ready(){
       window.removeEventListener("sfxready", ready);
       if (btn) btn.classList.remove("attn");
+      sfxDimOff();
       if (introState !== "waiting") return;
       hub.classList.add("is-happy");
       showBubble("Suara menyala! 🎉 Ayo kita mulai!", "reaction", 0, false);
@@ -4500,6 +4519,7 @@
       target.x = p.x; target.y = p.y;
       hub.classList.add("is-happy");
       if (btn) btn.classList.add("attn");
+      sfxDimOn();
       if (rep) rep.classList.remove("show");
       showBubble("Sebelum mulai, tekan tombol 🔊 di pojok kiri bawah untuk menyalakan suara ya! 👇", "lamp-guide", 0, true);
       window.addEventListener("sfxready", ready);
