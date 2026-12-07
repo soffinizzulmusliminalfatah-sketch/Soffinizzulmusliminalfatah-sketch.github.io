@@ -1075,7 +1075,7 @@ function mgList(){
 }
 function lockUI(){
   var n=BP.count(),N=BP.total,lk=n<N;
-  $("hLock").innerHTML=lk?'<div class="lkb" role="progressbar" aria-valuemin="0" aria-valuemax="'+N+'" aria-valuenow="'+n+'"><i style="width:'+(n/N*100)+'%"></i></div><div class="lkt">🔒 '+n+'/'+N+' halaman dikunjungi</div><div class="lkc">'+BP.pages.map(function(p){var v=BP.visited(p[0]);return '<span class="'+(v?'v':'')+'">'+(v?'✓ ':'○ ')+p[1]+'</span>'}).join("")+'</div><p class="mgn" style="text-align:left;margin-top:6px">Jelajahi semua halaman portofolio untuk membuka mini game. <a href="index.html?from=game" style="color:var(--cyan);font-weight:700">Buka website ↗</a></p>':'<div class="lkt ok">🔓 '+N+'/'+N+' halaman selesai · Semua mini game terbuka!</div><div class="lkw">🎉 '+UNMSG+'</div>';
+  $("hLock").innerHTML=lk?'<div class="lkb" role="progressbar" aria-valuemin="0" aria-valuemax="'+N+'" aria-valuenow="'+n+'"><i style="width:'+(n/N*100)+'%"></i></div><div class="lkt">🔒 '+n+'/'+N+' halaman dikunjungi</div><div class="lkc">'+BP.pages.map(function(p){var v=BP.visited(p[0]);return '<span class="'+(v?'v':'')+'">'+(v?'✓ ':'○ ')+p[1]+'</span>'}).join("")+'</div><p class="mgn" style="text-align:left;margin-top:6px">Jelajahi semua halaman portofolio untuk membuka mini game. <a href="index.html" data-home style="color:var(--cyan);font-weight:700">Buka website ↗</a></p>':'<div class="lkt ok">🔓 '+N+'/'+N+' halaman selesai · Semua mini game terbuka!</div><div class="lkw">🎉 '+UNMSG+'</div>';
   $("hSubI").textContent=lk?"🔒":"🎮";$("hSubE").textContent=lk?n+"/"+N:"🔓";
   $("hSubS").textContent=lk?"Kunjungi semua halaman dulu":"Memory, puzzle, matematika, lari, dan lainnya.";
   mgList()
@@ -1268,10 +1268,12 @@ function open(){
   sprites();
   addEventListener("keydown",kd);addEventListener("keyup",kd);pickPage()
 }
+/* Alamat website utama: file yang tadi membuka game ini (disimpan index.html); cadangan: index.html */
+function homeUrl(){try{var u=sessionStorage.getItem("returnUrl");if(u)return u}catch(e){}return "index.html"}
 function close(){
   halt();clr();keys={};
   removeEventListener("keydown",kd);removeEventListener("keyup",kd);
-  location.href="index.html?from=game"   /* kembali ke website utama */
+  location.href=homeUrl()+"?from=game"   /* kembali ke website utama */
 }
 
 root.addEventListener("click",function(e){
@@ -1311,6 +1313,7 @@ function stick(el,o){
   el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end)
 }
 stick($("bgSL"),sl);stick($("bgSR"),sr);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-home]");if(a){e.preventDefault();close()}});
 open();
 })();
 </script>
