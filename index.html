@@ -2457,6 +2457,180 @@
   .tour-holo::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
     background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
   .th-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* =====================================================================
+     SINDORO v2 — animasi imersif yang mengikuti isi cerita
+     ===================================================================== */
+  #sdStory .sd-cam{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  #sdStory[data-mood="night"] .sd-sky.night,
+  #sdStory[data-mood="dawn"]  .sd-sky.dawn,
+  #sdStory[data-mood="dark"]  .sd-sky.dark{opacity:1}
+  .sd-sky.night{background:linear-gradient(180deg,#040714 0%,#0b1330 52%,#1d2a52 100%)}
+  .sd-sky.dawn{background:linear-gradient(180deg,#141a44 0%,#5a4a86 36%,#e0788a 66%,#ffc27a 100%)}
+  .sd-sky.dark{background:linear-gradient(180deg,#02040a 0%,#060e1a 55%,#101c2b 100%)}
+  .sd-sky.summit{background:linear-gradient(180deg,#2c4f9a 0%,#6c9ad0 44%,#f1c9a2 80%,#ffe6b4 100%)}
+
+  /* bintang, bintang jatuh */
+  #sdStory[data-mood="night"] .sd-stars,#sdStory[data-mood="dark"] .sd-stars{opacity:1}
+  #sdStory[data-mood="dawn"] .sd-stars{opacity:.22}
+  #sdStory[data-mood="summit"] .sd-stars{opacity:0}
+  .sd-shoot{position:absolute;width:130px;height:2px;border-radius:2px;opacity:0;transform:rotate(-30deg);
+    background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+  .sd-shoot.a{top:13%;left:80%}.sd-shoot.b{top:24%;left:58%}.sd-shoot.c{top:8%;left:92%}
+  #sdStory[data-mood="night"] .sd-shoot,#sdStory[data-mood="warm"] .sd-shoot,#sdStory[data-mood="dark"] .sd-shoot{animation:sdShoot 9s ease-in infinite}
+  #sdStory .sd-shoot.b{animation-duration:12s;animation-delay:4s}
+  #sdStory .sd-shoot.c{animation-duration:15s;animation-delay:8s}
+  @keyframes sdShoot{0%,86%{opacity:0;transform:rotate(-30deg) translateX(0)}88%{opacity:1}100%{opacity:0;transform:rotate(-30deg) translateX(-360px)}}
+
+  /* cahaya dasar (lampu base camp / kompor / ufuk) */
+  #sdStory[data-mood="night"] .sd-glow{opacity:.32}
+  #sdStory[data-mood="dawn"] .sd-glow{opacity:.95}
+  #sdStory[data-fx="stove"] .sd-glow{opacity:.7;animation:sdFlick 2.6s ease-in-out infinite alternate}
+  @keyframes sdFlick{0%{filter:brightness(.95)}30%{filter:brightness(1.3)}55%{filter:brightness(.88)}100%{filter:brightness(1.18)}}
+
+  /* matahari: terbenam di sore hari, terbit di Pos 4, tinggi di puncak */
+  .sd-sun{position:absolute;left:24%;bottom:34%;width:min(30vw,190px);height:min(30vw,190px);
+    margin-left:calc(min(30vw,190px) / -2);border-radius:50%;opacity:0;pointer-events:none;
+    background:radial-gradient(circle,#fffbe8 0 20%,#ffd98f 23%,rgba(255,150,80,.5) 40%,rgba(255,140,80,0) 68%);
+    transform:translate3d(0,40vh,0);transition:transform 2s ease,opacity 1.6s ease}
+  #sdStory[data-mood="dusk"] .sd-sun{opacity:.95;transform:translate3d(0,3vh,0);transition:transform 3s ease,opacity 1.6s ease}
+  #sdStory[data-mood="dusk"][data-fx="sunset"] .sd-sun{opacity:.8;transform:translate3d(0,19vh,0);transition:transform 9s cubic-bezier(.3,.1,.3,1),opacity 6s ease}
+  #sdStory[data-mood="dawn"] .sd-sun{opacity:1;transform:translate3d(0,-3vh,0);transition:transform 9s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
+  #sdStory[data-mood="summit"] .sd-sun{opacity:.9;transform:translate3d(0,-17vh,0);transition:transform 9s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
+
+  #sdStory[data-mood="night"]  .sd-mount{color:#091022}
+  #sdStory[data-mood="dawn"]   .sd-mount{color:#2b2049}
+  #sdStory[data-mood="dark"]   .sd-mount{color:#030509}
+  #sdStory[data-mood="summit"] .sd-mount{color:#1d2f58}
+
+  /* lautan awan */
+  .sd-sea{position:absolute;left:0;width:200%;pointer-events:none;opacity:0;color:rgba(255,255,255,.7);
+    background-repeat:repeat-x;background-size:50% 100%;
+    background-image:radial-gradient(ellipse 18% 44% at 10% 70%,currentColor,transparent 72%),
+                     radial-gradient(ellipse 22% 52% at 34% 60%,currentColor,transparent 74%),
+                     radial-gradient(ellipse 16% 40% at 58% 72%,currentColor,transparent 72%),
+                     radial-gradient(ellipse 24% 54% at 82% 62%,currentColor,transparent 74%);
+    transition:opacity 1.8s ease,color 1.8s ease}
+  .sd-sea.s1{bottom:-3%;height:32vh;animation:sdFog 95s linear infinite}
+  .sd-sea.s2{bottom:7%;height:26vh;animation:sdFog 150s linear infinite reverse}
+  #sdStory[data-mood="dusk"]   .sd-sea{opacity:1;color:rgba(255,190,150,.55)}
+  #sdStory[data-mood="dawn"]   .sd-sea{opacity:1;color:rgba(255,206,176,.68)}
+  #sdStory[data-mood="summit"] .sd-sea{opacity:1;color:rgba(255,255,255,.82)}
+  #sdStory[data-mood="night"]  .sd-sea{opacity:.6;color:rgba(120,142,205,.28)}
+
+  /* kabut menyesuaikan suasana */
+  #sdStory[data-mood="night"] .sd-fog{opacity:.12}
+  #sdStory[data-mood="dawn"] .sd-fog.f1{opacity:.45}
+  #sdStory[data-mood="dawn"] .sd-fog.f2{opacity:.32}
+  #sdStory[data-mood="dawn"] .sd-fog.f3{opacity:.5}
+  #sdStory[data-mood="dark"] .sd-fog{opacity:.2}
+  #sdStory[data-fx="storm"] .sd-fog.f1{opacity:.78}
+  #sdStory[data-fx="storm"] .sd-fog.f3{opacity:.92}
+
+  /* senter / headlamp pendaki */
+  .sd-beam{position:absolute;left:50%;bottom:-4vh;width:140vw;height:82vh;margin-left:-70vw;opacity:0;pointer-events:none;
+    transform-origin:50% 100%;mix-blend-mode:screen;--s:1;
+    background:conic-gradient(from 336deg at 50% 100%,rgba(255,238,180,0) 0deg,rgba(255,238,180,.5) 24deg,rgba(255,238,180,0) 48deg);
+    -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.45) 58%,transparent 96%);
+            mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.45) 58%,transparent 96%);
+    transition:opacity 1.4s ease}
+  .sd-beam.b2{left:28%;--s:.58}
+  .sd-beam.b3{left:73%;--s:.5}
+  .sd-beam.rescue{left:18%;--s:.7;background:conic-gradient(from 336deg at 50% 100%,rgba(190,226,255,0) 0deg,rgba(190,226,255,.5) 24deg,rgba(190,226,255,0) 48deg)}
+  .sd-beam.rescue2{left:86%;--s:.6;background:conic-gradient(from 336deg at 50% 100%,rgba(190,226,255,0) 0deg,rgba(190,226,255,.45) 24deg,rgba(190,226,255,0) 48deg)}
+  #sdStory[data-mood="dark"] .sd-beam.b1{opacity:.9;animation:sdSway 5.8s ease-in-out infinite}
+  #sdStory[data-mood="dark"] .sd-beam.b2{opacity:.6;animation:sdSway 7.4s ease-in-out -2s infinite}
+  #sdStory[data-mood="dark"] .sd-beam.b3{opacity:.55;animation:sdSway 6.5s ease-in-out -4s infinite}
+  @keyframes sdSway{0%{transform:rotate(-6deg) scale(var(--s)) translateY(0)}25%{transform:rotate(-2deg) scale(var(--s)) translateY(-7px)}
+    50%{transform:rotate(5deg) scale(var(--s)) translateY(0)}75%{transform:rotate(2deg) scale(var(--s)) translateY(-7px)}100%{transform:rotate(-6deg) scale(var(--s)) translateY(0)}}
+  /* baterai habis: tiga senter padam satu per satu, lalu senter bantuan base camp menyala */
+  #sdStory[data-fx="lampdie"] .sd-beam.b1{animation:sdSway 5.8s ease-in-out infinite,sdDie 6s ease forwards}
+  #sdStory[data-fx="lampdie"] .sd-beam.b2{animation:sdSway 7.4s ease-in-out -2s infinite,sdDie 6s ease 1.6s forwards}
+  #sdStory[data-fx="lampdie"] .sd-beam.b3{animation:sdSway 6.5s ease-in-out -4s infinite,sdDie 6s ease 3.2s forwards}
+  #sdStory[data-fx="lampdie"] .sd-beam.rescue{animation:sdSway 6s ease-in-out infinite,sdLampOn 2s ease 9.5s forwards}
+  #sdStory[data-fx="lampdie"] .sd-beam.rescue2{animation:sdSway 6.8s ease-in-out -3s infinite,sdLampOn 2s ease 11s forwards}
+  @keyframes sdDie{0%{opacity:.9}12%{opacity:.18}16%{opacity:.8}30%{opacity:.08}36%{opacity:.5}50%{opacity:0}100%{opacity:0}}
+  @keyframes sdLampOn{from{opacity:0}to{opacity:.8}}
+  /* kebersamaan di Pos 1: senter redup */
+  #sdStory[data-fx="pulse"] .sd-beam.b1{opacity:.28;animation-duration:9s}
+  #sdStory[data-fx="pulse"] .sd-beam.b2,#sdStory[data-fx="pulse"] .sd-beam.b3{opacity:.16}
+  /* ojek: lampu motor menghentak di jalan rusak */
+  #sdStory[data-fx="ride"] .sd-beam.b1{opacity:1;animation:sdRide .55s linear infinite}
+  #sdStory[data-fx="ride"] .sd-beam.b2,#sdStory[data-fx="ride"] .sd-beam.b3{opacity:0}
+  @keyframes sdRide{0%{transform:rotate(-1.5deg) translateY(0)}25%{transform:rotate(1.2deg) translateY(-6px)}50%{transform:rotate(-.8deg) translateY(2px)}75%{transform:rotate(1.6deg) translateY(-4px)}100%{transform:rotate(-1.5deg) translateY(0)}}
+  #sdStory[data-fx="ride"] .sd-cam{animation:sdBump 1.7s ease-in-out infinite}
+  @keyframes sdBump{0%,100%{transform:translate3d(0,0,0) scale(1.03)}12%{transform:translate3d(-3px,4px,0) scale(1.03)}24%{transform:translate3d(3px,-2px,0) scale(1.03)}
+    38%{transform:translate3d(-2px,3px,0) scale(1.03)}55%{transform:translate3d(0,10px,0) scale(1.03)}62%{transform:translate3d(4px,-6px,0) scale(1.03)}78%{transform:translate3d(-3px,2px,0) scale(1.03)}}
+
+  /* embun napas / dingin */
+  .sd-frost{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease;
+    background:radial-gradient(ellipse 78% 72% at 50% 50%,transparent 42%,rgba(190,225,255,.3) 100%)}
+  #sdStory[data-fx="cold"] .sd-frost{opacity:1;animation:sdBreathe 5.5s ease-in-out infinite}
+  #sdStory[data-mood="dark"] .sd-frost{opacity:.5}
+  @keyframes sdBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .sd-ch[data-fx="cold"].in .sd-card{animation:sdShiver .5s ease .9s 3}
+  @keyframes sdShiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+
+  /* detak hangat: rasa nyaman yang datang tiba-tiba */
+  .sd-pulse{position:absolute;left:50%;top:60%;width:min(86vw,580px);height:min(86vw,580px);border-radius:50%;
+    transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,150,172,.4),rgba(255,196,128,.16) 42%,transparent 68%);
+    transition:opacity 2.4s ease;animation:sdBeat 1.9s ease-in-out infinite}
+  @keyframes sdBeat{0%,100%{transform:translate(-50%,-50%) scale(1)}14%{transform:translate(-50%,-50%) scale(1.1)}
+    28%{transform:translate(-50%,-50%) scale(1.01)}42%{transform:translate(-50%,-50%) scale(1.06)}70%{transform:translate(-50%,-50%) scale(1)}}
+  #sdStory[data-mood="warm"] .sd-pulse{opacity:.7}
+  #sdStory[data-fx="comfort"] .sd-pulse{opacity:.85;transition:opacity 3.2s ease 2.4s}
+  #sdStory[data-fx="pulse"] .sd-pulse{opacity:.65}
+
+  /* kilat & petir saat hujan */
+  .sd-flash{position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(ellipse 72% 56% at 62% 6%,rgba(238,246,255,.95),rgba(170,200,255,.45) 46%,transparent 76%)}
+  .sd-flash.on{animation:sdFlash .95s ease-out}
+  .sd-bolt{position:absolute;top:0;height:48vh;width:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 0 9px #bcd4ff)}
+  .sd-bolt.on{animation:sdFlash .95s ease-out}
+  @keyframes sdFlash{0%{opacity:0}6%{opacity:1}16%{opacity:.12}26%{opacity:.8}100%{opacity:0}}
+  #sdStory.thunder .sd-cam{animation:sdThunder .55s ease-out}
+  @keyframes sdThunder{0%,100%{transform:translate3d(0,0,0) scale(1.03)}20%{transform:translate3d(-4px,3px,0) scale(1.03)}45%{transform:translate3d(3px,-3px,0) scale(1.03)}70%{transform:translate3d(-2px,1px,0) scale(1.03)}}
+
+  /* teks muncul bertahap, mengikuti suasana */
+  .sd-card .sd-num,.sd-card p,.sd-card .big{opacity:0;transform:translate3d(0,16px,0);
+    transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1),filter 1.3s ease}
+  .sd-ch.in .sd-card .sd-num,.sd-ch.in .sd-card p,.sd-ch.in .sd-card .big{opacity:1;transform:none}
+  .sd-ch.in .sd-card .sd-num{transition-delay:.2s}
+  .sd-ch.in .sd-card p:nth-of-type(1){transition-delay:.45s}
+  .sd-ch.in .sd-card p:nth-of-type(2){transition-delay:1s}
+  .sd-ch.in .sd-card p:nth-of-type(3){transition-delay:1.55s}
+  .sd-ch.in .sd-card p:nth-of-type(4){transition-delay:2s}
+  .sd-ch.in .sd-card p:nth-of-type(5){transition-delay:2.4s}
+  .sd-ch.in .sd-card .big{transition-delay:1.7s}
+  .sd-ch[data-mood="rain"] .sd-card p,.sd-ch[data-mood="dark"] .sd-card p{filter:blur(7px)}
+  .sd-ch[data-mood="rain"].in .sd-card p,.sd-ch[data-mood="dark"].in .sd-card p{filter:none}
+  .sd-ch[data-mood="warm"].in .sd-card p{transition-duration:1.8s}
+  .sd-ch.in .sd-hero h2{animation:sdTitleIn 2.6s cubic-bezier(.2,.7,.2,1) .2s both}
+  @keyframes sdTitleIn{from{opacity:0;letter-spacing:.07em;filter:blur(10px)}to{opacity:1;letter-spacing:0;filter:blur(0)}}
+  .sd-card .big.glow{animation:sdGlowTxt 2.6s ease-in-out infinite alternate}
+  @keyframes sdGlowTxt{from{text-shadow:0 0 6px rgba(255,217,181,.2)}to{text-shadow:0 0 26px rgba(255,190,140,.85)}}
+  .sd-ch.in .sd-card .big.alarm{animation:sdAlarm 1.1s ease-in-out 1.9s 3}
+  @keyframes sdAlarm{0%,70%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-4deg)}20%,40%,60%{transform:rotate(4deg)}}
+
+  /* penanda posisi pendakian: naik ke puncak lalu turun lagi */
+  .sd-alt{position:absolute;z-index:6;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);height:46vh;
+    display:flex;align-items:stretch;gap:10px;pointer-events:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif;opacity:0;transition:opacity 1.2s ease .8s}
+  #sdStory.show .sd-alt{opacity:1}
+  .sd-alt-track{position:relative;order:2;width:2px;border-radius:2px;background:rgba(255,255,255,.24)}
+  .sd-alt-track::before,.sd-alt-track::after{content:"";position:absolute;left:-3px;width:8px;height:2px;background:rgba(255,255,255,.55)}
+  .sd-alt-track::before{top:0}.sd-alt-track::after{bottom:0}
+  .sd-alt-dot{position:absolute;left:50%;bottom:0;width:12px;height:12px;margin:0 0 -6px -6px;border-radius:50%;background:#ffd9b5;
+    box-shadow:0 0 14px 4px rgba(255,217,181,.7);transition:bottom 2.6s cubic-bezier(.4,0,.2,1)}
+  .sd-alt-lbl{order:1;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.64rem;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--sd-soft);white-space:nowrap;transition:opacity .35s ease}
+  @media (max-width:700px){.sd-alt{right:5px;height:36vh}.sd-alt-lbl{display:none}}
+
+  /* mode ringan */
+  html.perf-mid .sd-sea,html.perf-mid .sd-shoot,html.perf-mid .sd-frost{animation:none!important}
+  html.perf-low .sd-sea,html.perf-low .sd-shoot,html.perf-low .sd-flash,html.perf-low .sd-bolt,html.perf-low .sd-frost{display:none}
+  html.perf-low .sd-beam,html.perf-low .sd-pulse,html.perf-low .sd-cam{animation:none!important;mix-blend-mode:normal}
+  html.perf-low .sd-card p{filter:none!important}
+
   @media (max-width:560px){.tour-holo{padding:11px 15px 9px}.th-body{font-size:.78rem}}
   html.perf-low .tour-beam{display:none}
   html.perf-low .tour-holo.on{animation:none}
@@ -3408,9 +3582,12 @@
 
 <!-- CERITA GUNUNG SINDORO: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Sindoro (menu Hobi) -->
 <div id="sdStory" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true" data-mood="dusk">
-  <div class="sd-sky dusk"></div><div class="sd-sky climb"></div><div class="sd-sky summit"></div><div class="sd-sky rain"></div><div class="sd-sky warm"></div>
-  <div class="sd-glow"></div>
-  <div class="sd-stars" id="sdStars"></div>
+  <div class="sd-cam" aria-hidden="true">
+    <div class="sd-sky dusk"></div><div class="sd-sky night"></div><div class="sd-sky climb"></div><div class="sd-sky dawn"></div><div class="sd-sky summit"></div><div class="sd-sky rain"></div><div class="sd-sky dark"></div><div class="sd-sky warm"></div>
+    <div class="sd-glow"></div>
+    <div class="sd-stars" id="sdStars"></div>
+    <i class="sd-shoot a"></i><i class="sd-shoot b"></i><i class="sd-shoot c"></i>
+    <div class="sd-sun"></div>
   <div class="sd-mount" id="sdMount" aria-hidden="true">
     <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" fill="currentColor">
       <path opacity=".35" d="M0 400V250C90 215 170 245 260 215C360 180 430 225 520 200C620 170 700 215 800 190C900 165 1010 215 1100 195C1150 185 1180 195 1200 190V400Z"/>
@@ -3419,11 +3596,20 @@
       <path d="M0 400V352C150 330 300 362 450 346C650 326 800 366 1000 340C1100 330 1160 346 1200 340V400Z"/>
     </svg>
   </div>
-  <div class="sd-fog f2"></div><div class="sd-fog f1"></div>
-  <canvas id="sdRain" aria-hidden="true"></canvas>
-  <div class="sd-fog f3"></div>
+    <div class="sd-sea s2"></div><div class="sd-sea s1"></div>
+    <div class="sd-fog f2"></div><div class="sd-fog f1"></div>
+    <div class="sd-beam b2"></div><div class="sd-beam b3"></div><div class="sd-beam b1"></div>
+    <div class="sd-beam rescue"></div><div class="sd-beam rescue2"></div>
+    <canvas id="sdRain" aria-hidden="true"></canvas>
+    <div class="sd-fog f3"></div>
+    <div class="sd-frost"></div>
+    <div class="sd-pulse"></div>
+    <div class="sd-flash" id="sdFlash"></div>
+    <svg class="sd-bolt" id="sdBolt" viewBox="0 0 60 300" fill="none" stroke="#eaf3ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polyline points="34,0 22,92 40,96 14,200 30,204 8,300"/><polyline points="30,204 44,236 36,240 50,282" stroke-width="1.6"/></svg>
+  </div>
   <div class="sd-veil"></div>
   <div class="sd-prog" id="sdProg"></div>
+  <div class="sd-alt" aria-hidden="true"><span class="sd-alt-lbl" id="sdAltLbl">Kota Solo</span><div class="sd-alt-track"><i class="sd-alt-dot" id="sdAltDot"></i></div></div>
 
   <div class="sd-bar">
     <button type="button" id="sdBack" aria-label="Tutup cerita dan kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="lbl">Kembali</span></button>
@@ -3433,60 +3619,124 @@
   <div class="sd-toast" id="sdToast" role="status"></div>
 
   <div class="sd-scroll" id="sdScroll" tabindex="-1">
-    <section class="sd-ch" data-mood="dusk">
+    <section class="sd-ch" data-mood="dusk" data-fx="" data-h="0" data-place="Kota Solo">
       <div class="sd-hero">
-        <div class="sd-eyebrow">Cerita Pendakian</div>
-        <h2 id="sdTitle">Kabut di Lereng <em>Sindoro</em></h2>
+        <div class="sd-eyebrow">Pendakian Gunung Sindoro via Kledung</div>
+        <h2 id="sdTitle">Sindoro: Perjalanan yang Menghadirkan <em>Kenyamanan</em></h2>
         <div class="sd-meta"><span>⛰ ±3.150 mdpl</span><span>📍 Kledung, Temanggung</span><span>🔦 7 pendaki</span></div>
         <div class="sd-hint">Gulir untuk mulai</div>
       </div>
     </section>
 
-    <section class="sd-ch" data-mood="dusk">
+    <section class="sd-ch" data-mood="night" data-fx="cold" data-h="0" data-place="Base Camp Kledung">
       <div class="sd-card">
-        <div class="sd-num">Prolog · Sore berkabut</div>
-        <p>Kabut tipis menyelimuti punggung Gunung Sindoro sore itu, meninggalkan jejak basah di setiap helai daun dan jaket kami. Perjalanan ini melibatkan tujuh orang: saya, Zaki, Abil, Arel, Isah, Wanda, dan Olif. Di antara lelahnya langkah menembus jalur pendakian, ada satu cerita kecil yang membuat perjalanan ini begitu berkesan dan berbeda dari pendakian-pendakian sebelumnya.</p>
+        <div class="sd-num">Awal Perjalanan · Dari Solo</div>
+        <p>Perjalanan ini dimulai dari Kota Solo. Tepat pukul delapan pagi, kami berempat, yaitu aku, Zaki, Arel, dan Abil, berangkat menuju Gunung Sindoro via Kledung. Di sisi lain, Zaki juga mengajak tiga temannya dari Cilacap, yaitu Isah, Wanda, dan Olive. Setelah menempuh perjalanan beberapa jam, akhirnya sekitar pukul dua belas malam kami tiba di Base Camp Kledung dan bertemu dengan mereka.</p>
+        <p>Sesampainya di sana, ternyata Isah, Wanda, dan Olive sudah kedinginan karena barang sewaan sleeping bag masih dibawa oleh kami dari Solo. Melihat kondisi tersebut, kami langsung memberikan sleeping bag agar mereka bisa beristirahat dengan nyaman. Setelah semuanya beres, kami pun beristirahat untuk mempersiapkan pendakian keesokan harinya.</p>
       </div>
     </section>
 
-    <section class="sd-ch" data-mood="climb">
+    <section class="sd-ch" data-mood="climb" data-fx="" data-h="0.28" data-place="Pos 1 – Camp area">
       <div class="sd-card">
-        <div class="sd-num">I · Jalur yang licin</div>
-        <p>Di sepanjang trek yang terjal, ada momen-momen kecil ketika ia beberapa kali meminta bantuan untuk melewati jalur yang licin. Dari uluran tangan yang sederhana dan obrolan ringan di tengah kabut, perlahan-lahan tumbuh rasa nyaman yang mengejutkan di hati. Lelah yang tadinya mendera seolah luntur berganti dengan debar hangat yang menemani setiap langkah kaki menuju puncak.</p>
+        <div class="sd-num">Awal Perjalanan · Menuju Camp Area</div>
+        <p>Pagi pun tiba. Kami mulai mengurus registrasi, memeriksa perlengkapan, serta mendata logistik dan makanan yang akan dibawa. Setelah semuanya siap, kami memulai perjalanan menggunakan jasa ojek menuju Pos 1. Perjalanan ojek Sindoro cukup ekstrem dan menegangkan. Bahkan, kami sempat melihat pengendara ojek terjatuh, meskipun tidak mengalami cedera serius. Karena keterbatasan kapasitas ojek, kami harus saling menunggu hingga akhirnya seluruh anggota berkumpul kembali di Pos 1.</p>
+        <p>Dari Pos 1, kami melanjutkan perjalanan menuju Pos 2, Pos 3, hingga akhirnya tiba di camp area. Namun, saat sampai di sana, hujan mulai turun dan udara semakin dingin. Kami para lelaki berinisiatif membangun tenda, sementara teman-teman perempuan berteduh di shelter sambil merapikan barang bawaan. Setelah hujan reda dan tenda selesai didirikan, kami mengajak mereka masuk untuk menata perlengkapan.</p>
       </div>
     </section>
 
-    <section class="sd-ch" data-mood="summit">
+    <section class="sd-ch" data-mood="dusk" data-fx="sunset" data-h="0.34" data-place="Camp area">
       <div class="sd-card">
-        <div class="sd-num">II · Atap Sindoro</div>
-        <p>Singkat cerita, kami akhirnya berhasil menginjakkan kaki di tanah tertinggi Sindoro. Suasana puncak terasa begitu magis, tetapi waktu dan kondisi membuat kami harus bergerak cepat. Sayang sekali, kami tidak sempat mengabadikan momen bersama sebagai satu tim utuh.</p>
-        <p><strong>Foto puncak akhirnya hanya diabadikan berempat: saya, Zaki, Isah, dan Wanda</strong></p>
-        <p class="q">Ke mana Arel?<br>Ia memilih meringkuk tidur di area puncak karena merasa kepanasan dan malas ikut berfoto.</p>
-        <p class="q">Lalu di mana Olif dan Abil?<br>Keduanya sudah terlampau kelelahan, sehingga memilih beristirahat dan menunggu di pos sebelum puncak.</p>
-        <div class="sd-crew" aria-label="Posisi tujuh pendaki saat di puncak">
-          <h5>Tujuh lampu kepala</h5>
-          <div class="sd-pax"><i class="lamp"></i><span>Saya<small>di foto puncak</small></span></div>
-          <div class="sd-pax"><i class="lamp"></i><span>Zaki<small>di foto puncak</small></span></div>
-          <div class="sd-pax"><i class="lamp"></i><span>Isah<small>di foto puncak</small></span></div>
-          <div class="sd-pax"><i class="lamp"></i><span>Wanda<small>di foto puncak</small></span></div>
-          <div class="sd-pax zz"><i class="lamp"></i><span>Arel<small>tidur di area puncak</small></span></div>
-          <div class="sd-pax pos"><i class="lamp"></i><span>Olif &amp; Abil<small>menunggu di pos sebelum puncak</small></span></div>
-        </div>
+        <div class="sd-num">Sore · Sunset di Atas Awan</div>
+        <p>Sore harinya, alam memberikan pemandangan luar biasa. Lautan awan terbentang luas dengan sunset yang begitu indah. Rasa lelah selama perjalanan seolah terbayar lunas oleh pemandangan tersebut. Kami menikmati suasana, mengabadikan momen, dan bersyukur bisa menyaksikan keindahan alam Sindoro.</p>
       </div>
     </section>
 
-    <section class="sd-ch" data-mood="rain">
+    <section class="sd-ch" data-mood="night" data-fx="stove" data-h="0.34" data-place="Camp area">
       <div class="sd-card">
-        <div class="sd-num">III · Turun dalam hujan</div>
-        <p>Setelah puas sejenak di atap Sindoro, perjalanan turun pun dimulai. Tantangan sebenarnya baru terasa di sini. Karena terjebak cuaca hujan disertai kabut tebal yang membatasi jarak pandang, langkah kami terpaksa melambat drastis. Singkat cerita, kami baru benar-benar sampai di titik aman bawah pada pukul 03.00 dini hari dalam kondisi basah kuyup namun membawa kenangan yang tak ternilai.</p>
-        <div class="big">03.00<small>dini hari · titik aman bawah</small></div>
+        <div class="sd-num">Malam · Makan Bersama</div>
+        <p>Ketika malam tiba, kami mulai memasak makan malam bersama. Para lelaki bertugas memasak, sedangkan teman-teman perempuan membantu menyiapkan perlengkapan dan bahan makanan. Suasana semakin hangat dengan canda tawa, alunan lagu, dan langit cerah yang dihiasi bintang-bintang. Kami menikmati hidangan bersama dengan penuh kebahagiaan. Sederhana memang, tetapi justru momen seperti inilah yang membuat pendakian terasa istimewa.</p>
+        <p>Setelah selesai makan, kami mulai beristirahat untuk mempersiapkan perjalanan menuju puncak. Tepat pukul dua dini hari, alarm ponsel berbunyi membangunkan kami dari tidur. Dengan udara yang sangat dingin, kami mulai bersiap dan mengemas perlengkapan summit.</p>
+        <div class="big alarm">⏰ 02.00<small>dini hari · alarm berbunyi</small></div>
       </div>
     </section>
 
-    <section class="sd-ch" data-mood="warm">
+    <section class="sd-ch" data-mood="dark" data-fx="comfort" data-h="0.5" data-place="Jalur summit">
       <div class="sd-card">
-        <div class="sd-num">Epilog · Yang tertinggal</div>
-        <p>Pendakian ini bukan hanya tentang seberapa tinggi gunung yang berhasil kami taklukkan, tetapi tentang tawa di tengah lelah, kabut yang menyembunyikan rindu, dan rasa nyaman yang hadir tanpa diundang di lereng Sindoro.</p>
+        <div class="sd-num">Menuju Puncak · Rasa yang Datang Tiba-Tiba</div>
+        <p>Akhirnya, perjalanan menuju puncak pun dimulai. Dalam gelapnya malam, cahaya senter menjadi penerang langkah kami. Langkah demi langkah kami lalui dengan saling membantu dan meminta pertolongan ketika ada yang kesulitan. Canda tawa sesekali muncul di tengah rasa lelah. Hingga tanpa disadari, muncul rasa nyaman yang tiba-tiba datang. Entah dari mana asalnya, tetapi perasaan itu hadir begitu saja di tengah perjalanan.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="dawn" data-fx="" data-h="0.72" data-place="Pos 4 · Watu Tatah">
+      <div class="sd-card">
+        <div class="sd-num">Pos 4 · Watu Tatah</div>
+        <p>Hingga akhirnya kami sampai di Pos 4, Watu Tatah. Di sana, kami disambut oleh sunrise yang indah dengan sedikit lautan awan. Pemandangan tersebut membuat kami ingin mengabadikan setiap momen. Kami berfoto bersama, ada yang beristirahat, dan ada pula yang bergantian mengambil foto. Setelah puas menikmati suasana, kami kembali melanjutkan perjalanan menuju puncak.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="summit" data-fx="" data-h="0.86" data-place="Menuju puncak">
+      <div class="sd-card">
+        <div class="sd-num">Di Tengah Jalur</div>
+        <p>Pos demi pos kami lalui. Namun, di tengah perjalanan Olive mulai kelelahan dan akhirnya memutuskan untuk berhenti agar tidak memaksakan kondisi tubuhnya. Ia ditemani oleh Abil agar tidak sendirian. Olive dan Abil kemudian meminta kami untuk melanjutkan perjalanan terlebih dahulu dan menunggu mereka di pos sebelum puncak.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="summit" data-fx="" data-h="1" data-place="Puncak Sindoro">
+      <div class="sd-card">
+        <div class="sd-num">Puncak Sindoro</div>
+        <p>Akhirnya, aku, Isah, Zaki, Wanda, dan Arel melanjutkan perjalanan. Sesampainya di puncak, kami langsung menikmati suasana dan mengabadikan momen bersama. Sayangnya, ada sedikit rasa gengsi di antara kami untuk berfoto berdua. Akhirnya, kami memilih berfoto bersama. Arel sendiri memilih beristirahat karena sudah terlalu lelah.</p>
+        <p>Kami bahkan harus mengantre hampir satu jam hanya untuk mendapatkan foto di puncak. Antrean demi antrean kami lalui. Di tengah rasa lelah itu, ada yang bersandar di punggungku untuk beristirahat. Setelah cukup lama menunggu dan menikmati suasana puncak, akhirnya kami menyelesaikan sesi foto dan bersiap untuk turun.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="summit" data-fx="" data-h="0.86" data-place="Turun dari puncak">
+      <div class="sd-card">
+        <div class="sd-num">Perjalanan Turun · Bertemu Kembali</div>
+        <p>Dalam perjalanan turun, kami bertemu kembali dengan Olive dan Abil yang sedang beristirahat. Kami pun melanjutkan perjalanan bersama, saling membantu dan menjaga satu sama lain.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="rain" data-fx="storm" data-h="0.5" data-place="Turun · hujan dan kabut">
+      <div class="sd-card">
+        <div class="sd-num">Hujan dan Kabut</div>
+        <p>Namun, perjalanan turun ternyata tidak semudah yang dibayangkan. Hujan tiba-tiba turun dan kabut mulai menyelimuti jalur pendakian. Kami segera mengenakan jas hujan dan melanjutkan perjalanan menuju camp area. Di tengah kondisi yang semakin sulit, kami terus saling membantu, berpegangan, dan memastikan tidak ada yang tertinggal. Perjalanan terasa semakin berat, tetapi kebersamaan membuat kami tetap bertahan hingga akhirnya sampai di camp area.</p>
+        <p>Sekitar pukul tiga sore, kami akhirnya tiba di camp area. Kami memutuskan untuk beristirahat, makan, dan mengumpulkan tenaga sebelum melanjutkan perjalanan turun ke base camp. Namun, hujan kembali turun sehingga kami harus menunggu cukup lama. Hujan baru reda menjelang magrib.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="dark" data-fx="lampdie" data-h="0.3" data-place="Camp area · turun">
+      <div class="sd-card">
+        <div class="sd-num">Turun dalam Gelap</div>
+        <p>Setelah itu, kami mulai membereskan barang-barang, membersihkan area camp, dan membongkar tenda. Dengan kondisi tubuh yang sudah sangat lelah, kami akhirnya melanjutkan perjalanan turun dalam keadaan gelap gulita.</p>
+        <p>Ada satu masalah lagi yang membuat perjalanan semakin menantang. Baterai headlamp kami habis. Beruntung, pihak base camp datang menjemput dan memberikan bantuan berupa senter karena cuaca buruk membuat perjalanan kami terlambat.</p>
+        <p>Gelapnya jalur Sindoro membuat kami harus saling bergandengan dan berpegangan agar tidak terjatuh. Langkah demi langkah kami lalui dengan penuh kehati-hatian. Sesekali kami berhenti untuk beristirahat, saling bersandar, dan mengumpulkan tenaga. Di tengah dingin dan lelah, kebersamaan menjadi kekuatan untuk terus melangkah.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="dark" data-fx="pulse" data-h="0.08" data-place="Pos 1">
+      <div class="sd-card">
+        <div class="sd-num">Pos 1 · Rasa Nyaman Sekali Lagi</div>
+        <p>Akhirnya, sekitar pukul tiga dini hari, kami sampai di Pos 1. Padahal, seharusnya perjalanan turun sudah selesai sejak beberapa jam sebelumnya. Tubuh kami sudah sangat lelah dan kedinginan. Namun, di tengah dinginnya malam itu, ada seseorang yang bersandar di dekatku. Sekali lagi, rasa nyaman itu hadir, memberikan kehangatan di tengah perjalanan yang begitu melelahkan.</p>
+        <div class="big glow">03.00<small>dini hari · tiba di Pos 1</small></div>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="dark" data-fx="ride" data-h="0.02" data-place="Ojek · Base Camp">
+      <div class="sd-card">
+        <div class="sd-num">Ojek Terakhir · Base Camp</div>
+        <p>Setelah itu, kami menghubungi ojek untuk melanjutkan perjalanan menuju base camp. Aku kebetulan satu ojek dengan Isah. Namun, di tengah perjalanan, rantai motor tiba-tiba terlepas. Kami sempat berhenti untuk mencoba memperbaikinya, tetapi ternyata tidak bisa. Akhirnya, aku membantu memegangi rantai tersebut hingga kami bisa melanjutkan perjalanan turun.</p>
+        <p>Sekitar pukul empat pagi, akhirnya kami tiba di Base Camp Kledung. Dengan tubuh yang penuh kelelahan, kami langsung beristirahat dan tidur untuk memulihkan tenaga. Keesokan harinya, tiba waktunya kami kembali ke kota masing-masing.</p>
+      </div>
+    </section>
+
+    <section class="sd-ch" data-mood="warm" data-fx="" data-h="0" data-place="Kenangan">
+      <div class="sd-card">
+        <div class="sd-num">Kenangan yang Tertinggal di Sindoro</div>
+        <p>Pada akhirnya, pendakian ini bukan sekadar cerita tentang perjalanan menuju puncak Gunung Sindoro. Ada banyak hal yang kami temukan di sana: perjuangan, kepedulian, canda tawa, dan kehangatan yang tercipta di tengah perjalanan.</p>
+        <p>Kami datang dengan tujuan menikmati alam, tetapi pulang membawa cerita dan kenangan bersama orang-orang yang telah melewati setiap langkah bersama kami. Mulai dari dinginnya base camp, indahnya sunset, langit penuh bintang, perjuangan menuju puncak, hingga perjalanan turun yang penuh tantangan.</p>
+        <p>Mungkin saat itu kami hanya ingin mencapai puncak, tetapi tanpa disadari, ada banyak kenangan yang justru tercipta selama perjalanan.</p>
+        <p><strong>Karena terkadang, kita berangkat ke gunung untuk menikmati keindahan alam, tetapi justru pulang membawa cerita tentang kebersamaan dan seseorang yang diam-diam menjadi bagian paling berkesan dari perjalanan tersebut.</strong></p>
+        <p class="q">Tamat.</p>
         <div class="sd-end">
           <button type="button" class="pri" id="sdGal">Lihat galeri Sindoro</button>
           <button type="button" id="sdAgain">Baca dari awal</button>
@@ -6336,6 +6586,8 @@ if (!root) return;
 var scroller = document.getElementById("sdScroll");
 var prog = document.getElementById("sdProg");
 var mount = document.getElementById("sdMount");
+var altDot = document.getElementById("sdAltDot"), altLbl = document.getElementById("sdAltLbl"), flashEl = document.getElementById("sdFlash"), boltEl = document.getElementById("sdBolt");
+var altT = 0;
 var sndBtn = document.getElementById("sdSnd");
 var sndLbl = document.getElementById("sdSndLbl");
 var toast = document.getElementById("sdToast");
@@ -6421,10 +6673,40 @@ document.addEventListener("visibilitychange", function(){
 
 /* ---------- suasana (mood) mengikuti bab yang sedang dibaca ---------- */
 var rainTarget = 0, rainLevel = 0, drops = [], raf = 0;
-function setMood(m){
+var glowTarget = 0, glowLevel = 0, glows = [], glowKind = "fly", stormT = 0, curFx = "";
+function strike(){
+  stormT = 0;
+  if (!isOpen || curFx !== "storm") return;
+  boltEl.style.left = (12 + Math.random() * 70).toFixed(1) + "%";
+  flashEl.classList.remove("on"); boltEl.classList.remove("on"); void flashEl.offsetWidth;
+  flashEl.classList.add("on"); boltEl.classList.add("on");
+  setTimeout(function(){ if (!isOpen) return; root.classList.add("thunder"); setTimeout(function(){ root.classList.remove("thunder"); }, 600); }, 420);
+  stormT = setTimeout(strike, 3800 + Math.random() * 5200);
+}
+function stormCtl(on){
+  clearTimeout(stormT); stormT = 0;
+  if (on && !reduce && isOpen) stormT = setTimeout(strike, 1200);
+}
+function setMood(m, fx){
+  fx = fx || "";
   root.setAttribute("data-mood", m);
-  rainTarget = (m === "rain") ? 1 : (m === "climb" ? 0.12 : 0);
+  root.setAttribute("data-fx", fx);
+  curFx = fx;
+  rainTarget = (m === "rain") ? 1 : (m === "climb" ? 0.2 : 0);
+  if (m === "warm") { glowTarget = 1; glowKind = "fly"; }
+  else if (fx === "stove") { glowTarget = 0.6; glowKind = "fire"; }
+  else if (fx === "pulse") { glowTarget = 0.45; glowKind = "fly"; }
+  else glowTarget = 0;
+  stormCtl(m === "rain" && fx === "storm");
   startRain();
+}
+function setAlt(c){
+  var h = parseFloat(c.getAttribute("data-h")), p = c.getAttribute("data-place");
+  if (!isNaN(h)) altDot.style.bottom = (h * 100).toFixed(1) + "%";
+  if (p && altLbl.textContent !== p) {
+    altLbl.style.opacity = 0; clearTimeout(altT);
+    altT = setTimeout(function(){ altLbl.textContent = p; altLbl.style.opacity = 1; }, 300);
+  }
 }
 function observe(){
   if (io) io.disconnect();
@@ -6434,7 +6716,7 @@ function observe(){
   }
   io = new IntersectionObserver(function(es){
     es.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add("in"); setMood(e.target.getAttribute("data-mood")); }
+      if (e.isIntersecting) { e.target.classList.add("in"); setMood(e.target.getAttribute("data-mood"), e.target.getAttribute("data-fx")); setAlt(e.target); }
     });
   }, { root: scroller, rootMargin: "-42% 0px -42% 0px", threshold: 0 });
   [].forEach.call(root.querySelectorAll(".sd-ch"), function(c){ io.observe(c); });
@@ -6453,12 +6735,20 @@ function sizeCanvas(){
     x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
     l: 10 + Math.random() * 18, v: 11 + Math.random() * 12, a: 0.25 + Math.random() * 0.5
   });
+  glows = [];
+  var gn = Math.round(Math.min(70, window.innerWidth / 16) * (window.__perf ? __perf.parts : 1));
+  for (var k = 0; k < gn; k++) glows.push({
+    x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+    r: 0.8 + Math.random() * 1.8, p: Math.random() * 6.283, s: 0.4 + Math.random() * 0.9
+  });
 }
 function frame(){
   raf = 0;
   if (!isOpen) return;
   rainLevel += (rainTarget - rainLevel) * 0.035;
   if (Math.abs(rainTarget - rainLevel) < 0.004) rainLevel = rainTarget;
+  glowLevel += (glowTarget - glowLevel) * 0.03;
+  if (Math.abs(glowTarget - glowLevel) < 0.004) glowLevel = glowTarget;
   var w = window.innerWidth, h = window.innerHeight;
   ctx.clearRect(0, 0, w, h);
   if (rainLevel > 0.01) {
@@ -6472,7 +6762,27 @@ function frame(){
       if (d.y > h || d.x < -20) { d.y = -d.l; d.x = Math.random() * (w + 80); }
     }
   }
-  if (rainLevel > 0.01 || rainLevel !== rainTarget) raf = requestAnimationFrame(frame);
+  if (glowLevel > 0.01) {
+    var gcount = Math.floor(glows.length * glowLevel), fire = glowKind === "fire", tt = performance.now() / 1000;
+    for (var q = 0; q < gcount; q++) {
+      var g = glows[q], ga, rgb;
+      if (fire) {
+        g.y -= g.s * 0.9; g.x += Math.sin(tt * 1.4 + g.p) * 0.5;
+        if (g.y < -10) { g.y = h + 10; g.x = Math.random() * w; }
+        ga = 0.35 + 0.65 * Math.abs(Math.sin(tt * 3 + g.p)); rgb = "255,160,76";
+      } else {
+        g.x += Math.sin(tt * 0.5 + g.p) * 0.35; g.y += Math.cos(tt * 0.4 + g.p * 1.3) * 0.3 - 0.06;
+        if (g.y < -10) g.y = h + 10; if (g.x < -10) g.x = w + 10; if (g.x > w + 10) g.x = -10;
+        ga = 0.3 + 0.7 * Math.abs(Math.sin(tt * 0.9 + g.p)); rgb = "255,240,150";
+      }
+      ga *= Math.min(1, glowLevel * 1.4);
+      ctx.fillStyle = "rgba(" + rgb + "," + (ga * 0.16).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 4.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "rgba(" + rgb + "," + ga.toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 6.283); ctx.fill();
+    }
+  }
+  if (rainLevel > 0.01 || rainLevel !== rainTarget || glowLevel > 0.01 || glowLevel !== glowTarget) raf = requestAnimationFrame(frame);
 }
 function startRain(){
   if (reduce) { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); return; }
@@ -6505,7 +6815,8 @@ function openStory(trigger){
   [].forEach.call(root.querySelectorAll(".sd-ch"), function(c){ c.classList.remove("in"); });
   scroller.style.scrollBehavior = "auto"; scroller.scrollTop = 0; scroller.style.scrollBehavior = "";
   prog.style.transform = "scaleX(0)"; mount.style.transform = "";
-  rainLevel = 0; setMood("dusk");
+  rainLevel = 0; glowLevel = 0; setMood("dusk", "");
+  altDot.style.bottom = "0%"; altLbl.textContent = "Kota Solo"; altLbl.style.opacity = 1;
   sizeCanvas();
   void root.offsetWidth;
   root.classList.add("show");
@@ -6518,6 +6829,7 @@ function closeStory(){
   isOpen = false;
   root.classList.remove("show");
   pauseMusic(true);
+  stormCtl(false); glowTarget = 0;
   if (io) io.disconnect();
   setTimeout(function(){
     if (isOpen) return;
