@@ -3916,7 +3916,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah &middot; <a href="game.html" style="color:var(--cyan);font-weight:700">🎮 Arena Game</a> &middot; <a href="ezpengear.html" style="color:var(--cyan);font-weight:700">⚙️ EZ Gear Defenders<span id="ezBest"></span></a></div></footer>
+<footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah &middot; <a href="game.html" style="color:var(--cyan);font-weight:700">🎮 Arena Game</a> &middot; <a href="ezpengear.html" style="color:var(--cyan);font-weight:700">⚙️ EZ Gear Defenders</a></div></footer>
 
 <!-- CERITA GUNUNG SLAMET: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Slamet (menu Hobi) -->
 <div id="slStory" role="dialog" aria-modal="true" aria-labelledby="slTitle" aria-hidden="true" data-mood="night">
@@ -8188,10 +8188,6 @@ window.addEventListener("pageshow", function(e){
   var w = document.getElementById("pageWipe"); if (w) w.classList.remove("active");
   try { sessionStorage.removeItem("skipIntro"); sessionStorage.removeItem("returnY"); } catch (err) {}
 });
-</script>
-<script>
-/* Hubungan dengan EZ Gear Defenders: tampilkan rekor wave tertinggi (disimpan game di localStorage.ezbest) */
-(function(){try{var b=+localStorage.ezbest||0,e=document.getElementById("ezBest");if(b>0&&e)e.textContent=" · Rekor Wave "+b;}catch(x){}})();
 </script>
 </body>
 </html>
