@@ -1976,7 +1976,6 @@
   .bd-actions{margin-top:12px;opacity:0;visibility:hidden;transition:opacity .4s ease}
   .bd-banner.ready .bd-actions{opacity:1;visibility:visible}
   .bd-note{font-size:.78rem;font-weight:700;letter-spacing:.03em;color:#a5b4fc}
-  .bd-soc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:9px}
   .bd-btn{display:inline-block;cursor:pointer;font:inherit;font-size:.84rem;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
   .bd-btn.pri{background:linear-gradient(135deg,#ec4899,#8b5cf6 55%,#2563eb);border-color:rgba(255,255,255,.5)}
   .bd-go{display:block;margin:12px auto 0;width:100%}
@@ -3363,7 +3362,7 @@
       <button role="tab" aria-selected="false" data-panel="sertifikat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h5"/><path d="M15 17l1 4 2-1.4L20 21l1-4"/></svg><span class="tab-label">Sertifikat</span></button>
       <button role="tab" aria-selected="false" data-panel="social">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="tab-label">Social Media</span></button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="tab-label">Sosmed</span></button>
     </div>
 
     <!-- Projects (sub-menu: IT / Desain / Video).
@@ -5355,9 +5354,7 @@
     bdBanner.innerHTML = '<div class="bd-eyebrow">\ud83c\udf89 Selamat Ulang Tahun \ud83c\udf89</div><div class="bd-20" id="bd20">0</div><div class="bd-tahun">tahun</div>' +
       '<h2 class="bd-name">' + BDAY.name + '</h2>' +
       '<p class="bd-msg">\u201cHai semuanya! Hari ini ' + BDAY.name.split(" ")[0] + ' genap berusia ' + BDAY.age + ' tahun. Terima kasih sudah datang dan merayakannya bersama!\u201d<small>\u2014 SOFFIN-BOT \ud83e\udd16</small></p>' +
-      '<div class="bd-actions"><div class="bd-note">\u2764\ufe0f Yuk kasih like &amp; komen di sosmednya!</div>' +
-      '<div class="bd-soc"><a class="bd-btn" href="https://www.instagram.com/soppinpen_" target="_blank" rel="noopener">\ud83d\udcf8 Instagram</a>' +
-      '<a class="bd-btn" href="https://www.tiktok.com/@lionelpen_" target="_blank" rel="noopener">\ud83c\udfb5 TikTok</a></div>' +
+      '<div class="bd-actions"><div class="bd-note">\ud83d\udcac Jangan lupa tinggalkan komentar di sosmed ya!</div>' +
       '<button type="button" class="bd-btn pri bd-go" data-a="go">\u25b6 Lanjutkan tur</button></div>';
     document.body.appendChild(bdVeil); document.body.appendChild(bdFx); document.body.appendChild(bdBanner);
     bdBanner.addEventListener("click", function(e){
@@ -5545,7 +5542,7 @@
       acts: [[2200, function(){ if (window.__petLamp) { window.__petLamp(true, false); tourLit = true; } }],
              [3800, function(){ tourScrollTo(".about-grid"); }],
              [4400, function(){ var e = tqs(".about-grid"); if (e) tourSetSpot(e); }]] },
-    { ms: 9000, chip: 2,  sfx: "chirp",   tag: "Portfolio", t: "Markas karya Soffin: Projects, Keahlian, hingga Social Media. Pindai tiap tab-nya.", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 900,
+    { ms: 9000, chip: 2,  sfx: "chirp",   tag: "Portfolio", t: "Markas karya Soffin: Projects, Keahlian, hingga Sosmed. Pindai tiap tab-nya.", scroll: "#portfolio .tabs", spot: "#portfolio .tabs", delay: 900,
       acts: [[2000, function(){ tabClick("projects"); tourSetSpot(tqs("#panel-projects")); }],
              [4600, function(){ tabClick("skills"); tourSetSpot(tqs("#panel-skills")); }],
              [6900, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
@@ -7345,7 +7342,7 @@ function answer(raw){
     return { t: "Soffin kuliah Informatics Engineering di Universitas Muhammadiyah Surakarta. Keahliannya dikelompokkan per bidang:\n• Bidang IT: Java OOP, Python & Computer Vision, HTML & CSS, Git & GitHub, sistem operasi, dan komunikasi data\n• Bidang Desain & Editor: Desain Canva dan editor video CapCut\n• Bidang Olahraga: pencak silat dan hiking\n• Bidang Irama: 10 nada irama azan, hafalan 5 juz Al-Qur\'an (juz 1, 2, 28, 29, 30), dan pernah juziyah (setor 1 juz sekali duduk)", a: [{ l: "Lihat menu Keahlian", go: "skills" }] };
   }
   if (has(/ (sosmed|sosial media|medsos|instagram|tiktok|akun)/)) {
-    return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
+    return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Sosmed", go: "social" }] };
   }
   if (has(/ (kontak|hubungi|email|saran|request|permintaan|pesan|kolaborasi)/)) {
     return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa request program atau aplikasi gratis lewat menu Kontak, langsung dari formulir tanpa perlu membuka aplikasi lain.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
