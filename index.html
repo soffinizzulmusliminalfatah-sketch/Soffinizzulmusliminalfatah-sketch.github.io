@@ -1971,11 +1971,11 @@
   @keyframes bd20{from{transform:scale(1)}to{transform:scale(1.07)}}
   .bd-tahun{margin-top:-4px;font-size:.95rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#c7d2fe}
   .bd-name{margin:10px 0 8px;font-size:1.12rem;font-weight:800}
-  .bd-msg{font-size:.86rem;line-height:1.55;color:#dbe4ff}
+  .bd-msg{font-size:.84rem;line-height:1.5;color:#dbe4ff}
   .bd-msg small{display:block;margin-top:4px;color:#7dd3fc;font-weight:700}
   .bd-actions{margin-top:12px;opacity:0;visibility:hidden;transition:opacity .4s ease}
   .bd-banner.ready .bd-actions{opacity:1;visibility:visible}
-  .bd-note{font-size:.78rem;font-weight:700;letter-spacing:.03em;color:#a5b4fc}
+  .bd-note{font-size:.76rem;font-weight:700;line-height:1.45;color:#a5b4fc}
   .bd-btn{display:inline-block;cursor:pointer;font:inherit;font-size:.84rem;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
   .bd-btn.pri{background:linear-gradient(135deg,#ec4899,#8b5cf6 55%,#2563eb);border-color:rgba(255,255,255,.5)}
   .bd-go{display:block;margin:12px auto 0;width:100%}
@@ -5353,8 +5353,8 @@
     bdBanner = document.createElement("div"); bdBanner.className = "bd-banner"; bdBanner.setAttribute("role", "dialog"); bdBanner.setAttribute("aria-label", "Selamat ulang tahun ke-" + BDAY.age);
     bdBanner.innerHTML = '<div class="bd-eyebrow">\ud83c\udf89 Selamat Ulang Tahun \ud83c\udf89</div><div class="bd-20" id="bd20">0</div><div class="bd-tahun">tahun</div>' +
       '<h2 class="bd-name">' + BDAY.name + '</h2>' +
-      '<p class="bd-msg">\u201cHai semuanya! Hari ini ' + BDAY.name.split(" ")[0] + ' genap berusia ' + BDAY.age + ' tahun. Terima kasih sudah datang dan merayakannya bersama!\u201d<small>\u2014 SOFFIN-BOT \ud83e\udd16</small></p>' +
-      '<div class="bd-actions"><div class="bd-note">\ud83d\udcac Jangan lupa tinggalkan komentar di sosmed ya!</div>' +
+      '<p class="bd-msg">\u201cHai semuanya! Sistemku sempat korslet karena terlalu bahagia! Hari ini ' + BDAY.name.split(" ")[0] + ' berusia ' + BDAY.age + ' tahun. Dalam rangka itu, ' + BDAY.name.split(" ")[0] + ' membuat aku. Mungkin ini project kecil, tapi bagi ' + BDAY.name.split(" ")[0] + ' ini sangat berharga, karena ia masih dalam proses belajar. Dua puluh tahun bukan akhir, tapi awal bab baru. Terima kasih!\u201d<small>\u2014 SOFFIN-BOT \ud83e\udd16</small></p>' +
+      '<div class="bd-actions"><div class="bd-note">\ud83d\ude80 Reboot selesai, kejutan aktif! Untuk membuka hadiah level ' + BDAY.age + ', tekan \u2764\ufe0f dan tulis komentar di sosmed ya. Tidak perlu repot, doa lewat komentar dan sebuah like sudah lebih dari cukup \ud83d\udc99</div>' +
       '<button type="button" class="bd-btn pri bd-go" data-a="go">\u25b6 Lanjutkan tur</button></div>';
     document.body.appendChild(bdVeil); document.body.appendChild(bdFx); document.body.appendChild(bdBanner);
     bdBanner.addEventListener("click", function(e){
@@ -5487,7 +5487,7 @@
     if (!bdActive) { tourSchedule(tourRest, 0); return; }
     tourPauseAt = performance.now();
     bdBanner.classList.add("ready");
-    bdSay("Baca dulu ya \ud83d\ude0a Tekan \u201cLanjutkan tur\u201d kalau sudah siap!");
+    bubble.classList.remove("show");                                   /* bubble dimatikan agar tidak menutupi tulisan banner */
     sfx("chirp");
     try { bdBanner.querySelector(".bd-go").focus({ preventScroll: true }); } catch (e) {}
   }
