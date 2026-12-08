@@ -1650,6 +1650,15 @@
   .hobi-head h3{font-size:clamp(1.6rem,3.6vw,2.1rem);font-weight:800;letter-spacing:-.01em}
   .hobi-head p{color:var(--muted);font-size:.95rem;margin-top:6px}
   .hobi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .cert-soon{max-width:520px;margin:0 auto;text-align:center;padding:38px 26px;border-radius:22px;
+    background:linear-gradient(155deg, rgba(22,34,64,.82) 0%, rgba(10,16,34,.92) 100%);
+    border:1px dashed rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cert-soon .cert-ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:var(--cyan);background:rgba(255,255,255,.06);border:1px solid var(--glass-border)}
+  .cert-soon .cert-ico svg{width:32px;height:32px}
+  .cert-soon b{font-size:1.15rem;font-weight:800}
+  .cert-soon p{color:var(--muted);font-size:.92rem;margin:0}
+  .cert-soon .soon-tag{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 11px;border-radius:999px;color:#fde68a;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5)}
+  #certGrid:empty{display:none}
 
   .hb-card{
     position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;
@@ -2071,6 +2080,19 @@
     box-shadow:0 8px 22px rgba(168,85,120,.35), inset 0 1px 1px rgba(255,255,255,.35);
   }
   .btn.btn-story:hover{filter:brightness(1.1);transform:translateY(-2px)}
+  /* Cerita belum rilis: tombol redup, tidak bisa dibuka */
+  .btn.btn-story.soon{
+    background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.3);color:var(--muted);
+    box-shadow:none;cursor:not-allowed;gap:10px;flex-wrap:wrap;
+  }
+  .btn.btn-story.soon:hover{filter:none;transform:none;background:rgba(255,255,255,.05)}
+  .btn.btn-story.soon .soon-tag{
+    font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 9px;border-radius:999px;color:#fde68a;
+    background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5);
+  }
+  .btn.btn-story.soon.nudge{animation:soonNudge .4s ease}
+  @keyframes soonNudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   html.sd-lock, html.sd-lock body{overflow:hidden}
 
   #sdStory{
@@ -2717,6 +2739,42 @@
   html.perf-low .reveal-section{transition-duration:.25s;transform:none}
   html.perf-low .page-wipe{transition-duration:.18s;transform:none}
   html.tour-chat .pet-chat{height:min(44vh,330px)}
+
+  /* ---------- Lembar Irama Azan + Surat Hafalan ---------- */
+  .sheet{position:fixed;inset:0;z-index:121;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+  .sheet.open{opacity:1;visibility:visible;transition:opacity .28s ease}
+  .sheet .gal-sheet{width:min(640px,100%)}
+  .sheet.open .gal-sheet{transform:none}
+  .sh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .sh-chip{font:inherit;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 15px;border-radius:999px;
+    border:1px solid var(--glass-border);background:rgba(15,23,42,.78);transition:all .2s}
+  .sh-chip:hover{color:#fff;border-color:rgba(96,165,250,.55)}
+  .sh-chip[aria-selected="true"]{color:#fff;border-color:rgba(255,255,255,.35);background:linear-gradient(135deg,rgba(37,99,235,.85),rgba(56,189,248,.55));box-shadow:0 6px 18px rgba(37,99,235,.35)}
+  .sh-sum{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+  .sh-sum b{color:#fff}
+  .sr-list{list-style:none;display:grid;gap:8px}
+  .sr-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+  .sr-no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;
+    background:linear-gradient(135deg,rgba(37,99,235,.7),rgba(56,189,248,.5));border:1px solid rgba(255,255,255,.3)}
+  .sr-name{flex:1;min-width:0;font-weight:700;font-size:.95rem}
+  .sr-note{flex:none;font-size:.74rem;color:var(--cyan);background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .nd-list{list-style:none;display:grid;gap:10px}
+  .nd-item{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:border-color .25s,background .25s}
+  .nd-item.playing{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.08)}
+  .nd-row{display:flex;align-items:center;gap:12px}
+  .nd-btn{flex:none;width:44px;height:44px;border-radius:50%;cursor:pointer;color:#fff;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(37,99,235,.9),rgba(56,189,248,.6));box-shadow:0 6px 16px rgba(37,99,235,.35)}
+  .nd-btn svg{width:18px;height:18px}
+  .nd-btn .pa{display:none}
+  .nd-item.playing .nd-btn .pl{display:none}
+  .nd-item.playing .nd-btn .pa{display:block}
+  .nd-tx{flex:1;min-width:0}
+  .nd-tx b{display:block;font-size:.98rem}
+  .nd-tx small{color:var(--muted);font-size:.76rem}
+  .nd-bar{margin-top:10px;height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;cursor:pointer}
+  .nd-bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#38bdf8,#34d399)}
+  .nd-err{margin-top:8px;font-size:.78rem;color:#fde68a}
+  @media (max-width:620px){.sheet{padding:0}.sheet .gal-sheet{width:100%;height:100%;border-radius:0;border:0}}
 </style>
 </head>
 <body>
@@ -3146,6 +3204,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg><span class="tab-label">Keahlian</span></button>
       <button role="tab" aria-selected="false" data-panel="hobi">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg><span class="tab-label">Hobi</span></button>
+      <button role="tab" aria-selected="false" data-panel="sertifikat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h5"/><path d="M15 17l1 4 2-1.4L20 21l1-4"/></svg><span class="tab-label">Sertifikat</span></button>
       <button role="tab" aria-selected="false" data-panel="social">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="tab-label">Social Media</span></button>
     </div>
@@ -3491,13 +3551,13 @@
             <div class="pthumb g5">
               <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Irama Azan"><path d="M12 52V36a20 20 0 0 1 40 0v16"/><path d="M8 52h48"/><path d="M32 8v8"/><path d="M36 22a6 6 0 1 1-8-1 4.5 4.5 0 0 0 8 1z"/></svg>
             </div>
-            <div class="pbody"><h3>Irama Azan</h3><small>10 nada azan</small><p>Berhasil mempelajari 10 nada irama azan.</p></div>
+            <div class="pbody"><h3>Irama Azan</h3><small>10 nada azan</small><p>Berhasil mempelajari 10 nada irama azan.</p><button type="button" class="btn" data-sheet="azan">🎧 Dengarkan Nada Azan</button></div>
           </article>
           <article class="pcard">
             <div class="pthumb g4">
               <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Hafalan Al-Quran"><path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/><path d="M32 18v32"/></svg>
             </div>
-            <div class="pbody"><h3>Hafalan Al-Qur&#39;an</h3><small>5 juz</small><p>Mampu menghafal 5 juz Al-Qur&#39;an, yaitu juz 1, 2, 28, 29, dan 30.</p></div>
+            <div class="pbody"><h3>Hafalan Al-Qur&#39;an</h3><small>5 juz</small><p>Mampu menghafal 5 juz Al-Qur&#39;an, yaitu juz 1, 2, 28, 29, dan 30.</p><button type="button" class="btn" data-sheet="quran">📖 Lihat Surat yang Dihafal</button></div>
           </article>
           <article class="pcard">
             <div class="pthumb g7">
@@ -3520,6 +3580,23 @@
           <p>Di luar kuliah dan coding, saya lebih sering berada di alam terbuka dan lapangan. Pilih hobi, lalu buka galerinya.</p>
         </div>
         <div class="hobi-grid" id="hobiGrid"></div>
+      </div>
+    </div>
+
+    <!-- Sertifikat (belum ada data: tampil Coming Soon; isi kartu ke #certGrid bila siap) -->
+    <div class="panel" id="panel-sertifikat" hidden>
+      <div class="hobi-wrap">
+        <div class="hobi-head">
+          <h3>Sertifikat</h3>
+          <p>Sertifikat pelatihan, kompetisi, dan prestasi yang pernah saya raih.</p>
+        </div>
+        <div class="cert-soon">
+          <span class="cert-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h5"/><path d="M15 17l1 4 2-1.4L20 21l1-4"/></svg></span>
+          <b>Sertifikat belum dirilis</b>
+          <span class="soon-tag">Coming Soon · Belum Rilis</span>
+          <p>Koleksi sertifikat sedang disiapkan dan akan segera ditampilkan di sini.</p>
+        </div>
+        <div class="hobi-grid" id="certGrid"></div>
       </div>
     </div>
 
@@ -3917,6 +3994,18 @@
         </div>
       </div>
     </section>
+  </div>
+</div>
+
+<!-- LEMBAR IRAMA AZAN (dengarkan nada) + SURAT HAFALAN (per juz) -->
+<div class="gal sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+  <div class="gal-backdrop" id="shBackdrop"></div>
+  <div class="gal-sheet">
+    <header class="gal-head">
+      <div><h3 id="shTitle"></h3><p id="shSub"></p></div>
+      <button type="button" class="gal-x" id="shClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="gal-scroll" id="shBody"></div>
   </div>
 </div>
 
@@ -5900,7 +5989,7 @@
   var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
   function show(id){
     tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.panel===id?"true":"false");});
-    ["projects","skills","hobi","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
+    ["projects","skills","hobi","sertifikat","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
     if(id==="projects"||id==="skills")hubReset(id);
   }
   tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
@@ -6122,7 +6211,7 @@ var MOUNTAINS = [
     view: "Jalur populer seperti Bambangan menembus hutan tropis lalu terbuka menjelang puncak; dari atas tampak lautan awan, sunrise, dan siluet gunung di sekitarnya.",
     chal: "Tanjakan panjang yang nyaris tanpa jeda, suhu dingin, angin kencang, dan medan berpasir di dekat puncak menuntut stamina serta pengelolaan tenaga.",
     story: true,
-    files: ["selamet1.jpg", "selamet2.jpg", "selamet3.jpg", "selamet4.jpg"] },
+    files: ["selamet1.jpg", "selamet2.jpg", "selamet3.jpg", "selamet4.jpg", "selamet5.jpg", "selamet6.jpg", "selamet7.jpg", "selamet8.jpg", "selamet9.jpg", "selamet10.jpg"] },
   { key: "sumbing", name: "Gunung Sumbing", n: 2, alt: "±3.371 mdpl, salah satu tertinggi di Pulau Jawa",
     loc: "Jawa Tengah, di perbatasan Magelang, Wonosobo, dan Temanggung.",
     char: "Gunung api strato berlereng lebar dan terbuka; bagian atasnya minim pepohonan sehingga jalur terasa panas di siang hari dan dingin di malam hari.",
@@ -6135,7 +6224,7 @@ var MOUNTAINS = [
     view: "Terlihat Sumbing berdiri berdampingan, hamparan kebun tembakau, serta Merbabu, Merapi, dan Slamet saat langit cerah.",
     chal: "Jalur terbuka yang terpapar matahari dan angin, serta kawah berbau belerang di puncak; unik karena berpasangan dengan Sumbing sebagai dua gunung kembar.",
     story: true, featured: true,
-    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg"] },
+    files: ["sindoro1.jpg", "sindoro2.jpg", "sindoro3.jpg", "sindoro4.jpg", "sindoro5.jpg", "sindoro6.jpg", "sindoro7.jpg", "sindoro8.jpg", "sindoro9.jpg", "sindoro10.jpg", "sindoro11.jpg", "sindoro12.jpg", "sindoro13.jpg", "sindoro14.jpg", "sindoro15.jpg"] },
   { key: "lawu", name: "Gunung Lawu", n: 3, alt: "±3.265 mdpl, puncak Hargo Dumilah",
     loc: "Perbatasan Jawa Tengah dan Jawa Timur, di wilayah Karanganyar, Magetan, dan Ngawi.",
     char: "Gunung api strato berstatus istirahat dengan beberapa puncak; jalur populernya Cemoro Sewu, Cemoro Kandang, dan Candi Cetho, melewati hutan lebat lalu padang sabana di bagian atas.",
@@ -6246,6 +6335,8 @@ function coverHTML(h, photo){
   return '<div class="hb-cover ' + h.cls + '" data-photo="' + photo + '"><img class="hb-photo" alt="" decoding="async">' +
          '<span class="hb-ico">' + ICON[h.icon] + "</span></div>";
 }
+/* Galeri foto yang sudah rilis; gunung & hobi lain tampil Coming Soon */
+var GAL_READY = { slamet: 1, sindoro: 1, sumbing: 1 };
 function mtnHTML(m){
   return '<section class="mtn' + (m.featured ? ' mtn-feat' : '') + '">' +
     (m.featured ? '<span class="mtn-ribbon" aria-label="Cerita paling diunggulkan"><i aria-hidden="true">★</i> Paling Diunggulkan</span>' : '') +
@@ -6257,8 +6348,13 @@ function mtnHTML(m){
     "<div><dt>Pemandangan</dt><dd>" + m.view + "</dd></div>" +
     "<div><dt>Tantangan</dt><dd>" + m.chal + "</dd></div>" +
     '</dl><div class="mtn-actions">' +
-    (m.story ? '<button type="button" class="btn btn-story' + (m.featured ? ' btn-feat' : '') + '" data-story="' + m.key + '">' + (m.featured ? '⭐ Cerita Unggulan: ' : '📖 Lihat Cerita ') + m.name + "</button>" : "") +
-    '<button type="button" class="btn" data-gal="' + m.key + '">Buka Galeri ' + m.name + "</button></div></section>";
+    (m.story
+      ? '<button type="button" class="btn btn-story' + (m.featured ? ' btn-feat' : '') + '" data-story="' + m.key + '">' + (m.featured ? '⭐ Cerita Unggulan: ' : '📖 Lihat Cerita ') + m.name + "</button>"
+      : '<button type="button" class="btn btn-story soon" data-soon="' + m.key + '" aria-disabled="true" title="Cerita ' + m.name + ' belum rilis">🔒 Cerita ' + m.name + ' <span class="soon-tag">Coming Soon · Belum Rilis</span></button>') +
+    (GAL_READY[m.key]
+      ? '<button type="button" class="btn" data-gal="' + m.key + '">Buka Galeri ' + m.name + "</button>"
+      : '<button type="button" class="btn btn-story soon" data-soon="gal-' + m.key + '" aria-disabled="true" title="Foto ' + m.name + ' belum rilis">🔒 Foto ' + m.name + ' <span class="soon-tag">Coming Soon · Belum Rilis</span></button>') +
+    "</div></section>";
 }
 function cardHTML(h){
   if (h.feat) {
@@ -6272,7 +6368,10 @@ function cardHTML(h){
   return '<article class="hb-card' + (main ? " is-main" : "") + '" id="hobi-' + h.id + '">' + coverHTML(h, h.files[0]) +
     '<div class="hb-body">' + badgesHTML(h.badges) + "<h3>" + h.title + "</h3><p>" + h.desc + "</p>" +
     (h.note ? '<div class="hb-note">' + ICON.trophy + "<span>" + h.note + "</span></div>" : "") +
-    '<button type="button" class="btn" data-gal="' + h.id + '">' + h.btn + "</button></div></article>";
+    (GAL_READY[h.id]
+      ? '<button type="button" class="btn" data-gal="' + h.id + '">' + h.btn + "</button>"
+      : '<button type="button" class="btn btn-story soon" data-soon="gal-' + h.id + '" aria-disabled="true" title="Foto ' + h.title + ' belum rilis">🔒 Foto ' + h.title + ' <span class="soon-tag">Coming Soon · Belum Rilis</span></button>') +
+    "</div></article>";
 }
 
 var grid = $("hobiGrid");
@@ -6294,6 +6393,12 @@ var coverIO = "IntersectionObserver" in window ? new IntersectionObserver(functi
 [].slice.call(grid.querySelectorAll(".hb-cover")).forEach(function(c){ if (coverIO) coverIO.observe(c); });
 
 grid.addEventListener("click", function(e){
+  var s = e.target.closest("[data-soon]");
+  if (s) {
+    s.classList.remove("nudge"); void s.offsetWidth; s.classList.add("nudge");
+    if (window.sfx) window.sfx("menuClose");
+    return;
+  }
   var b = e.target.closest("[data-gal]");
   if (b) openGallery(b.getAttribute("data-gal"), b);
 });
@@ -6584,7 +6689,7 @@ function ask(q){
 }
 
 function norm(s){ return s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim(); }
-function galActs(keys){ return keys.map(function(k){ var g = GALS[k]; return { l: "Buka " + g.title, gal: k }; }); }
+function galActs(keys){ return keys.filter(function(k){ return GAL_READY[k] || !(MOUNTAINS.some(function(m){ return m.key === k; }) || HOBBIES.some(function(h){ return h.id === k; })); }).map(function(k){ var g = GALS[k]; return { l: "Buka " + g.title, gal: k }; }); }
 function mtnAnswer(m){
   return m.name + " sudah didaki Soffin " + (m.cnt || ("sebanyak " + m.n + " kali")) + ".\n" +
     "• Lokasi: " + m.loc + "\n• Ketinggian: " + m.alt + "\n• Karakter: " + m.char + "\n• Pemandangan: " + m.view + "\n• Tantangan: " + m.chal;
@@ -7334,6 +7439,152 @@ document.addEventListener("keydown", function(e){
 }, true);
 
 window.SlametStory = { open: openStory, close: closeStory };
+})();
+</script>
+<script>
+/* =========================================================================
+   LEMBAR IRAMA AZAN (pemutar 10 nada) + SURAT YANG DIHAFAL (per juz)
+   ========================================================================= */
+(function(){
+"use strict";
+var sheet = document.getElementById("sheet"), body = document.getElementById("shBody");
+var titleEl = document.getElementById("shTitle"), subEl = document.getElementById("shSub");
+var lastFocus = null, kind = "";
+
+/* ---- Irama Azan: ganti name:"" dengan nama nadanya (mis. "Bayati") bila ingin ditampilkan.
+        File suara: azan-nada1.mp3 ... azan-nada10.mp3 di folder yang sama dengan index.html ---- */
+var NADA = [];
+var NADA_NAMA = ["Bayyati", "Nahawand", "Rost", "Hijaz", "Jiharka", "Kurdi", "Sika", "Makkah", "Misyari Rasyid", "Madinah"];
+for (var n = 1; n <= 10; n++) NADA.push({ name: NADA_NAMA[n - 1], file: "azan-nada" + n + ".mp3" });
+
+/* ---- Hafalan: surat per juz (nomor, nama, jumlah ayat, keterangan bagian bila hanya sebagian) ---- */
+var JUZ = {
+  1:  { title: "Juz 1",  range: "Al-Fatihah 1 – Al-Baqarah 141",
+        s: [[1,"Al-Fatihah",7,""],[2,"Al-Baqarah",286,"ayat 1–141"]] },
+  2:  { title: "Juz 2",  range: "Al-Baqarah 142 – 252",
+        s: [[2,"Al-Baqarah",286,"ayat 142–252"]] },
+  28: { title: "Juz 28", range: "Al-Mujadalah – At-Tahrim",
+        s: [[58,"Al-Mujadalah",22],[59,"Al-Hasyr",24],[60,"Al-Mumtahanah",13],[61,"Ash-Shaff",14],[62,"Al-Jumu’ah",11],
+            [63,"Al-Munafiqun",11],[64,"At-Taghabun",18],[65,"Ath-Thalaq",12],[66,"At-Tahrim",12]] },
+  29: { title: "Juz 29", range: "Al-Mulk – Al-Mursalat",
+        s: [[67,"Al-Mulk",30],[68,"Al-Qalam",52],[69,"Al-Haqqah",52],[70,"Al-Ma’arij",44],[71,"Nuh",28],[72,"Al-Jinn",28],
+            [73,"Al-Muzzammil",20],[74,"Al-Muddatstsir",56],[75,"Al-Qiyamah",40],[76,"Al-Insan",31],[77,"Al-Mursalat",50]] },
+  30: { title: "Juz 30 (Juz ’Amma)", range: "An-Naba’ – An-Nas",
+        s: [[78,"An-Naba’",40],[79,"An-Nazi’at",46],[80,"’Abasa",42],[81,"At-Takwir",29],[82,"Al-Infithar",19],[83,"Al-Muthaffifin",36],
+            [84,"Al-Insyiqaq",25],[85,"Al-Buruj",22],[86,"Ath-Thariq",17],[87,"Al-A’la",19],[88,"Al-Ghasyiyah",26],[89,"Al-Fajr",30],
+            [90,"Al-Balad",20],[91,"Asy-Syams",15],[92,"Al-Lail",21],[93,"Adh-Dhuha",11],[94,"Asy-Syarh",8],[95,"At-Tin",8],
+            [96,"Al-’Alaq",19],[97,"Al-Qadr",5],[98,"Al-Bayyinah",8],[99,"Az-Zalzalah",8],[100,"Al-’Adiyat",11],[101,"Al-Qari’ah",11],
+            [102,"At-Takatsur",8],[103,"Al-’Ashr",3],[104,"Al-Humazah",9],[105,"Al-Fil",5],[106,"Quraisy",4],[107,"Al-Ma’un",7],
+            [108,"Al-Kautsar",3],[109,"Al-Kafirun",6],[110,"An-Nashr",3],[111,"Al-Lahab",5],[112,"Al-Ikhlas",4],[113,"Al-Falaq",5],[114,"An-Nas",6]] }
+};
+var JUZ_KEYS = [1, 2, 28, 29, 30];
+
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+/* ---------- Surat hafalan ---------- */
+function renderQuran(){
+  titleEl.textContent = "Surat yang Dihafal";
+  subEl.textContent = "Juz 1, 2, 28, 29, dan 30";
+  body.innerHTML = '<div class="sh-chips" role="tablist" aria-label="Pilih juz">' + JUZ_KEYS.map(function(k, i){
+    return '<button type="button" class="sh-chip" role="tab" data-juz="' + k + '" aria-selected="' + (i === 0) + '">Juz ' + k + "</button>";
+  }).join("") + '</div><div id="shJuz"></div>';
+  showJuz(1);
+}
+function showJuz(k){
+  [].forEach.call(body.querySelectorAll(".sh-chip"), function(c){ c.setAttribute("aria-selected", String(+c.dataset.juz === k)); });
+  var j = JUZ[k];
+  document.getElementById("shJuz").innerHTML =
+    '<p class="sh-sum"><b>' + esc(j.title) + "</b> · " + esc(j.range) + " · " + j.s.length + " surat</p>" +
+    '<ol class="sr-list">' + j.s.map(function(s){
+      return '<li class="sr-item"><span class="sr-no">' + s[0] + '</span><span class="sr-name">' + esc(s[1]) + "</span>" +
+        '<span class="sr-note">' + (s[3] ? esc(s[3]) : s[2] + " ayat") + "</span></li>";
+    }).join("") + "</ol>";
+}
+
+/* ---------- Irama Azan ---------- */
+var audio = null, playing = -1;
+function stopAudio(){
+  if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
+  playing = -1;
+  [].forEach.call(body.querySelectorAll(".nd-item"), function(it){
+    it.classList.remove("playing");
+    var b = it.querySelector(".nd-bar i"); if (b) b.style.transform = "scaleX(0)";
+  });
+}
+function renderAzan(){
+  titleEl.textContent = "Dengarkan Nada Azan";
+  subEl.textContent = "7 maqam azan + 3 gaya (Makkah, Misyari Rasyid, Madinah) · ketuk ▶ untuk mendengarkan suara saya";
+  body.innerHTML = '<ol class="nd-list">' + NADA.map(function(n, i){
+    return '<li class="nd-item" data-i="' + i + '"><div class="nd-row">' +
+      '<button type="button" class="nd-btn" data-play="' + i + '" aria-label="Putar nada ' + (i + 1) + '">' +
+      '<svg class="pl" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20"/></svg>' +
+      '<svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>' +
+      '<div class="nd-tx"><b>Nada ' + (i + 1) + (n.name ? " · " + esc(n.name) : "") + "</b><small>Suara Soffin</small></div></div>" +
+      '<div class="nd-bar" data-seek="' + i + '"><i></i></div><div class="nd-err" hidden></div></li>';
+  }).join("") + "</ol>";
+}
+function playNada(i){
+  var item = body.querySelector('.nd-item[data-i="' + i + '"]'), err = item.querySelector(".nd-err");
+  if (playing === i && audio && !audio.paused) { audio.pause(); item.classList.remove("playing"); return; }
+  if (playing === i && audio && audio.paused && !audio.error) { audio.play(); item.classList.add("playing"); return; }
+  stopAudio();
+  [].forEach.call(body.querySelectorAll(".nd-err"), function(e){ e.hidden = true; });
+  audio = new Audio(NADA[i].file);
+  audio.preload = "auto";
+  playing = i;
+  audio.addEventListener("timeupdate", function(){
+    if (playing !== i || !audio.duration) return;
+    item.querySelector(".nd-bar i").style.transform = "scaleX(" + (audio.currentTime / audio.duration).toFixed(4) + ")";
+  });
+  audio.addEventListener("ended", function(){ if (playing === i) stopAudio(); });
+  audio.addEventListener("error", function(){
+    if (playing !== i) return;
+    stopAudio();
+    err.hidden = false;
+    err.textContent = "Rekaman belum tersedia. Taruh file “" + NADA[i].file + "” di folder yang sama dengan index.html.";
+  });
+  var p; try { p = audio.play(); } catch (e) { p = null; }
+  if (p && p.catch) p.catch(function(){});
+  item.classList.add("playing");
+}
+
+/* ---------- Buka / tutup ---------- */
+function open(k, trigger){
+  kind = k; lastFocus = trigger || document.activeElement;
+  if (k === "quran") renderQuran(); else renderAzan();
+  body.scrollTop = 0;
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("gal-lock");
+  setTimeout(function(){ document.getElementById("shClose").focus(); }, 60);
+}
+function close(){
+  if (!sheet.classList.contains("open")) return;
+  stopAudio();
+  sheet.classList.remove("open");
+  sheet.setAttribute("aria-hidden", "true");
+  document.documentElement.classList.remove("gal-lock");
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-sheet]") : null;
+  if (t) { open(t.getAttribute("data-sheet"), t); return; }
+  if (!sheet.classList.contains("open")) return;
+  var c = e.target.closest(".sh-chip"); if (c) { showJuz(+c.dataset.juz); return; }
+  var p = e.target.closest("[data-play]"); if (p) { playNada(+p.getAttribute("data-play")); return; }
+  var s = e.target.closest("[data-seek]");
+  if (s && audio && playing === +s.getAttribute("data-seek") && audio.duration) {
+    var r = s.getBoundingClientRect();
+    audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
+  }
+});
+document.getElementById("shClose").addEventListener("click", close);
+document.getElementById("shBackdrop").addEventListener("click", close);
+document.addEventListener("keydown", function(e){
+  if (sheet.classList.contains("open") && e.key === "Escape") { e.stopPropagation(); close(); }
+}, true);
+window.Sheet = { open: open, close: close };
 })();
 </script>
 <script>
