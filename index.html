@@ -3916,7 +3916,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah &middot; <a href="game.html" style="color:var(--cyan);font-weight:700">🎮 Arena Game</a> &middot; <a href="ezpengear.html" style="color:var(--cyan);font-weight:700">⚙️ EZ Gear Defenders</a></div></footer>
+<footer><div class="wrap">&copy; 2026 Soffin Izzul Muslimin Alfatah &middot; <a href="game.html" style="color:var(--cyan);font-weight:700">🎮 Arena Game</a> &middot; <a href="ezpengear.html" style="color:var(--cyan);font-weight:700">⚙️ EZ Gear Defenders<span id="ezBest"></span></a></div></footer>
 
 <!-- CERITA GUNUNG SLAMET: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Slamet (menu Hobi) -->
 <div id="slStory" role="dialog" aria-modal="true" aria-labelledby="slTitle" aria-hidden="true" data-mood="night">
@@ -4019,6 +4019,28 @@
   </div>
 </div>
 
+<style id="sdCoverOnly">
+/* Cerita Sindoro: HANYA COVER, tanpa scroll, efek berat dimatikan supaya ringan */
+#sdStory .sd-scroll{overflow:hidden !important;overscroll-behavior:none;touch-action:none}
+#sdStory .sd-scroll > .sd-ch:not(:first-child){display:none !important}
+#sdStory .sd-scroll > .sd-ch:first-child{min-height:100vh;min-height:100svh}
+#sdStory .sd-hint,#sdStory .sd-alt,#sdStory .sd-prog{display:none !important}
+#sdStory canvas#sdRain,#sdStory .sd-beam,#sdStory .sd-shoot,#sdStory .sd-frost,#sdStory .sd-pulse,#sdStory .sd-flash,#sdStory .sd-bolt{display:none !important}
+#sdStory .sd-fog,#sdStory .sd-stars i,#sdStory .sd-sea{animation:none !important}
+#sdStory .sd-meta span,#sdStory .sd-bar button{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+#sdStory .sd-meta span{background:rgba(0,0,0,.35)}
+#sdStory .sd-hint,#sdStory .sd-alt,#sdStory .sd-prog{display:none !important}
+#sdStory canvas#sdRain,#sdStory .sd-beam,#sdStory .sd-shoot,#sdStory .sd-frost,#sdStory .sd-pulse,#sdStory .sd-flash,#sdStory .sd-bolt{display:none !important}
+#sdStory .sd-fog,#sdStory .sd-stars i,#sdStory .sd-sea{animation:none !important}
+#sdStory .sd-meta span,#sdStory .sd-bar button{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+#sdStory .sd-meta span{background:rgba(0,0,0,.35)}
+#sdStory .sd-locked{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:9px 18px;border-radius:999px;
+  font:700 .78rem "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;color:#fde68a;
+  background:rgba(245,158,11,.16);border:1px dashed rgba(251,191,36,.6)}
+#sdStory .sd-locked b{color:#fff}
+.btn.btn-story .lock-tag{display:inline-block;margin-left:8px;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 9px;border-radius:999px;color:#fde68a;background:rgba(20,12,0,.55);border:1px solid rgba(251,191,36,.55);vertical-align:middle}
+</style>
 <!-- CERITA GUNUNG SINDORO: dibuka dari tombol "Lihat Cerita" pada kartu Gunung Sindoro (menu Hobi) -->
 <div id="sdStory" role="dialog" aria-modal="true" aria-labelledby="sdTitle" aria-hidden="true" data-mood="dusk">
   <div class="sd-cam" aria-hidden="true">
@@ -5587,7 +5609,7 @@
              [4900, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
     { ms: 3500, chip: 3,  sfx: "curious", tag: "Hobi", t: "Kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto.", scroll: "#portfolio .tabs",
       acts: [[300, function(){ tabClick("hobi"); }], [1200, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
-    { ms: 7500, chip: 3,  sfx: "curious", tag: "Cerita Sindoro", story: "SindoroStory", skipLow: true, scroll: '[data-story="sindoro"]', spot: '[data-story="sindoro"]', delay: 300, sdelay: 2000, gap: 500, close: 5500, pick: [0, 4, 7, 10, 14], t: "Sindoro, 7 pendaki dari Kledung: sunset di atas awan, malam penuh bintang, puncak 3.150 mdpl, lalu hujan badai dan headlamp padam. Bacalah sambil menikmati musik di menu Hobi!" },
+    { ms: 7500, chip: 3,  sfx: "curious", tag: "Cerita Sindoro", story: "SindoroStory", skipLow: true, scroll: '[data-story="sindoro"]', spot: '[data-story="sindoro"]', delay: 300, sdelay: 2000, gap: 500, close: 5500, pick: [0], t: "Sindoro, 7 pendaki dari Kledung: sunset di atas awan, malam penuh bintang, puncak 3.150 mdpl, lalu hujan badai dan headlamp padam. Bacalah sambil menikmati musik di menu Hobi!" },
     { ms: 4500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Request program atau aplikasi gratis lewat formulir ini, dan temukan akun media sosial Soffin.", scroll: "#contact .section-title", spot: "#form", delay: 1000,
       acts: [[1800, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! \uD83D\uDD25", 50); } }]] },
     { ms: 3500, chip: 5,  sfx: "pop",     tag: "Game", t: "Arena hiburan di halaman tersendiri: berburu kelelawar dan mini game. Buka lewat tombol Game di menu ini!", scroll: "top" },
@@ -6324,9 +6346,33 @@
     } catch (err) {}
     wipe.classList.add("active");
     var dest = (e.currentTarget && e.currentTarget.getAttribute("href")) || "game.html";
-    setTimeout(function(){ window.location.href = dest; }, 260);
+    prefetchPage(dest);
+    setTimeout(function(){ window.location.href = dest; }, 200);
+    /* Pengaman: bila pindah halaman gagal/tertahan, layar tidak terkunci gelap */
+    setTimeout(function(){ wipe.classList.remove("active"); }, 5000);
   }
-  [].forEach.call(document.querySelectorAll('a[href="game.html"], a[href="ezpengear.html"]'), function(a){ a.addEventListener("click", goGame); });
+  /* Muat halaman game lebih dulu di latar belakang, sehingga saat diklik langsung terbuka */
+  var prefetched = {};
+  function prefetchPage(url){
+    if (!url || prefetched[url]) return;
+    prefetched[url] = 1;
+    try {
+      var l = document.createElement("link");
+      l.rel = "prefetch"; l.href = url; l.as = "document";
+      document.head.appendChild(l);
+    } catch (err) {}
+  }
+  var gameLinks = document.querySelectorAll('a[href="game.html"], a[href="ezpengear.html"]');
+  [].forEach.call(gameLinks, function(a){
+    a.addEventListener("click", goGame);
+    var pf = function(){ prefetchPage(a.getAttribute("href")); };
+    a.addEventListener("pointerenter", pf, {passive:true});
+    a.addEventListener("touchstart", pf, {passive:true});
+    a.addEventListener("focus", pf);
+  });
+  /* Begitu menu robot dibuka, siapkan halaman game */
+  bot.addEventListener("click", function(){ prefetchPage("game.html"); }, {passive:true});
+  if ("requestIdleCallback" in window) requestIdleCallback(function(){ prefetchPage("game.html"); }, {timeout:4000});
 
   var revealObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -7724,8 +7770,9 @@ window.addEventListener("resize", function(){ if (isOpen) sizeCanvas(); });
 
 /* ---------- progres + paralaks ---------- */
 var ticking = false;
+/* cover-only: tidak ada scroll, jadi paralaks dimatikan */
 scroller.addEventListener("scroll", function(){
-  if (ticking) return; ticking = true;
+  if (true) return; if (ticking) return; ticking = true;
   requestAnimationFrame(function(){
     ticking = false;
     var max = scroller.scrollHeight - scroller.clientHeight;
@@ -8188,6 +8235,10 @@ window.addEventListener("pageshow", function(e){
   var w = document.getElementById("pageWipe"); if (w) w.classList.remove("active");
   try { sessionStorage.removeItem("skipIntro"); sessionStorage.removeItem("returnY"); } catch (err) {}
 });
+</script>
+<script>
+/* Hubungan dengan EZ Gear Defenders: tampilkan rekor wave tertinggi (disimpan game di localStorage.ezbest) */
+(function(){try{var b=+localStorage.ezbest||0,e=document.getElementById("ezBest");if(b>0&&e)e.textContent=" · Rekor Wave "+b;}catch(x){}})();
 </script>
 </body>
 </html>
