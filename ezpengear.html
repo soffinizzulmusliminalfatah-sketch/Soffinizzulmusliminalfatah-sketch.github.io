@@ -4,6 +4,7 @@
 #ld{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 38%,#2c4c92,#0d1220 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s,visibility .5s}#ld.off{opacity:0;visibility:hidden}
 .gs{height:96px;display:flex;align-items:center}.gs span{display:inline-block;font-size:74px;animation:sp 2.2s linear infinite}.gs span+span{font-size:48px;margin-left:-10px;margin-top:34px;animation-direction:reverse}@keyframes sp{to{transform:rotate(360deg)}}
 #ld h1{margin:14px 0 4px;font-size:26px;letter-spacing:.5px}#lt{height:22px;font-size:14px;opacity:.85;text-align:center;padding:0 24px}#lb{width:250px;height:13px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:12px}#lb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb53a,#ff6a3a);transition:width .2s}#lp{margin-top:8px;font-size:12px;opacity:.7}</style></head><body>
+<a id="bk" href="index.html?from=game">&larr; Beranda</a>
 <div id="ld"><div class="gs"><span>⚙️</span><span>⚙️</span></div><h1>EZ Gear Defenders</h1><div id="lt">Mengumpulkan pasukan…</div><div id="lb"><i></i></div><div id="lp">0%</div></div>
 <canvas id="c" width="480" height="854"></canvas>
 <script>
@@ -148,4 +149,5 @@ const TIPS=['Gabungkan 2 gear yang sama untuk naik level ⚙️','Kavaleri 🐎 
 let lp=0,ti=0;const lt=document.getElementById('lt'),lb=document.querySelector('#lb i'),lq=document.getElementById('lp');
 const li=setInterval(()=>{lp=Math.min(100,lp+4+R()*9);lb.style.width=lp+'%';lq.textContent=Math.floor(lp)+'%';if(lp>=100){clearInterval(li);setTimeout(()=>document.getElementById('ld').classList.add('off'),250)}},140);
 setInterval(()=>{lt.textContent=TIPS[++ti%TIPS.length]},900);
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('bk');if(!b)return;b.addEventListener('click',function(){try{sessionStorage.setItem('skipIntro','1')}catch(e){}});})();</script>
+</body></html>
