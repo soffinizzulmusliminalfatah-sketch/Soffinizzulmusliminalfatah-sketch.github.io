@@ -3665,13 +3665,14 @@
       <h2 class="section-title">Hubungi saya</h2>
       <div class="contact-grid">
         <div class="panelbox">
-          <h3>Kirim saran</h3>
-          <p>Terbuka untuk belajar bersama dan kolaborasi. Tulis pesanmu.</p>
+          <h3>Request program / aplikasi gratis</h3>
+          <p>Butuh website, aplikasi, atau program sederhana? Ceritakan idemu di sini, gratis tanpa biaya.</p>
           <form id="form">
             <label class="field"><input type="text" id="f-name" placeholder="Nama (boleh dikosongkan)" maxlength="60" autocomplete="name"></label>
-            <label class="field"><textarea id="f-msg" placeholder="Tulis pesanmu di sini" maxlength="1500" required></textarea></label>
+            <label class="field"><input type="text" id="f-contact" placeholder="WhatsApp / email agar bisa dihubungi (opsional)" maxlength="80" autocomplete="off"></label>
+            <label class="field"><textarea id="f-msg" placeholder="Program atau aplikasi apa yang kamu butuhkan? Jelaskan fungsinya dan siapa yang akan memakainya." maxlength="1500" required></textarea></label>
             <label class="field"><input class="hp" type="text" id="f-honey" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
-            <button class="btn" type="submit" id="f-btn">Kirim saran</button>
+            <button class="btn" type="submit" id="f-btn">Kirim request</button>
             <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -5096,7 +5097,7 @@
              [6900, function(){ tabClick("social"); tourSetSpot(tqs("#panel-social")); }]] },
     { ms: 5000, chip: 3,  sfx: "curious", tag: "Hobi", t: "Kisah petualangan di alam terbuka dan lapangan, lengkap dengan galeri foto.", scroll: "#portfolio .tabs",
       acts: [[300, function(){ tabClick("hobi"); }], [1500, function(){ tourSetSpot(tqs("#hobiGrid")); }]] },
-    { ms: 6500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Kirim saran untuk Soffin lewat formulir ini, dan temukan akun media sosialnya.", scroll: "#contact .section-title", spot: "#form", delay: 1000,
+    { ms: 6500, chip: 4,  sfx: "msgIn",   tag: "Contact", t: "Request program atau aplikasi gratis lewat formulir ini, dan temukan akun media sosial Soffin.", scroll: "#contact .section-title", spot: "#form", delay: 1000,
       acts: [[3000, function(){ var f = tqs("#f-msg"); if (f) { tourTyped = true; typeInto(f, "Websitenya keren banget! \uD83D\uDD25", 70); } }]] },
     { ms: 6000, chip: 5,  sfx: "pop",     tag: "Game", t: "Arena hiburan di halaman tersendiri: berburu kelelawar dan mini game. Buka lewat tombol Game di menu ini!", scroll: "top" },
     { ms: 7500, chip: 6,  sfx: "chirp",   tag: "Tanya", t: "Ngobrol langsung denganku soal profil, hobi, project, dan keahlian Soffin.", scroll: "top", mode: "chat",
@@ -6051,37 +6052,41 @@ document.querySelectorAll(".car").forEach(function(c){
     e.preventDefault();
     var name = document.getElementById("f-name").value.trim();
     var msg  = document.getElementById("f-msg").value.trim();
+    var contact = document.getElementById("f-contact").value.trim();
     if (document.getElementById("f-honey").value) return;          /* jebakan bot */
-    if (!msg) { status("err", "Tulis pesanmu dulu ya."); return; }
+    if (!msg) { status("err", "Tulis dulu program atau aplikasi yang kamu butuhkan ya."); return; }
     if (Date.now() - last < 20000) { status("err", "Tunggu sebentar sebelum mengirim lagi."); return; }
 
     btn.disabled = true; btn.textContent = "Mengirim...";
     status("", "");
 
+    var payload = { name: name || "Anonim", kontak: contact || "(tidak diisi)", request: msg };
+
     fetch("https://formsubmit.co/ajax/" + MAIL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        name: name || "Anonim",
-        message: msg,
-        _subject: "Saran baru dari website portofolio",
-        _template: "table",
-        _captcha: "false"
-      })
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: payload.name,
+          kontak: payload.kontak,
+          request: payload.request,
+          _subject: "Request program/aplikasi baru dari website portofolio",
+          _template: "table",
+          _captcha: "false"
+        })
     }).then(function(r){
-      return r.json().then(function(d){ return { ok: r.ok, d: d }; });
-    }).then(function(res){
-      var okFlag = res.ok && (res.d.success === true || res.d.success === "true");
-      if (!okFlag) throw new Error("gagal");
+      return r.json().then(function(d){
+        if (!(r.ok && (d.success === true || d.success === "true"))) throw new Error("mail");
+      });
+    }).then(function(){
       last = Date.now();
       form.reset();
-      status("ok", "Terima kasih! Sarannya sudah terkirim.");
+      status("ok", "Terima kasih! Request-mu sudah terkirim.");
     }).catch(function(){
-      var mailto = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Saran untuk portofolio") +
-                   "&body=" + encodeURIComponent(msg);
+      var mailto = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Request program/aplikasi gratis") +
+                   "&body=" + encodeURIComponent(msg + (contact ? "\n\nKontak: " + contact : ""));
       status("err", "Pesan belum terkirim. Coba lagi sebentar lagi, atau <a href=\"" + mailto + "\">kirim lewat aplikasi email</a>.");
     }).then(function(){
-      btn.disabled = false; btn.textContent = "Kirim saran";
+      btn.disabled = false; btn.textContent = "Kirim request";
     });
   });
 })();
@@ -6852,8 +6857,8 @@ function answer(raw){
   if (has(/ (sosmed|sosial media|medsos|instagram|tiktok|akun)/)) {
     return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
   }
-  if (has(/ (kontak|hubungi|email|saran|pesan|kolaborasi)/)) {
-    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa kirim saran lewat menu Kontak tanpa perlu mengisi email.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
+  if (has(/ (kontak|hubungi|email|saran|request|permintaan|pesan|kolaborasi)/)) {
+    return { t: "Soffin terbuka untuk belajar bersama dan kolaborasi. Kamu bisa request program atau aplikasi gratis lewat menu Kontak, langsung dari formulir tanpa perlu membuka aplikasi lain.", a: [{ l: "Ke menu Kontak", go: "contact" }] };
   }
 
   return { t: "Hmm, aku belum paham pertanyaan itu 😅 Aku bisa menjawab seputar Soffin: profil, hobi, project (IT, desain, video), keahlian, dan media sosial. Coba salah satu pertanyaan di bawah ya!", a: [HOBI_GO, PROJ_GO] };
