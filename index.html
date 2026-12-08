@@ -47,12 +47,16 @@
     if (rank[sv[0]] !== undefined && Date.now() - (+sv[1] || 0) < 432e5) capTo(sv[0], "tersimpan dari sesi sebelumnya");
   } catch (e) {}
 
+  var rec = tier;                                   /* tingkat yang DISARANKAN untuk perangkat ini (sebelum pilihan manual) */
   var q = (location.search.match(/[?&]perf=(low|mid|high)/) || [])[1];
+  var pref = ""; try { pref = localStorage.getItem("perfPref") || ""; } catch (e) {}   /* pilihan manual pengunjung lewat menu Grafik */
+  if (rank[pref] === undefined) pref = "";
   if (q) { tier = q; why = ["manual ?perf=" + q]; }
+  else if (pref) { tier = pref; why = ["pilihan pengunjung: " + pref]; }
 
   /* fps: batas frame rate per tier (0 = tanpa batas). dpr/bats/parts: skala resolusi canvas, kelelawar, partikel */
   var SET = { high: [2, 1, 1, 0], mid: [1.5, .6, .7, 60], low: [1, .33, .4, 30] };
-  var P = window.__perf = { tier: tier, dpr: 2, bats: 1, parts: 1, cap: 0, cores: cores, mem: mem, gpu: gpu, reduce: reduce, save: save, why: why, locked: !!q };
+  var P = window.__perf = { tier: tier, dpr: 2, bats: 1, parts: 1, cap: 0, cores: cores, mem: mem, gpu: gpu, reduce: reduce, save: save, why: why, locked: !!(q || pref), rec: rec, pref: pref, lastAuto: false };
   function apply(t, live, store){
     P.tier = t; P.dpr = SET[t][0]; P.bats = SET[t][1]; P.parts = SET[t][2]; P.cap = SET[t][3];
     d.classList.remove("perf-high", "perf-mid", "perf-low"); d.classList.add("perf-" + t);
@@ -61,6 +65,16 @@
     if (/[?&]perfdebug/.test(location.search)) console.info("[perf]", t, why.join("; ") || "spek mumpuni", P);
   }
   apply(tier, false, false);
+  /* Dipakai menu Grafik: P.set("low"|"mid"|"high") = pilih manual (disimpan, FPS-monitor berhenti menurunkan); P.set(null, true) = kembali otomatis */
+  P.set = function(t, auto){
+    if (auto) {
+      try { localStorage.removeItem("perfPref"); } catch (e) {}
+      P.locked = false; P.pref = ""; why.push("kembali otomatis"); apply(rec, true, false); return;
+    }
+    if (rank[t] === undefined) return;
+    try { localStorage.setItem("perfPref", t); } catch (e) {}
+    P.locked = true; P.pref = t; why.push("pilihan pengunjung: " + t); apply(t, true, false);
+  };
 
   /* Pembatas frame rate: tier low = 30fps, mid = 60fps (menahan layar 90/120Hz). high = tanpa batas.
      Dibungkus di requestAnimationFrame supaya semua animasi di halaman ikut tanpa mengubah kodenya. */
@@ -83,18 +97,18 @@
 
   /* Baterai lemah (Chrome/Android): turunkan ke mid sementara, tidak disimpan */
   try {
-    if (!q && n.getBattery) n.getBattery().then(function(b){
-      function chk(){ if (!b.charging && b.level <= 0.2 && rank[P.tier] > rank.mid) { why.push("baterai <=20%"); apply("mid", true, false); } }
+    if (n.getBattery) n.getBattery().then(function(b){
+      function chk(){ if (!P.locked && !b.charging && b.level <= 0.2 && rank[P.tier] > rank.mid) { why.push("baterai <=20%"); apply("mid", true, false); } }
       chk(); b.addEventListener("levelchange", chk); b.addEventListener("chargingchange", chk);
     });
   } catch (e) {}
 
   /* Pemantau FPS nyata: sering patah-patah -> turunkan tier (tidak pernah dinaikkan lagi agar stabil) */
-  if (q || !raf0) return;
+  if (!raf0) return;
   var last = 0, frames = 0, slow = 0, winStart = 0, bad = 0, cool = 0;
   function tick(now){
     raf0.call(window, tick);
-    if (document.hidden) { last = 0; winStart = 0; return; }
+    if (document.hidden || P.locked) { last = 0; winStart = 0; return; }       /* dipilih manual: jangan diubah-ubah otomatis */
     if (!last) { last = now; winStart = now; frames = slow = 0; return; }
     var dt = now - last; last = now;
     if (dt > 400) { winStart = now; frames = slow = 0; return; }       /* abaikan jeda besar (ganti tab / loading) */
@@ -102,7 +116,7 @@
     if (now - winStart >= 1500) {
       var ratio = slow / Math.max(1, frames);
       if (now > cool && P.tier !== "low" && ratio > 0.45) bad++; else if (ratio < 0.25) bad = 0;
-      if (bad >= 2) { why.push("FPS rendah"); apply(P.tier === "high" ? "mid" : "low", true, true); bad = 0; cool = now + 2500; }
+      if (bad >= 2) { why.push("FPS rendah"); P.lastAuto = true; apply(P.tier === "high" ? "mid" : "low", true, true); bad = 0; cool = now + 2500; }
       winStart = now; frames = slow = 0;
     }
   }
@@ -1884,6 +1898,41 @@
   html.sfx-lock, html.sfx-lock body{overflow:hidden}
   @keyframes sfxAttn{from{transform:scale(1)}to{transform:scale(1.14)}}
 
+  /* ===== MENU GRAFIK: 1 Rendah / 2 Sedang / 3 Tinggi (sengaja tanpa blur agar ringan) ===== */
+  .gfx-toggle{position:fixed;left:16px;bottom:66px;z-index:91;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;
+    background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.4);
+    box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 1px rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s;-webkit-tap-highlight-color:transparent}
+  .gfx-toggle:hover{transform:scale(1.08)}
+  .gfx-toggle svg{width:20px;height:20px}
+  .gfx-toggle b{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font-size:.68rem;font-weight:800;line-height:18px;text-align:center;background:#38bdf8;color:#04121f;box-shadow:0 0 8px rgba(56,189,248,.7)}
+  html.sfx-lock .gfx-toggle{opacity:0;pointer-events:none}
+  .gfx-panel{position:fixed;left:16px;bottom:118px;z-index:96;width:min(320px,calc(100vw - 32px));padding:14px 14px 10px;border-radius:18px;color:var(--text);
+    background:linear-gradient(155deg,#10203f,#070d1c);border:1px solid rgba(148,197,255,.28);box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 26px rgba(56,189,248,.16);
+    opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);transform-origin:0 100%;transition:opacity .2s ease,transform .25s ease,visibility 0s linear .25s}
+  .gfx-panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .gfx-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem}
+  .gfx-head svg{width:18px;height:18px;color:var(--cyan)}
+  .gfx-x{margin-left:auto;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font:inherit;font-size:.8rem;line-height:1}
+  .gfx-info{margin:6px 0 8px;font-size:.74rem;line-height:1.5;color:var(--muted)}
+  .gfx-opt{display:flex;gap:10px;width:100%;align-items:flex-start;text-align:left;padding:9px 10px;margin-top:6px;border-radius:12px;cursor:pointer;color:inherit;font:inherit;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent}
+  .gfx-opt .n{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:rgba(56,189,248,.16);color:#7dd3fc}
+  .gfx-opt strong{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.86rem}
+  .gfx-opt small{display:block;margin-top:2px;font-size:.72rem;line-height:1.4;color:var(--muted)}
+  .gfx-opt.on{border-color:#38bdf8;background:rgba(56,189,248,.14);box-shadow:0 0 0 1px rgba(56,189,248,.5)}
+  .gfx-opt.on .n{background:#38bdf8;color:#04121f}
+  .gfx-opt em{font-style:normal;font-size:.58rem;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:#fde047;color:#3b2a00;text-transform:uppercase}
+  .gfx-foot{display:flex;justify-content:space-between;gap:8px;margin-top:8px;min-height:28px}
+  .gfx-link{background:none;border:0;color:var(--cyan);font:inherit;font-size:.76rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:5px 2px}
+  .gfx-foot [hidden]{display:none}
+  .gfx-toast{position:fixed;left:16px;bottom:118px;z-index:96;max-width:min(300px,calc(100vw - 32px));padding:10px 13px;border-radius:12px;font-size:.78rem;line-height:1.45;color:#fff;
+    background:linear-gradient(155deg,#10203f,#070d1c);border:1px solid rgba(148,197,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+  .gfx-toast.show{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
+  html.gfx-lock, html.gfx-lock body{overflow:hidden}
+  /* efek cahaya tur yang berat hanya di grafik Tinggi */
+  html:not(.perf-high) #tbCore{filter:none!important}
+  html:not(.perf-high) .tour-beam{mix-blend-mode:normal}
+
   /* ---------- Chat robot ---------- */
   .radial-item{cursor:pointer;font:inherit;padding:0}
   .pet-chat{
@@ -2471,25 +2520,42 @@
   .pet-bubble.tour.pop{animation:tourPop .38s cubic-bezier(.34,1.56,.64,1)}
   @keyframes tourPop{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
   /* ===== HOLOGRAM PENJELAS TUR (gaya teknologi, teks diketik) ===== */
-  .tour-beam{position:fixed;left:0;top:0;width:100%;height:100%;z-index:89;pointer-events:none;opacity:0;transition:opacity .35s ease}
+  .tour-beam{position:fixed;left:0;top:0;width:100%;height:100%;z-index:94;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity .35s ease}
   .tour-beam.on{opacity:1}
+  /* cahaya proyektor dari robot: kerucut berdenyut, tepi mengalir, partikel naik ke hologram */
+  .tour-beam.on #tbPoly{animation:tbPulse 2.4s ease-in-out infinite}
+  .tour-beam.on #tbCore{animation:tbPulse 1.3s ease-in-out infinite reverse;filter:blur(6px)}
+  .tour-beam.on #tbGlowC{animation:tbGlowPulse 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .tb-edge{stroke:rgba(165,243,252,.75);stroke-width:1.4;stroke-dasharray:5 9;stroke-linecap:round;animation:tbFlow .7s linear infinite;filter:drop-shadow(0 0 4px rgba(34,211,238,.9))}
+  @keyframes tbFlow{to{stroke-dashoffset:-14}}
+  @keyframes tbPulse{0%,100%{opacity:.7}50%{opacity:1}}
+  @keyframes tbGlowPulse{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+  /* robot menyala saat memproyeksikan hologram */
+  .pet-radial-hub.is-projecting{z-index:95}
+  .pet-radial-hub.is-projecting .pet-bot{border-color:#a5f3fc;
+    box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 34px rgba(103,232,249,.95),0 0 70px rgba(34,211,238,.5),inset 0 2px 3px rgba(255,255,255,.6)}
+  .pet-radial-hub.is-projecting::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(103,232,249,.75);
+    pointer-events:none;z-index:3;animation:projRing 1.3s ease-out infinite}
+  @keyframes projRing{from{transform:scale(.85);opacity:.9}to{transform:scale(1.65);opacity:0}}
+  html.perf-low .pet-radial-hub.is-projecting::before{animation:none;opacity:.5;transform:scale(1.2)}
   .tour-holo{position:fixed;left:0;top:0;z-index:93;width:min(380px,calc(100vw - 24px));padding:13px 18px 11px;
     font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;color:#e6fbff;
     background:linear-gradient(180deg,rgba(6,26,48,.78),rgba(3,12,28,.86));
     border:1px solid rgba(103,232,249,.55);border-radius:5px;
     box-shadow:0 0 0 1px rgba(56,189,248,.12),0 0 30px rgba(34,211,238,.30),inset 0 0 32px rgba(34,211,238,.13);
     -webkit-backdrop-filter:blur(6px) saturate(1.4);backdrop-filter:blur(6px) saturate(1.4);
-    opacity:0;visibility:hidden;pointer-events:none;transform:scale(.97,.04);cursor:pointer;
+    opacity:0;visibility:hidden;pointer-events:none;transform:scale(.04);cursor:pointer;
     transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;overflow:hidden}
   .tour-holo.snap{transition:none!important}
-  .tour-holo.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none;animation:holoBoot .6s steps(1,end) 1}
-  @keyframes holoBoot{
-    0%{opacity:0;transform:scale(.97,.03);filter:brightness(2.4)}
-    18%{opacity:1;transform:scale(1,.05)}
-    34%{opacity:.4;transform:scale(1,.92)}
-    48%{opacity:1;transform:scale(1,1.03);filter:brightness(1.7)}
-    62%{opacity:.65;transform:scale(1,1);filter:none}
-    78%{opacity:1}
+  .tour-holo.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:none;animation:holoBoot .8s steps(1,end) 1}
+  @keyframes holoBoot{   /* tumbuh dari posisi robot (transform-origin diatur lewat JS) */
+    0%{opacity:0;transform:scale(.04);filter:brightness(2.6)}
+    14%{opacity:.9;transform:scale(.22,.12)}
+    28%{opacity:.5;transform:scale(.6,.4)}
+    42%{opacity:1;transform:scale(1.04,.9);filter:brightness(1.9)}
+    56%{opacity:.6;transform:scale(.99,1.03)}
+    70%{opacity:1;transform:scale(1);filter:brightness(1.4)}
+    84%{opacity:.8}
     100%{opacity:1;transform:none;filter:none}}
   .th-c{position:absolute;width:11px;height:11px;border:2px solid #67e8f9;filter:drop-shadow(0 0 4px #22d3ee);pointer-events:none}
   .th-c.tl{left:3px;top:3px;border-right:0;border-bottom:0}
@@ -2842,10 +2908,40 @@
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
 </button>
 
+<!-- MENU GRAFIK (1 Rendah / 2 Sedang / 3 Tinggi) -->
+<button type="button" class="gfx-toggle" id="gfxToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="gfxPanel" aria-label="Pengaturan kualitas grafik" title="Kualitas grafik">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><circle cx="8" cy="18" r="2.2" fill="currentColor"/></svg>
+  <b id="gfxBadge">3</b>
+</button>
+<div class="gfx-panel" id="gfxPanel" role="dialog" aria-label="Kualitas grafik">
+  <div class="gfx-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg>
+    Kualitas grafik
+    <button type="button" class="gfx-x" id="gfxClose" aria-label="Tutup">✕</button>
+  </div>
+  <p class="gfx-info" id="gfxInfo"></p>
+  <div role="radiogroup" aria-label="Pilih tingkat grafik">
+    <button type="button" class="gfx-opt" data-t="low" role="radio" aria-checked="false"><span class="n">1</span><span><strong>Rendah <em hidden>Disarankan</em></strong><small>Paling ringan dan hemat baterai. Animasi dan efek berat dimatikan, 30 fps. Cocok untuk HP lama.</small></span></button>
+    <button type="button" class="gfx-opt" data-t="mid" role="radio" aria-checked="false"><span class="n">2</span><span><strong>Sedang <em hidden>Disarankan</em></strong><small>Seimbang. Efek paling berat dimatikan, 60 fps.</small></span></button>
+    <button type="button" class="gfx-opt" data-t="high" role="radio" aria-checked="false"><span class="n">3</span><span><strong>Tinggi <em hidden>Disarankan</em></strong><small>Semua efek aktif dan paling indah. Butuh HP atau PC yang bertenaga.</small></span></button>
+  </div>
+  <div class="gfx-foot"><button type="button" class="gfx-link" id="gfxAuto">Atur otomatis</button><button type="button" class="gfx-link" id="gfxLater" hidden>Lanjut ▶</button></div>
+</div>
+<div class="gfx-toast" id="gfxToast" role="status" aria-live="polite"></div>
+
 <!-- TUR KILAT 40 DETIK -->
 <div class="tour-dim" id="tourDim" aria-hidden="true"></div>
 <div class="tour-spot" id="tourSpot" aria-hidden="true"></div>
-<svg class="tour-beam" id="tourBeam" aria-hidden="true"><defs><radialGradient id="tbGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="400"><stop offset="0" stop-color="#67e8f9" stop-opacity=".26"/><stop offset=".55" stop-color="#38bdf8" stop-opacity=".07"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><polygon id="tbPoly" points="" fill="url(#tbGrad)" stroke="rgba(103,232,249,.22)" stroke-width="1"/></svg>
+<svg class="tour-beam" id="tourBeam" aria-hidden="true"><defs>
+  <radialGradient id="tbGrad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="400"><stop offset="0" stop-color="#e0fbff" stop-opacity=".66"/><stop offset=".45" stop-color="#67e8f9" stop-opacity=".27"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".05"/></radialGradient>
+  <radialGradient id="tbGlow"><stop offset="0" stop-color="#e0fbff" stop-opacity=".85"/><stop offset=".35" stop-color="#67e8f9" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+</defs>
+<polygon id="tbPoly" points="" fill="url(#tbGrad)"/>
+<polygon id="tbCore" points="" fill="url(#tbGrad)"/>
+<polyline id="tbEdgeA" class="tb-edge" points="" fill="none"/>
+<polyline id="tbEdgeB" class="tb-edge" points="" fill="none"/>
+<g id="tbDots"></g>
+<circle id="tbGlowC" r="64" cx="-200" cy="-200" fill="url(#tbGlow)"/></svg>
 <div class="tour-holo" id="tourHolo" role="status" aria-live="polite">
   <i class="th-c tl"></i><i class="th-c tr"></i><i class="th-c bl"></i><i class="th-c br"></i>
   <div class="th-head"><span class="th-dot"></span><span id="thTag">MODUL 01/09</span><span class="th-name" id="thName">SYSTEM</span></div>
@@ -4757,6 +4853,94 @@
 })();
 
 /* =========================================================================
+   4c. MENU GRAFIK: 1 Rendah / 2 Sedang / 3 Tinggi (memakai window.__perf dari skrip deteksi di atas)
+   ========================================================================= */
+(function(){
+  var P = window.__perf, d = document.documentElement;
+  var btn = document.getElementById("gfxToggle"), panel = document.getElementById("gfxPanel"), info = document.getElementById("gfxInfo");
+  var badge = document.getElementById("gfxBadge"), closeB = document.getElementById("gfxClose"), autoB = document.getElementById("gfxAuto"), laterB = document.getElementById("gfxLater");
+  var toast = document.getElementById("gfxToast");
+  if (!P || !P.set || !btn || !panel) return;
+  var opts = [].slice.call(panel.querySelectorAll(".gfx-opt"));
+  var NUM = { low: 1, mid: 2, high: 3 }, NAME = { low: "Rendah", mid: "Sedang", high: "Tinggi" };
+  var isOpen = false, adviceDone = null, toastT = 0;
+
+  function spec(){
+    var a = [P.cores + " core CPU"];
+    if (P.mem) a.push("RAM \u2265 " + P.mem + " GB");
+    if (P.save) a.push("mode hemat data");
+    if (P.reduce) a.push("animasi dikurangi");
+    return a.join(" \u00b7 ");
+  }
+  function paint(){
+    badge.textContent = NUM[P.tier];
+    opts.forEach(function(o){
+      var on = o.getAttribute("data-t") === P.tier, em = o.querySelector("em");
+      o.classList.toggle("on", on); o.setAttribute("aria-checked", on ? "true" : "false");
+      if (em) em.hidden = o.getAttribute("data-t") !== P.rec;
+    });
+    info.textContent = "Terdeteksi: " + spec() + ". Disarankan: " + NUM[P.rec] + " \u00b7 " + NAME[P.rec] + (P.locked ? " (sekarang dipilih manual)." : ".");
+    autoB.hidden = !P.locked;
+    btn.title = "Kualitas grafik: " + NUM[P.tier] + " \u00b7 " + NAME[P.tier];
+  }
+  function open(o){
+    isOpen = true; panel.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    if (o && o.advice) { adviceDone = o.onDone || null; laterB.hidden = false; d.classList.add("gfx-lock"); }
+    else laterB.hidden = true;
+    paint();
+  }
+  function close(){
+    isOpen = false; panel.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+    d.classList.remove("gfx-lock"); laterB.hidden = true;
+    var f = adviceDone; adviceDone = null;
+    if (f) f();
+  }
+  function abort(){ adviceDone = null; if (isOpen) close(); }
+  function tick(){ try { if (window.sfx) window.sfx("tick"); } catch (e) {} }
+  function choose(t){
+    P.set(t); tick(); paint();
+    if (adviceDone) setTimeout(function(){ if (isOpen) close(); }, 700);
+  }
+  function say(t){
+    toast.textContent = t; toast.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove("show"); }, 5200);
+  }
+
+  btn.addEventListener("click", function(){ tick(); if (isOpen) close(); else open(); });
+  closeB.addEventListener("click", close);
+  laterB.addEventListener("click", close);
+  autoB.addEventListener("click", function(){ P.set(null, true); tick(); paint(); });
+  opts.forEach(function(o){ o.addEventListener("click", function(){ choose(o.getAttribute("data-t")); }); });
+  document.addEventListener("pointerdown", function(e){
+    if (isOpen && !adviceDone && !panel.contains(e.target) && !btn.contains(e.target)) close();
+  }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen && !adviceDone) close(); });
+  window.addEventListener("perfchange", function(){
+    paint();
+    if (P.lastAuto) {                       /* diturunkan otomatis oleh pemantau FPS */
+      P.lastAuto = false;
+      if (!isOpen) say("Layar terasa berat, jadi grafik diturunkan otomatis ke " + NUM[P.tier] + " \u00b7 " + NAME[P.tier] + ". Ubah lewat tombol pengaturan grafik.");
+    }
+  });
+
+  /* Saran dari robot: hanya bila perangkat kurang kencang, belum pernah memilih, dan belum disarankan dalam 24 jam terakhir */
+  function needsAdvice(){
+    if (P.rec === "high" || P.pref) return false;
+    try { var t = +localStorage.getItem("gfxAdvisedAt") || 0; if (Date.now() - t < 864e5) return false; } catch (e) {}
+    return true;
+  }
+  window.__gfx = {
+    open: open, close: close, abort: abort,
+    isOpen: function(){ return isOpen; },
+    rect: function(){ return panel.getBoundingClientRect(); },
+    needsAdvice: needsAdvice,
+    markAdvised: function(){ try { localStorage.setItem("gfxAdvisedAt", String(Date.now())); } catch (e) {} },
+    label: function(t){ return NUM[t] + " (" + NAME[t] + ")"; }
+  };
+  paint();
+})();
+
+/* =========================================================================
    5. PET ROBOT OTONOM + SENTER CAHAYA DI ABOUT + TALI LAMPU ESTETIK INTERAKTIF
    ========================================================================= */
 (function(){
@@ -4972,6 +5156,7 @@
     introState = "done";
     var sb = document.getElementById("sfxToggle"); if (sb) sb.classList.remove("attn");
     sfxDimOff();
+    if (window.__gfx) window.__gfx.abort();
     if (typeof endTour === "function") endTour();
   }
   /* Kembali dari game.html: tidak memutar tur lagi, scroll dipulihkan */
@@ -4987,6 +5172,28 @@
       if (y > 0) { var de = document.documentElement; de.style.scrollBehavior = "auto"; window.scrollTo(0, y); de.style.scrollBehavior = ""; }
     }
     return back;
+  }
+  /* Perangkat kurang kencang? Robot menyarankan memilih tingkat grafik DULU sebelum tur dimulai (setelah suara menyala) */
+  function gfxGate(next){
+    var G = window.__gfx;
+    if (!G || !G.needsAdvice()) { next(); return; }
+    G.markAdvised();
+    var rec = window.__perf.rec, lbl = G.label(rec);
+    hub.classList.remove("is-hyped"); hub.classList.add("is-happy");
+    showBubble(rec === "low"
+      ? "Perangkatmu terdeteksi kurang kencang. Sebaiknya pakai Grafik " + lbl + " supaya website dan turnya lancar. Pilih dulu ya 👇"
+      : "Perangkatmu agak terbatas. Grafik " + lbl + " paling pas supaya lancar. Mau ganti dulu? 👇", "lamp-guide", 0, true);
+    G.open({ advice: true, onDone: function(){
+      if (introState !== "waiting") return;
+      showBubble("Siap! Grafik " + G.label(window.__perf.tier) + " dipakai. Kita mulai ya! 🚀", "reaction", 0, false);
+      later(next, 1200);
+    } });
+    requestAnimationFrame(function(){                /* robot menunggu di sebelah panel pilihan grafik */
+      var r = G.rect(), w = window.innerWidth;
+      var x = r.right + 14, y = r.bottom - BOT_SIZE - 6;
+      if (x + BOT_SIZE + MARGIN > w) { x = r.right - BOT_SIZE; y = r.top - BOT_SIZE - 16; }
+      var p = clampPosition(x, y); target.x = p.x; target.y = p.y;
+    });
   }
   function beginFly(){
     if (introState !== "waiting") return;
@@ -5020,14 +5227,15 @@
       sfxDimOff();
       if (introState !== "waiting") return;
       hub.classList.add("is-happy");
-      showBubble("Suara menyala! 🎉 Ayo kita mulai!", "reaction", 0, false);
+      var adv = window.__gfx && window.__gfx.needsAdvice();
+      showBubble(adv ? "Suara menyala! 🎉" : "Suara menyala! 🎉 Ayo kita mulai!", "reaction", 0, false);
       sfx("hello");
-      later(beginFly, 1300);
+      later(function(){ gfxGate(beginFly); }, adv ? 1100 : 1300);
     }
     later(function(){
       if (introState !== "waiting") return;
       var st = window.__sfxState ? window.__sfxState() : { unlocked: true, muted: false };
-      if (st.unlocked || st.muted) { beginFly(); return; }   /* suara sempat terbuka otomatis */
+      if (st.unlocked || st.muted) { gfxGate(beginFly); return; }   /* suara sempat terbuka otomatis */
       var p = clampPosition(84, window.innerHeight - BOT_SIZE - 120);   /* dekat tombol suara (kiri bawah) */
       target.x = p.x; target.y = p.y;
       hub.classList.add("is-happy");
@@ -5048,7 +5256,7 @@
     }
     introState = "waiting";
     var st = window.__sfxState ? window.__sfxState() : { unlocked: true, muted: false };
-    if (st.unlocked || st.muted) later(beginFly, 700);   /* suara sudah siap / sengaja dimatikan: langsung mulai */
+    if (st.unlocked || st.muted) later(function(){ gfxGate(beginFly); }, 700);   /* suara sudah siap / sengaja dimatikan: langsung mulai */
     else askSound();
   }
   function introArrived(){
@@ -5071,6 +5279,11 @@
   var holo = document.getElementById("tourHolo"), thTag = document.getElementById("thTag"), thName = document.getElementById("thName");
   var thDone = document.getElementById("thDone"), thRest = document.getElementById("thRest"), thSr = document.getElementById("thSr"), thProg = document.getElementById("thProg");
   var beam = document.getElementById("tourBeam"), beamPoly = document.getElementById("tbPoly"), beamGrad = document.getElementById("tbGrad");
+  var beamCore = document.getElementById("tbCore"), beamEdgeA = document.getElementById("tbEdgeA"), beamEdgeB = document.getElementById("tbEdgeB"), beamGlow = document.getElementById("tbGlowC"), beamDots = [];
+  (function(){ var g = document.getElementById("tbDots"); if (!g) return;
+    for (var q = 0; q < 8; q++) { var c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", q % 3 ? "1.8" : "2.6"); c.setAttribute("fill", "#e0fbff"); c.setAttribute("opacity", "0"); g.appendChild(c); beamDots.push(c); }
+  })();
+  var tourRobotClear = 0;      /* ruang di bawah hologram yang ditempati robot (layar sempit), agar isi halaman tidak tertutup */
   var holoBox = null, holoIsOn = false, typer = null, HOLO_DELAY = 1100;
   thDone.appendChild(document.createTextNode("")); thRest.appendChild(document.createTextNode(""));
   function holoH(){ return holo ? holo.offsetHeight : 0; }
@@ -5132,10 +5345,15 @@
     var menuH = MENU_R * 2 + 86, top0 = hudB + 8;
     holo.style.width = Math.min(380, w - 24) + "px";
     var bw = holo.offsetWidth, bh = holo.offsetHeight, cx = w / 2, cy, bl, bt;
-    if (tourMode !== "menu") {                               /* menu tertutup: hologram di atas, robot berkeliling di bawah agar isi halaman terlihat */
+    tourRobotClear = 0;
+    if (tourMode !== "menu") {                               /* menu tertutup: robot berdiri DI DEKAT hologram sebagai pemancarnya */
       bl = (w - bw) / 2; bt = top0;
-      cx = tourMode === "chat" ? w - 48 : w - BOT_SIZE / 2 - 22;
-      cy = tourMode === "chat" ? bt + bh + gap + 44 : h - BOT_SIZE / 2 - 24;
+      if (w - (bl + bw) >= BOT_SIZE + 72 + MARGIN + 8) {     /* layar lebar: robot di samping kanan hologram */
+        cx = bl + bw + 72 + BOT_SIZE / 2; cy = bt + bh / 2;
+      } else {                                               /* layar sempit: robot menempel di sudut kanan-bawah hologram */
+        cx = bl + bw - BOT_SIZE / 2 - 4; cy = bt + bh + BOT_SIZE / 2 - 8;
+        tourRobotClear = BOT_SIZE;
+      }
     } else if (top0 + bh + gap + menuH <= h - 6) {                 /* susun: hologram di atas, robot + menu di bawahnya */
       bl = (w - bw) / 2; bt = top0; cy = bt + bh + gap + MENU_R + 30;
     } else if (w >= 560 && w > h) {                          /* HP landscape: hologram di kiri, menu di kanan */
@@ -5154,6 +5372,8 @@
     holo.style.left = bl.toFixed(1) + "px"; holo.style.top = bt.toFixed(1) + "px";
     var p = clampPosition(cx - BOT_SIZE / 2, cy - BOT_SIZE / 2);
     target.x = p.x; target.y = p.y; tourBase = { x: p.x, y: p.y };
+    /* hologram "tumbuh" dari tubuh robot */
+    holo.style.transformOrigin = (p.x + BOT_SIZE / 2 - bl).toFixed(1) + "px " + (p.y + BOT_SIZE / 2 - bt).toFixed(1) + "px";
   }
   var tourTilt = 0, tourBob = 0;
   function tourBubbleFollow(){ /* hologram memakai posisi tetap di layar, tidak perlu mengikuti robot */ }
@@ -5176,14 +5396,14 @@
   function spotLoop(){
     spotRaf = 0;
     if (!tourOn) return;
-    if (tourMode !== "menu" && tourBase && !isDragging) {
-      var tt = performance.now() / 1000, amp = Math.min(window.innerWidth * 0.3, 150) * (tourMode === "chat" ? 0.8 : 1);
-      var rp = clampPosition(tourBase.x - (0.5 - 0.5 * Math.cos(tt * 0.8)) * amp * 1.8, tourBase.y - Math.abs(Math.sin(tt * 1.6)) * 12);
+    if (tourMode !== "menu" && tourBase && !isDragging) {      /* robot melayang pelan di dekat hologram */
+      var tt = performance.now() / 1000;
+      var rp = clampPosition(tourBase.x, tourBase.y - (0.5 + 0.5 * Math.sin(tt * 2.2)) * 6);
       target.x = rp.x; target.y = rp.y;
     }
     if (tourSpotEl) {
       var r = tourSpotEl.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight, pad = 10;
-      var minY = tourBub ? tourBub.t + holoH() + 8 : 8;
+      var minY = tourBub ? tourBub.t + holoH() + 8 + tourRobotClear : 8;
       var x0 = Math.max(8, r.left - pad), y0 = Math.max(minY, r.top - pad);
       var x1 = Math.min(w - 8, r.right + pad), y1 = Math.min(h - 8, r.bottom + pad);
       var tx = x0, ty = y0, tw = Math.max(40, x1 - x0), th = Math.max(40, y1 - y0);
@@ -5218,7 +5438,7 @@
       var el = document.querySelector(sel);
       if (!el) return;
       var rs = el.closest && el.closest(".reveal-section"); if (rs) rs.classList.add("is-visible");
-      var padTop = (tourBub ? tourBub.t + holoH() : 170) + 18;
+      var padTop = (tourBub ? tourBub.t + holoH() : 170) + 18 + tourRobotClear;
       y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - padTop);
     }
     window.scrollTo({ top: y, behavior: "smooth" });
@@ -5227,7 +5447,7 @@
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function holoPrep(b, i){
     holo.classList.add("snap"); holo.classList.remove("on", "done"); void holo.offsetWidth; holo.classList.remove("snap");
-    beam.classList.remove("on"); holoIsOn = false; typer = null;
+    beam.classList.remove("on"); hub.classList.remove("is-projecting"); holoIsOn = false; typer = null;
     thTag.textContent = "MODUL " + pad2(i + 1) + "/" + pad2(TOUR.length);
     thName.textContent = b.tag || "";
     thDone.firstChild.data = ""; thRest.firstChild.data = b.t;      /* teks penuh tak terlihat: tinggi panel tetap, tidak loncat saat mengetik */
@@ -5235,7 +5455,7 @@
   }
   function holoOpen(b){
     holo.classList.add("on"); holoIsOn = true;
-    beam.classList.add("on");
+    beam.classList.add("on"); hub.classList.add("is-projecting");
     thSr.textContent = b.t;
     sfx("holoOn");
     var P = window.__perf || {}, chars = Array.from(b.t), n = chars.length;
@@ -5247,7 +5467,7 @@
   }
   function holoStop(){
     typer = null; holoIsOn = false;
-    holo.classList.remove("on"); beam.classList.remove("on");
+    holo.classList.remove("on"); beam.classList.remove("on"); hub.classList.remove("is-projecting");
   }
   /* dipanggil tiap frame dari spotLoop: mengetik berbasis waktu + sorot cahaya dari robot ke hologram */
   function holoStep(){
@@ -5273,9 +5493,23 @@
         if (d < mn) { mn = d; pmn = cs[q]; } if (d > mx) { mx = d; pmx = cs[q]; }
       }
       if (pmn && pmx) {
-        beamPoly.setAttribute("points", rx.toFixed(1) + "," + ry.toFixed(1) + " " + pmn[0] + "," + pmn[1] + " " + pmx[0] + "," + pmx[1]);
+        var hcx = hb.l + hb.w / 2, hcy = hb.t + hb.h / 2, A = rx.toFixed(1) + "," + ry.toFixed(1);
+        beamPoly.setAttribute("points", A + " " + pmn[0] + "," + pmn[1] + " " + pmx[0] + "," + pmx[1]);
+        var c1x = pmn[0] + (hcx - pmn[0]) * 0.55, c1y = pmn[1] + (hcy - pmn[1]) * 0.55, c2x = pmx[0] + (hcx - pmx[0]) * 0.55, c2y = pmx[1] + (hcy - pmx[1]) * 0.55;
+        beamCore.setAttribute("points", A + " " + c1x.toFixed(1) + "," + c1y.toFixed(1) + " " + c2x.toFixed(1) + "," + c2y.toFixed(1));
+        beamEdgeA.setAttribute("points", A + " " + pmn[0] + "," + pmn[1]);
+        beamEdgeB.setAttribute("points", A + " " + pmx[0] + "," + pmx[1]);
+        beamGlow.setAttribute("cx", rx.toFixed(1)); beamGlow.setAttribute("cy", ry.toFixed(1));
         beamGrad.setAttribute("cx", rx.toFixed(1)); beamGrad.setAttribute("cy", ry.toFixed(1));
-        beamGrad.setAttribute("r", (Math.hypot(hb.l + hb.w / 2 - rx, hb.t + hb.h / 2 - ry) * 1.1 + 40).toFixed(0));
+        beamGrad.setAttribute("r", (Math.hypot(hcx - rx, hcy - ry) * 1.25 + 40).toFixed(0));
+        var tn = performance.now() / 1150;                      /* partikel cahaya mengalir dari robot ke hologram */
+        for (var di = 0; di < beamDots.length; di++) {
+          var ph = (tn + di / beamDots.length) % 1, u = (di * 0.37) % 1;
+          var ex = pmn[0] + (pmx[0] - pmn[0]) * u, ey = pmn[1] + (pmx[1] - pmn[1]) * u;
+          beamDots[di].setAttribute("cx", (rx + (ex - rx) * ph).toFixed(1));
+          beamDots[di].setAttribute("cy", (ry + (ey - ry) * ph).toFixed(1));
+          beamDots[di].setAttribute("opacity", (Math.sin(Math.PI * ph) * 0.9).toFixed(2));
+        }
       }
     }
   }
