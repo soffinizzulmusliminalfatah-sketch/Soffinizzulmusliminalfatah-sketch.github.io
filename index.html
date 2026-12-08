@@ -1815,7 +1815,33 @@
     background-size:200% 100%;animation:galShimmer 1.3s linear infinite;
   }
   @keyframes galShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-  .gal-tile.missing{cursor:default}
+  .gal-tile.missing{cursor:not-allowed;background:linear-gradient(155deg,#0f1c3d,#0a1128);border-style:dashed}
+  .gal-tile.missing:hover{border-color:rgba(251,191,36,.55);box-shadow:none}
+
+  /* ---------- Gembok: foto / project yang belum diisi ---------- */
+  .lock-box{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    padding:14px;text-align:center;color:#fde68a;
+  }
+  .lock-box svg{width:40px;height:40px;stroke:#fbbf24;filter:drop-shadow(0 4px 10px rgba(245,158,11,.35))}
+  .lock-box b{font-size:.86rem;color:#fff}
+  .lock-box .soon-tag{
+    font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 9px;border-radius:999px;color:#fde68a;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5);
+  }
+  .lock-box small{font-size:.7rem;color:rgba(219,234,254,.6);word-break:break-all}
+  .lock-ov{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    padding:12px;text-align:center;background:rgba(4,7,15,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    cursor:not-allowed;
+  }
+  .lock-ov svg{width:38px;height:38px;stroke:#fbbf24;filter:drop-shadow(0 4px 10px rgba(245,158,11,.35))}
+  .lock-ov b{font-size:.84rem;color:#fff;font-weight:800}
+  .lock-ov .soon-tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 9px;border-radius:999px;color:#fde68a;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.5);
+  }
+  .pthumb.is-locked{cursor:not-allowed}
 
   .ph-box{
     position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -3714,7 +3740,7 @@
             <div class="pthumb g5">
               <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Irama Azan"><path d="M12 52V36a20 20 0 0 1 40 0v16"/><path d="M8 52h48"/><path d="M32 8v8"/><path d="M36 22a6 6 0 1 1-8-1 4.5 4.5 0 0 0 8 1z"/></svg>
             </div>
-            <div class="pbody"><h3>Irama Azan</h3><small>10 nada azan</small><p>Berhasil mempelajari 10 nada irama azan.</p><button type="button" class="btn" data-sheet="azan">🎧 Dengarkan Nada Azan</button></div>
+            <div class="pbody"><h3>Irama Azan</h3><small>10 nada azan</small><p>Berhasil mempelajari 10 nada irama azan.</p><button type="button" class="btn btn-story soon" data-soon="azan" aria-disabled="true" title="Nada azan belum dirilis">🔒 Dengarkan Nada Azan <span class="soon-tag">Coming Soon · Belum Rilis</span></button></div>
           </article>
           <article class="pcard">
             <div class="pthumb g4">
@@ -6297,9 +6323,10 @@
       sessionStorage.setItem("returnUrl", location.href.split("#")[0].split("?")[0]);   /* game kembali ke file ini, apa pun namanya */
     } catch (err) {}
     wipe.classList.add("active");
-    setTimeout(function(){ window.location.href = "game.html"; }, 260);
+    var dest = (e.currentTarget && e.currentTarget.getAttribute("href")) || "game.html";
+    setTimeout(function(){ window.location.href = dest; }, 260);
   }
-  [].forEach.call(document.querySelectorAll('a[href="game.html"]'), function(a){ a.addEventListener("click", goGame); });
+  [].forEach.call(document.querySelectorAll('a[href="game.html"], a[href="ezpengear.html"]'), function(a){ a.addEventListener("click", goGame); });
 
   var revealObserver = new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
@@ -6688,6 +6715,18 @@ var PH = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<rect width="120" height="90" fill="url(#g)"/><path d="M14 70l26-28 17 17 11-11 38 22z" fill="rgba(255,255,255,.26)"/>' +
   '<circle cx="86" cy="26" r="7" fill="rgba(255,255,255,.4)"/></svg>');
 
+function lockThumb(img){
+  var th = img.parentNode;
+  if (!th || th.querySelector(".lock-ov")) return;
+  th.classList.add("is-locked");
+  th.classList.remove("has-photo");
+  var ov = document.createElement("div");
+  ov.className = "lock-ov";
+  ov.setAttribute("role", "img");
+  ov.setAttribute("aria-label", "Foto belum tersedia, terkunci");
+  ov.innerHTML = LOCK_SVG + '<b>Terkunci</b><span class="soon-tag">Coming Soon · Belum Rilis</span>';
+  th.appendChild(ov);
+}
 function fixStatic(img){
   var src = img.getAttribute("src");
   if (!src || /^(https?:|data:|blob:)/i.test(src) || img.getAttribute("data-fixed")) return;
@@ -6695,7 +6734,7 @@ function fixStatic(img){
   function run(){
     resolveImg(src, function(res){
       if (res) { if (res.src !== src) img.src = res.src; }
-      else if (img.classList.contains("cover")) { img.style.display = "none"; }
+      else if (img.classList.contains("cover")) { img.style.display = "none"; lockThumb(img); }
       else { img.src = PH; img.classList.add("img-missing"); }
     });
   }
@@ -6940,6 +6979,20 @@ grid.addEventListener("click", function(e){
   if (b) openGallery(b.getAttribute("data-gal"), b);
 });
 
+/* Tombol galeri yang masih terkunci: otomatis terbuka begitu foto pertamanya sudah di-upload */
+[].slice.call(grid.querySelectorAll('[data-soon^="gal-"]')).forEach(function(btn){
+  var key = btn.getAttribute("data-soon").slice(4), g = GALS[key];
+  if (!g || !g.files.length) return;
+  resolveImg(g.files[0], function(res){
+    if (!res || !btn.parentNode) return;
+    GAL_READY[key] = 1;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.setAttribute("data-gal", key);
+    b.textContent = "Buka " + g.title;
+    btn.parentNode.replaceChild(b, btn);
+  });
+});
+
 /* ---------- Pemanasan (prefetch) foto galeri supaya terbuka cepat ---------- */
 var warmed = {};
 var warmOK = !(navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || "")));
@@ -6988,9 +7041,10 @@ $("lbClose").innerHTML = ICON.close;
 lbPrev.innerHTML = ICON.prev;
 lbNext.innerHTML = ICON.next;
 
+var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#fbbf24"/></svg>';
 function phInner(g, file, loading){
   if (loading) return '<span class="ph-box"><b>Memuat foto…</b></span>';
-  return '<span class="ph-box">' + ICON[g.icon] + "<b>Foto belum tersedia</b><small>" + file + "</small></span>";
+  return '<span class="lock-box">' + LOCK_SVG + '<b>Terkunci</b><span class="soon-tag">Coming Soon · Belum Rilis</span><small>' + file + "</small></span>";
 }
 
 function openGallery(key, trigger){
@@ -8087,6 +8141,7 @@ function playNada(i){
 
 /* ---------- Buka / tutup ---------- */
 function open(k, trigger){
+  if (k === "azan") return;   /* Nada azan belum dirilis: terkunci. Hapus baris ini + ganti tombol terkunci saat sudah siap. */
   kind = k; lastFocus = trigger || document.activeElement;
   if (k === "quran") renderQuran(); else renderAzan();
   body.scrollTop = 0;
@@ -8105,6 +8160,8 @@ function close(){
 }
 
 document.addEventListener("click", function(e){
+  var sn = e.target.closest ? e.target.closest('[data-soon="azan"]') : null;
+  if (sn) { sn.classList.remove("nudge"); void sn.offsetWidth; sn.classList.add("nudge"); if (window.sfx) window.sfx("menuClose"); return; }
   var t = e.target.closest ? e.target.closest("[data-sheet]") : null;
   if (t) { open(t.getAttribute("data-sheet"), t); return; }
   if (!sheet.classList.contains("open")) return;
