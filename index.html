@@ -1438,6 +1438,8 @@
     transition:transform .32s ease;
   }
   .pcard:hover .pthumb img.logo-img{transform:scale(1.08)}
+  .pthumb svg.logo-img{width:86px;height:86px;z-index:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45));transition:transform .32s ease}
+  .pcard:hover .pthumb svg.logo-img{transform:scale(1.08)}
   .pthumb .fallback-label{
     position:relative;z-index:0;padding:8px 14px;border-radius:10px;
     background:rgba(4,7,15,.65);
@@ -2018,6 +2020,41 @@
   .pgroup{animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
   .pgroup[hidden]{display:none}
   .pthumb.has-photo{cursor:zoom-in}
+
+  /* ---------- Daftar kategori (Project & Keahlian) ---------- */
+  .hub{max-width:860px;margin:-6px auto 0;padding:0 20px;display:grid;gap:12px;animation:panelFade .32s cubic-bezier(.22,1,.36,1)}
+  .hub[hidden],.hub-view[hidden]{display:none}
+  .hub-head{text-align:center;margin:0 auto 6px}
+  .hub-head h3{margin:0 0 4px;font-size:1.15rem}
+  .hub-head p{margin:0;color:var(--muted);font-size:.9rem}
+  .hub-item{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;border-radius:20px;
+    border:1px solid var(--glass-border);background:rgba(15,23,42,.72);color:#fff;font:inherit;cursor:pointer;
+    transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,box-shadow .22s,background .22s;
+    opacity:0;transform:translateY(12px);animation:hubIn .5s cubic-bezier(.22,1,.36,1) forwards}
+  .hub-item:nth-child(2){animation-delay:.05s}.hub-item:nth-child(3){animation-delay:.12s}
+  .hub-item:nth-child(4){animation-delay:.19s}.hub-item:nth-child(5){animation-delay:.26s}
+  @keyframes hubIn{to{opacity:1;transform:none}}
+  .hub-item:hover,.hub-item:focus-visible{transform:translateY(-3px);border-color:rgba(96,165,250,.65);background:rgba(23,34,62,.9);box-shadow:0 14px 34px rgba(37,99,235,.25);outline:none}
+  .hub-ico{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
+  .hub-ico svg{width:28px;height:28px}
+  .hub-txt{flex:1;min-width:0;display:grid;gap:4px}
+  .hub-txt strong{font-size:1.02rem}
+  .hub-txt small{color:var(--muted);font-size:.84rem;line-height:1.45}
+  .hub-count{flex:none;font-size:.74rem;padding:5px 11px;border-radius:999px;background:rgba(56,189,248,.16);color:var(--cyan);border:1px solid rgba(56,189,248,.35);white-space:nowrap}
+  .hub-chev{flex:none;width:20px;height:20px;color:var(--muted);transition:transform .22s,color .22s}
+  .hub-item:hover .hub-chev,.hub-item:focus-visible .hub-chev{transform:translateX(4px);color:#fff}
+  .hub-bar{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:-6px auto 18px;padding:0 20px}
+  .hub-back{display:inline-flex;align-items:center;gap:6px;padding:9px 16px 9px 10px;border-radius:999px;border:1px solid var(--glass-border);
+    background:rgba(15,23,42,.78);color:var(--muted);font:inherit;font-weight:700;font-size:.84rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+  .hub-back svg{width:18px;height:18px}
+  .hub-back:hover,.hub-back:focus-visible{color:#fff;border-color:rgba(96,165,250,.6);background:rgba(23,34,62,.95);outline:none}
+  .hub-cur{font-weight:800;font-size:1rem;padding:8px 18px;border-radius:999px;color:#fff;
+    background:linear-gradient(135deg,rgba(37,99,235,.85),rgba(56,189,248,.55));box-shadow:0 6px 20px rgba(37,99,235,.35)}
+  @media (max-width:620px){
+    .hub-item{padding:14px;gap:12px}.hub-ico{width:48px;height:48px;border-radius:14px}.hub-ico svg{width:24px;height:24px}
+    .hub-count{display:none}
+  }
+  html.perf-low .hub-item{animation:none;opacity:1;transform:none}
 
   /* ---------- Toast progres kunjungan halaman ---------- */
   .pgtoast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:89;transform:translate(-50%,24px);padding:8px 16px;border-radius:999px;font:700 .82rem "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:rgba(10,18,38,.92);border:1px solid var(--cyan);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px -4px var(--cyan);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.3,1.4,.5,1);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
@@ -3051,7 +3088,7 @@
             <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" style="padding:8px;background:#0f172a" alt=""></div>
             <div class="ffile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" style="padding:8px;background:#1e293b" alt=""></div>
           </div>
-          <strong>7</strong><span>Keahlian</span>
+          <strong>13</strong><span>Keahlian</span>
           <i class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i>
         </a>
 
@@ -3116,10 +3153,29 @@
     <!-- Projects (sub-menu: IT / Desain / Video).
          Nama file gambar tiap project ada di atribut src="..." pada <img class="cover"> -->
     <div class="panel" id="panel-projects">
-      <div class="ptabs" role="tablist" aria-label="Kategori project">
-        <button type="button" role="tab" aria-selected="true" data-group="it">Project IT <b>4</b></button>
-        <button type="button" role="tab" aria-selected="false" data-group="desain">Project Desain <b>3</b></button>
-        <button type="button" role="tab" aria-selected="false" data-group="video">Project Video <b>3</b></button>
+      <div class="hub" id="hub-projects" data-hub="projects">
+      <div class="hub-head"><h3>Pilih kategori Project</h3><p>Pilih salah satu kategori di bawah untuk melihat project di dalamnya.</p></div>
+      <button type="button" class="hub-item" data-open="pg-it" data-label="Project IT">
+        <span class="hub-ico g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span class="hub-txt"><strong>Project IT</strong><small>HandEffects, Website Portofolio, CustomerData, dan LirikNegoroAngin</small></span>
+        <b class="hub-count">4 project</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="hub-item" data-open="pg-desain" data-label="Project Desain">
+        <span class="hub-ico g6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
+        <span class="hub-txt"><strong>Project Desain</strong><small>Desain PDH Pimpinan Cabang IPM Laweyan, Poster Hari Besar, dan Poster Iklan Konser</small></span>
+        <b class="hub-count">3 project</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="hub-item" data-open="pg-video" data-label="Project Video">
+        <span class="hub-ico g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15"/></svg></span>
+        <span class="hub-txt"><strong>Project Video</strong><small>Video recap kegiatan dan video tugas Pancasila</small></span>
+        <b class="hub-count">3 project</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+      <div class="hub-view" id="view-projects" hidden>
+      <div class="hub-bar">
+        <button type="button" class="hub-back" data-back="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Kembali ke daftar</button>
+        <span class="hub-cur" id="cur-projects">Project IT</span>
       </div>
 
       <div class="pgroup" id="pg-it" role="tabpanel">
@@ -3318,13 +3374,44 @@
           <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
       </div>
+      </div>
     </div>
 
-    <!-- Keahlian -->
+    <!-- Keahlian (dikelompokkan per bidang: daftar dulu, lalu isi) -->
     <div class="panel" id="panel-skills" hidden>
-      <div class="car">
-        <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <div class="rail">
+      <div class="hub" id="hub-skills" data-hub="skills">
+      <div class="hub-head"><h3>Pilih bidang Keahlian</h3><p>Keahlian dikelompokkan per bidang. Pilih salah satu untuk melihat isinya.</p></div>
+      <button type="button" class="hub-item" data-open="sk-it" data-label="Keahlian Bidang IT">
+        <span class="hub-ico g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span class="hub-txt"><strong>Keahlian Bidang IT</strong><small>Java OOP, Python &amp; Computer Vision, HTML &amp; CSS, Git &amp; GitHub, Sistem Operasi, Komunikasi Data</small></span>
+        <b class="hub-count">6 keahlian</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="hub-item" data-open="sk-desain" data-label="Keahlian Bidang Desain &amp; Editor">
+        <span class="hub-ico g6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
+        <span class="hub-txt"><strong>Keahlian Bidang Desain &amp; Editor</strong><small>Desain Canva dan editor video CapCut</small></span>
+        <b class="hub-count">2 keahlian</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="hub-item" data-open="sk-olahraga" data-label="Keahlian Bidang Olahraga">
+        <span class="hub-ico g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20.5 9 8l4 7 2.5-4 6 9.5z"/><path d="M9 8V3.5l3.6 1.4L9 6.3"/></svg></span>
+        <span class="hub-txt"><strong>Keahlian Bidang Olahraga</strong><small>Pencak silat dan hiking</small></span>
+        <b class="hub-count">2 keahlian</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button type="button" class="hub-item" data-open="sk-irama" data-label="Keahlian Bidang Irama">
+        <span class="hub-ico g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <span class="hub-txt"><strong>Keahlian Bidang Irama</strong><small>10 nada irama azan, hafalan 5 juz Al-Qur&#39;an, dan juziyah</small></span>
+        <b class="hub-count">3 keahlian</b><svg class="hub-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+      <div class="hub-view" id="view-skills" hidden>
+      <div class="hub-bar">
+        <button type="button" class="hub-back" data-back="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Kembali ke daftar</button>
+        <span class="hub-cur" id="cur-skills">Keahlian Bidang IT</span>
+      </div>
+      <div class="pgroup" id="sk-it" role="tabpanel">
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
           <article class="pcard">
             <div class="pthumb g4"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Logo Java" loading="lazy"></div>
             <div class="pbody"><h3>Java (OOP)</h3><small>Apache NetBeans IDE</small><p>Membuat program berorientasi objek: class, objek, constructor, dan array of object.</p></div>
@@ -3354,12 +3441,74 @@
             </div>
             <div class="pbody"><h3>Komunikasi Data</h3><small>Jaringan komputer</small><p>Memahami circuit switching, bandwidth, media transmisi, TDM dan FDM.</p></div>
           </article>
-          <article class="pcard">
-            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Desain Poster" loading="lazy"></div>
-            <div class="pbody"><h3>Desain Poster</h3><small>Desain grafis dasar</small><p>Belajar membuat poster iklan yang menarik dan mudah dibaca.</p></div>
-          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
-        <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+      <div class="pgroup" id="sk-desain" role="tabpanel" hidden>
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g6"><img class="logo-img" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Logo Canva" loading="lazy"></div>
+            <div class="pbody"><h3>Desain Canva</h3><small>Desain grafis</small><p>Membuat desain poster, poster hari besar, dan poster iklan yang menarik dan mudah dibaca menggunakan Canva.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g2">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo CapCut"><rect x="9" y="14" width="46" height="36" rx="7"/><path d="M27 24l13 8-13 8z"/><path d="M9 22h6M9 32h6M9 42h6M49 22h6M49 32h6M49 42h6"/></svg>
+            </div>
+            <div class="pbody"><h3>Editor Video CapCut</h3><small>Editing video</small><p>Mengedit video recap kegiatan dan video tugas: memotong klip, menyusun alur cerita, menambah transisi, teks, dan musik.</p></div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+      <div class="pgroup" id="sk-olahraga" role="tabpanel" hidden>
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g6">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Pencak Silat"><circle cx="27" cy="12" r="5"/><path d="M27 18l3 14M30 32l17 8M30 32l-9 18M28 23l-13 7M28 23l15-7"/></svg>
+            </div>
+            <div class="pbody"><h3>Pencak Silat</h3><small>Seni bela diri</small><p>Memiliki pengalaman dan prestasi di bidang pencak silat. Melatih kedisiplinan, kekuatan fisik, konsentrasi, dan keberanian.</p><a class="btn" href="#portfolio" data-tab="hobi">Lihat di menu Hobi</a></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g3">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Hiking"><path d="M5 52L24 22l10 16 8-12 17 26z"/><path d="M24 22V10l10 3-10 4"/></svg>
+            </div>
+            <div class="pbody"><h3>Hiking</h3><small>Pendakian gunung</small><p>Hobi utama: mendaki gunung dan bukit, dari Slamet, Sumbing, Sindoro, Lawu, Merbabu, Prau, hingga Mongkrang dan Andong.</p><a class="btn" href="#portfolio" data-tab="hobi">Lihat di menu Hobi</a></div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+      <div class="pgroup" id="sk-irama" role="tabpanel" hidden>
+        <div class="car">
+          <button class="arrow l" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="rail">
+          <article class="pcard">
+            <div class="pthumb g5">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Irama Azan"><path d="M12 52V36a20 20 0 0 1 40 0v16"/><path d="M8 52h48"/><path d="M32 8v8"/><path d="M36 22a6 6 0 1 1-8-1 4.5 4.5 0 0 0 8 1z"/></svg>
+            </div>
+            <div class="pbody"><h3>Irama Azan</h3><small>10 nada azan</small><p>Berhasil mempelajari 10 nada irama azan.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g4">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Hafalan Al-Quran"><path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4 6-4 14-5 22-4V14c-8-1-16 0-22 4z"/><path d="M32 18v32"/></svg>
+            </div>
+            <div class="pbody"><h3>Hafalan Al-Qur&#39;an</h3><small>5 juz</small><p>Mampu menghafal 5 juz Al-Qur&#39;an, yaitu juz 1, 2, 28, 29, dan 30.</p></div>
+          </article>
+          <article class="pcard">
+            <div class="pthumb g7">
+              <svg class="logo-img" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Logo Juziyah"><rect x="14" y="8" width="36" height="48" rx="5"/><path d="M22 20h20M22 28h20"/><path d="M24 43l6 6 11-13"/></svg>
+            </div>
+            <div class="pbody"><h3>Juziyah</h3><small>Setoran 1 juz</small><p>Pernah mengikuti juziyah, yaitu menyetorkan 1 juz hafalan dalam sekali duduk.</p></div>
+          </article>
+          </div>
+          <button class="arrow r" aria-label="Berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
       </div>
     </div>
 
@@ -5752,16 +5901,38 @@
   function show(id){
     tabs.forEach(function(b){b.setAttribute("aria-selected",b.dataset.panel===id?"true":"false");});
     ["projects","skills","hobi","social"].forEach(function(p){document.getElementById("panel-"+p).hidden=(p!==id);});
+    if(id==="projects"||id==="skills")hubReset(id);
   }
   tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.panel);});});
   document.querySelectorAll("[data-tab]").forEach(function(a){a.addEventListener("click",function(){show(a.dataset.tab);});});
 
-  /* Sub-menu Project: IT / Desain / Video */
-  var ptabs=[].slice.call(document.querySelectorAll(".ptabs button"));
-  ptabs.forEach(function(b){
-    b.addEventListener("click",function(){
-      ptabs.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false");});
-      ["it","desain","video"].forEach(function(g){document.getElementById("pg-"+g).hidden=(g!==b.dataset.group);});
+  /* Daftar kategori Project & Keahlian: tampil daftar dulu, lalu isi kategori yang dipilih */
+  var HUB_GROUPS={projects:["pg-it","pg-desain","pg-video"],skills:["sk-it","sk-desain","sk-olahraga","sk-irama"]};
+  function hubReset(key){
+    var hub=document.getElementById("hub-"+key),view=document.getElementById("view-"+key);
+    if(!hub||!view)return;
+    view.hidden=true;hub.hidden=false;
+    /* animasi masuk daftar diputar ulang tiap kali menu dibuka */
+    hub.querySelectorAll(".hub-item").forEach(function(it){it.style.animation="none";void it.offsetWidth;it.style.animation="";});
+  }
+  function hubOpen(key,gid,label){
+    var hub=document.getElementById("hub-"+key),view=document.getElementById("view-"+key);
+    HUB_GROUPS[key].forEach(function(g){document.getElementById(g).hidden=(g!==gid);});
+    document.getElementById("cur-"+key).textContent=label;
+    hub.hidden=true;view.hidden=false;
+    var bar=view.querySelector(".hub-bar");
+    if(bar&&bar.scrollIntoView)bar.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  Object.keys(HUB_GROUPS).forEach(function(key){
+    var hub=document.getElementById("hub-"+key),view=document.getElementById("view-"+key);
+    if(!hub||!view)return;
+    hub.querySelectorAll("[data-open]").forEach(function(b){
+      b.addEventListener("click",function(){hubOpen(key,b.dataset.open,b.dataset.label);});
+    });
+    view.querySelector(".hub-back").addEventListener("click",function(){
+      hubReset(key);
+      var t=hub.getBoundingClientRect().top;
+      if(t<0||t>window.innerHeight*.6)hub.scrollIntoView({behavior:"smooth",block:"nearest"});
     });
   });
 })();
@@ -6373,6 +6544,7 @@ function doAction(a){
     if (a.go === "hobi") clickEl('.radial-item[data-tab="hobi"]');
     else if (a.go === "social") clickEl('.folder[data-tab="social"]');
     else if (a.go === "projects") clickEl('.folder[data-tab="projects"]');
+    else if (a.go === "skills") clickEl('.folder[data-tab="skills"]');
     else if (a.go === "contact") clickEl('.radial-item[data-sec="contact"]');
   }
 }
@@ -6570,7 +6742,7 @@ function answer(raw){
     return { t: "Soffin Izzul Muslimin Alfatah, mahasiswa Informatics Engineering di Universitas Muhammadiyah Surakarta (semester 3). Di luar kuliah, Soffin suka alam dan olahraga.", a: [HOBI_GO] };
   }
   if (has(/ (kuliah|kampus|jurusan|universitas|semester|prodi|skill|keahlian|belajar|java|python|coding)/)) {
-    return { t: "Soffin kuliah Informatics Engineering di Universitas Muhammadiyah Surakarta. Yang sedang dipelajari: Java OOP, Python & Computer Vision, HTML & CSS, Git & GitHub, sistem operasi, dan jaringan komputer." };
+    return { t: "Soffin kuliah Informatics Engineering di Universitas Muhammadiyah Surakarta. Keahliannya dikelompokkan per bidang:\n• Bidang IT: Java OOP, Python & Computer Vision, HTML & CSS, Git & GitHub, sistem operasi, dan komunikasi data\n• Bidang Desain & Editor: Desain Canva dan editor video CapCut\n• Bidang Olahraga: pencak silat dan hiking\n• Bidang Irama: 10 nada irama azan, hafalan 5 juz Al-Qur\'an (juz 1, 2, 28, 29, 30), dan pernah juziyah (setor 1 juz sekali duduk)", a: [{ l: "Lihat menu Keahlian", go: "skills" }] };
   }
   if (has(/ (sosmed|sosial media|medsos|instagram|tiktok|akun)/)) {
     return { t: "Akun Soffin: TikTok Konser @lionelpen_, TikTok Pendakian @ezpenmount, TikTok Gaming @ezpenbaik, dan Instagram @soppinpen_.", a: [{ l: "Lihat Social Media", go: "social" }] };
