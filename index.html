@@ -3459,7 +3459,10 @@
               <small>Python &middot; OpenCV &middot; MediaPipe</small>
               <p>Aplikasi kamera interaktif berbasis deteksi gestur tangan real-time: gestur <i>Finger Heart</i> memunculkan partikel love, <i>Jempol Bawah</i> memicu hujan dan petir, serta gestur <i>Metal</i> mengaktifkan efek disko dan laser di belakang tubuh.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></div>
-              <a class="btn" href="https://github.com/soffinizzulmusliminalfatah-sketch" target="_blank" rel="noopener">Details</a>
+              <div class="btn-row" style="margin-top:12px">
+                <a class="btn" href="hand_effects.py" data-viewcode="hand_effects.py" target="_blank" rel="noopener" style="margin-top:0">Lihat Kode</a>
+                <a class="btn" href="hand_effects.py" download="hand_effects.py" style="margin-top:0">Unduh .py</a>
+              </div>
             </div>
           </article>
 
@@ -8265,6 +8268,44 @@ window.addEventListener("pageshow", function(e){
 <script>
 /* Hubungan dengan EZ Gear Defenders: tampilkan rekor wave tertinggi (disimpan game di localStorage.ezbest) */
 (function(){try{var b=+localStorage.ezbest||0,e=document.getElementById("ezBest");if(b>0&&e)e.textContent=" · Rekor Wave "+b;}catch(x){}})();
+</script>
+<style id="codeViewCss">
+.cv-back{position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.cv-back.on{display:flex}
+.cv-box{width:min(960px,100%);max-height:90vh;display:flex;flex-direction:column;background:#0b1120;border:1px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+.cv-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.12);color:#e2e8f0;font:600 14px system-ui,sans-serif}
+.cv-bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-bar button,.cv-bar a{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.cv-bar button:hover,.cv-bar a:hover{background:rgba(255,255,255,.2)}
+.cv-code{margin:0;padding:16px;overflow:auto;color:#cbd5e1;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre;tab-size:4}
+</style>
+<div class="cv-back" id="cvBack" role="dialog" aria-modal="true" aria-label="Kode hand_effects.py">
+  <div class="cv-box">
+    <div class="cv-bar"><span>hand_effects.py</span><button type="button" id="cvCopy">Salin</button><a href="hand_effects.py" download="hand_effects.py">Unduh</a><button type="button" id="cvClose">Tutup</button></div>
+    <pre class="cv-code" id="cvCode">Memuat...</pre>
+  </div>
+</div>
+<script>
+(function(){
+  var back=document.getElementById("cvBack"),code=document.getElementById("cvCode"),loaded=false;
+  function close(){back.classList.remove("on");}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-viewcode]");
+    if(!a)return;
+    e.preventDefault();
+    back.classList.add("on");
+    if(loaded)return;
+    fetch(a.getAttribute("data-viewcode")).then(function(r){if(!r.ok)throw 0;return r.text();})
+      .then(function(t){code.textContent=t;loaded=true;})
+      .catch(function(){close();window.open(a.href,"_blank");});  /* fallback: buka file langsung */
+  });
+  document.getElementById("cvClose").addEventListener("click",close);
+  back.addEventListener("click",function(e){if(e.target===back)close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+  document.getElementById("cvCopy").addEventListener("click",function(){
+    try{navigator.clipboard.writeText(code.textContent);this.textContent="Tersalin";var b=this;setTimeout(function(){b.textContent="Salin";},1500);}catch(x){}
+  });
+})();
 </script>
 </body>
 </html>
