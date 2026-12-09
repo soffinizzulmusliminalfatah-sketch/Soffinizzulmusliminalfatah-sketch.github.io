@@ -49,12 +49,30 @@ input,select,textarea{width:100%;padding:5px;border:1px solid var(--bd);backgrou
 #login{display:none;min-height:100vh;align-items:center;justify-content:center;background:var(--card)}
 #login form{background:var(--bg);padding:24px;border:1px solid var(--bd);width:min(320px,92vw);border-top:4px solid var(--hd)}
 .mascot{font-size:90px;text-align:center}
-@media(max-width:700px){nav{width:46px}nav a span{display:none}.grid{grid-template-columns:1fr}}
+#mb{display:none;position:absolute;left:6px;top:3px;border:0;background:#000;color:#ff0;font-size:18px;line-height:1;padding:3px 9px;border-radius:4px}
+#bk{display:none}
+@media(max-width:700px){
+body{font-size:14px}
+#bar{font-size:12px;padding:8px 44px}#mb{display:block}
+nav{position:fixed;left:-260px;top:calc(env(safe-area-inset-top,0px) + 36px);bottom:0;width:240px;overflow-y:auto;z-index:15;transition:left .2s;box-shadow:2px 0 12px #0005}
+nav.open{left:0}
+nav a{padding:11px 12px;font-size:14px;border-bottom:1px solid var(--bd)}
+#bk.open{display:block;position:fixed;inset:0;background:#0006;z-index:12}
+.grid{grid-template-columns:1fr}
+.hd{padding:8px}.hd .tools{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.btn{padding:8px 12px;font-size:13px}
+input,select,textarea{font-size:16px;padding:8px}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 45%;padding:9px}
+th,td{padding:6px 5px;font-size:13px}
+.box table{min-width:480px}
+.pad{padding:8px}.mascot{font-size:64px}
+#chatw{right:4px;left:4px;width:auto;bottom:60px;height:55vh}
+}
 </style>
 </head>
 <body>
 <div id="login"><form onsubmit="return login()"><h3 style="margin-top:0">Portal Mahasiswa</h3><label>NIM</label><input id="nim" placeholder="contoh: 000000001"><label>Password</label><input id="pw" type="password"><p><button class="btn" style="width:100%">Masuk</button></p><p class="mut">Demo: isi NIM dan password apa saja.</p></form></div>
-<div id="shell"><div id="bar"></div><div id="app"><nav id="nav"></nav><main id="main"></main></div></div>
+<div id="shell"><div id="bar"><button id="mb" onclick="tn()" aria-label="Menu">☰</button><span id="bt"></span></div><div id="bk" onclick="tn(false)"></div><div id="app"><nav id="nav"></nav><main id="main"></main></div></div>
 <div id="ov"><div><b id="ovt">Informasi</b><p id="ovb"></p><button class="btn g" onclick="ov.style.display='none'">OK</button></div></div>
 <div id="toast"></div>
 <div id="chatw"><div class="h">Chat Helpdesk</div><div id="msgs"><p>Halo! Ada yang bisa dibantu? Tanyakan soal KRS, pembayaran, atau ujian.</p></div><div style="display:flex"><input id="ci" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Kirim</button></div></div>
@@ -102,7 +120,7 @@ function tabBio(i){const b=S.bio,f=(k,l)=>`<label>${l}</label><input id="b_${k}"
 function tab(b,i){keepBio();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#tabc").innerHTML=tabBio(i)}
 function tab2(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
 function keepBio(){document.querySelectorAll("[id^=b_]").forEach(e=>S.bio[e.id.slice(2)]=e.value)}
-function simpanBio(){keepBio();S.user.nama=S.bio.nama.toUpperCase();save();$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;toast("Biodata disimpan")}
+function simpanBio(){keepBio();S.user.nama=S.bio.nama.toUpperCase();save();$("#bt").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;toast("Biodata disimpan")}
 function ubahPw(){const a=$("#p0").value,b=$("#p1").value,c=$("#p2").value;if(a!==S.pass)return toast("Password lama salah");if(b.length<4)return toast("Password baru minimal 4 karakter");if(b!==c)return toast("Konfirmasi tidak sama");S.pass=b;save();toast("Password berhasil diubah")}
 function bayar(i){S.lunas.push(i);save();toast("Pembayaran berhasil (demo)");go()}
 function pilih(k,v){S.krs=v?[...new Set([...S.krs,k])]:S.krs.filter(x=>x!==k);S.krsOk=false;const s=MK.filter(m=>S.krs.includes(m[0])).reduce((a,m)=>a+m[2],0);$("#sks").textContent="Total: "+s+" SKS"}
@@ -111,14 +129,15 @@ function tambahJ(){$("#jf").style.display="block"}
 function simpanJ(){const k=$("#jt").value.trim();if(!k)return toast("Isi konten jurnal");S.jurnal.push({t:new Date().toLocaleDateString("id-ID"),k});save();go()}
 function hapusJ(i){S.jurnal.splice(i,1);save();go()}
 function unduh(s){const t="E-KTM sisi "+s+"\n"+S.bio.nama+"\n"+S.user.nim,a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(t);a.download="ektm-"+s+".txt";a.click()}
-function go(){const id=(location.hash.slice(1)||"dashboard");if(id==="keluar")return keluar();const p=P[id]||P.dashboard;$("#main").innerHTML=p();document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.i===id))}
-function nav(){$("#nav").innerHTML=MENU.map(m=>`<a href="#${m[0]}" data-i="${m[0]}">${m[2]}<span>${m[1]}</span></a>`).join("")+`<a href="#" class="chat" onclick="tc();return false">💬<span>Chat Helpdesk</span></a><a href="#keluar" data-i="keluar">↩<span>Keluar</span></a>`}
+function tn(f){const n=$("#nav"),o=f===undefined?!n.classList.contains("open"):f;n.classList.toggle("open",o);$("#bk").classList.toggle("open",o)}
+function go(){tn(false);const id=(location.hash.slice(1)||"dashboard");if(id==="keluar")return keluar();const p=P[id]||P.dashboard;$("#main").innerHTML=p();document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.i===id))}
+function nav(){$("#nav").innerHTML=MENU.map(m=>`<a href="#${m[0]}" data-i="${m[0]}">${m[2]}<span>${m[1]}</span></a>`).join("")+`<a href="#" class="chat" onclick="tn(false);tc();return false">💬<span>Chat Helpdesk</span></a><a href="#keluar" data-i="keluar">↩<span>Keluar</span></a>`}
 function keluar(){S.in=false;$("#shell").style.display="none";$("#login").style.display="flex";location.hash=""}
-function login(){const n=$("#nim").value.trim();if(!n||!$("#pw").value){toast("Isi NIM dan password");return false}S.user.nim=n;S.in=true;$("#login").style.display="none";$("#shell").style.display="block";$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+n;go();return false}
+function login(){const n=$("#nim").value.trim();if(!n||!$("#pw").value){toast("Isi NIM dan password");return false}S.user.nim=n;S.in=true;$("#login").style.display="none";$("#shell").style.display="block";$("#bt").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+n;go();return false}
 function tc(){const w=$("#chatw");w.style.display=w.style.display==="flex"?"none":"flex"}
 function send(){const i=$("#ci"),t=i.value.trim();if(!t)return;const m=$("#msgs");m.innerHTML+=`<p class="me"></p>`;m.lastChild.textContent=t;i.value="";const q=t.toLowerCase();const r=q.includes("krs")?"KRS diisi lewat menu KRS, maksimal 24 SKS.":q.includes("bayar")?"Cek menu Pembayaran untuk tagihan dan history.":q.includes("ujian")?"Kartu ujian ada di menu Ujian dan aktif setelah pembayaran lunas.":"Terima kasih, admin akan membalas dalam beberapa menit.";setTimeout(()=>{m.innerHTML+=`<p>${r}</p>`;m.scrollTop=1e9},500)}
 nav();addEventListener("hashchange",go);
-$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;
+$("#bt").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;
 go();
 </script>
 </body>
