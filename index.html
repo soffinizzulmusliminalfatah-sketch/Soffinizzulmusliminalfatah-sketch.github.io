@@ -4049,24 +4049,6 @@
 </div>
 
 <style id="sdCoverOnly">
-/* Cerita Sindoro: HANYA COVER, tanpa scroll, efek berat dimatikan supaya ringan */
-#sdStory .sd-scroll{overflow:hidden !important;overscroll-behavior:none;touch-action:none}
-#sdStory .sd-scroll > .sd-ch:not(:first-child){display:none !important}
-#sdStory .sd-scroll > .sd-ch:first-child{min-height:100vh;min-height:100svh}
-#sdStory .sd-hint,#sdStory .sd-alt,#sdStory .sd-prog{display:none !important}
-#sdStory canvas#sdRain,#sdStory .sd-beam,#sdStory .sd-shoot,#sdStory .sd-frost,#sdStory .sd-pulse,#sdStory .sd-flash,#sdStory .sd-bolt{display:none !important}
-#sdStory .sd-fog,#sdStory .sd-stars i,#sdStory .sd-sea{animation:none !important}
-#sdStory .sd-meta span,#sdStory .sd-bar button{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-#sdStory .sd-meta span{background:rgba(0,0,0,.35)}
-#sdStory .sd-hint,#sdStory .sd-alt,#sdStory .sd-prog{display:none !important}
-#sdStory canvas#sdRain,#sdStory .sd-beam,#sdStory .sd-shoot,#sdStory .sd-frost,#sdStory .sd-pulse,#sdStory .sd-flash,#sdStory .sd-bolt{display:none !important}
-#sdStory .sd-fog,#sdStory .sd-stars i,#sdStory .sd-sea{animation:none !important}
-#sdStory .sd-meta span,#sdStory .sd-bar button{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-#sdStory .sd-meta span{background:rgba(0,0,0,.35)}
-#sdStory .sd-locked{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:9px 18px;border-radius:999px;
-  font:700 .78rem "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;color:#fde68a;
-  background:rgba(245,158,11,.16);border:1px dashed rgba(251,191,36,.6)}
-#sdStory .sd-locked b{color:#fff}
 .btn.btn-story .lock-tag{display:inline-block;margin-left:8px;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
   padding:2px 9px;border-radius:999px;color:#fde68a;background:rgba(20,12,0,.55);border:1px solid rgba(251,191,36,.55);vertical-align:middle}
 </style>
@@ -7799,9 +7781,9 @@ window.addEventListener("resize", function(){ if (isOpen) sizeCanvas(); });
 
 /* ---------- progres + paralaks ---------- */
 var ticking = false;
-/* cover-only: tidak ada scroll, jadi paralaks dimatikan */
+/* progres + paralaks saat menggulir */
 scroller.addEventListener("scroll", function(){
-  if (true) return; if (ticking) return; ticking = true;
+  if (ticking) return; ticking = true;
   requestAnimationFrame(function(){
     ticking = false;
     var max = scroller.scrollHeight - scroller.clientHeight;
