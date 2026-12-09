@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Portal Mahasiswa</title>
+<meta name="claude:search" content="Portal akademik mahasiswa (SIAKAD) dengan menu samping: dashboard, biodata, KRS, KHS, transkip, pembayaran, kartu ujian, bimbingan, KKN, skripsi dan wisuda. Semua data dummy dan bisa diubah. Mirip sistem informasi akademik kampus.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--tx:#1d2733;--side:#fff;--bd:#cfd8e3;--hd:#3498db;--th:#d6e6f2;--ac:#2ecc40;--mut:#6b7785;--card:#f6f9fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191f;--tx:#e6ebf0;--side:#1b222a;--bd:#34404c;--th:#22384a;--mut:#9aa7b4;--card:#1b222a}}
+:root[data-theme="dark"]{--bg:#14191f;--tx:#e6ebf0;--side:#1b222a;--bd:#34404c;--th:#22384a;--mut:#9aa7b4;--card:#1b222a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 Arial,Helvetica,sans-serif}
+#bar{background:#ff0;color:#000;font-weight:700;text-align:center;padding:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#ff0;z-index:10}
+#app{display:flex;min-height:calc(100vh - 30px)}
+nav{width:150px;flex:none;background:var(--side);border-right:1px solid var(--bd)}
+nav a{display:flex;gap:6px;align-items:center;padding:5px 8px;color:var(--tx);text-decoration:none;font-size:12px;border-bottom:1px solid transparent}
+nav a:hover{background:var(--th)}nav a.on{background:var(--ac);color:#fff}
+nav a.chat{background:#7b4a22;color:#fff}
+main{flex:1;min-width:0}
+.hd{background:var(--hd);color:#fff;text-align:center;padding:6px;font-size:13px;position:relative}
+.hd .tools{position:absolute;right:6px;top:3px;display:flex;gap:4px}
+.pad{padding:10px}
+.btn{border:0;border-radius:3px;padding:4px 10px;color:#fff;background:var(--hd);cursor:pointer;font-size:12px}
+.btn.g{background:#27ae60}.btn.r{background:#d63031}.btn.p{background:#6c5ce7}
+.tools .btn{background:#fff;color:#1d6fa5}
+table{border-collapse:collapse;width:100%}th{background:var(--th);text-align:left}
+th,td{padding:5px 7px;border-bottom:1px solid var(--bd);vertical-align:top}
+.box{border:1px solid var(--bd);margin-bottom:10px;overflow-x:auto}
+.box h4{margin:0;background:var(--hd);color:#fff;padding:5px 8px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;margin:6px 0 2px}
+input,select,textarea{width:100%;padding:5px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:3px;font:inherit}
+.tabs{display:flex}.tabs button{flex:1;border:0;padding:6px;background:#9aa7b4;color:#fff;cursor:pointer}.tabs button.on{background:var(--hd)}
+.y{background:#ff0;color:#000;font-weight:700}
+.badge{display:inline-block;padding:6px 4px;font-weight:700;font-size:11px;text-align:center;width:70px;color:#fff;border-radius:3px}
+.b-r{background:#d00;color:#ff0}.b-b{background:#1a3fd8}.b-g{background:#27ae60}
+.red{background:#e00;color:#fff;text-align:center}
+.mut{color:var(--mut)}
+#ov{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:30}
+#ov div{background:var(--bg);border-top:3px solid #f5a623;padding:16px;min-width:240px;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:4px;display:none;z-index:40}
+#chatb{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20;text-align:right}
+#chatb .btn{background:#6c6cf0;border-radius:18px;padding:8px 16px;font-weight:700}
+#chatw{display:none;position:fixed;right:8px;bottom:56px;width:min(300px,92vw);height:360px;background:var(--bg);border:1px solid var(--bd);z-index:25;flex-direction:column;box-shadow:0 4px 18px #0004}
+#chatw .h{background:#6c6cf0;color:#fff;padding:8px;font-weight:700}
+#msgs{flex:1;overflow:auto;padding:8px}#msgs p{margin:4px 0;padding:5px 8px;border-radius:8px;background:var(--card);max-width:85%}#msgs p.me{background:#6c6cf0;color:#fff;margin-left:auto}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;background:var(--card)}
+#login form{background:var(--bg);padding:24px;border:1px solid var(--bd);width:min(320px,92vw);border-top:4px solid var(--hd)}
+.mascot{font-size:90px;text-align:center}
+@media(max-width:700px){nav{width:46px}nav a span{display:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login"><form onsubmit="return login()"><h3 style="margin-top:0">Portal Mahasiswa</h3><label>NIM</label><input id="nim" placeholder="contoh: 000000001"><label>Password</label><input id="pw" type="password"><p><button class="btn" style="width:100%">Masuk</button></p><p class="mut">Demo: isi NIM dan password apa saja.</p></form></div>
+<div id="shell"><div id="bar"></div><div id="app"><nav id="nav"></nav><main id="main"></main></div></div>
+<div id="ov"><div><b id="ovt">Informasi</b><p id="ovb"></p><button class="btn g" onclick="ov.style.display='none'">OK</button></div></div>
+<div id="toast"></div>
+<div id="chatw"><div class="h">Chat Helpdesk</div><div id="msgs"><p>Halo! Ada yang bisa dibantu? Tanyakan soal KRS, pembayaran, atau ujian.</p></div><div style="display:flex"><input id="ci" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter')send()"><button class="btn" onclick="send()">Kirim</button></div></div>
+<div id="chatb"><button class="btn" onclick="tc()">Chat Online</button></div>
+<script>
+const $=s=>document.querySelector(s);
+const MENU=[["dashboard","Dashboard","🏠"],["akun","Akun, Kelas dan PA","👤"],["biodata","Biodata","📝"],["pendidikan","Riwayat Pendidikan","🎓"],["ektm","E-KTM","🪪"],["konversi","Konversi Nilai Transfer","🔁"],["pembayaran","Pembayaran","💲"],["krs","KRS","📋"],["ujian","Ujian","✏️"],["khs","KHS","📊"],["mbkm","MBKM","🌐"],["transkip","Transkip Nilai","📄"],["bimbingan","Bimbingan Akademik","💬"],["pddikti","Pelaporan PDDIKTI","📡"],["angket","Angket","🔘"],["aktifitas","Aktifitas Perkuliahan","📅"],["praktik","Praktik Industri","🏭"],["kkn","KKN","🌿"],["skripsi","Skripsi/TA","📚"],["publikasi","Publikasi Skripsi/TA","📤"],["wisuda","Wisuda","🎓"]];
+const MK=[["TI26101","Sistem Operasi",3,"A"],["TI26102","Logika Informatika",3,"B+"],["TI26103","Fisika",3,"B"],["TI26104","Interaksi Manusia dan Komputer",3,"A-"],["TI26105","Dasar Algoritma dan Pemrograman",3,"A"],["TI26106","Sistem dan Teknologi Informasi",2,"B"],["TI26107","Bahasa Inggris 1",2,"A"]];
+const IDX={"A":4,"A-":3.75,"B+":3.5,"B":3,"B-":2.75,"C":2};
+const KEY="portal-mhs";
+let S={user:{nim:"000000001",nama:"MAHASISWA CONTOH"},bio:{nama:"Mahasiswa Contoh",tempat:"Surakarta",tgl:"2006-01-01",jk:"Laki-laki",agama:"Islam",email:"mahasiswa@contoh.ac.id",hp:"081234567890",alamat:"Jl. Contoh No. 1",kota:"Surakarta",ayah:"Nama Ayah",ibu:"Nama Ibu"},krs:MK.map(m=>m[0]),krsOk:false,jurnal:[],lunas:[],pass:"demo",tema:""};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2200)};
+const info=(t,b)=>{$("#ovt").textContent=t;$("#ovb").innerHTML=b;$("#ov").style.display="flex"};
+const hd=(t,tools="")=>`<div class="hd">${t}<span class="tools">${tools}<button class="btn" onclick="go()">⟳ Refresh</button></span></div>`;
+const tbl=(h,r,empty="Belum ada data")=>`<div class="box"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.length?r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${h.length}" class="mut" style="text-align:center">${empty}</td></tr>`}</table></div>`;
+const hit=()=>{let s=0,n=0;MK.forEach(m=>{s+=m[2];n+=m[2]*IDX[m[3]]});return{s,n,ipk:(n/s).toFixed(2)}};
+const BIAYA=[["Attribut dan KHB",2500000,0],["Dana Pengembangan",14000000,7000000],["SPP Semester 1",5000000,5000000],["SPP Semester 2",5000000,0],["SPP Semester 3",5000000,0],["SPP Semester 4",5000000,0]];
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+const P={
+dashboard:()=>hd("Dashboard")+`<div class="pad grid"><div class="mascot">🤖<div class="mut" style="font-size:12px">Selamat datang, ${S.bio.nama}</div></div><div><b>Log Versi:</b><ul><li>12-06-2026 22:03 Fitur Baru: Unduh E-KTH</li><li>21-09-2024 10:07 Fitur Baru: Aktifkan Akun E-learning</li><li>10-05-2023 15:42 Fitur Baru: Cek SKS saat akses Skripsi/TA</li><li>08-01-2023 22:40 Fitur Angket: Wajib mengisi angket</li><li>06-06-2022 11:09 Fitur Baru: Absensi Scan QRCode</li><li>11-07-2022 13:17 Update publikasi TA/Skripsi</li><li>07-04-2022 15:26 Update KRS fitur mengulang</li><li>05-04-2022 16:50 Fitur sertifikat vaksin</li></ul></div></div>`,
+akun:()=>hd("Akun Mahasiswa")+`<div class="pad grid"><div class="box"><h4>Ubah Akun Login</h4><div class="pad"><label>Password Lama</label><input id="p0" type="password"><label>Password Baru</label><input id="p1" type="password"><label>Ulangi Password Baru</label><input id="p2" type="password"><p><button class="btn g" onclick="ubahPw()">Ubah Password</button></p></div></div><div><div class="box"><h4>Kelas dan Pembimbing Akademik</h4><table><tr><td>Kelas</td><td>26B1</td></tr><tr><td>Pembimbing Akademik</td><td>Dosen PA, S.Kom., M.Kom.</td></tr></table></div><div class="box"><h4>Akun Email</h4><table><tr><td>Email</td><td>${S.user.nim}@mhs.contoh.ac.id</td></tr><tr><td>E-learning</td><td>Aktif</td></tr></table></div></div></div>`,
+biodata:()=>{const b=S.bio,f=(k,l,t="text")=>`<label>${l}</label><input id="b_${k}" type="${t}" value="${b[k]||""}">`;return hd("Biodata Mahasiswa",`<button class="btn" onclick="simpanBio()">💾 Simpan</button>`)+`<div class="pad"><div class="grid"><div>${f("nama","Nama")}${f("tempat","Tempat Lahir")}${f("tgl","Tanggal Lahir","date")}</div><div><label>Jenis Kelamin</label><select id="b_jk"><option ${b.jk=="Laki-laki"?"selected":""}>Laki-laki</option><option ${b.jk=="Perempuan"?"selected":""}>Perempuan</option></select>${f("agama","Agama")}${f("email","Email","email")}</div></div><div class="tabs" style="margin-top:10px">${["Alamat","Orang Tua","Wali","Kebutuhan Khusus"].map((t,i)=>`<button class="${i?"":"on"}" onclick="tab(this,${i})">${t}</button>`).join("")}</div><div id="tabc" class="pad box">${tabBio(0)}</div></div>`},
+pendidikan:()=>hd("Riwayat Pendidikan Mahasiswa")+`<div class="pad">${tbl(["No. Daftar","NIM","Jenis Daftar","Masuk SMT","Program Studi","Jenis Keluar"],[["2026-0001",S.user.nim,"Mahasiswa Baru","2026/2027 Ganjil","S1 - Teknik Informatika","-"]])}<p>SKS Diakui: 0 SKS</p></div>`,
+ektm:()=>`<div class="pad" style="max-width:700px;margin:auto"><h2 style="color:#26338a">E-KTM Mahasiswa</h2><div class="box" style="padding:16px;border-top:3px solid #c0392b;border-radius:8px"><div class="grid"><div><span class="mut">Nama</span><br><b>${S.bio.nama}</b><p><span class="mut">NIM</span><br><b>${S.user.nim}</b></p><p><span class="mut">Program Studi</span><br><b>S1 TEKNIK INFORMATIKA</b></p></div><div><span class="mut">Tanggal Masuk</span><br><b>01 September 2026</b><p><span class="mut">Status</span><br><b>AKTIF 2026/2027 GANJIL</b></p></div></div></div><p><button class="btn" onclick="info('Cek PDDIKTI','Data Anda terdaftar di PDDIKTI (demo).')">Cek PDDIKTI</button> <button class="btn p" onclick="info('Preview Kartu','Kartu: '+S.bio.nama+' / '+S.user.nim)">Preview Kartu</button> <button class="btn r" onclick="unduh('depan')">Unduh Sisi Depan</button> <button class="btn r" onclick="unduh('belakang')">Unduh Sisi Belakang</button></p></div>`,
+konversi:()=>hd("Konversi Nilai Transfer (hanya untuk mahasiswa transfer/pindahan)")+`<div class="pad">${tbl(["No","Smt","Kode MK","Nama MK","SKS","N.Huruf"],[])}<p>SKS Dikonversi: 0</p></div>`,
+pembayaran:()=>{const t=BIAYA.map((b,i)=>({n:b[0],tot:b[1],pot:b[2],i,l:S.lunas.includes(i)||b[1]-b[2]==0})),kur=t.reduce((a,x)=>a+(x.l?0:x.tot-x.pot),0);return hd("PEMBAYARAN")+`<div class="pad"><div class="box"><h4>Tagihan Program Studi</h4><table><tr><th>Biaya</th><th>Total</th><th>Potongan</th><th>Kekurangan</th><th></th></tr>${t.map(x=>`<tr><td>${x.n}</td><td>${rp(x.tot)}</td><td>${rp(x.pot)}</td><td class="${x.l?"":"y"}">${x.l?"Lunas":rp(x.tot-x.pot)}</td><td>${x.l?"":`<button class="btn g" onclick="bayar(${x.i})">Bayar</button>`}</td></tr>`).join("")}</table><p style="padding:0 7px"><b>Total kekurangan: ${rp(kur)}</b></p></div><div class="box"><h4>History Pembayaran</h4>${tbl(["No Transaksi","Tanggal","Metode","Biaya"],S.lunas.map((i,k)=>["TRX-"+(1000+k),new Date().toLocaleDateString("id-ID"),"Virtual Account",BIAYA[i][0]+" - "+rp(BIAYA[i][1]-BIAYA[i][2])]),"Belum ada pembayaran")}</div></div>`},
+krs:()=>{const s=MK.filter(m=>S.krs.includes(m[0])).reduce((a,m)=>a+m[2],0);return hd("Kartu Rencana Studi",`<button class="btn" onclick="simpanKrs()">💾 Simpan KRS</button>`)+`<div class="pad"><p>Semester 2026/2027 Ganjil. Batas maksimal 24 SKS. <b id="sks">Total: ${s} SKS</b> ${S.krsOk?'<span class="badge b-g">Tersimpan</span>':""}</p>${tbl(["Pilih","Kode","Mata Kuliah","SKS"],MK.map(m=>[`<input type="checkbox" style="width:auto" ${S.krs.includes(m[0])?"checked":""} onchange="pilih('${m[0]}',this.checked)">`,m[0],m[1],m[2]]))}</div>`},
+ujian:()=>hd("Kartu Ujian Digital",`<button class="btn" onclick="toast('Kartu diunduh (demo)')">Unduh Kartu UTS</button>`)+`<div class="y" style="text-align:center;padding:4px">SELAMAT, KARTU UJIAN UTS DIGITAL VALID</div><div class="pad">${tbl(["No","Mata Kuliah","Jadwal UTS","Kartu UTS","Kartu UAS"],MK.map((m,i)=>[i+1,m[0]+"<br>"+m[1],`2026-11-0${i%5+2}<br>18:30 - 20:00 WIB`,`<span class="badge ${i%2?"b-g":"b-r"}" style="cursor:pointer" onclick="${i%2?"info('Informasi','<b>UTS VALID</b>')":"info('Informasi','KARTU UTS belum aktif.<br>Selesaikan pembayaran.')"}">${i%2?"KARTU UTS AKTIF":"KARTU UTS AKTIF BELUM UJIAN"}</span>`,`<span class="badge b-b">KARTU UAS TIDAK AKTIF</span>`]))}<p><b>BELUM UJIAN</b> = Karena tidak ikut ujian atau dosen belum cek list absensi di sistem.</p></div>`,
+khs:()=>{const h=hit();return hd("Kartu Hasil Studi")+`<div class="pad"><select id="smt" style="width:200px" onchange="go()"><option>2026/2027 Ganjil</option></select>${tbl(["No","Kelas","Kode MK","Mata Kuliah","SKS","Huruf","Indeks"],MK.map((m,i)=>[i+1,"26B1",m[0],m[1],m[2],m[3],(m[2]*IDX[m[3]]).toFixed(2)]))}<p>Jumlah SKS: <b>${h.s}</b> &nbsp; Indeks Prestasi Semester (IPS): <b>${h.ipk}</b></p></div>`},
+mbkm:()=>hd("Aktifitas Mahasiswa - Merdeka Belajar Kampus Merdeka")+`<div class="pad">${tbl(["No","Program","Kode MK","Mata Kuliah","SKS","Huruf"],[])}</div>`,
+transkip:()=>{const h=hit();return hd("Transkip Nilai",`<button class="btn" onclick="window.print()">PDF</button>`)+`<div class="pad">${tbl(["No","Semester","Kode MK","Mata Kuliah","SKS","Huruf","Indeks"],MK.map((m,i)=>[i+1,"2026/2027 Ganjil",m[0],m[1],m[2],m[3],(m[2]*IDX[m[3]]).toFixed(2)]))}<p>Jumlah SKS: <b>${h.s}</b> &nbsp; Indeks Prestasi Kumulatif (IPK): <b>${h.ipk}</b></p><p><span class="badge" style="background:#e00;width:auto;padding:2px 8px">Warna merah</span> = Nilai belum keluar atau tunda</p></div>`},
+bimbingan:()=>hd("Jurnal Bimbingan Akademik",`<button class="btn" onclick="tambahJ()">+ Tambah</button>`)+`<div class="pad"><div id="jf" style="display:none"><label>Konten Jurnal Bimbingan</label><textarea id="jt" rows="3"></textarea><p><button class="btn g" onclick="simpanJ()">Kirim</button></p></div>${tbl(["No","Tanggal","Konten Jurnal","Dibuat Oleh",""],S.jurnal.map((j,i)=>[i+1,j.t,j.k,"Mahasiswa",`<button class="btn r" onclick="hapusJ(${i})">Hapus</button>`]))}</div>`,
+pddikti:()=>hd("Pelaporan PDDIKTI")+`<div class="pad">${tbl(["Item","Status"],[["Data Mahasiswa","Sudah terlapor"],["Aktifitas Kuliah","Sudah terlapor"],["Nilai","Belum terlapor"]])}</div>`,
+angket:()=>hd("Angket")+`<div class="pad"><b style="background:var(--th);display:block;padding:6px">Belum ada angket</b></div>`,
+aktifitas:()=>hd("Aktifitas Kuliah Mahasiswa")+`<div class="pad">${tbl(["Semester","IPS","SKS","IPK","SKS","Status"],[["2026/2027 Ganjil",hit().ipk,hit().s,hit().ipk,hit().s,"AKTIF"]])}</div>`,
+praktik:()=>hd("Praktik Industri")+`<div class="pad">${tbl(["No","Perusahaan","Periode","Status"],[])}</div>`,
+kkn:()=>hd("Kuliah Kerja Nyata")+`<div class="pad grid"><div><p><b>Syarat pendaftaran KKN:</b></p><ol><li>Sudah melakukan pembayaran KKN pada periode berjalan</li></ol><p style="color:#4b1f9a;font-weight:700">Maaf, Anda belum bisa mengakses sistem KKN. Silakan lakukan pembayaran pendaftaran KKN terlebih dahulu.</p></div><div class="mascot">🤖</div></div>`,
+skripsi:()=>hd("Skripsi/TA")+`<div class="pad"><p class="mut">Syarat: minimal 110 SKS lulus. SKS Anda saat ini: ${hit().s}.</p><label>Judul Skripsi/TA</label><input id="jud"><p><button class="btn g" onclick="toast('Belum memenuhi syarat SKS')">Ajukan Judul</button></p></div>`,
+publikasi:()=>hd("Publikasi Skripsi dan Tugas Akhir")+`<div class="pad grid"><div class="box"><h4>Abstrak, Kata Kunci dan Daftar Pustaka</h4><div class="pad"><label>Abstrak (Indonesia)</label><textarea rows="4"></textarea><label>Abstract (English)</label><textarea rows="4"></textarea><label>Kata kunci</label><input></div></div><div class="box"><h4>File</h4><div class="pad">${["Cover Abstrak","Bab I","Bab II","Bab III","Daftar Pustaka"].map(x=>`<label>${x}</label><input type="file" disabled>`).join("")}</div></div></div>`,
+wisuda:()=>hd("Wisuda",`<button class="btn" onclick="toast('Formulir diunduh (demo)')">Download Formulir</button>`)+`<div class="pad"><p>Belum membayar biaya wisuda.</p><div class="tabs">${["Biodata","Sertifikat Seminar / Workshop","Sertifikat Keahlian","Riwayat Organisasi"].map((t,i)=>`<button class="${i?"":"on"}" onclick="tab2(this)">${t}</button>`).join("")}</div><div class="pad box"><label>Nama Lengkap (sesuai ijazah)</label><input value="${S.bio.nama}" disabled><label>Pekerjaan Sekarang</label><input disabled><p class="mut">Akun pendaftaran wisuda belum aktif. Hubungi BAAK fakultas.</p></div></div>`
+};
+function tabBio(i){const b=S.bio,f=(k,l)=>`<label>${l}</label><input id="b_${k}" value="${b[k]||""}">`;return [f("alamat","Alamat")+f("kota","Kota / Kabupaten"),f("ayah","Nama Ayah")+f("ibu","Nama Ibu"),"<p class=mut>Tidak ada data wali.</p>","<p class=mut>Tidak ada kebutuhan khusus.</p>"][i]}
+function tab(b,i){keepBio();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#tabc").innerHTML=tabBio(i)}
+function tab2(b){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}
+function keepBio(){document.querySelectorAll("[id^=b_]").forEach(e=>S.bio[e.id.slice(2)]=e.value)}
+function simpanBio(){keepBio();S.user.nama=S.bio.nama.toUpperCase();save();$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;toast("Biodata disimpan")}
+function ubahPw(){const a=$("#p0").value,b=$("#p1").value,c=$("#p2").value;if(a!==S.pass)return toast("Password lama salah");if(b.length<4)return toast("Password baru minimal 4 karakter");if(b!==c)return toast("Konfirmasi tidak sama");S.pass=b;save();toast("Password berhasil diubah")}
+function bayar(i){S.lunas.push(i);save();toast("Pembayaran berhasil (demo)");go()}
+function pilih(k,v){S.krs=v?[...new Set([...S.krs,k])]:S.krs.filter(x=>x!==k);S.krsOk=false;const s=MK.filter(m=>S.krs.includes(m[0])).reduce((a,m)=>a+m[2],0);$("#sks").textContent="Total: "+s+" SKS"}
+function simpanKrs(){const s=MK.filter(m=>S.krs.includes(m[0])).reduce((a,m)=>a+m[2],0);if(s>24)return toast("Melebihi 24 SKS");if(!s)return toast("Pilih minimal satu mata kuliah");S.krsOk=true;save();toast("KRS tersimpan");go()}
+function tambahJ(){$("#jf").style.display="block"}
+function simpanJ(){const k=$("#jt").value.trim();if(!k)return toast("Isi konten jurnal");S.jurnal.push({t:new Date().toLocaleDateString("id-ID"),k});save();go()}
+function hapusJ(i){S.jurnal.splice(i,1);save();go()}
+function unduh(s){const t="E-KTM sisi "+s+"\n"+S.bio.nama+"\n"+S.user.nim,a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(t);a.download="ektm-"+s+".txt";a.click()}
+function go(){const id=(location.hash.slice(1)||"dashboard");if(id==="keluar")return keluar();const p=P[id]||P.dashboard;$("#main").innerHTML=p();document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.i===id))}
+function nav(){$("#nav").innerHTML=MENU.map(m=>`<a href="#${m[0]}" data-i="${m[0]}">${m[2]}<span>${m[1]}</span></a>`).join("")+`<a href="#" class="chat" onclick="tc();return false">💬<span>Chat Helpdesk</span></a><a href="#keluar" data-i="keluar">↩<span>Keluar</span></a>`}
+function keluar(){S.in=false;$("#shell").style.display="none";$("#login").style.display="flex";location.hash=""}
+function login(){const n=$("#nim").value.trim();if(!n||!$("#pw").value){toast("Isi NIM dan password");return false}S.user.nim=n;S.in=true;$("#login").style.display="none";$("#shell").style.display="block";$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+n;go();return false}
+function tc(){const w=$("#chatw");w.style.display=w.style.display==="flex"?"none":"flex"}
+function send(){const i=$("#ci"),t=i.value.trim();if(!t)return;const m=$("#msgs");m.innerHTML+=`<p class="me"></p>`;m.lastChild.textContent=t;i.value="";const q=t.toLowerCase();const r=q.includes("krs")?"KRS diisi lewat menu KRS, maksimal 24 SKS.":q.includes("bayar")?"Cek menu Pembayaran untuk tagihan dan history.":q.includes("ujian")?"Kartu ujian ada di menu Ujian dan aktif setelah pembayaran lunas.":"Terima kasih, admin akan membalas dalam beberapa menit.";setTimeout(()=>{m.innerHTML+=`<p>${r}</p>`;m.scrollTop=1e9},500)}
+nav();addEventListener("hashchange",go);
+$("#bar").textContent="mahasiswa.contoh.ac.id | "+S.user.nama+" - "+S.user.nim;
+go();
+</script>
+</body>
+</html>
