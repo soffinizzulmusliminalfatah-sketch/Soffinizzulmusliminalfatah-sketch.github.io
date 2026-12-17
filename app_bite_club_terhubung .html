@@ -11,7 +11,7 @@
   <!-- Google Fonts Fraunces & Plus Jakarta Sans untuk identitas brand yang berkarakter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -75,130 +75,532 @@
         color: #0f172a !important;
       }
     }
+  
+    /* =====================================================================
+       TEMA GLASS (GLASSMORPHISM) + ANIMASI
+    ===================================================================== */
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 40px -14px rgba(194, 65, 12, 0.22), 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --glass-shadow-hover: 0 22px 50px -14px rgba(194, 65, 12, 0.32), 0 4px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --field-bg: rgba(255, 255, 255, 0.55);
+      --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+    }
+    html.dark {
+      --glass-bg: rgba(30, 41, 59, 0.42);
+      --glass-strong: rgba(15, 23, 42, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --glass-shadow: 0 14px 44px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --glass-shadow-hover: 0 24px 54px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(251, 146, 60, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --field-bg: rgba(15, 23, 42, 0.5);
+    }
+
+    /* ---------- Latar belakang aurora ---------- */
+    body {
+      background: linear-gradient(135deg, #fff7ed 0%, #fdf2e9 38%, #ecfdf5 100%) fixed !important;
+      transition: background 0.5s ease;
+    }
+    html.dark body {
+      background: radial-gradient(1200px 700px at 12% -10%, #1f1410 0%, transparent 60%),
+                  radial-gradient(1000px 700px at 100% 110%, #0c2523 0%, transparent 60%),
+                  #070b14 fixed !important;
+    }
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora i {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    html.dark .aurora i { opacity: 0.30; }
+    .aurora i:nth-child(1) { width: 46vmax; height: 46vmax; left: -14vmax; top: -16vmax; background: #fb923c; animation: floatA 24s ease-in-out infinite; }
+    .aurora i:nth-child(2) { width: 42vmax; height: 42vmax; right: -14vmax; bottom: -14vmax; background: #2dd4bf; animation: floatB 28s ease-in-out infinite; }
+    .aurora i:nth-child(3) { width: 30vmax; height: 30vmax; left: 38%; top: 28%; background: #fbbf24; opacity: 0.22; animation: floatC 32s ease-in-out infinite; }
+    html.dark .aurora i:nth-child(3) { background: #6366f1; opacity: 0.16; }
+    #mainApp, #loginScreen { position: relative; z-index: 1; }
+
+    /* ---------- Kartu kaca ---------- */
+    :is(main, #anggotaModal, #transaksiModal, #paketModal) [class*="bg-white"][class*="rounded-2xl"] {
+      position: relative;
+      background: var(--glass-bg) !important;
+      border: 1px solid var(--glass-border) !important;
+      box-shadow: var(--glass-shadow) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+    }
+    /* sorotan kaca yang mengikuti kursor */
+    :is(main, #anggotaModal, #transaksiModal, #paketModal) [class*="bg-white"][class*="rounded-2xl"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.5), transparent 62%);
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+    html.dark :is(main, #anggotaModal, #transaksiModal, #paketModal) [class*="bg-white"][class*="rounded-2xl"]::before {
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(251, 146, 60, 0.13), transparent 62%);
+    }
+    :is(main, #anggotaModal, #transaksiModal, #paketModal) [class*="bg-white"][class*="rounded-2xl"]:hover::before { opacity: 1; }
+
+    /* kartu KPI & paket terangkat saat disorot */
+    main .hover\:shadow-md:hover,
+    #paketGridContainer > div:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glass-shadow-hover) !important;
+    }
+    main .hover\:shadow-md .rounded-xl { transition: transform 0.4s var(--ease); }
+    main .hover\:shadow-md:hover .rounded-xl { transform: rotate(-8deg) scale(1.12); }
+
+    /* modal */
+    :is(#anggotaModal, #transaksiModal, #paketModal) > div {
+      background: var(--glass-strong) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      backdrop-filter: blur(28px) saturate(170%);
+    }
+    :is(#anggotaModal, #transaksiModal, #paketModal):not(.hidden) { animation: fadeIn 0.3s ease backwards; }
+    :is(#anggotaModal, #transaksiModal, #paketModal):not(.hidden) > div { animation: modalIn 0.45s var(--ease) backwards; }
+
+    /* sidebar & topbar */
+    aside#sidebar {
+      background: var(--glass-strong) !important;
+      border-right: 1px solid var(--glass-border) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      backdrop-filter: blur(24px) saturate(170%);
+    }
+    header.sticky {
+      background: var(--glass-strong) !important;
+      border-bottom: 1px solid var(--glass-border) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      backdrop-filter: blur(22px) saturate(170%);
+    }
+
+
+    /* ---------- Form ---------- */
+    :is(input, select, textarea):not([type="checkbox"]):not([type="file"]) {
+      background: var(--field-bg) !important;
+      border-color: var(--glass-border) !important;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    :is(input, select, textarea):not([type="checkbox"]):not([type="file"]):focus {
+      border-color: #fb923c !important;
+      background: var(--glass-strong) !important;
+    }
+    select option { background: #ffffff; color: #0f172a; }
+    html.dark select option { background: #1e293b; color: #f1f5f9; }
+
+    /* ---------- Tabel ---------- */
+    thead tr { background: rgba(251, 146, 60, 0.08) !important; }
+    html.dark thead tr { background: rgba(255, 255, 255, 0.04) !important; }
+    tbody tr { transition: background-color 0.2s ease; }
+
+    /* ---------- Navigasi & tombol ---------- */
+    .nav-item { transition: transform 0.25s var(--ease), background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease; }
+    .nav-item:hover { transform: translateX(4px); }
+    .nav-item[class*="bg-bite-600"] {
+      background: linear-gradient(135deg, #fb923c, #ea580c) !important;
+      box-shadow: 0 10px 24px -8px rgba(234, 88, 12, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    }
+    button, #sheetLinkBtn { transition: transform 0.2s var(--ease), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; }
+    button[class*="bg-bite-"]:hover, button[class*="bg-club-"]:hover, button[class*="bg-emerald-"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(234, 88, 12, 0.5);
+    }
+    button:not(:disabled):active { transform: scale(0.96) !important; }
+    #sidebarLogoBox { animation: glowPulse 4s ease-in-out infinite; }
+
+    .ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: currentColor;
+      opacity: 0.28;
+      transform: scale(0);
+      pointer-events: none;
+      animation: ripple 0.65s ease-out forwards;
+    }
+
+    /* ---------- Banner dashboard ---------- */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      background-size: 220% 220% !important;
+      box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.11) 48%, transparent 66%);
+      transform: translateX(-120%);
+      animation: sweep 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* ---------- Animasi masuk ---------- */
+    main > section:not(.hidden) { animation: fadeIn 0.35s ease backwards; }
+    main > section:not(.hidden) > * { animation: fadeUp 0.65s var(--ease) backwards; }
+    main > section:not(.hidden) > *:nth-child(1) { animation-delay: 0.02s; }
+    main > section:not(.hidden) > *:nth-child(2) { animation-delay: 0.09s; }
+    main > section:not(.hidden) > *:nth-child(3) { animation-delay: 0.16s; }
+    main > section:not(.hidden) > *:nth-child(4) { animation-delay: 0.23s; }
+    main > section:not(.hidden) > *:nth-child(5) { animation-delay: 0.30s; }
+    main > section:not(.hidden) > *:nth-child(6) { animation-delay: 0.37s; }
+    main > section:not(.hidden) > *:nth-child(n+7) { animation-delay: 0.44s; }
+    main > section:not(.hidden) > .hero-banner {
+      animation: fadeUp 0.65s var(--ease) 0.02s backwards, gradShift 18s ease-in-out 0.7s infinite;
+    }
+
+    .xl\:grid-cols-4 > * { animation: popIn 0.6s var(--ease) backwards; }
+    .xl\:grid-cols-4 > *:nth-child(1) { animation-delay: 0.12s; }
+    .xl\:grid-cols-4 > *:nth-child(2) { animation-delay: 0.20s; }
+    .xl\:grid-cols-4 > *:nth-child(3) { animation-delay: 0.28s; }
+    .xl\:grid-cols-4 > *:nth-child(4) { animation-delay: 0.36s; }
+    #paketGridContainer > * { animation: popIn 0.55s var(--ease) backwards; }
+    #paketGridContainer > *:nth-child(2) { animation-delay: 0.06s; }
+    #paketGridContainer > *:nth-child(3) { animation-delay: 0.12s; }
+    #paketGridContainer > *:nth-child(4) { animation-delay: 0.18s; }
+    #paketGridContainer > *:nth-child(n+5) { animation-delay: 0.24s; }
+
+    tbody tr { animation: rowIn 0.4s var(--ease) backwards; }
+    tbody tr:nth-child(2) { animation-delay: 0.03s; }
+    tbody tr:nth-child(3) { animation-delay: 0.06s; }
+    tbody tr:nth-child(4) { animation-delay: 0.09s; }
+    tbody tr:nth-child(5) { animation-delay: 0.12s; }
+    tbody tr:nth-child(6) { animation-delay: 0.15s; }
+    tbody tr:nth-child(7) { animation-delay: 0.18s; }
+    tbody tr:nth-child(8) { animation-delay: 0.21s; }
+    tbody tr:nth-child(n+9) { animation-delay: 0.24s; }
+
+    #mainApp:not(.hidden) { animation: fadeIn 0.7s ease backwards; }
+    #toastContainer > div { animation: toastIn 0.45s var(--ease) backwards; }
+
+    html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+      transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease !important;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes rowIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(26px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes loginIn { from { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(8px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(40px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes floatA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(7vmax, 9vmax) scale(1.14); } }
+    @keyframes floatB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-8vmax, -6vmax) scale(1.18); } }
+    @keyframes floatC { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-6vmax, 7vmax) scale(0.88); } }
+    @keyframes sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    @keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes glowPulse { 0%, 100% { box-shadow: 0 6px 16px -4px rgba(234, 88, 12, 0.45); } 50% { box-shadow: 0 8px 26px -2px rgba(251, 146, 60, 0.85); } }
+    @keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media print {
+      .aurora { display: none !important; }
+      * { animation: none !important; }
+      body { background: #ffffff !important; }
+      [class*="bg-white"] { background: #ffffff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+    }
+
+    /* Kartu berisi grafik: kaca lebih pekat tanpa blur, agar canvas selalu tampil */
+    main [class*="bg-white"][class*="rounded-2xl"]:has(canvas) {
+      background: var(--glass-strong) !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    main canvas { position: relative; z-index: 1; }
+
+
+    /* =====================================================================
+       LAYAR LOGIN: struk kasir yang tercetak + cap "TERBUKA"
+    ===================================================================== */
+    #loginScreen.hidden { display: none !important; }
+    #loginErrorBox.hidden { display: none; }
+    .lg-root *, .lg-root *::before, .lg-root *::after { box-sizing: border-box; }
+    .lg-field { position: relative; }
+    .lg-form > * + * { margin-top: 16px; }
+    .lg-brand #loginLogoContainer { display: flex; align-items: center; justify-content: center; background: #fcd34d; color: #0c0a09; font-weight: 800; box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
+    .lg-eye svg { width: 20px; height: 20px; }
+    .lg-btn svg { width: 16px; height: 16px; }
+    #loginErrorBox { padding: 12px; border-radius: 12px; font-size: .75rem; font-weight: 500; line-height: 1.5; }
+    .lg-root {
+      --lg-paper: #fbf3e4;
+      --lg-ink: #2a1a10;
+      background:
+        radial-gradient(900px 620px at 6% 108%, rgba(249, 115, 22, 0.34), transparent 62%),
+        radial-gradient(820px 560px at 100% -12%, rgba(45, 212, 191, 0.20), transparent 62%),
+        linear-gradient(160deg, #1a100a 0%, #120c09 55%, #0b1514 100%);
+      color: #fff;
+    }
+    .lg-root::before {
+      content: "";
+      position: absolute;
+      width: 46vmax; height: 46vmax;
+      left: -12vmax; bottom: -22vmax;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.22), transparent 65%);
+      filter: blur(30px);
+      pointer-events: none;
+      animation: floatA 26s ease-in-out infinite;
+    }
+    .lg-wrap { position: relative; z-index: 1; min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .lg-wrap { grid-template-columns: 1.15fr 1fr; } }
+
+    .lg-story { padding: 28px 24px 8px; display: flex; flex-direction: column; }
+    @media (min-width: 1024px) { .lg-story { padding: 36px 56px 32px 64px; } }
+    .lg-brand { display: flex; align-items: center; gap: 12px; animation: lgFade .7s var(--ease) backwards; }
+    .lg-brand #loginLogoContainer { width: 44px; height: 44px; border-radius: 12px; font-size: 1rem; }
+    .lg-brand #loginAppTitle { font-size: 1.05rem; font-weight: 700; letter-spacing: 0; line-height: 1.2; }
+    .lg-headline {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 3.2vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 17ch;
+      margin-top: 28px;
+      animation: lgRise .9s var(--ease) .1s backwards;
+    }
+    @media (min-width: 1024px) { .lg-headline { margin-top: 32px; } }
+    .lg-desc { margin-top: 14px; max-width: 34rem; font-size: .875rem; line-height: 1.65; color: rgba(255,255,255,.66); animation: lgRise .9s var(--ease) .2s backwards; }
+
+    /* struk */
+    .lg-receipt-wrap { display: none; margin-top: 20px; padding-bottom: 14px; }
+    @media (min-width: 1024px) { .lg-receipt-wrap { display: block; } }
+    .lg-receipt {
+      position: relative;
+      width: 330px;
+      padding: 20px 22px 18px;
+      background: var(--lg-paper);
+      color: var(--lg-ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 12.5px;
+      transform: rotate(-2.2deg);
+      transform-origin: 20% 0;
+      box-shadow: 0 26px 50px -18px rgba(0,0,0,.7), 0 2px 0 rgba(255,255,255,.4) inset;
+      animation: lgPrint 1.7s cubic-bezier(.3,.7,.2,1) .35s backwards;
+    }
+    .lg-receipt::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0h16L8 8z' fill='%23fbf3e4'/%3E%3C/svg%3E") repeat-x;
+    }
+    .lg-r-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed rgba(42,26,16,.38); }
+    .lg-r-head b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .lg-r-head span { display: block; margin-top: 2px; font-size: 11px; color: rgba(42,26,16,.58); }
+    .lg-receipt ul { list-style: none; margin: 0; padding: 12px 0; border-bottom: 1.5px dashed rgba(42,26,16,.38); }
+    .lg-receipt li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; animation: lgLine .5s var(--ease) calc(.95s + var(--i) * .3s) backwards; }
+    .lg-receipt li em { font-style: normal; font-weight: 600; white-space: nowrap; }
+    .lg-receipt li.in em { color: #0f766e; }
+    .lg-receipt li.out em { color: #c2410c; }
+    .lg-r-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; animation: lgLine .5s var(--ease) 2.3s backwards; }
+    .lg-r-total span { font-weight: 500; }
+    .lg-r-total strong { font-size: 19px; font-weight: 600; }
+    .lg-r-foot { margin-top: 22px; text-align: center; font-size: 11px; color: rgba(42,26,16,.5); animation: lgLine .5s var(--ease) 2.5s backwards; }
+    .lg-stamp {
+      position: absolute; right: 12px; bottom: 14px;
+      padding: 4px 12px;
+      border: 3px solid #0f766e; border-radius: 6px;
+      color: #0f766e;
+      font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 22px; letter-spacing: .04em;
+      transform: rotate(-12deg);
+      opacity: 0; pointer-events: none;
+      mix-blend-mode: multiply;
+    }
+    .lg-unlock .lg-stamp { opacity: .92; animation: lgStamp .45s cubic-bezier(.2,1.5,.3,1) backwards; }
+
+    /* panel password */
+    .lg-panel-col { display: flex; align-items: center; justify-content: center; padding: 20px 20px 36px; }
+    @media (min-width: 1024px) { .lg-panel-col { padding: 48px 64px 48px 24px; } }
+    .lg-panel {
+      width: 100%; max-width: 420px;
+      padding: 32px 28px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.16);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(24px) saturate(150%);
+      box-shadow: 0 30px 70px -24px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.18);
+      animation: lgRise .9s var(--ease) .25s backwards;
+    }
+    @media (min-width: 640px) { .lg-panel { padding: 40px 36px; } }
+    .lg-panel.lg-shake { animation: lgShake .45s ease; }
+    .lg-title { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .lg-sub { margin-top: 8px; font-size: .8125rem; line-height: 1.55; color: rgba(255,255,255,.62); }
+    .lg-label { display: block; margin-bottom: 8px; font-size: .8125rem; font-weight: 600; color: rgba(255,255,255,.84); }
+    #loginScreen #customPasswordInput {
+      width: 100%; height: 52px;
+      padding: 0 46px 0 46px;
+      border-radius: 14px;
+      color: #fff;
+      background: rgba(255,255,255,.07) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      outline: none;
+    }
+    #loginScreen #customPasswordInput::placeholder { color: rgba(255,255,255,.38); }
+    #loginScreen #customPasswordInput:focus {
+      background: rgba(255,255,255,.11) !important;
+      border-color: #fb923c !important;
+      box-shadow: 0 0 0 4px rgba(249,115,22,.24);
+    }
+    .lg-field-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: rgba(255,255,255,.5); pointer-events: none; }
+    .lg-eye { background: transparent; border: 0; padding: 0; cursor: pointer; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: rgba(255,255,255,.55); }
+    .lg-eye:hover { color: #fdba74; background: rgba(255,255,255,.08); }
+    .lg-eye:focus-visible, .lg-btn:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
+    .lg-hint { margin-top: 8px; font-size: .75rem; color: rgba(255,255,255,.5); }
+    .lg-hint b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; color: #fdba74; }
+    .lg-btn {
+      position: relative; overflow: hidden;
+      width: 100%; height: 52px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 14px;
+      font-weight: 700; font-size: .9375rem; color: #fff;
+      background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+      box-shadow: 0 14px 30px -10px rgba(234,88,12,.7), inset 0 1px 0 rgba(255,255,255,.3);
+    }
+    .lg-btn::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.34), transparent);
+      transform: skewX(-18deg);
+    }
+    .lg-btn:hover:not(:disabled)::after { left: 130%; transition: left .7s ease; }
+    .lg-btn:active:not(:disabled) { transform: scale(.985); }
+    .lg-btn:disabled { cursor: progress; opacity: .92; }
+    .lg-btn.lg-ok { background: linear-gradient(135deg, #2dd4bf 0%, #0f766e 100%); box-shadow: 0 14px 30px -10px rgba(13,148,136,.75), inset 0 1px 0 rgba(255,255,255,.3); }
+    .lg-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.1); font-size: .75rem; color: rgba(255,255,255,.45); }
+
+    /* keluar dari layar login setelah berhasil */
+    #loginScreen.lg-leave { animation: lgLeave .5s cubic-bezier(.5,0,.75,0) forwards; }
+    .lg-leave .lg-wrap { animation: lgLeaveZoom .5s cubic-bezier(.5,0,.75,0) forwards; }
+
+    @keyframes lgFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes lgRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lgLine { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes lgPrint {
+      from { clip-path: inset(0 0 100% 0); transform: translateY(-18px) rotate(-2.2deg); }
+      to   { clip-path: inset(0 0 -14px 0); transform: translateY(0) rotate(-2.2deg); }
+    }
+    @keyframes lgStamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } to { opacity: .92; transform: rotate(-12deg) scale(1); } }
+    @keyframes lgShake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+    @keyframes lgLeave { to { opacity: 0; } }
+    @keyframes lgLeaveZoom { to { transform: scale(1.04); filter: blur(6px); } }
   </style>
 </head>
 <body class="bg-[#faf8f5] text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-bite-500 selection:text-white">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
 
   <!-- ========================================================================
        COVER & LOGIN PASSWORD CUSTOM — BITE CLUB CATERING
   ======================================================================== -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#161210] via-[#1f1612] to-[#0f1d1c] cover-pattern relative overflow-hidden">
-    <!-- Ornamen cahaya hangat -->
-    <div class="absolute -top-28 -left-24 w-96 h-96 bg-bite-500/20 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-28 -right-24 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
+  <div id="loginScreen" class="lg-root min-h-screen relative overflow-hidden">
+    <div class="lg-wrap">
 
-    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-orange-200/30 dark:border-slate-800 overflow-hidden relative z-10">
-      <!-- Kolom Kiri: Editorial Cover Brand -->
-      <div class="lg:col-span-7 p-7 sm:p-10 bg-gradient-to-br from-bite-600 via-[#d9480f] to-[#113a37] text-white flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute inset-0 cover-pattern opacity-35 pointer-events-none"></div>
-
-        <div class="relative z-10">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-bold tracking-wider uppercase">
-            <span>🍽️</span>
-            <span>Savory Ledger & Member Club</span>
+      <!-- Kiri: merek, janji produk, dan struk contoh -->
+      <section class="lg-story">
+        <div class="lg-brand">
+          <div id="loginLogoContainer" class="bg-amber-300 text-slate-950 flex items-center justify-center shadow-xl shadow-black/25 overflow-hidden shrink-0">
+            <span class="font-display font-extrabold">BC</span>
           </div>
-
-          <div class="mt-6 flex items-center gap-4">
-            <div id="loginLogoContainer" class="w-16 h-16 rounded-2xl bg-amber-300 text-slate-950 flex items-center justify-center shadow-xl shadow-black/25 overflow-hidden shrink-0">
-              <span class="font-display text-2xl font-extrabold">BC</span>
-            </div>
-            <div>
-              <h1 id="loginAppTitle" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
-                Bite Club Catering
-              </h1>
-              <p class="text-xs sm:text-sm text-orange-100/90 mt-1.5 font-medium">
-                Presisi porsi, kejujuran kas keluar-masuk, dan deposit langganan dalam satu meja kendali.
-              </p>
-            </div>
-          </div>
-
-          <p id="loginAppDesc" class="mt-6 text-sm text-white/85 leading-relaxed max-w-xl">
-            Dirancang khusus untuk dapur langganan modern: pantau arus kas harian, timbangan berat porsi, paket harian hingga tahunan, mutasi saldo anggota, serta notifikasi Gateway Aktif langsung ke Google Spreadsheet.
-          </p>
+          <h1 id="loginAppTitle" class="font-display">Bite Club Catering</h1>
         </div>
 
-        <!-- Highlight Fitur Cover -->
-        <div class="relative z-10 mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div class="p-3.5 rounded-2xl bg-black/20 backdrop-blur-xs border border-white/15">
-            <div class="font-extrabold text-amber-300 text-sm">Kas & Porsi</div>
-            <div class="text-white/80 mt-0.5">Arus masuk-keluar & akumulasi berat porsi real-time.</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-black/20 backdrop-blur-xs border border-white/15">
-            <div class="font-extrabold text-teal-300 text-sm">Deposit Klub</div>
-            <div class="text-white/80 mt-0.5">Saldo awal, top-up, potong saldo & mutasi rapi.</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-black/20 backdrop-blur-xs border border-white/15">
-            <div class="font-extrabold text-orange-200 text-sm">Gateway Aktif</div>
-            <div class="text-white/80 mt-0.5">Kirim pesan otomatis via URL, Token & template.</div>
+        <h2 class="lg-headline">Kas dapur rapi, dari porsi pertama sampai saldo terakhir.</h2>
+        <p id="loginAppDesc" class="lg-desc hidden sm:block lg:line-clamp-3">
+          Pantau arus kas harian, berat porsi, paket langganan, dan saldo deposit anggota dalam satu tempat.
+        </p>
+
+        <div class="lg-receipt-wrap" aria-hidden="true">
+          <div class="lg-receipt">
+            <div class="lg-r-head">
+              <b>Bite Club Catering</b>
+              <span>Nota harian, contoh tampilan</span>
+            </div>
+            <ul>
+              <li style="--i:0"><span>Nasi box premium x40</span><em>1.400.000</em></li>
+              <li class="in" style="--i:1"><span>Top-up deposit Bu Sari</span><em>+500.000</em></li>
+              <li class="out" style="--i:2"><span>Belanja pasar</span><em>&minus;820.000</em></li>
+              <li style="--i:3"><span>Snack box x25</span><em>625.000</em></li>
+            </ul>
+            <div class="lg-r-total">
+              <span>Saldo kas</span>
+              <strong>Rp <span id="lgTotal">1.705.000</span></strong>
+            </div>
+            <div class="lg-r-foot">Terima kasih sudah memesan</div>
+            <div class="lg-stamp">TERBUKA</div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Kolom Kanan: Panel Login Password Custom -->
-      <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-white dark:bg-slate-900">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-bite-600 dark:text-bite-400">
-            Akses Terproteksi
-          </span>
-          <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
-            Masuk ke Dapur Kas
-          </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">
-            Gunakan password custom Anda untuk membuka pembukuan Bite Club Catering.
-          </p>
+      <!-- Kanan: panel password -->
+      <section class="lg-panel-col">
+        <div class="lg-panel" id="lgPanel">
+          <h2 class="lg-title">Masuk ke Dapur Kas</h2>
+          <p class="lg-sub">Masukkan password untuk membuka pembukuan Bite Club Catering.</p>
 
-          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="mt-6 space-y-4">
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="lg-form" style="margin-top:28px">
             <div>
-              <label for="customPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
-                Password Custom
-              </label>
-              <div class="relative">
+              <label for="customPasswordInput" class="lg-label">Password</label>
+              <div class="lg-field">
+                <svg class="lg-field-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                  <path stroke-linecap="round" d="M8 11V8a4 4 0 118 0v3"/>
+                </svg>
                 <input
                   type="password"
                   id="customPasswordInput"
                   required
-                  placeholder="Masukkan password custom..."
-                  class="w-full px-4 py-3 pr-11 rounded-2xl border border-slate-200 dark:border-slate-700 bg-orange-50/40 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-bite-500 transition"
+                  autofocus
+                  autocomplete="current-password"
+                  placeholder="Ketik password Anda"
                 />
                 <button
                   type="button"
                   onclick="togglePasswordVisibility('customPasswordInput', this)"
-                  class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-bite-600 dark:hover:text-bite-400"
-                  title="Tampilkan / Sembunyikan Password"
+                  class="lg-eye"
+                  title="Tampilkan atau sembunyikan password"
+                  aria-label="Tampilkan atau sembunyikan password"
                 >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                   </svg>
                 </button>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1.5">
-                Password bawaan: <span class="font-mono font-bold text-bite-600 dark:text-bite-400">admin123</span>
-              </p>
+              <p class="lg-hint">Password bawaan: <b>admin123</b></p>
             </div>
 
-            <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs font-medium"></div>
+            <div id="loginErrorBox" role="alert" class="hidden" style="background:rgba(244,63,94,.15);border:1px solid rgba(251,113,133,.35);color:#fecdd3"></div>
 
-            <button
-              type="submit"
-              id="loginSubmitBtn"
-              class="w-full py-3.5 px-5 rounded-2xl bg-bite-600 hover:bg-bite-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-bite-600/30 transition flex items-center justify-center gap-2"
-            >
-              <span>Buka Pembukuan</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <button type="submit" id="loginSubmitBtn" class="lg-btn">
+              <span>Buka pembukuan</span>
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
               </svg>
             </button>
           </form>
-        </div>
 
-        <div class="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Google Apps Script & Spreadsheet</span>
-          <button type="button" onclick="toggleTheme()" class="hover:text-bite-600 font-semibold transition">
-            Mode Terang / Gelap
-          </button>
+          <p class="lg-foot">Terhubung ke Google Apps Script dan Spreadsheet</p>
         </div>
-      </div>
+      </section>
+
     </div>
   </div>
 
@@ -357,7 +759,7 @@
         ================================================================ -->
         <section id="view-dashboard" class="space-y-6">
           <!-- Banner Selamat Datang Bite Club -->
-          <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#1c1411] via-[#2b1a12] to-[#11312f] text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
+          <div class="hero-banner rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#1c1411] via-[#2b1a12] to-[#11312f] text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Bite Club Catering • Ringkasan Dapur & Kas</span>
               <h2 class="font-display text-xl sm:text-2xl font-extrabold mt-1">Meja Kendali Keuangan & Porsi Klub</h2>
@@ -1584,6 +1986,58 @@
       return { success: true };
     }
 
+    const LG_BTN_HTML = '<span>Buka pembukuan</span><svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>';
+    const LG_OK_HTML = '<svg style="width:20px;height:20px" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>Terbuka</span>';
+    const LG_REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Saldo di struk berhitung naik dari 0 setelah struk selesai tercetak
+    function lgRunReceipt() {
+      const el = document.getElementById('lgTotal');
+      if (!el || LG_REDUCE) return;
+      const target = 1705000;
+      const t0 = performance.now() + 2300;
+      el.textContent = '0';
+      function frame(now) {
+        const p = Math.max(0, Math.min(1, (now - t0) / 1100));
+        const e = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.round(target * e).toLocaleString('id-ID');
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Struk dicap TERBUKA, lalu layar login memudar
+    function lgPlayUnlock() {
+      const scr = document.getElementById('loginScreen');
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.classList.add('lg-ok');
+      btn.innerHTML = LG_OK_HTML;
+      scr.classList.add('lg-unlock');
+      if (LG_REDUCE) return Promise.resolve();
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          scr.classList.add('lg-leave');
+          setTimeout(resolve, 500);
+        }, 1100);
+      });
+    }
+
+    function lgResetLogin() {
+      const scr = document.getElementById('loginScreen');
+      scr.classList.remove('lg-unlock', 'lg-leave');
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.classList.remove('lg-ok');
+      btn.innerHTML = LG_BTN_HTML;
+    }
+
+    function lgShake() {
+      const panel = document.getElementById('lgPanel');
+      if (!panel || LG_REDUCE) return;
+      panel.classList.remove('lg-shake');
+      void panel.offsetWidth;
+      panel.classList.add('lg-shake');
+    }
+
     async function handleLoginSubmit(event) {
       event.preventDefault();
       const passInput = document.getElementById('customPasswordInput');
@@ -1599,21 +2053,27 @@
         if (res && res.success) {
           APP_STATE.isLoggedIn = true;
           passInput.value = '';
+          await lgPlayUnlock();
           document.getElementById('loginScreen').classList.add('hidden');
+          lgResetLogin();
           document.getElementById('mainApp').classList.remove('hidden');
           await refreshAllData();
           switchMenu('dashboard');
           showToast('Selamat datang di Bite Club Catering!');
         } else {
-          errBox.textContent = (res && res.message) || 'Password salah.';
+          errBox.textContent = (res && res.message) || 'Password salah. Periksa lagi lalu coba ulang.';
           errBox.classList.remove('hidden');
+          lgShake();
+          passInput.focus();
+          passInput.select();
         }
       } catch (err) {
         errBox.textContent = 'Terjadi kesalahan koneksi: ' + err.message;
         errBox.classList.remove('hidden');
+        lgShake();
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span>Buka Pembukuan</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>';
+        if (!btn.classList.contains('lg-ok')) btn.innerHTML = LG_BTN_HTML;
       }
     }
 
@@ -1622,7 +2082,12 @@
       document.getElementById('mainApp').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
       closeMobileSidebar();
+      lgRunReceipt();
+      const pw = document.getElementById('customPasswordInput');
+      if (pw) pw.focus();
     }
+
+    setTimeout(lgRunReceipt, 0);
 
     function openMobileSidebar() {
       document.getElementById('sidebar').classList.remove('-translate-x-full');
@@ -2923,5 +3388,133 @@
       }
     }
   </script>
+
+  <!-- ========================================================================
+       TEMA GLASS: ANIMASI & INTERAKSI (tidak mengubah logika aplikasi)
+  ======================================================================== -->
+  <script>
+    (function () {
+      // Tanda halaman siap dianimasikan
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Chart.js: animasi grafik lebih halus
+      try {
+        if (typeof Chart !== 'undefined') {
+          if (Chart.defaults.animation && typeof Chart.defaults.animation === 'object') {
+            Chart.defaults.animation.duration = reduce ? 0 : 1100;
+            Chart.defaults.animation.easing = 'easeOutQuart';
+          }
+          if (Chart.defaults.font) Chart.defaults.font.family = '"Plus Jakarta Sans", system-ui, sans-serif';
+        }
+      } catch (err) { /* abaikan: pakai setelan bawaan Chart.js */ }
+
+      // Pastikan grafik terukur ulang setelah animasi masuk kartu selesai
+      function refitCharts() {
+        try {
+          var c = (window.APP_STATE && APP_STATE.charts) || {};
+          Object.keys(c).forEach(function (k) { if (c[k]) { c[k].resize(); c[k].update('none'); } });
+        } catch (err) { /* abaikan */ }
+      }
+      window.addEventListener('resize', refitCharts);
+      var origSwitch = window.switchMenu;
+      if (typeof origSwitch === 'function') {
+        window.switchMenu = function (name) {
+          origSwitch.apply(this, arguments);
+          if (name === 'dashboard') { setTimeout(refitCharts, 900); setTimeout(refitCharts, 1800); }
+        };
+      }
+
+      // Count-up angka pada kartu KPI
+      var KPI_IDS = ['kpiTotalAnggota', 'kpiAnggotaAktif', 'kpiBeratPorsi', 'kpiTotalPorsi',
+                     'kpiTotalTransaksi', 'kpiArusRingkas', 'kpiSaldoBersih', 'kpiTotalDeposit',
+                     'lapPendapatan', 'lapPengeluaran', 'lapSaldo'];
+      var NUM_RE = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+      var busy = false;
+
+      function parseId(s) { return parseFloat(s.replace(/\./g, '').replace(',', '.')); }
+      function fmtLike(sample, v) {
+        var dec = sample.indexOf(',') > -1 ? sample.split(',')[1].length : 0;
+        return v.toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function countUp(el) {
+        var final = el.textContent;
+        var nums = final.match(NUM_RE);
+        if (!nums || reduce || el.dataset.cu === final) return;
+        el.dataset.cu = final;
+        var targets = nums.map(parseId);
+        var t0 = performance.now(), dur = 1100;
+        function frame(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var e = 1 - Math.pow(1 - p, 4);
+          var i = 0;
+          busy = true;
+          var out = final.replace(NUM_RE, function (m) {
+            var v = targets[i++] * e;
+            return p === 1 ? m : fmtLike(m, v);
+          });
+          el.dataset.cuw = out;
+          el.textContent = out;
+          busy = false;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      var mo = new MutationObserver(function (list) {
+        if (busy) return;
+        var seen = new Set();
+        list.forEach(function (m) {
+          var el = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+          if (el && KPI_IDS.indexOf(el.id) > -1 && !seen.has(el)) {
+            seen.add(el);
+            if (el.textContent === el.dataset.cuw) return;
+            countUp(el);
+          }
+        });
+      });
+      KPI_IDS.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+
+      // Sorotan kaca mengikuti kursor
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target.closest && e.target.closest('[class*="bg-white"][class*="rounded-2xl"]');
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+
+      // Efek riak pada tombol
+      document.addEventListener('pointerdown', function (e) {
+        var btn = e.target.closest && e.target.closest('button');
+        if (!btn || btn.disabled || reduce) return;
+        if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+        btn.style.overflow = 'hidden';
+        var r = btn.getBoundingClientRect();
+        var size = Math.max(r.width, r.height) * 2;
+        var s = document.createElement('span');
+        s.className = 'ripple';
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = (e.clientX - r.left - size / 2) + 'px';
+        s.style.top = (e.clientY - r.top - size / 2) + 'px';
+        btn.appendChild(s);
+        setTimeout(function () { s.remove(); }, 700);
+      });
+
+      // Transisi halus saat ganti mode terang / gelap
+      var origToggle = window.toggleTheme;
+      if (typeof origToggle === 'function') {
+        window.toggleTheme = function () {
+          document.documentElement.classList.add('theme-anim');
+          origToggle.apply(this, arguments);
+          setTimeout(function () { document.documentElement.classList.remove('theme-anim'); }, 600);
+        };
+      }
+    })();
+  </script>
+
 </body>
 </html>
