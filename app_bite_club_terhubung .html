@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -379,9 +379,94 @@
     .lg-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: .75rem; color: rgba(255,255,255,.5); }
     #loginScreen.lg-leave { animation: lgLeave .5s cubic-bezier(.5,0,.75,0) forwards; }
     .lg-leave .lg-wrap { animation: lgLeaveZoom .5s cubic-bezier(.5,0,.75,0) forwards; }
+
+    /* =====================================================================
+       KERTAS NOTA: modal login & nota contoh, plus cap "TERBUKA"
+    ===================================================================== */
+    .lg-receipt, .lg-panel { --paper: #fbf3e4; --ink-p: #2a1a10; --ink-soft: rgba(42,26,16,.58); --rule: rgba(42,26,16,.36); }
+    .lg-receipt::after, .lg-panel::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0h16L8 8z' fill='%23fbf3e4'/%3E%3C/svg%3E") repeat-x;
+    }
+
+    /* nota contoh (kiri) seperti di video */
+    .lg-receipt {
+      position: relative; width: 330px; padding: 20px 22px 18px;
+      background: var(--paper) !important; color: var(--ink-p);
+      font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px;
+      border: 0 !important; border-radius: 2px !important;
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+      rotate: -2.2deg; transform-origin: 20% 0;
+      box-shadow: none !important;
+      filter: drop-shadow(0 24px 22px rgba(0,0,0,.45));
+    }
+    .lg-r-head { text-align: center; padding-bottom: 12px; border-bottom: 1.5px dashed var(--rule) !important; }
+    .lg-r-head b { font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .lg-r-head span { color: var(--ink-soft) !important; font-size: 11px; }
+    .lg-receipt ul { border-bottom: 1.5px dashed var(--rule) !important; padding: 12px 0; }
+    .lg-receipt li.in em { color: #2f72bd; } .lg-receipt li.out em { color: #b8392b; }
+    .lg-r-total strong { font-weight: 600; font-size: 19px; }
+    .lg-r-foot { display: block !important; margin-top: 22px; text-align: center; font-size: 11px; color: var(--ink-soft); animation: lgLine .5s var(--ease) 2.5s backwards; }
+
+    /* modal login = kertas */
+    #loginScreen .lg-panel {
+      position: relative; max-width: 400px; padding: 32px 28px 30px;
+      background: var(--paper) !important; color: var(--ink-p);
+      border: 0 !important; border-radius: 2px !important;
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+      box-shadow: none !important;
+      rotate: 1.2deg;
+      filter: drop-shadow(0 30px 30px rgba(0,0,0,.55));
+      animation: lgPrint 1.1s var(--ease) .25s backwards;
+    }
+    #loginScreen .lg-panel.lg-shake { animation: lgShake .45s ease; }
+    #loginScreen .lg-title { font-family: "Fraunces", Georgia, serif !important; font-weight: 800; font-size: 1.65rem; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1.5px dashed var(--rule); }
+    #loginScreen .lg-sub { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .75rem; line-height: 1.6; color: var(--ink-soft); margin-top: 12px; }
+    #loginScreen .lg-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .75rem; font-weight: 600; color: var(--ink-p); }
+    #loginScreen #customPasswordInput {
+      font-family: "IBM Plex Mono", ui-monospace, monospace; height: 46px; border-radius: 3px !important;
+      color: var(--ink-p); background: rgba(255,255,255,.55) !important;
+      border: 1.5px dashed rgba(42,26,16,.45) !important; box-shadow: none !important;
+    }
+    #loginScreen #customPasswordInput::placeholder { color: rgba(42,26,16,.4); }
+    #loginScreen #customPasswordInput:focus { background: #fff !important; border: 1.5px solid #cf530f !important; box-shadow: 0 0 0 3px rgba(232,105,26,.22) !important; }
+    #loginScreen .lg-field-ico { color: rgba(42,26,16,.5); }
+    #loginScreen .lg-eye { color: rgba(42,26,16,.5); }
+    #loginScreen .lg-eye:hover { color: #cf530f; background: rgba(42,26,16,.06); }
+    #loginScreen .lg-hint { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink-soft); }
+    #loginScreen .lg-hint b { color: #cf530f; }
+    #loginScreen .lg-btn { border-radius: 3px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; letter-spacing: .02em; }
+    #loginScreen #loginErrorBox { font-family: "IBM Plex Mono", ui-monospace, monospace; border-radius: 3px; background: rgba(184,57,43,.10) !important; border: 1px dashed rgba(184,57,43,.6) !important; color: #8f2a1f !important; }
+    #loginScreen .lg-foot { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink-soft); border-top: 1.5px dashed var(--rule); }
+
+    /* cap TERBUKA */
+    .lg-pstamp {
+      position: absolute; left: 50%; top: 50%; z-index: 3; pointer-events: none; opacity: 0;
+      translate: -50% -50%; rotate: -12deg;
+      padding: 8px 22px 7px; text-align: center; color: #2f72bd;
+      border: 4px solid #2f72bd; border-radius: 10px; outline: 2px solid #2f72bd; outline-offset: 3px;
+      mix-blend-mode: multiply; filter: url(#lgRough);
+    }
+    .lg-pstamp span { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 40px; line-height: 1.05; letter-spacing: .06em; }
+    .lg-pstamp small { display: block; margin-top: 2px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; font-size: 10px; letter-spacing: .2em; }
+    .lg-pstamp::after { content: ""; position: absolute; inset: -9px; border-radius: 16px; border: 2px solid #2f72bd; opacity: 0; }
+    .lg-unlock .lg-pstamp { animation: lgStampDown .5s cubic-bezier(.2,1.45,.3,1) forwards; }
+    .lg-unlock .lg-pstamp::after { animation: lgInkRing .8s ease-out .3s forwards; }
+    .lg-unlock #lgPanel { animation: lgThump .4s cubic-bezier(.3,1.4,.4,1) .27s; }
+    .lg-unlock #lgPanel > :not(.lg-pstamp) { opacity: .32; transition: opacity .35s ease .25s; }
+
+    @keyframes lgStampDown {
+      0%   { opacity: 0; scale: 3; }
+      55%  { opacity: 1; scale: .93; }
+      100% { opacity: .93; scale: 1; }
+    }
+    @keyframes lgInkRing { from { opacity: .55; scale: .96; } to { opacity: 0; scale: 1.28; } }
+    @keyframes lgThump { 0% { transform: translateY(0); } 35% { transform: translateY(5px) scale(.988); } 100% { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .lg-unlock .lg-pstamp { opacity: .93 !important; } }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-bite-500 selection:text-white">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   
 
@@ -430,6 +515,7 @@
       <!-- Kanan: panel password -->
       <section class="lg-panel-col">
         <div class="lg-panel" id="lgPanel">
+          <div class="lg-pstamp" aria-hidden="true"><span>TERBUKA</span><small>BITE CLUB CATERING</small></div>
           <h2 class="lg-title">Masuk ke Dapur Kas</h2>
           <p class="lg-sub">Masukkan password untuk membuka pembukuan Bite Club Catering.</p>
 
@@ -1914,7 +2000,7 @@
         setTimeout(function () {
           scr.classList.add('lg-leave');
           setTimeout(resolve, 500);
-        }, 1100);
+        }, 1800);
       });
     }
 
