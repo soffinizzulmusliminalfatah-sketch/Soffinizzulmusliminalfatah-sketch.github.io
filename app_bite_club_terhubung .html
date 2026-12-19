@@ -1759,7 +1759,7 @@
     }
 
     function mockServerCall(funcName, args) {
-      const lsKey = 'biteclub_local_mock_v4';
+      const lsKey = 'biteclub_local_mock_v5';
       let db = JSON.parse(localStorage.getItem(lsKey) || 'null');
       if (!db) {
         db = {
@@ -1769,7 +1769,7 @@
             { id: 'B20025052', nama: 'Trisda', noHp: '085726318917', alamat: 'Jl. Kenanga Blok C4, Tambun', status: 'Aktif', saldoDeposit: 720000, tanggalDaftar: '2026-10-05' },
             { id: 'B20025051', nama: 'Renjani', noHp: '081325371657', alamat: 'Jl. Anggrek No. 21, Cibitung', status: 'Aktif', saldoDeposit: 275000, tanggalDaftar: '2026-12-20' },
             { id: 'B20025053', nama: 'Pasha', noHp: '082221214116', alamat: 'Perum Griya Asri Blok D3, Tambun', status: 'Aktif', saldoDeposit: 615000, tanggalDaftar: '2026-12-20' },
-            { id: '20023049', nama: 'Ade Lia', noHp: '087839586381', alamat: 'Perum Harapan Indah, Bekasi', status: 'Aktif', saldoDeposit: 250000, tanggalDaftar: '2026-11-10' },
+            { id: 'B20023049', nama: 'Ade Lia', noHp: '087839586381', alamat: 'Perum Harapan Indah, Bekasi', status: 'Aktif', saldoDeposit: 250000, tanggalDaftar: '2026-11-10' },
             { id: 'B20025055', nama: 'Thiya', noHp: '085837644625', alamat: 'Jl. Mawar No. 7, Bekasi', status: 'Aktif', saldoDeposit: 380000, tanggalDaftar: '2026-12-20' }
           ],
           paket: [
@@ -1781,7 +1781,7 @@
           transaksi: [
             { id: 'TRX-1001', tanggal: '2026-10-05', anggotaId: 'B20025058', anggotaNama: 'Dayat', paketId: 'PKT-002', jenisPaket: 'Bite Bulanan Club', tipeArus: 'Masuk', kategoriPengeluaran: '-', jumlahPorsi: 25, beratGram: 8750, nominal: 550000, metode: 'Transfer BCA', status: 'Lunas', catatan: 'Setoran awal' },
             { id: 'TRX-1002', tanggal: '2026-10-12', anggotaId: '-', anggotaNama: 'Belanja Bahan', paketId: 'PKT-004', jenisPaket: 'Bahan Baku Dapur', tipeArus: 'Keluar', kategoriPengeluaran: 'Bahan Baku', jumlahPorsi: 0, beratGram: 0, nominal: 280000, metode: 'Tunai', status: 'Lunas', catatan: 'Belanja beras & sayur' },
-            { id: 'TRX-1003', tanggal: '2026-11-10', anggotaId: '20023049', anggotaNama: 'Ade Lia', paketId: 'PKT-001', jenisPaket: 'Bite Harian Signature', tipeArus: 'Masuk', kategoriPengeluaran: '-', jumlahPorsi: 10, beratGram: 3500, nominal: 250000, metode: 'QRIS', status: 'Lunas', catatan: 'Paket 10 porsi' },
+            { id: 'TRX-1003', tanggal: '2026-11-10', anggotaId: 'B20023049', anggotaNama: 'Ade Lia', paketId: 'PKT-001', jenisPaket: 'Bite Harian Signature', tipeArus: 'Masuk', kategoriPengeluaran: '-', jumlahPorsi: 10, beratGram: 3500, nominal: 250000, metode: 'QRIS', status: 'Lunas', catatan: 'Paket 10 porsi' },
             { id: 'TRX-1004', tanggal: '2026-12-10', anggotaId: '-', anggotaNama: 'Kurir & Operasional', paketId: 'PKT-004', jenisPaket: 'Bahan Baku Dapur', tipeArus: 'Keluar', kategoriPengeluaran: 'Operasional & Kurir', jumlahPorsi: 0, beratGram: 0, nominal: 195000, metode: 'Transfer BCA', status: 'Lunas', catatan: 'Operasional Desember' }
           ],
           mutasiSaldo: [
