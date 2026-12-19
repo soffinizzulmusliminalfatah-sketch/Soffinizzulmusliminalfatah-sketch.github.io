@@ -3556,5 +3556,91 @@
     if (!reduce) raf = requestAnimationFrame(loop);
   })();
   </script>
+
+  <!-- Tombol "Buka Spreadsheet": sinkron data otomatis, lalu buka Google Sheets atau unduh data sebagai Excel -->
+  <script>
+  (function sheetExportAuto() {
+    var btn = document.getElementById('sheetLinkBtn');
+    if (!btn) return;
+    var XLSX_SRC = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+
+    function isRealSheet(url) { return /docs\.google\.com\/spreadsheets\/d\/[\w-]+/.test(String(url || '')); }
+
+    function buildSheets() {
+      var A = APP_STATE;
+      return [
+        ['Anggota', ['ID Anggota', 'Nama', 'Nomor HP', 'Alamat', 'Status', 'Saldo Deposit', 'Tanggal Daftar'],
+          (A.anggota || []).map(function (a) { return [a.id, a.nama, a.noHp, a.alamat, a.status, Number(a.saldoDeposit) || 0, a.tanggalDaftar]; })],
+        ['Paket', ['ID', 'Nama Paket', 'Periode', 'Tipe Kategori', 'Harga Per Porsi', 'Harga Paket', 'Berat Porsi (g)', 'Deskripsi'],
+          (A.paket || []).map(function (p) { return [p.id, p.namaPaket, p.tipePeriode, p.kategoriTipe, Number(p.hargaPerPorsi) || 0, Number(p.hargaPaket) || 0, Number(p.beratPorsiGram) || 0, p.deskripsi]; })],
+        ['Transaksi', ['ID', 'Tanggal', 'ID Anggota', 'Anggota / Keterangan', 'Jenis Paket', 'Arus', 'Kategori Pengeluaran', 'Porsi', 'Berat (g)', 'Nominal', 'Metode', 'Status', 'Catatan'],
+          (A.transaksi || []).map(function (t) { return [t.id, t.tanggal, t.anggotaId, t.anggotaNama, t.jenisPaket, t.tipeArus, t.kategoriPengeluaran, Number(t.jumlahPorsi) || 0, Number(t.beratGram) || 0, Number(t.nominal) || 0, t.metode, t.status, t.catatan]; })],
+        ['Mutasi Saldo', ['ID', 'Tanggal', 'ID Anggota', 'Anggota', 'Jenis', 'Saldo Awal', 'Nominal', 'Saldo Akhir', 'Metode', 'Keterangan'],
+          (A.mutasiSaldo || []).map(function (m) { return [m.id, m.tanggal, m.anggotaId, m.anggotaNama, m.jenisMutasi, Number(m.saldoAwal) || 0, Number(m.nominal) || 0, Number(m.saldoAkhir) || 0, m.metode, m.keterangan]; })]
+      ];
+    }
+
+    function loadXlsx() {
+      return new Promise(function (resolve, reject) {
+        if (window.XLSX) return resolve(window.XLSX);
+        var sc = document.createElement('script');
+        sc.src = XLSX_SRC; sc.onload = function () { window.XLSX ? resolve(window.XLSX) : reject(new Error('XLSX kosong')); };
+        sc.onerror = function () { reject(new Error('gagal memuat pustaka Excel')); };
+        document.head.appendChild(sc);
+      });
+    }
+
+    function save(blob, name) {
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function csvFallback(sheets) {
+      var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      var lines = [];
+      sheets.forEach(function (sh) {
+        lines.push(q('== ' + sh[0] + ' =='));
+        lines.push(sh[1].map(q).join(','));
+        sh[2].forEach(function (r) { lines.push(r.map(q).join(',')); });
+        lines.push('');
+      });
+      save(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), 'BiteClubCatering_Data.csv');
+    }
+
+    async function exportData() {
+      var sheets = buildSheets();
+      try {
+        var X = await loadXlsx();
+        var wb = X.utils.book_new();
+        sheets.forEach(function (sh) {
+          var ws = X.utils.aoa_to_sheet([sh[1]].concat(sh[2]));
+          ws['!cols'] = sh[1].map(function (h, i) {
+            var w = String(h).length;
+            sh[2].forEach(function (r) { w = Math.max(w, String(r[i] == null ? '' : r[i]).length); });
+            return { wch: Math.min(40, w + 2) };
+          });
+          X.utils.book_append_sheet(wb, ws, sh[0]);
+        });
+        X.writeFile(wb, 'BiteClubCatering_Data.xlsx');
+        showToast('Data diekspor ke BiteClubCatering_Data.xlsx. Buka di Excel, atau impor lewat Google Sheets (File > Impor).');
+      } catch (err) {
+        csvFallback(sheets);
+        showToast('Data diekspor sebagai CSV (' + err.message + ').', 'warning');
+      }
+    }
+
+    btn.addEventListener('click', function (e) {
+      if (isRealSheet(btn.href)) {
+        // Spreadsheet asli: biarkan tautan terbuka di tab baru, sambil menyegarkan data dari sheet
+        try { refreshAllData(); } catch (err) {}
+        return;
+      }
+      e.preventDefault();
+      showToast('Menyinkronkan data...');
+      refreshAllData().then(exportData, exportData);
+    });
+  })();
+  </script>
 </body>
 </html>
