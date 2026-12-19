@@ -3630,6 +3630,44 @@
       }
     }
 
+    function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    var MONEY = /saldo|nominal|harga/i;
+
+    function viewerHtml(sheets) {
+      var tabs = '', panes = '';
+      sheets.forEach(function (sh, i) {
+        tabs += '<button class="tab' + (i ? '' : ' on') + '" data-i="' + i + '">' + esc(sh[0]) + ' <span>' + sh[2].length + '</span></button>';
+        var th = '<tr><th>#</th>' + sh[1].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>';
+        var body = sh[2].length ? sh[2].map(function (r, n) {
+          return '<tr><td class="n">' + (n + 1) + '</td>' + r.map(function (v, k) {
+            var money = MONEY.test(sh[1][k]) && typeof v === 'number';
+            return '<td' + (typeof v === 'number' ? ' class="r"' : '') + '>' + (money ? 'Rp ' + v.toLocaleString('id-ID') : esc(v)) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') : '<tr><td colspan="' + (sh[1].length + 1) + '" class="empty">Belum ada data.</td></tr>';
+        panes += '<div class="pane' + (i ? '' : ' on') + '" id="p' + i + '"><table>' + th + body + '</table></div>';
+      });
+      return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Bite Club Catering - Data Spreadsheet</title>' +
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
+        'body{margin:0;background:#000814;color:#fff;font:300 13px Inter,system-ui,sans-serif}' +
+        'header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid #11263b;position:sticky;top:0;background:#000814}' +
+        'h1{font:600 18px "Space Grotesk",Inter,sans-serif;margin:0;letter-spacing:-.02em}small{color:#999ca1;display:block;margin-top:2px}' +
+        '.acts button{background:#1c6cff;color:#fff;border:0;border-radius:16px;padding:10px 18px;font:inherit;cursor:pointer;margin-left:8px}.acts .g{background:transparent;border:1px solid rgba(255,255,255,.7)}' +
+        '.tabs{display:flex;gap:8px;padding:16px 24px 0;flex-wrap:wrap}.tab{background:#010d1e;color:#ccced0;border:1px solid #11263b;border-radius:16px;padding:8px 16px;font:inherit;cursor:pointer}' +
+        '.tab span{opacity:.6;margin-left:4px}.tab.on{background:#1c6cff;color:#fff;border-color:#1c6cff}' +
+        '.pane{display:none;padding:16px 24px 32px;overflow:auto}.pane.on{display:block}' +
+        'table{border-collapse:collapse;width:100%;background:#010d1e;border-radius:16px;overflow:hidden}' +
+        'th{background:#001533;color:#999ca1;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}' +
+        'th,td{padding:10px 14px;border-bottom:1px solid #11263b;white-space:nowrap}td.r{text-align:right}td.n{color:#5c6f8a}td.empty{text-align:center;color:#999ca1;padding:28px}' +
+        'tr:hover td{background:rgba(28,108,255,.07)}</style></head><body>' +
+        '<header><div><h1>Bite Club Catering</h1><small>Data spreadsheet, disinkronkan ' + new Date().toLocaleString('id-ID') + '</small></div>' +
+        '<div class="acts"><button class="g" id="dl">Unduh Excel</button><button onclick="window.print()">Cetak</button></div></header>' +
+        '<div class="tabs">' + tabs + '</div>' + panes +
+        '<script>document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab,.pane").forEach(function(x){x.classList.remove("on")});t.classList.add("on");document.getElementById("p"+t.dataset.i).classList.add("on")}});' +
+        'document.getElementById("dl").onclick=function(){try{window.opener.__sheetDownload()}catch(e){alert("Kembali ke aplikasi lalu tekan tombol Unduh dari sana.")}};<\/script></body></html>';
+    }
+
+    window.__sheetDownload = exportData;
+
     btn.addEventListener('click', function (e) {
       if (isRealSheet(btn.href)) {
         // Spreadsheet asli: biarkan tautan terbuka di tab baru, sambil menyegarkan data dari sheet
@@ -3637,8 +3675,12 @@
         return;
       }
       e.preventDefault();
-      showToast('Menyinkronkan data...');
-      refreshAllData().then(exportData, exportData);
+      // Buka tab dulu (agar tidak diblokir pop-up), isi setelah data tersinkron
+      var win = window.open('', '_blank');
+      if (!win) { showToast('Pop-up diblokir, data diunduh sebagai file.', 'warning'); refreshAllData().then(exportData, exportData); return; }
+      win.document.write('<body style="background:#000814;color:#ccced0;font:14px sans-serif;padding:32px">Menyinkronkan data...</body>');
+      var show = function () { win.document.open(); win.document.write(viewerHtml(buildSheets())); win.document.close(); };
+      refreshAllData().then(show, show);
     });
   })();
   </script>
