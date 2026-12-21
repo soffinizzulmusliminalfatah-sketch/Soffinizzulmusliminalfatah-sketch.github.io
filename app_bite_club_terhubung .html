@@ -695,8 +695,161 @@
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     }
   </style>
+
+  <style id="ui-modern">
+    /* =====================================================================
+       UI MODERN — latar gelap netral, garis tipis, tanpa kaca/gradasi.
+       Hapus blok <style> ini untuk kembali ke tampilan lama.
+    ===================================================================== */
+    html:root {
+      --canvas:#0b0b0d; --surface-1:#121215; --surface-2:#19191d; --surface-3:#222227;
+      --line:#232329; --line-2:#303038; --white:#ededf0; --fog:#b4b4bd; --mist:#83838d; --steel:#232329;
+      --ac:#e8825d; --ac2:#cf6a47; --bg-base:#0b0b0d;
+      --font-display:"Inter",system-ui,sans-serif;
+    }
+    html[data-bg="ocean"]{--ac:#6ea0ff;--ac2:#3a6fe8;} html[data-bg="emerald"]{--ac:#4cc38a;--ac2:#1f8a5f;}
+    html[data-bg="dusk"]{--ac:#e883a6;--ac2:#b24f7c;} html[data-bg="graphite"]{--ac:#a9b4d0;--ac2:#56658c;}
+    html:root, html[data-bg] { --blue:var(--ac2); --blue-hover:var(--ac); --bg-base:#0b0b0d; }
+
+    html body { font-weight:400; letter-spacing:0; }
+    html body :is(input,select,textarea,button,table,td) { font-weight:400; }
+    html body :is(h1,h2,h3,.font-display) { font-family:var(--font-display) !important; letter-spacing:-.02em; }
+    html body :is(.font-medium,.font-semibold,.font-bold) { font-weight:500 !important; }
+    html body :is(h1,h2,h3,.font-extrabold) { font-weight:600 !important; }
+    html body .uppercase { font-weight:500 !important; letter-spacing:.06em !important; }
+
+    /* Buang dekorasi */
+    html body :is(.aurora,.lg-tags,.lg-receipt-wrap,.lg-pstamp) { display:none !important; }
+    html body *, html body *::before, html body *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; text-shadow:none !important; }
+    html body .lg-panel::before, html body::before { display:none !important; }
+    html body #mainApp .hero-banner:not(.has-bg) { box-shadow:none !important; outline:0; }
+    html body .hero-banner:not(.has-bg)::before, html body .hero-banner:not(.has-bg)::after { display:none !important; }
+
+    /* Radius konsisten */
+    html body :is(.rounded-3xl,.rounded-2xl,.lg-panel) { border-radius:12px !important; }
+    html body :is(.rounded-xl,.rounded-lg,.nav-item,button[class*="rounded"],input,select,textarea,.lg-btn,#toastContainer > div) { border-radius:8px !important; }
+    html body :is(main span.rounded-full,#bcModeBadge) { border-radius:6px !important; }
+
+    /* Permukaan datar */
+    html body :is(.lg-panel, .hero-banner, #toastContainer > div, #aiPanel),
+    html body :is(main,#anggotaModal,#transaksiModal,#paketModal) [class*="bg-white"][class*="rounded-2xl"],
+    html body :is(#anggotaModal,#transaksiModal,#paketModal) > div {
+      background:var(--surface-1) !important; border:1px solid var(--line) !important; box-shadow:none !important;
+    }
+    html body main [class*="bg-white"][class*="rounded-2xl"]:hover { border-color:var(--line-2) !important; }
+    html body :is(#anggotaModal,#transaksiModal,#paketModal) { background:rgba(0,0,0,.72) !important; }
+
+    /* Sidebar & topbar */
+    html body aside#sidebar { background:var(--surface-1) !important; border:0 !important; border-right:1px solid var(--line) !important; box-shadow:none !important; }
+    html body aside#sidebar > div { border-color:var(--line) !important; background:transparent !important; }
+    html body aside#sidebar div[class*="bg-orange-50"] { background:transparent !important; border:1px solid var(--line) !important; box-shadow:none !important; }
+    html body header.sticky { background:var(--canvas) !important; border:0 !important; border-bottom:1px solid var(--line) !important; box-shadow:none !important; }
+    html body #pageTitle { font-size:1rem; }
+    html body :is(#sidebarLogoBox,#loginLogoContainer,#sidebarProfileBox) { background:var(--surface-3) !important; color:var(--white) !important; border:1px solid var(--line-2) !important; box-shadow:none !important; border-radius:8px !important; }
+    html body .nav-item { color:var(--mist); font-weight:500 !important; }
+    html body .nav-item:hover { background:var(--surface-2) !important; color:var(--white) !important; }
+    html body .nav-item[class*="bg-bite-600"], html body .nav-item[class*="bg-bite-600"]:hover { background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--white) !important; }
+    html body .nav-item[class*="bg-bite-600"] svg { color:var(--ac); }
+    html body #navPill { background:var(--surface-3) !important; border:0 !important; box-shadow:none !important; border-radius:8px !important; }
+
+    /* Banner jadi judul halaman biasa */
+    html body #mainApp .hero-banner:not(.has-bg) { background:transparent !important; border:0 !important; padding:4px 0 !important; border-radius:0 !important; }
+    html body .hero-banner h2 { font-size:1.6rem; line-height:1.2; }
+    html body .hero-banner > div:first-child > span { background:none !important; border:0 !important; padding:0 !important; color:var(--mist) !important; font-weight:500 !important; }
+    html body .hero-banner p { color:var(--mist) !important; }
+
+    /* Kartu KPI: ikon polos, angka jadi fokus */
+    html body #mainApp main div.w-10.h-10.rounded-xl { width:auto !important; height:auto !important; background:none !important; border:0 !important; box-shadow:none !important; color:var(--mist) !important; rotate:none !important; }
+    html body #mainApp main div.w-10.h-10.rounded-xl svg { width:16px; height:16px; }
+    html body #kpiSaldoBersih { color:var(--white) !important; }
+    html body [id^="kpi"]:is(h3) { font-size:1.6rem; letter-spacing:-.03em; }
+    html body .xl\:grid-cols-4 > * p { color:var(--mist) !important; }
+
+    /* Tombol: satu aksen, sisanya netral */
+    html body :is(button[class*="bg-bite-"]:not(.nav-item),button[class*="bg-club-"],button[class*="bg-emerald-"],.lg-btn) { background:var(--ac2) !important; border:1px solid transparent !important; color:#fff !important; box-shadow:none !important; font-weight:500 !important; }
+    html body :is(button[class*="bg-bite-"]:not(.nav-item),button[class*="bg-club-"],button[class*="bg-emerald-"],.lg-btn):hover:not(:disabled) { filter:brightness(1.1); }
+    html body :is(#sheetLinkBtn,header button,button.border,.hero-banner button[class*="bg-white"],button[class*="bg-slate-"]:not(.nav-item),main button[class*="bg-slate-"],#anggotaModal button[class*="bg-slate-100"]) {
+      background:var(--surface-2) !important; border:1px solid var(--line-2) !important; color:var(--white) !important; box-shadow:none !important; }
+    html body button[class*="bg-rose-"] { background:transparent !important; border:1px solid rgba(240,100,90,.45) !important; color:#f08a82 !important; box-shadow:none !important; }
+    html body #aiFab { width:44px; height:44px; border-radius:12px; background:var(--surface-3) !important; color:var(--white) !important; border:1px solid var(--line-2) !important; box-shadow:0 8px 24px rgba(0,0,0,.5) !important; }
+    html body .ai-head { background:var(--surface-2) !important; color:var(--white); border-bottom:1px solid var(--line); }
+
+    /* Form */
+    html body :is(input,select,textarea):not([type="checkbox"]):not([type="file"]), html body #loginScreen #customPasswordInput { background:var(--canvas) !important; border:1px solid var(--line-2) !important; box-shadow:none !important; }
+    html body :is(input,select,textarea):not([type="checkbox"]):not([type="file"]):focus, html body #loginScreen #customPasswordInput:focus { border-color:var(--ac) !important; box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent) !important; }
+
+    /* Tabel */
+    html body thead tr { background:transparent !important; border-bottom:1px solid var(--line) !important; }
+    html body tbody tr:hover { background:var(--surface-2) !important; }
+    html body :is(main span.rounded-full) { background:var(--surface-2) !important; border:1px solid var(--line-2) !important; box-shadow:none !important; }
+
+    /* Login: satu kartu di tengah */
+    html body .lg-root { background:var(--canvas) !important; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px 88px; }
+    html body #loginScreen .lg-wrap { display:block; min-height:0; width:100%; max-width:380px; }
+    html body .lg-story { padding:0 0 20px; align-items:center; text-align:center; }
+    html body :is(.lg-headline,.lg-desc) { display:none !important; }
+    html body .lg-panel-col { padding:0; }
+    html body .lg-panel { width:100%; padding:28px; }
+    html body .lg-title { font-size:1.25rem; }
+    html body .lg-hint b { color:var(--ac) !important; }
+    html body .lg-pick { left:50%; translate:-50% 0; bottom:24px; }
+    html body .gpick { background:var(--surface-1); border-color:var(--line); box-shadow:none; }
+    html body .gpick .gdot { background:var(--c1) !important; box-shadow:none !important; }
+
+    /* Animasi tenang */
+    html body .xl\:grid-cols-4 > *, html body #paketGridContainer > *, html body tbody tr { animation:none; }
+
+    @media print {
+      html body, html body * { color:#000 !important; }
+      html body, html body :is(.hero-banner,main [class*="bg-white"][class*="rounded-2xl"]) { background:#fff !important; border-color:#ccc !important; }
+    }
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-bite-500 selection:text-white">
+  <!-- ===== LOADING AWAL: foto profil + progres ===== -->
+  <div id="splash" role="status" aria-label="Memuat Bite Club Catering">
+    <div class="sp-ava"><span id="spInit">BC</span><img id="spImg" alt="" hidden></div>
+    <b>Bite Club Catering</b>
+    <small id="spText">Menyiapkan pembukuan…</small>
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <style>
+    #splash { position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:#0b0b0d; color:#ededf0; font-family:Inter,system-ui,sans-serif; transition:opacity .45s, visibility .45s; }
+    #splash.done { opacity:0; visibility:hidden; }
+    #splash .sp-ava { position:relative; width:112px; height:112px; margin-bottom:12px; display:grid; place-items:center; }
+    #splash .sp-ava::before { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid #232329; border-top-color:#e8825d; animation:spSpin .9s linear infinite; }
+    #splash .sp-ava > * { grid-area:1/1; width:94px; height:94px; border-radius:50%; object-fit:cover; }
+    #splash .sp-ava span { display:grid; place-items:center; background:#19191d; font-size:28px; font-weight:600; }
+    #splash .sp-ava [hidden] { display:none; }
+    #splash b { font-size:18px; font-weight:600; letter-spacing:-.02em; }
+    #splash small { font-size:12px; color:#83838d; }
+    #splash .sp-bar { width:180px; height:3px; margin-top:10px; border-radius:3px; background:#232329; overflow:hidden; }
+    #splash .sp-bar i { display:block; height:100%; background:#e8825d; transform-origin:left; animation:spFill 2s cubic-bezier(.3,.7,.3,1) both; }
+    @keyframes spSpin { to { rotate:360deg; } }
+    @keyframes spFill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @media print { #splash { display:none; } }
+  </style>
+  <script>
+  (function () {
+    var el = document.getElementById('splash'), img = document.getElementById('spImg'), start = Date.now(), saved = '';
+    try { saved = localStorage.getItem('biteclub_pp') || ''; } catch (e) {}
+    var list = [saved, 'bite-profil.jpg'].filter(Boolean);
+    img.onload = function () { img.hidden = false; document.getElementById('spInit').hidden = true; };
+    img.onerror = function () { if (list.length) img.src = list.shift(); };
+    img.src = list.shift();
+    var closed = false;
+    function close() {
+      if (closed) return; closed = true;
+      setTimeout(function () {
+        el.classList.add('done');
+        setTimeout(function () { el.remove(); var p = document.getElementById('customPasswordInput'); if (p) p.focus(); }, 500);
+      }, Math.max(0, 2000 - (Date.now() - start)));
+    }
+    addEventListener('load', close);
+    setTimeout(close, 6000); /* jaga-jaga kalau jaringan lambat */
+  })();
+  </script>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   
@@ -796,7 +949,7 @@
                   </svg>
                 </button>
               </div>
-              <p class="lg-hint">Password bawaan: <b>admin123</b></p>
+              <p class="lg-hint">Khusus pengelola. Lupa password? Hubungi admin.</p>
             </div>
 
             <div id="loginErrorBox" role="alert" class="hidden" style="background:rgba(244,63,94,.15);border:1px solid rgba(251,113,133,.35);color:#fecdd3"></div>
@@ -1755,6 +1908,7 @@
             <input type="date" id="anggotaTanggalInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
         </div>
+        <label class="flex items-center gap-2"><input type="checkbox" id="anggotaStopInput" /> <span>Sudah membalas STOP (jangan kirim promo)</span></label>
         <div class="pt-3 flex justify-end gap-2">
           <button type="button" onclick="closeModal('anggotaModal')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-bite-600 hover:bg-bite-700 text-white font-semibold">Simpan</button>
@@ -2075,7 +2229,7 @@
       if (funcName === 'verifyCustomPassword') {
         return args[0] === db.pengaturan.passwordCustom
           ? { success: true, message: 'Login berhasil' }
-          : { success: false, message: 'Password custom salah (default: admin123)' };
+          : { success: false, message: 'Password salah. Silakan coba lagi.' };
       }
 
       if (funcName === 'getInitialAppData') {
@@ -2473,6 +2627,8 @@
         document.getElementById('loginLogoContainer').innerHTML = `<img src="${escapeHtml(cfg.logoUrl)}" alt="Logo" class="w-full h-full object-cover" />`;
       }
 
+      try { cfg.profilUrl ? localStorage.setItem('biteclub_pp', cfg.profilUrl) : localStorage.removeItem('biteclub_pp'); } catch (e) {}
+
       if (cfg.profilUrl) {
         document.getElementById('sidebarProfileBox').innerHTML = `<img src="${escapeHtml(cfg.profilUrl)}" alt="Profil" class="w-full h-full object-cover" />`;
       } else {
@@ -2529,7 +2685,53 @@
       renderAllCharts(s);
     }
 
+    function stopList() {
+      try { return JSON.parse(localStorage.getItem('biteclub_stop') || '[]'); } catch (e) { return []; }
+    }
+    function setStop(hp, on) {
+      const n = bcNormalizePhone(hp); if (!n) return;
+      const l = stopList().filter(x => x !== n); if (on) l.push(n);
+      try { localStorage.setItem('biteclub_stop', JSON.stringify(l)); } catch (e) {}
+    }
+
+    function tawarkanBukti(id, tipe, nominal, tanggal) {
+      const a = (APP_STATE.anggota || []).find(x => x.id === id);
+      const hp = a && bcNormalizePhone(a.noHp); if (!hp) return;
+      const v = { nama: a.nama, tipe: tipe, nominal: formatRupiah(nominal), tanggal: tanggal, saldo: formatRupiah(a.saldoDeposit) };
+      const tpl = (APP_STATE.pengaturan || {}).gatewayPesanTemplate || 'Halo {{nama}}, {{tipe}} sebesar {{nominal}} pada {{tanggal}} telah tercatat. Saldo deposit: {{saldo}}.';
+      const msg = tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in v ? v[k] : m));
+      document.getElementById('buktiWa')?.remove();
+      const box = document.createElement('div');
+      box.id = 'buktiWa';
+      box.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:#065f46;color:#fff;font-size:13px';
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/' + hp + '?text=' + encodeURIComponent(msg);
+      link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Kirim bukti ke WhatsApp ' + a.nama;
+      link.style.cssText = 'font-weight:700;text-decoration:underline';
+      link.onclick = () => box.remove();
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Tutup'); x.onclick = () => box.remove();
+      box.append(link, x); document.body.appendChild(box);
+    }
+
+    function hitungGrafik() {
+      const trx = APP_STATE.transaksi || [], ang = APP_STATE.anggota || [];
+      const bln = d => String(d || '').slice(0, 7);
+      const months = [...new Set(trx.map(t => bln(t.tanggal)).concat(ang.map(a => bln(a.tanggalDaftar))).filter(Boolean))].sort();
+      const sum = list => list.reduce((n, t) => n + (Number(t.nominal) || 0), 0);
+      const komp = {};
+      trx.filter(t => t.tipeArus === 'Keluar').forEach(t => {
+        const k = t.kategoriPengeluaran || 'Lainnya'; komp[k] = (komp[k] || 0) + (Number(t.nominal) || 0);
+      });
+      return {
+        cashflowSeries: months.map(m => ({ bulan: m, masuk: sum(trx.filter(t => bln(t.tanggal) === m && t.tipeArus === 'Masuk')), keluar: sum(trx.filter(t => bln(t.tanggal) === m && t.tipeArus === 'Keluar')) })),
+        expenseComposition: Object.entries(komp).map(([kategori, nominal]) => ({ kategori, nominal })),
+        growthSeries: months.map(m => ({ bulan: m, anggotaBaru: ang.filter(a => bln(a.tanggalDaftar) === m).length, totalAnggotaKumulatif: ang.filter(a => bln(a.tanggalDaftar) && bln(a.tanggalDaftar) <= m).length, jumlahTransaksi: trx.filter(t => bln(t.tanggal) === m).length }))
+      };
+    }
+
     function renderAllCharts(summary) {
+      summary = Object.assign({}, summary, hitungGrafik());
       if (typeof Chart === 'undefined') return;
       const isDark = document.documentElement.classList.contains('dark');
       const textColor = isDark ? '#cfc7be' : '#cfc7be';
@@ -2542,8 +2744,8 @@
         data: {
           labels: cashSeries.map(d => d.bulan),
           datasets: [
-            { label: 'Kas Masuk', data: cashSeries.map(d => Number(d.masuk) || 0), backgroundColor: '#7fb58a', borderRadius: 8 },
-            { label: 'Kas Keluar', data: cashSeries.map(d => Number(d.keluar) || 0), backgroundColor: '#e5534b', borderRadius: 8 }
+            { label: 'Kas Masuk', data: cashSeries.map(d => Number(d.masuk) || 0), backgroundColor: '#4cc38a', borderRadius: 4, maxBarThickness: 28 },
+            { label: 'Kas Keluar', data: cashSeries.map(d => Number(d.keluar) || 0), backgroundColor: '#3f3f48', borderRadius: 4, maxBarThickness: 28 }
           ]
         },
         options: {
@@ -2565,8 +2767,8 @@
           labels: compList.length ? compList.map(c => c.kategori) : ['Belum ada pengeluaran'],
           datasets: [{
             data: compList.length ? compList.map(c => Number(c.nominal) || 0) : [1],
-            backgroundColor: ['#e5534b', '#e59a54', '#e6c15a', '#6fb0c4', '#9a86c9', '#d98aa0'],
-            borderWidth: 2, borderColor: '#242426'
+            backgroundColor: ['#e8825d', '#d4d4d8', '#8b8b95', '#5c5c66', '#44444c', '#b9593a'],
+            borderWidth: 2, borderColor: '#121215'
           }]
         },
         options: {
@@ -2670,6 +2872,7 @@
           document.getElementById('anggotaNamaInput').value = found.nama;
           document.getElementById('anggotaHpInput').value = found.noHp;
           document.getElementById('anggotaStatusInput').value = found.status || 'Aktif';
+          document.getElementById('anggotaStopInput').checked = stopList().includes(bcNormalizePhone(found.noHp));
           document.getElementById('anggotaAlamatInput').value = found.alamat;
           document.getElementById('anggotaSaldoInput').value = found.saldoDeposit || 0;
           document.getElementById('anggotaTanggalInput').value = found.tanggalDaftar || getTodayIso();
@@ -2694,6 +2897,7 @@
         tanggalDaftar: document.getElementById('anggotaTanggalInput').value
       };
 
+      setStop(payload.noHp, document.getElementById('anggotaStopInput').checked);
       const res = await runServer('saveAnggota', payload);
       if (res && res.success) {
         closeModal('anggotaModal');
@@ -2842,6 +3046,7 @@
         closeModal('transaksiModal');
         showToast(res.message);
         await refreshAllData();
+        tawarkanBukti(payload.anggotaId, 'Transaksi', payload.nominal, payload.tanggal);
       } else {
         showToast((res && res.message) || 'Gagal menyimpan transaksi.', 'error');
       }
@@ -3038,6 +3243,7 @@
         document.getElementById('mutasiKeteranganInput').value = '';
         showToast(res.message);
         await refreshAllData();
+        tawarkanBukti(payload.anggotaId, payload.jenisMutasi + ' saldo', payload.nominal, payload.tanggal);
       } else {
         showToast((res && res.message) || 'Gagal memproses mutasi saldo.', 'error');
       }
@@ -3265,7 +3471,7 @@
       return (APP_STATE.anggota || [])
         .filter(a => String(a.status).toLowerCase() === 'aktif')
         .map(a => ({ id: a.id, nama: a.nama, phone: bcNormalizePhone(a.noHp) }))
-        .filter(r => r.phone);
+        .filter(r => r.phone && !stopList().includes(r.phone));
     }
 
     function bcFirstName(nama) {
@@ -4164,6 +4370,219 @@
       mark();
     });
     mark();
+  })();
+  </script>
+  <style>
+    .gpick .gbrush { width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; background: var(--ac2); color: #fff; }
+    .gpick:not(.open) > .gdot, .gpick > span { display: none; }
+    .gpick { padding: 4px; justify-content: center; }
+    .sb-pick .gpick, #mainApp .gpick { width: auto !important; align-self: center; }
+
+    /* Chatbot bergaya WhatsApp iOS, warna solid */
+    #aiFab { background: #21c063 !important; color: #0b141a !important; border-radius: 50% !important; }
+    #aiPanel { background: #0b141a !important; border: 1px solid #2a2a2c !important; border-radius: 34px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif; }
+    #aiPanel .ai-head { background: #161717 !important; padding: 12px 14px; }
+    #aiPanel .ai-head > div { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; }
+    #aiPanel .ai-head > div::before { content: "BC"; grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: #21c063; color: #0b141a; display: grid; place-items: center; font-weight: 700; }
+    #aiPanel .ai-x { border-radius: 50%; background: #2a2a2c; }
+    #aiMsgs { background-color: #0b141a; background-image: radial-gradient(#1b252c 1.5px, transparent 1.5px); background-size: 22px 22px; gap: 6px; }
+    #aiPanel .ai-msg { border: 0 !important; border-radius: 20px; color: #fff !important; font-size: 14px; }
+    #aiPanel .ai-msg.bot { background: #242626 !important; border-bottom-left-radius: 6px; }
+    #aiPanel .ai-msg.user { background: #144d37 !important; border-bottom-right-radius: 6px; }
+    #aiPanel .ai-msg::after { content: attr(data-t); display: block; text-align: right; font-size: 10px; opacity: .6; }
+    #aiChips { background: #0b141a; padding-top: 8px; }
+    #aiPanel .ai-chip { background: #242626; border: 0; color: #21c063; }
+    #aiForm { background: #0b141a; border-top: 0 !important; }
+    #aiPanel #aiInput { background: #242626 !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: none; }
+    #aiPanel #aiSend { width: 42px; height: 42px; border-radius: 50%; background: #21c063 !important; color: #0b141a; box-shadow: none !important; }
+    #aiPanel .ai-dots i { background: #21c063; }
+  </style>
+  <script>
+  (function () {
+    document.querySelectorAll('.gpick').forEach(function (g) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'gbrush'; b.title = 'Ganti warna tema';
+      b.setAttribute('aria-label', 'Ganti warna tema'); b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3 10 13M9 14c-3 0-3 3-3 4-1 1-2 2-3 2 5 2 9 0 9-3 0-2-1-3-3-3z"/></svg>';
+      g.prepend(b);
+      b.onclick = function () { b.setAttribute('aria-expanded', String(g.classList.toggle('open'))); };
+      g.addEventListener('click', function (e) { if (e.target.closest('.gdot')) { g.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+    });
+    var box = document.getElementById('aiMsgs');
+    if (box) new MutationObserver(function () {
+      box.querySelectorAll('.ai-msg:not([data-t])').forEach(function (m) { m.dataset.t = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }); });
+    }).observe(box, { childList: true });
+  })();
+  </script>
+  <style>
+    /* Chatbot mengikuti warna tema, gelembung kaca bening */
+    #aiFab, #aiPanel #aiSend { background: var(--ac) !important; color: var(--bg-base) !important; }
+    #aiPanel, #aiChips, #aiForm { background: var(--bg-base) !important; }
+    #aiChips, #aiForm { background: transparent !important; }
+    #aiPanel .ai-head { background: color-mix(in srgb, var(--ac2) 45%, var(--bg-base)) !important; }
+    #aiPanel .ai-head > div::before { background: var(--ac); color: var(--bg-base); }
+    #aiMsgs { background: radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--o1) 55%, transparent), transparent 45%), radial-gradient(circle at 95% 60%, color-mix(in srgb, var(--o3) 45%, transparent), transparent 50%), radial-gradient(circle at 20% 100%, color-mix(in srgb, var(--o2) 60%, transparent), transparent 50%), var(--bg-base); }
+    #aiPanel .ai-msg.bot, #aiPanel .ai-msg.user { border: 1px solid rgba(255,255,255,.28) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 16px -10px rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+    #aiPanel .ai-msg.bot { background: rgba(255,255,255,.09) !important; }
+    #aiPanel .ai-msg.user { background: color-mix(in srgb, var(--ac) 32%, transparent) !important; }
+    #aiPanel .ai-chip { color: var(--ac); background: color-mix(in srgb, var(--ac2) 22%, var(--bg-base)); }
+    #aiPanel #aiInput { background: color-mix(in srgb, #fff 10%, var(--bg-base)) !important; }
+    #aiPanel .ai-dots i { background: var(--ac); }
+  </style>
+  <!-- ==================== 10 EFEK ANIMASI (hapus blok ini untuk mematikan) ==================== -->
+  <style id="ui-fx">
+    html { scroll-behavior:smooth; }
+    /* 1. Magnetic button */
+    html body .fx-mag { transition:translate .25s cubic-bezier(.3,1.5,.5,1), scale .15s, filter .2s, background-color .2s; }
+    /* 2. Spotlight card: cahaya + garis tepi mengikuti mouse */
+    html body .fx-spot { position:relative; isolation:isolate; }
+    html body .fx-spot::after { content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; padding:1px;
+      background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%), var(--ac), transparent 70%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+    html body .fx-spot::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; z-index:-1;
+      background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb,var(--ac) 16%,transparent), transparent 70%); }
+    html body .fx-spot:hover::after, html body .fx-spot:hover::before { opacity:1; }
+    /* 3. Tilt card */
+    html body .fx-tilt { transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .15s ease-out, translate .6s ease, opacity .6s ease, border-color .25s; }
+    /* 4. Scroll reveal (sekali saja) */
+    html body .fx-reveal { opacity:0; translate:0 40px; }
+    html body .fx-reveal.fx-in { opacity:1; translate:0 0; }
+    html body .fx-reveal:not(.fx-tilt) { transition:opacity .6s ease, translate .6s cubic-bezier(.2,.8,.2,1), border-color .25s; }
+    /* 5. Sticky header mengecil */
+    html body header.sticky { transition:padding .25s ease; }
+    html body header.sticky.fx-shrink { padding-top:6px; padding-bottom:6px; }
+    html body header.sticky.fx-shrink #pageSubtitle { display:none; }
+    /* 6. Hover feedback */
+    html body button:not(.nav-item):not(.fx-mag):not(.gdot):not(#aiFab):not(#fxTop):not(.lg-eye):hover:not(:disabled) { translate:0 -1px; }
+    html body button:not(.lg-eye):active:not(:disabled) { scale:.96; }
+    html body .nav-item svg { transition:translate .2s; }
+    html body .nav-item:hover svg { translate:3px 0; }
+    /* 7. Dropdown menu */
+    #fxDrop { position:relative; white-space:nowrap; }
+    #fxDropMenu { position:absolute; right:0; top:calc(100% + 8px); width:200px; padding:6px; background:var(--surface-2); border:1px solid var(--line-2); border-radius:10px; box-shadow:0 16px 40px rgba(0,0,0,.55);
+      opacity:0; visibility:hidden; translate:0 -8px; transition:opacity .18s, translate .18s, visibility .18s; z-index:50; }
+    #fxDrop.open #fxDropMenu { opacity:1; visibility:visible; translate:0 0; }
+    html body #fxDrop #fxDropMenu button { display:block; width:100%; text-align:left; padding:9px 10px; border:0 !important; border-radius:6px; font-size:12px; background:transparent !important; color:var(--white); translate:none; }
+    html body #fxDrop #fxDropMenu button:hover, html body #fxDrop #fxDropMenu button:focus-visible { background:var(--surface-3) !important; }
+    /* 8. Custom cursor */
+    html:not(.fx-cursor) .fx-cur { visibility:hidden; }
+    .fx-cur { position:fixed; left:0; top:0; border-radius:50%; pointer-events:none; z-index:10000; opacity:0; translate:-50% -50%; }
+    #fxDot { width:7px; height:7px; background:var(--ac); }
+    #fxRing { width:30px; height:30px; border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent); transition:width .2s, height .2s, background-color .2s; }
+    #fxRing.hover { width:46px; height:46px; background:color-mix(in srgb,var(--ac) 14%,transparent); }
+    html.fx-cursor, html.fx-cursor body, html.fx-cursor body *:not(input):not(textarea):not(select) { cursor:none !important; }
+    /* 10. Back to top */
+    #fxTop { position:fixed; right:20px; bottom:74px; z-index:44; width:44px; height:44px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface-3); color:var(--white); font-size:18px;
+      opacity:0; visibility:hidden; translate:0 12px; transition:opacity .2s, translate .2s, visibility .2s; }
+    #fxTop.show { opacity:1; visibility:visible; translate:0 0; }
+    @media print { #fxTop, #fxDrop, .fx-cur { display:none !important; } html body .fx-reveal { opacity:1 !important; translate:none !important; } }
+  </style>
+  <script>
+  (function () {
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var app = document.getElementById('mainApp');
+    var CARD = 'main [class*="bg-white"][class*="rounded-2xl"], #paketGridContainer > *';
+    var TILT = 'main .xl\\:grid-cols-4 > *, #paketGridContainer > *';
+    var MAG = '#loginSubmitBtn, .hero-banner button, main button[onclick^="open"][class*="bg-bite-"]';
+
+    var io = !calm && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.05 }) : null;
+
+    function decorate() {
+      document.querySelectorAll(CARD).forEach(function (el) {
+        if (el.dataset.fx) return; el.dataset.fx = '1';
+        el.classList.add('fx-spot');
+        if (fine && !calm && el.matches(TILT)) el.classList.add('fx-tilt');
+        if (io) { el.classList.add('fx-reveal'); io.observe(el); }
+      });
+      if (fine && !calm) document.querySelectorAll(MAG).forEach(function (b) { b.classList.add('fx-mag'); });
+    }
+    decorate();
+    new MutationObserver(decorate).observe(document.querySelector('main'), { childList: true, subtree: true });
+
+    /* 7. Dropdown */
+    var sync = document.getElementById('refreshDataBtn');
+    var drop = document.createElement('div'); drop.id = 'fxDrop';
+    drop.innerHTML = '<button type="button" id="fxDropBtn" aria-haspopup="true" aria-expanded="false" class="px-3 py-2 rounded-xl border text-xs font-semibold">+ Aksi ▾</button><div id="fxDropMenu"></div>';
+    sync.parentNode.appendChild(drop);
+    var dBtn = drop.firstChild, menu = drop.lastChild;
+    function setDrop(o) { drop.classList.toggle('open', o); dBtn.setAttribute('aria-expanded', String(o)); }
+    [['Catat transaksi', function () { openTransaksiModal(); }],
+     ['Tambah anggota', function () { openAnggotaModal(); }],
+     ['Mutasi deposit', function () { switchMenu('saldo'); }],
+     ['Lihat laporan', function () { switchMenu('laporan'); }]].forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = it[0];
+      b.onclick = function () { setDrop(false); it[1](); }; menu.appendChild(b);
+    });
+    dBtn.onclick = function () { setDrop(!drop.classList.contains('open')); };
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) setDrop(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDrop(false); });
+
+    /* 5 + 10. Header mengecil dan tombol ke atas */
+    var head = document.querySelector('header.sticky');
+    var top = document.createElement('button'); top.id = 'fxTop'; top.type = 'button'; top.textContent = '↑'; top.setAttribute('aria-label', 'Kembali ke atas');
+    top.onclick = function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); };
+    app.appendChild(top);
+    function onScroll() {
+      if (scrollY > 60) head.classList.add('fx-shrink'); else if (scrollY < 10) head.classList.remove('fx-shrink');
+      top.classList.toggle('show', scrollY > 300);
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    /* 9. Pindah menu: gulir halus ke atas */
+    var go = window.switchMenu;
+    window.switchMenu = function (n) { go(n); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); };
+
+    if (!fine || calm) return;
+
+    /* 8. Custom cursor */
+    var dot = document.createElement('div'), ring = document.createElement('div');
+    dot.id = 'fxDot'; ring.id = 'fxRing'; dot.className = ring.className = 'fx-cur';
+    document.body.append(ring, dot);
+    var x = 0, y = 0, rx = 0, ry = 0, on = false, mag = null;
+    (function follow() {
+      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(follow);
+    })();
+    function show(v) { on = v; dot.style.opacity = ring.style.opacity = v ? 1 : 0; document.documentElement.classList.toggle('fx-cursor', v); }
+    document.documentElement.addEventListener('mouseleave', function () { show(false); });
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!on) { rx = x; ry = y; show(true); }
+      dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      var t = e.target;
+      var field = t.closest('input, textarea, select');
+      dot.style.visibility = ring.style.visibility = field ? 'hidden' : 'visible';
+      ring.classList.toggle('hover', !!t.closest('button, a, label, .gdot'));
+
+      var c = t.closest('.fx-spot');
+      if (c) {
+        var r = c.getBoundingClientRect(), px = x - r.left, py = y - r.top;
+        c.style.setProperty('--mx', px + 'px'); c.style.setProperty('--my', py + 'px');
+        if (c.classList.contains('fx-tilt')) {
+          c.style.setProperty('--rx', ((0.5 - py / r.height) * 9).toFixed(2) + 'deg');
+          c.style.setProperty('--ry', ((px / r.width - 0.5) * 9).toFixed(2) + 'deg');
+        }
+      }
+      var m = t.closest('.fx-mag');
+      if (mag && mag !== m) mag.style.translate = '';
+      mag = m;
+      if (m) {
+        var b = m.getBoundingClientRect();
+        m.style.translate = ((x - b.left - b.width / 2) * 0.25).toFixed(1) + 'px ' + ((y - b.top - b.height / 2) * 0.35).toFixed(1) + 'px';
+      }
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      var c = e.target.closest && e.target.closest('.fx-tilt');
+      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
+      var m = e.target.closest && e.target.closest('.fx-mag');
+      if (m && !m.contains(e.relatedTarget)) m.style.translate = '';
+    });
   })();
   </script>
 </body>
