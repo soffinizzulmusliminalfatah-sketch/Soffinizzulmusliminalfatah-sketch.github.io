@@ -719,7 +719,7 @@
     html body .uppercase { font-weight:500 !important; letter-spacing:.06em !important; }
 
     /* Buang dekorasi */
-    html body :is(.aurora,.lg-tags,.lg-receipt-wrap,.lg-pstamp) { display:none !important; }
+    html body :is(.aurora,.lg-tags) { display:none !important; }
     html body *, html body *::before, html body *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; text-shadow:none !important; }
     html body .lg-panel::before, html body::before { display:none !important; }
     html body #mainApp .hero-banner:not(.has-bg) { box-shadow:none !important; outline:0; }
@@ -783,16 +783,12 @@
     html body tbody tr:hover { background:var(--surface-2) !important; }
     html body :is(main span.rounded-full) { background:var(--surface-2) !important; border:1px solid var(--line-2) !important; box-shadow:none !important; }
 
-    /* Login: satu kartu di tengah */
-    html body .lg-root { background:var(--canvas) !important; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px 88px; }
-    html body #loginScreen .lg-wrap { display:block; min-height:0; width:100%; max-width:380px; }
-    html body .lg-story { padding:0 0 20px; align-items:center; text-align:center; }
-    html body :is(.lg-headline,.lg-desc) { display:none !important; }
-    html body .lg-panel-col { padding:0; }
-    html body .lg-panel { width:100%; padding:28px; }
+    /* Login: tata letak asli (tulisan + nota), latar gelap polos */
+    html body .lg-root { background:var(--canvas) !important; }
+    html body :is(.lg-story,.lg-receipt) { --font-display:"Fraunces",Georgia,serif; }
+    html body .lg-panel { padding:28px; }
     html body .lg-title { font-size:1.25rem; }
     html body .lg-hint b { color:var(--ac) !important; }
-    html body .lg-pick { left:50%; translate:-50% 0; bottom:24px; }
     html body .gpick { background:var(--surface-1); border-color:var(--line); box-shadow:none; }
     html body .gpick .gdot { background:var(--c1) !important; box-shadow:none !important; }
 
@@ -4464,18 +4460,11 @@
     #fxDrop.open #fxDropMenu { opacity:1; visibility:visible; translate:0 0; }
     html body #fxDrop #fxDropMenu button { display:block; width:100%; text-align:left; padding:9px 10px; border:0 !important; border-radius:6px; font-size:12px; background:transparent !important; color:var(--white); translate:none; }
     html body #fxDrop #fxDropMenu button:hover, html body #fxDrop #fxDropMenu button:focus-visible { background:var(--surface-3) !important; }
-    /* 8. Custom cursor */
-    html:not(.fx-cursor) .fx-cur { visibility:hidden; }
-    .fx-cur { position:fixed; left:0; top:0; border-radius:50%; pointer-events:none; z-index:10000; opacity:0; translate:-50% -50%; }
-    #fxDot { width:7px; height:7px; background:var(--ac); }
-    #fxRing { width:30px; height:30px; border:1.5px solid color-mix(in srgb,var(--ac) 70%,transparent); transition:width .2s, height .2s, background-color .2s; }
-    #fxRing.hover { width:46px; height:46px; background:color-mix(in srgb,var(--ac) 14%,transparent); }
-    html.fx-cursor, html.fx-cursor body, html.fx-cursor body *:not(input):not(textarea):not(select) { cursor:none !important; }
     /* 10. Back to top */
     #fxTop { position:fixed; right:20px; bottom:74px; z-index:44; width:44px; height:44px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface-3); color:var(--white); font-size:18px;
       opacity:0; visibility:hidden; translate:0 12px; transition:opacity .2s, translate .2s, visibility .2s; }
     #fxTop.show { opacity:1; visibility:visible; translate:0 0; }
-    @media print { #fxTop, #fxDrop, .fx-cur { display:none !important; } html body .fx-reveal { opacity:1 !important; translate:none !important; } }
+    @media print { #fxTop, #fxDrop { display:none !important; } html body .fx-reveal { opacity:1 !important; translate:none !important; } }
   </style>
   <script>
   (function () {
@@ -4537,29 +4526,12 @@
 
     if (!fine || calm) return;
 
-    /* 8. Custom cursor */
-    var dot = document.createElement('div'), ring = document.createElement('div');
-    dot.id = 'fxDot'; ring.id = 'fxRing'; dot.className = ring.className = 'fx-cur';
-    document.body.append(ring, dot);
-    var x = 0, y = 0, rx = 0, ry = 0, on = false, mag = null;
-    (function follow() {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      requestAnimationFrame(follow);
-    })();
-    function show(v) { on = v; dot.style.opacity = ring.style.opacity = v ? 1 : 0; document.documentElement.classList.toggle('fx-cursor', v); }
-    document.documentElement.addEventListener('mouseleave', function () { show(false); });
+    var x = 0, y = 0, mag = null;
 
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       x = e.clientX; y = e.clientY;
-      if (!on) { rx = x; ry = y; show(true); }
-      dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       var t = e.target;
-      var field = t.closest('input, textarea, select');
-      dot.style.visibility = ring.style.visibility = field ? 'hidden' : 'visible';
-      ring.classList.toggle('hover', !!t.closest('button, a, label, .gdot'));
-
       var c = t.closest('.fx-spot');
       if (c) {
         var r = c.getBoundingClientRect(), px = x - r.left, py = y - r.top;
@@ -4585,5 +4557,27 @@
     });
   })();
   </script>
+  <style id="ui-chat">
+    /* Asisten data: mengikuti gaya UI modern */
+    html body #aiPanel { background:var(--surface-1) !important; border:1px solid var(--line-2) !important; border-radius:12px !important; box-shadow:0 20px 50px rgba(0,0,0,.6) !important; font-family:Inter,system-ui,sans-serif; }
+    html body #aiPanel .ai-head { background:var(--surface-1) !important; border-bottom:1px solid var(--line) !important; padding:12px 14px; }
+    html body #aiPanel .ai-head > div { column-gap:10px; grid-template-columns:36px 1fr; }
+    html body #aiPanel .ai-head > div::before { width:36px; height:36px; border-radius:8px; background:var(--surface-3); color:var(--white); border:1px solid var(--line-2); font-size:13px; font-weight:600; }
+    html body #aiPanel .ai-head b { font-size:14px; }
+    html body #aiPanel .ai-head small { color:var(--mist); }
+    html body #aiPanel .ai-x { background:transparent !important; border:0 !important; border-radius:6px; color:var(--mist); }
+    html body #aiPanel .ai-x:hover { background:var(--surface-3) !important; color:var(--white); }
+    html body #aiPanel #aiMsgs { background:var(--canvas) !important; gap:10px; }
+    html body #aiPanel .ai-msg { border-radius:10px !important; font-size:13px; box-shadow:none !important; color:var(--white) !important; }
+    html body #aiPanel .ai-msg.bot { background:var(--surface-2) !important; border:1px solid var(--line) !important; border-bottom-left-radius:3px !important; }
+    html body #aiPanel .ai-msg.user { background:var(--ac2) !important; border:1px solid transparent !important; border-bottom-right-radius:3px !important; color:#fff !important; }
+    html body #aiPanel #aiChips { background:var(--surface-1) !important; border-top:1px solid var(--line); padding-top:10px; }
+    html body #aiPanel .ai-chip { background:transparent !important; border:1px solid var(--line-2) !important; border-radius:6px !important; color:var(--fog) !important; }
+    html body #aiPanel .ai-chip:hover { background:var(--surface-3) !important; color:var(--white) !important; }
+    html body #aiPanel #aiForm { background:var(--surface-1) !important; }
+    html body #aiPanel #aiInput { background:var(--canvas) !important; border:1px solid var(--line-2) !important; border-radius:8px !important; }
+    html body #aiPanel #aiInput:focus { border-color:var(--ac) !important; }
+    html body #aiPanel #aiSend { width:40px; height:40px; border-radius:8px !important; background:var(--ac2) !important; color:#fff !important; border:0 !important; }
+  </style>
 </body>
 </html>
