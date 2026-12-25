@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quest PBO: Bab 7–10</title>
+<meta name="claude:search" content="Game belajar Pemrograman Berorientasi Objek Java tentang encapsulation, polymorphism, abstract class, dan interface. Pemain membaca materi singkat, menjawab kuis, mengumpulkan XP, mengulang soal yang salah, dan melawan boss berupa ujian campuran.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&display=swap');
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#eef1fb;--card:#fff;--ink:#181a3a;--mut:#555a80;--pri:#4733d6;--on:#fff;--ok:#0f7a4d;--no:#c02b48;--line:#ccd1ee;--code:#1d1f45;--codeink:#e8eaff;--xp:#ffb400}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14152e;--card:#1f2145;--ink:#eceeff;--mut:#abb0da;--pri:#9d8cff;--on:#14152e;--ok:#4fd699;--no:#ff7d96;--line:#383b6e;--code:#0c0d20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.9rem;margin:8px 0}h2{font-size:1.3rem;margin:18px 0 8px}h3{margin:0 0 4px;font-size:1.05rem}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 14px}
+button.p{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:700}
+button:focus-visible{outline:3px solid var(--xp);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:700}.opt.no{border-color:var(--no);color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--xp)}
+.mut{color:var(--mut);font-size:.9rem}
+summary{cursor:pointer;font-weight:700}
+#bot{display:flex;gap:10px;align-items:center;margin-top:10px}
+#face{padding:0;border:0;background:none;flex:none}
+#say{margin:0;font-size:.95rem}
+.mouth{transform-origin:40px 56px}.talk .mouth{animation:ngomong .25s infinite alternate}.talk{animation:goyang .6s infinite alternate}
+@keyframes ngomong{to{transform:scaleY(2.6)}}@keyframes goyang{to{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.talk,.talk .mouth{animation:none}}
+main{padding-bottom:340px}
+#bot{position:fixed;right:10px;bottom:env(safe-area-inset-bottom,0px);flex-direction:column-reverse;align-items:flex-end;gap:4px;background:none;border:0;padding:0;pointer-events:none;z-index:5;animation:layang 3s ease-in-out infinite}
+#bot>*{pointer-events:auto}
+#bot>div{max-width:min(300px,80vw);background:#121214;color:#fff;border:2px solid #2fd398;border-radius:22px;padding:10px 14px;box-shadow:0 0 18px #2fd39866}
+#say{max-height:18vh;overflow-y:auto;margin-bottom:6px}
+#bot .row button{font-size:.75rem;padding:3px 9px;background:#222;color:#fff;border-color:#444}
+.mouth{transform-origin:60px 76px}
+@keyframes ngomong{to{transform:scaleY(1.6)}}
+@keyframes layang{50%{transform:translate(-6px,-14px)}}
+@media(prefers-reduced-motion:reduce){#bot{animation:none}}
+pre span{display:block;white-space:pre-wrap;padding:0 4px 0 22px;position:relative;border-radius:5px}
+pre span.on::before{content:'👉';position:absolute;left:3px}
+#bot.ikut{top:var(--y);bottom:auto;flex-direction:column;transition:top .6s}
+textarea{width:100%;background:var(--code);color:var(--codeink);border:2px solid var(--line);border-radius:10px;padding:10px;font:16px/1.45 monospace;margin:6px 0;white-space:pre;tab-size:2}
+[hidden]{display:none!important}
+pre.tetap{position:sticky;top:env(safe-area-inset-top,0px);max-height:36vh;overflow:auto;z-index:2}
+#bot.mini>div{display:none}#bot.mini svg{width:56px;height:56px}
+/* tema peta petualangan */
+body{font-family:Nunito,system-ui,sans-serif;background-image:radial-gradient(color-mix(in srgb,var(--pri) 18%,transparent) 1.5px,transparent 1.5px);background-size:22px 22px}
+h1,h2,h3,#lv,.node{font-family:'Baloo 2',Nunito,system-ui,sans-serif;line-height:1.25}
+.hud{background:var(--card);border-radius:18px;padding:10px 14px 14px;box-shadow:0 5px 0 var(--line)}
+#lv{font-size:1.15rem}#st{background:#ffe7a8;color:#5c3b00;font-weight:800;border-radius:99px;padding:2px 12px}
+.bar{height:14px;margin-top:6px}.bar i{background:linear-gradient(90deg,#ffb400,#ff6f91);border-radius:9px;transition:width .5s}
+#app{--c:#4733d6}
+#app button{font-weight:800;border-radius:14px;box-shadow:0 4px 0 var(--line);transition:transform .1s,box-shadow .1s}
+#app button:not(:disabled):active{transform:translateY(4px);box-shadow:none}
+#app button:disabled{cursor:default}
+#app button.p{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000)}
+#app .box{border:0;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 6px 0 var(--line)}
+#app h2,#app .box h3{color:color-mix(in srgb,var(--c) 65%,var(--ink))}
+#app .opt{padding:13px 16px;margin:12px 0}
+#app .opt.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok)}
+#app .opt.no{background:color-mix(in srgb,var(--no) 14%,var(--card));border-color:var(--no)}
+.hero{background:linear-gradient(135deg,#2a1b8f,#6a3fe0 60%,#c2337a);color:#fff;border-radius:26px;padding:24px 20px;margin:18px 0 26px;position:relative;overflow:hidden}
+.hero::after{content:'{ }';position:absolute;right:-6px;bottom:-34px;font:800 9rem/1 'Baloo 2',monospace;opacity:.14}
+.hero h1{font-size:clamp(2.2rem,10vw,3.4rem);margin:0}.hero p{margin:6px 0 14px;max-width:46ch;position:relative;z-index:1}
+.hero span{display:inline-block;background:#ffffff2b;border-radius:99px;padding:4px 14px;font-weight:800}
+.peta{position:relative;padding-left:58px}
+.peta::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;border-left:5px dashed color-mix(in srgb,var(--pri) 45%,transparent)}
+.stop{position:relative}
+#app .stop .box{border-top:8px solid var(--c);margin:0 0 22px}
+.node{position:absolute;left:-58px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:1.25rem;border:4px solid var(--card);box-shadow:0 4px 0 var(--line)}
+.ikon{float:right;font-size:2.2rem;line-height:1;margin-left:10px}
+.skor{display:flex;gap:4px;margin:10px 0 14px}.skor i{flex:1;height:8px;border-radius:9px;background:var(--line)}.skor i.isi{background:var(--c)}
+#app .boss{background:linear-gradient(135deg,#1b1035,#5a1746);color:#fff}
+#app .boss h3{color:#ffd76a;font-size:1.3rem}#app .boss .mut{color:#f0d9ea}
+#app .boss button:not(.p){background:#ffffff1f;color:#fff;border-color:#ffffff55;box-shadow:none}
+#app .boss button:disabled{opacity:.6}
+@media(max-width:420px){.peta{padding-left:42px}.peta::before{left:13px}.node{left:-42px;width:32px;height:32px;font-size:1rem;border-width:3px}}
+.why{border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;margin:12px 0}.why p{margin:4px 0 0}.why.ok{--c:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.why.no{--c:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
+.soal .topik{margin:0 0 6px;font-size:.85rem;color:var(--mut)}
+#app .soal h3{font-size:1.2rem;margin-bottom:10px}.soal pre{font-size:.95rem}
+.soal{counter-reset:huruf}#app .soal .opt{counter-increment:huruf;display:flex;gap:12px;align-items:center}
+.opt::before{content:counter(huruf,upper-alpha);flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff}
+main.lebar{max-width:1140px}.dua{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:820px){.lebar .dua{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dua h3{margin:0}.dua button{margin:0 8px 10px 0}
+.konsol{background:#000;color:#6dffb0;border-radius:10px;padding:12px;font:.9rem/1.5 monospace;white-space:pre-wrap}
+.istilah button{font-size:.9rem;padding:7px 12px}.arti p{white-space:pre-line}#app .arti .why{margin-bottom:0}
+/* mode terbang: robot bebas, teks jadi subtitle, laser menunjuk */
+#bot.terbang{inset:0;margin:0;display:block;animation:none}
+#bot.terbang #face{position:fixed;left:0;top:0;width:76px;height:76px;pointer-events:none;will-change:transform;z-index:2;filter:drop-shadow(0 8px 10px #0005)}
+#bot.terbang #face svg{width:76px;height:76px}
+#bot.terbang #face.talk{animation:none}#bot.terbang #face.talk svg{animation:goyang .6s infinite alternate}
+@media(prefers-reduced-motion:reduce){#bot.terbang #face.talk svg{animation:none}}
+#bot.terbang.mini #face svg{width:56px;height:56px;margin:10px}
+#bot.terbang>div{position:fixed;left:0;top:0;width:max-content;max-width:min(260px,76vw);padding:8px 12px;z-index:3;will-change:transform}
+#bot.terbang #say{max-height:22vh}
+#laser{filter:drop-shadow(0 0 3px #00e5ff) drop-shadow(0 0 7px #00a8ff);display:none;position:fixed;left:0;top:0;width:100%;height:100%;overflow:visible}
+#bot>#laser{pointer-events:none}
+#bot.terbang #laser{display:block}
+#balik{position:fixed;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;width:46px;height:46px;padding:0;border-radius:50%;font-size:24px;line-height:1}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.ketik{display:flex;align-items:flex-start;margin:6px 0;background:var(--code);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.ketik .nomor{flex:none;box-sizing:border-box;min-width:34px;margin:0;padding:10px 6px 40px 4px;overflow:hidden;text-align:right;font:16px/1.45 monospace;color:#8b90bd;background:none;border-radius:0;border-right:1px solid #3a3d6b;user-select:none;-webkit-user-select:none}
+#app .ketik textarea{flex:1;min-width:0;margin:0;border:0;border-radius:0;padding:10px 8px}
+.ketik:focus-within{border-color:var(--xp)}
+@media(max-width:700px),(max-height:520px){
+html{font-size:13px}body{font-size:14px}main{padding:10px 10px 220px}
+button{padding:7px 10px}
+#bot.terbang #face svg,#bot.terbang.mini #face svg{width:50px;height:50px;margin:13px}
+#bot #face svg{width:56px;height:56px}
+#bot.terbang>div{max-width:min(200px,60vw);padding:5px 9px}
+#say{font-size:12px}#bot .row button{font-size:10px;padding:2px 7px}
+#balik{width:36px;height:36px;font-size:19px;left:8px;top:8px}
+pre{font-size:11px;padding:8px;line-height:1.4}
+html{font-size:12px}body{font-size:13px;line-height:1.5}
+button{padding:6px 9px}
+#app .soal pre{font-size:11px}
+pre.tetap{max-height:30vh}
+#app .ketik textarea{font-size:12px;line-height:1.45;padding:8px 6px}
+.ketik .nomor{font-size:12px;padding:8px 5px 40px 3px;min-width:26px}
+}
+@media(max-width:700px),(max-height:520px){
+#bot.terbang>div{width:calc(100vw - 96px);max-width:420px;box-sizing:border-box}
+#bot.terbang #say{max-height:20vh;overflow-y:auto}
+}
+.angka{counter-reset:baris}
+.angka span{counter-increment:baris;padding-left:46px}
+.angka span::after{content:counter(baris);position:absolute;left:18px;top:0;width:2ch;text-align:right;color:#8b90bd;user-select:none;-webkit-user-select:none}
+.uml{font:12px/1.4 monospace;white-space:pre;overflow-x:auto;border:2px solid var(--line);border-radius:10px;padding:10px}
+#alat{position:fixed;right:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:6px}
+#alat button{width:40px;height:34px;padding:0;margin:0;font-size:15px;border-radius:10px;background:#222;color:#fff;border:2px solid #444;box-shadow:none}
+#alat button[aria-pressed=true]{border-color:#2fd398;background:#0f5c43}
+body:has(#bot.mini) #alat{display:none}
+#bot{bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}
+body.baca #bot>div{display:none}
+body.baca #bot #face svg{width:40px;height:40px}
+#say{margin-bottom:0!important}
+@media(max-width:700px),(max-height:520px){#bot.terbang>div{width:calc(100vw - 130px)}}
+.peta{padding:8px 0 24px}.peta::before{display:none}.stop{display:flex;gap:12px;align-items:center;position:relative;z-index:1}.stop.kanan{flex-direction:row-reverse}
+#app .stop .box{flex:1;min-width:0;margin:0;border-top-width:6px}#app .stop.sudah .box{border:2px solid var(--ok);border-top:6px solid var(--ok)}
+.titik{width:76px;flex:none;text-align:center}.titik .node{position:relative;left:0;top:0;margin:auto;width:70px;height:70px;font-size:2rem;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.node em{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;font:800 1rem/28px sans-serif}
+.bintang{display:block;margin-top:10px;color:#ffc531;font-size:1.15rem}.bintang s{text-decoration:none;color:var(--line)}
+.cap{display:inline-block;background:var(--ok);color:#08140e;border-radius:99px;padding:2px 12px;font-weight:800;font-size:.85rem;margin-bottom:8px}
+.pin{display:block;font-size:.75rem;margin-bottom:6px;animation:lompat 1.2s ease-in-out infinite}.kini .node{outline:4px solid #ffc531;outline-offset:3px}@keyframes lompat{50%{transform:translateY(-6px)}}
+.jalan{display:block;width:calc(100% - 76px);margin:-44px 38px;height:140px;overflow:visible}.jalan.balik{transform:scaleX(-1)}
+.jalan path{fill:none;stroke:var(--mut);stroke-width:6;stroke-dasharray:4 12;stroke-linecap:round;vector-effect:non-scaling-stroke}.jalan.lewat path{stroke:var(--ok);stroke-dasharray:none}
+.akhir .node{width:76px;height:76px}@media(max-width:420px){.titik{width:58px}.titik .node{width:54px;height:54px;font-size:1.5rem}.jalan{width:calc(100% - 58px);margin:-44px 29px}.pin{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.pin{animation:none}}
+.nb{box-sizing:border-box;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;background:#fff;color:#000;font:13px system-ui,sans-serif;flex-direction:column}
+.nb[open]{display:flex}.nb [hidden]{display:none}
+.nb button,#app .nb button{margin:0;padding:4px 10px;font-size:13px;box-shadow:none;border:1px solid #9aa4b4;border-radius:3px;background:#f4f4f4;color:#000}
+.nb .row button,#app .nb .row button{background:#2f6fb5;color:#fff}
+.nb-atas{display:flex;gap:6px;align-items:center;padding:4px 6px 0;background:#d6dfec;border-bottom:3px solid #7aa0d4}
+.nb-tab{padding:6px 14px;margin-right:auto;background:#fff;border:1px solid #9aa4b4;border-bottom:0}
+#app .nb .nb-contoh{margin:0;max-height:35%;overflow:auto;flex:none;border-radius:0;background:#fffbe6;color:#222;border-bottom:1px solid #ccc;font:13px/20px monospace}
+#app .nb .nb-contoh span::after{top:0}
+.nb-edit{flex:1;min-height:0;display:flex}
+.nb-gutter{width:44px;overflow:hidden;background:#e9e9e9;border-right:1px solid #c4c4c4;padding-top:6px}
+.nb-angka>*{display:block;width:100%;height:20px;box-sizing:border-box;text-align:right;padding:0 6px 0 0;font:12px/20px monospace;color:#666}
+.nb .nb-angka button,#app .nb .nb-angka button{border:0;background:none;padding:0 6px 0 0;font:13px/20px sans-serif;cursor:pointer}
+.nb-angka i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#d8202a;color:#fff;font:bold 9px/12px sans-serif;text-align:center}
+.nb-kode{flex:1;min-width:0;position:relative;overflow:hidden}
+.nb-garis,#app .nb textarea{font:14px/20px monospace;letter-spacing:0;white-space:pre;tab-size:4;padding:6px 8px;margin:0}
+.nb-garis{position:absolute;left:0;top:0;color:transparent;pointer-events:none}
+.nb-garis u{text-decoration:underline wavy #e00;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-skip-ink:none}
+#app .nb textarea{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:0;border-radius:0;outline:0;resize:none;background:transparent;color:#000;caret-color:#000}
+.nb-strip{width:10px;position:relative;background:#f0f0f0}
+.nb-strip b{position:absolute;left:2px;width:6px;height:4px;background:#d8202a}
+.nb-info{max-height:30%;overflow:auto;padding:8px;background:#ffffe1;border-top:1px solid #999;font-family:monospace}
+.nb-bawah{padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:#eee;border-top:1px solid #bbb;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nb-status{color:#0a6b2c;margin-right:auto}.nb-status.ada{color:#c00}
+#app .nb-bawah p{width:100%;margin:0;font-weight:600}
+.nb{color-scheme:dark;width:100%;max-width:100%;background:#2b2b2b;color:#d4d4d4}
+.nb-atas{background:#3c3f41;border-bottom-color:#6e7275}
+.nb-tab{background:#2b2b2b;border-color:#5a5d5f}
+.nb button,#app .nb button{background:#4a4d4f;color:#eee;border-color:#66696b}
+.nb .row button,#app .nb .row button{background:#66696b;color:#fff}
+#app .nb .nb-contoh{background:#333536;color:#d4d4d4;border-color:#55585a}
+.nb-gutter{background:#313335;border-color:#4a4d4f}.nb-angka>*{color:#9a9da0}
+.nb .nb-angka button,#app .nb .nb-angka button{background:none;border:0}
+#app .nb textarea{color:#e0e0e0;caret-color:#fff}
+.nb-garis u{text-decoration-color:#ff5c5c}
+.nb-strip{background:#313335}
+.nb-info{background:#45484a;border-color:#66696b}
+.nb-bawah{background:#3c3f41;border-color:#55585a}
+.nb-status{color:#6fd08c}.nb-status.ada{color:#ff7b7b}
+.nb #bot,.nb #bot.mini{position:absolute;inset:auto 8px 8px auto!important;margin:0;z-index:5;animation:none}
+.nb #bot,.nb #bot.mini{background:none;border:0;box-shadow:none;padding:0}
+.nb #bot #face,#app .nb #bot #face{background:none;border:0;box-shadow:none;padding:0}
+.nb #bot>div{max-width:min(260px,70vw);max-height:40vh;overflow:auto}
+body.mode-peta main{max-width:none;padding:0}body.mode-peta .hud{display:none}body.mode-peta{overflow:hidden}
+.laut{position:relative;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3aa7c9,#14607f);color:#fff}
+.laut h1{position:absolute;top:8px;left:0;right:0;margin:0;text-align:center;font-size:18px;line-height:1.3}
+.laut>svg{position:absolute;inset:0;width:100%;height:100%}.laut>svg path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}.laut>svg.datar{display:none}
+#app .laut .pulau{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-50%,-50%);width:min(42vw,170px);margin:0;padding:0;background:none;border:0;box-shadow:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px}
+.darat{position:relative;display:grid;place-items:center;width:min(30vw,130px);height:min(8.5vh,84px);height:min(8.5dvh,84px);font-size:min(4.5dvh,40px);border-radius:48% 52% 45% 55%/60% 55% 45% 40%;background:radial-gradient(ellipse at 50% 35%,#8fd16a,#3f9a4a);border:6px solid #f2d791;box-shadow:0 8px 0 #0f4a63}
+.darat em{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0f7a4d;font:bold 13px/22px system-ui}
+.pulau b{margin-top:8px;padding:1px 8px;border-radius:10px;background:var(--c);font-size:12px;line-height:1.35}
+.pulau.kini .darat{outline:3px solid #ffe14d;outline-offset:6px}
+#app .info{width:min(92vw,380px);box-sizing:border-box;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:16px}.info::backdrop{background:#0008}.info h3{margin:0}
+@media(min-aspect-ratio:1/1){.laut>svg.tegak{display:none}.laut>svg.datar{display:block}#app .laut .pulau{left:calc(var(--lx)*1%);top:calc(var(--ly)*1%);width:13vw}.darat{width:11vw;height:min(18dvh,120px);font-size:min(8dvh,48px)}}
+/* peta perkamen di atas meja kayu */
+.laut{background:repeating-linear-gradient(91deg,#0000 0 38px,#0005 39px 41px),radial-gradient(circle at 50% 45%,#5a3820,#1c0f08 85%);color:#3b2412;font-family:Cinzel,Georgia,serif}
+.kertas{position:absolute;inset:52px 10px 60px;border-radius:6px 10px 5px 12px;background:radial-gradient(circle at 18% 80%,#8a5a2555,#0000 28%),radial-gradient(circle at 85% 15%,#8a5a2544,#0000 30%),radial-gradient(circle,#ecd9ad 40%,#cfae74 85%,#8f6a3a);box-shadow:0 14px 30px #000a,inset 0 0 40px #6b431c99}
+.kertas::after{content:'';position:absolute;inset:9px;border:3px double #5b3a1c99;pointer-events:none}
+.kertas svg{position:absolute;inset:0;width:100%;height:100%}.kertas path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.laut>svg{z-index:1;pointer-events:none}.laut>svg path{stroke:#b8860b;stroke-width:2.5;stroke-dasharray:8 5;opacity:.95;filter:drop-shadow(0 0 2px #ffd966)}
+.laut h1{top:8px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:5px 18px;z-index:3;letter-spacing:.08em;color:#3a2606;background:linear-gradient(160deg,#f3dc93,#b58a32 55%,#e4c46c);border:2px solid #6e5019;border-radius:4px;box-shadow:0 4px 8px #0008}
+#app .laut .pulau{z-index:2;color:#3b2412;font-family:inherit}
+.darat{width:56px!important;height:52px!important;border:0;border-radius:0;box-shadow:none;background:none}
+.darat i{width:48px;height:48px;background:linear-gradient(90deg,#4a3b30,#17100b);clip-path:polygon(0 100%,0 30%,8% 30%,8% 40%,16% 40%,16% 30%,26% 30%,26% 55%,36% 55%,36% 12%,42% 12%,42% 20%,47% 20%,50% 0,53% 20%,58% 20%,58% 12%,64% 12%,64% 55%,74% 55%,74% 30%,84% 30%,84% 40%,92% 40%,92% 30%,100% 30%,100% 100%,58% 100%,58% 76%,50% 68%,42% 76%,42% 100%);filter:drop-shadow(0 0 1px #000)}
+.pulau b{margin-top:2px;background:#f4e6c2ee;border:1px solid var(--c);border-bottom-width:3px;border-radius:3px;font-size:11px}
+.pulau.kini .darat{outline:3px dashed #a3231b;outline-offset:2px;border-radius:50%}
+.darat em{background:#8f1d1d;color:#ffe9b0}
+.lilin{position:absolute;z-index:3;width:13px;height:42px;border-radius:4px;background:linear-gradient(90deg,#b98f4e,#f6dfa6,#a97c3d);box-shadow:0 6px 8px #0008;pointer-events:none}
+.lilin::before{content:'';position:absolute;left:2px;top:-17px;width:9px;height:16px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 70%,#fff,#ffd34d 45%,#e8701a);box-shadow:0 0 24px 14px #ffa73366}
+.kompas{position:absolute;left:14px;bottom:8px;width:70px;height:70px;z-index:3;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<div class="hud"><div class="row" style="justify-content:space-between"><b id="lv"></b><span id="st"></span></div>
+<div class="bar"><i id="xp"></i></div></div>
+<div id="bot" class="box"><button id="face" onclick="say(last)" aria-label="Dengar lagi"><svg width="100" height="100" viewBox="0 0 120 120"><path d="M59 20L57 8" stroke="#aaa" stroke-width="4"/><circle cx="57" cy="8" r="7" fill="#2fd398"/><circle cx="60" cy="68" r="48" fill="#121214" stroke="#fff" stroke-width="2"/><rect x="7" y="54" width="10" height="30" rx="5" fill="#cfcfd4"/><rect x="103" y="54" width="10" height="30" rx="5" fill="#cfcfd4"/><rect x="26" y="43" width="68" height="52" rx="20" fill="#050506" stroke="#555" stroke-width="2"/><ellipse cx="60" cy="50" rx="27" ry="6" fill="#fff" opacity=".14"/><path d="M39 66q7-9 14 0M67 66q7-9 14 0" fill="none" stroke="#2fd398" stroke-width="5" stroke-linecap="round"/><ellipse cx="37" cy="79" rx="6" ry="4" fill="#ff6f91" opacity=".85"/><ellipse cx="83" cy="79" rx="6" ry="4" fill="#ff6f91" opacity=".85"/><path class="mouth" d="M52 76h16a8 8 0 0 1-16 0z" fill="#2fd398"/></svg></button><div><p id="say" aria-live="off"></p></div><nav id="alat"><button id="snd" onclick="toggle()" aria-label="Suara aktif atau mati">🔊</button><button onclick="say(last,lastDone)" aria-label="Dengar lagi">🔁</button><button id="man" onclick="modeBaca()" aria-pressed="false" aria-label="Baca sendiri">📖</button></nav></div>
+<div id="app"></div>
+</main>
+<script>
+const B=[
+{n:'Bab 7: Encapsulation',a:'Data disimpan di brankas. Orang luar cuma boleh lewat loket.',
+m:[['Inti','Variabel dibuat <b>private</b>, lalu diakses lewat method <b>public</b>: <b>getter</b> (membaca) dan <b>setter</b> (mengubah).',`class Karyawan {
+  private float gaji;
+  public float getGaji() { return gaji; }
+  public void setGaji(float gaji) { this.gaji = gaji; }
+}`],
+['this','<code>this.gaji</code> adalah variabel milik objek. <code>gaji</code> saja adalah parameter.',''],
+['Turunan','Private <b>tidak bisa</b> diakses langsung, bahkan oleh class anak. Anak tetap harus pakai getter.',`class Manager extends Karyawan {
+  private float jamKerja = 7.5f;
+  public float getJamKerja() { return jamKerja; }
+  public void setJamKerja(float j) { jamKerja = j; } // latihan 2: setJamKerja(8.5f)
+  public float getGajiManager() { return getGaji() * 2; }
+}`],
+['Awas, salah di buku','Program Manager menulis <code>public int jamKerja()</code> padahal nilainya float. Itu <b>error kompilasi</b>. Pakai <code>float</code> seperti di atas.','']],
+q:[['Tujuan encapsulation?','Melindungi data agar tidak diakses langsung','Membuat banyak objek','Mewariskan method','Mempercepat program'],
+['Modifier untuk variabel?','private','public','static','abstract'],
+['Method untuk mengubah nilai?','Setter','Getter','Constructor','main'],
+['Di class Manager, cara mengambil gaji?','getGaji()','gaji','this.gaji','Karyawan.gaji'],
+['k.setGaji(2500000); Manager: getGajiManager() menghasilkan?','5000000.0','2500000.0','Error','2500002.0'],
+['Kenapa "float x = 7.5f; int f(){return x;}" gagal?','float tidak otomatis jadi int','x harus public','f harus void','7.5f bukan angka']]},
+{n:'Bab 8: Polymorphism',a:'Satu perintah "bersuara!", tiap hewan menjawab dengan caranya.',
+m:[['Upcasting','Referensi bertipe induk menunjuk objek anak. Method yang jalan ditentukan <b>objek aslinya</b> saat runtime.',`Sepeda s = new SepedaAir(); // upcasting
+s.run(); // jalan versi SepedaAir`],
+['Overriding vs Overloading','<b>Override</b>: anak menulis ulang method induk, nama dan parameter sama, diputuskan saat <b>runtime</b>.<br><b>Overload</b>: nama sama, parameter beda (jumlah/tipe), diputuskan saat <b>compile</b>. Constructor juga bisa.',`CustomerData() {}
+CustomerData(String nama) { this.nama = nama; }`],
+['Latihan Pet','Anak meng-override perilaku() dan punya method khusus.',`class Kucing extends Pet {
+  @Override public String perilaku(){ return "Menyukai Ikan"; }
+  String suara(){ return "Meeooww... Meeooww"; }
+}
+class Anjing extends Pet {
+  @Override public String perilaku(){ return "Menyukai Daging dan Tulang"; }
+  String gonggong(){ return "Guk..Guk..Guk.."; }
+}
+public class TestPolymorphism {
+  public static void main(String[] a){
+    Kucing k = new Kucing(); k.beriNama("TOM");
+    Anjing d = new Anjing(); d.beriNama("BULL");
+    System.out.println(k.panggilNama()+"\\n"+k.perilaku()+"\\n"+k.suara());
+    System.out.println(d.panggilNama()+"\\n"+d.perilaku()+"\\n"+d.gonggong());
+  }
+}`],
+['Jebakan UML Bank','Method induk <code>#</code> (protected), tetapi BankPribadi digambar <code>-</code> (private). Override <b>tidak boleh mempersempit akses</b>, jadi error. Tulis protected, dan tanyakan ke dosen.','']],
+q:[['Sepeda s = new SepedaAir(); s.run(); memanggil?','run() milik SepedaAir','run() milik Sepeda','Keduanya','Error'],
+['Nama sama, parameter beda disebut?','Overloading','Overriding','Upcasting','Encapsulation'],
+['Syarat overriding?','Ada hubungan inheritance','Parameter harus beda','Method harus private','Harus constructor'],
+['Kapan overriding diputuskan?','Runtime oleh JVM','Compile time','Saat menyimpan file','Saat import'],
+['Pet p = new Kucing(); p.suara(); hasilnya?','Error kompilasi','Meeooww','Hewan Penurut','null'],
+['Override method protected menjadi private?','Tidak boleh','Boleh','Wajib','Boleh jika static']]},
+{n:'Bab 9: Abstract Class',a:'Cetakan setengah jadi: tidak bisa dipakai sebelum dilengkapi anaknya.',
+m:[['Aturan','Ditandai <code>abstract</code>. Tidak bisa di-<code>new</code>. Boleh punya variabel, constructor, dan method biasa. Method abstract <b>tanpa body</b>, wajib diisi oleh subclass konkret.',`abstract class Bangun {
+  public abstract int luas();
+  public int getLuas(){ return luas(); }
+}
+class Persegi extends Bangun {
+  int sisi = 5;
+  public int luas(){ return sisi*sisi; }
+}`],
+['Rumus latihan','Persegi panjang: L=p×l, K=2(p+l)<br>Jajar genjang: L=a×t, K=2(a+b)<br>Lingkaran: L=πr², K=2πr<br>Segitiga: L=½at, K=a+b+c<br>Pakai <code>double</code> agar desimal tidak hilang.',''],
+['Rumus tugas (volume; luas permukaan)','Kubus: s³; 6s²<br>Balok: plt; 2(pl+pt+lt)<br>Bola: 4/3πr³; 4πr²<br>Kerucut: ⅓πr²h; πr(r+s)<br>Prisma segitiga: ½at×T; 2×(½at)+(a+b+c)×T<br>Di Java tulis <code>4.0/3</code>, karena <code>4/3</code> = 1.','']],
+q:[['new AbstrakClass(2,3,4) akan?','Error','Menghasilkan 24','Menghasilkan 9','Objek kosong'],
+['Method abstract memiliki?','Tidak ada body','Body kosong {}','Selalu return 0','Constructor'],
+['Abstract class boleh tanpa method abstract?','Boleh','Tidak boleh','Hanya jika final','Hanya jika static'],
+['TurunanAbstrakClass(2,3,2): printX() lalu kali()?','7 lalu 12','12 lalu 7','7 lalu 7','Error'],
+['Persegi sisi 5: keliling dan luas?','20 dan 25','25 dan 20','10 dan 25','20 dan 10'],
+['Keyword untuk memanggil constructor induk?','super','this','parent','extends']]},
+{n:'Bab 10: Interface',a:'Kontrak kerja: siapa tanda tangan (implements) wajib mengerjakan semuanya.',
+m:[['Aturan','Tidak bisa di-<code>new</code>, tanpa constructor. Variabelnya otomatis <code>public static final</code>. Method tanpa body otomatis <code>public abstract</code>. (Java 8+ juga punya default dan static method.)',`interface ActivityAnimal { void eat(); void travel(); }
+class Mamalia implements ActivityAnimal {
+  public void eat(){ System.out.println("Mammal eats"); }
+  public void travel(){ System.out.println("Mammal travels"); }
+}`],
+['extends vs implements','class → class: <b>extends</b> (satu saja)<br>class → interface: <b>implements</b> (boleh banyak)<br>interface → interface: <b>extends</b>',''],
+['Tugas Lampu Redup','Program di buku keliru: status ditimpa sebelum dicek dan pesannya tertukar. Versi rapinya:',`interface ActivityLampu {
+  int MATI = 0, HIDUP = 1, LAMPU_REDUP = 2;
+  void matikanLampu(); void hidupkanLampu(); void redupkanLampu();
+}
+class Lampu implements ActivityLampu {
+  int status = MATI;
+  public void matikanLampu(){ ubah(MATI,"mati"); }
+  public void hidupkanLampu(){ ubah(HIDUP,"menyala"); }
+  public void redupkanLampu(){ ubah(LAMPU_REDUP,"redup"); }
+  private void ubah(int s,String t){
+    System.out.println(status==s ? "Lampu sudah "+t : "Lampu sekarang "+t);
+    status = s;
+  }
+}`]],
+q:[['Variabel dalam interface bersifat?','public static final','private','protected','Bebas diubah'],
+['Class memakai interface dengan kata?','implements','extends','imports','inherits'],
+['Interface mewarisi interface lain dengan?','extends','implements','super','new'],
+['Class konkret lupa mengisi satu method interface?','Error kompilasi','Method dilewati','Error saat runtime saja','Otomatis return null'],
+['Interface punya constructor?','Tidak','Ya, wajib','Hanya satu','Jika public'],
+['Class boleh implements lebih dari satu interface?','Boleh','Tidak','Hanya dua','Hanya jika abstract']]}];
+const E=[
+[
+['Encapsulation membungkus data dengan private, sehingga orang luar hanya bisa lewat getter dan setter.','Membuat banyak objek itu tugas new, bukan encapsulation.','Mewariskan method itu inheritance (extends).','Encapsulation soal keamanan data, bukan kecepatan.'],
+['private membuat variabel hanya bisa diakses dari dalam class itu sendiri.','public membuat variabel bisa diubah siapa saja, jadi tidak terlindungi.','static membuat variabel milik class, bukan pembatas akses.','abstract hanya untuk class dan method, tidak bisa untuk variabel.'],
+['Setter (set...) menerima nilai baru lalu menyimpannya ke variabel.','Getter hanya membaca nilai, tidak mengubah.','Constructor mengisi nilai awal saat objek dibuat, bukan method pengubah.','main adalah pintu masuk program.'],
+['gaji private di Karyawan, jadi Manager harus memakai getter public getGaji().','gaji private, anak tidak bisa mengaksesnya langsung.','this.gaji tetap akses langsung ke variabel private milik induk.','Karyawan.gaji dipakai untuk static, dan gaji tetap private.'],
+['getGajiManager() mengembalikan getGaji() * 2, yaitu 2500000 x 2 = 5000000.0.','2500000 itu gaji sebelum dikali 2.','Tidak error, karena gaji diambil lewat getter yang public.','* 2 artinya dikali dua, bukan ditambah dua.'],
+['float lebih besar cakupannya daripada int (ada desimal), jadi Java menolak mengubahnya otomatis.','Akses public tidak ada hubungannya dengan tipe data.','f mengembalikan nilai, jadi tidak boleh void. Masalahnya di tipe int.','7.5f adalah penulisan float yang sah.']
+],[
+['Method yang jalan ditentukan objek asli (SepedaAir), bukan tipe referensinya.','Tipe Sepeda hanya label referensi. Objek aslinya SepedaAir yang meng-override run().','Hanya satu method yang jalan, yaitu versi objek aslinya.','Upcasting itu sah, jadi tidak error.'],
+['Overloading: nama method sama, tetapi jumlah atau tipe parameternya beda.','Overriding justru parameternya harus sama, dilakukan oleh class anak.','Upcasting adalah referensi induk menunjuk objek anak.','Encapsulation adalah menyembunyikan data.'],
+['Override berarti anak menulis ulang method induk, jadi harus ada pewarisan.','Parameter beda itu overloading. Override harus sama.','Method private tidak diwariskan, jadi tidak bisa di-override.','Constructor tidak diwariskan, jadi tidak bisa di-override.'],
+['Baru saat program berjalan, JVM tahu objek aslinya apa.','Saat compile diputuskan overloading, bukan overriding.','Menyimpan file tidak menjalankan keputusan apa pun.','import hanya memberi tahu lokasi class.'],
+['Referensi bertipe Pet, dan Pet tidak punya suara(). Compiler menolak.','Objeknya memang Kucing, tetapi compiler hanya melihat method yang ada di tipe Pet.','suara() tidak ada di Pet, jadi tidak ada teks itu yang bisa dipanggil.','Program gagal dikompilasi, jadi tidak pernah menghasilkan null.'],
+['Override tidak boleh mempersempit akses. private lebih sempit daripada protected.','Java menolaknya saat kompilasi.','Tidak ada kewajiban seperti itu. Aksesnya harus sama atau lebih luas.','static tidak membuat akses yang dipersempit jadi boleh.']
+],[
+['Abstract class belum lengkap, jadi tidak bisa dibuat objeknya dengan new.','Hitungan tidak pernah jalan karena new-nya sudah ditolak.','Sama, constructor tidak bisa dipanggil lewat new pada abstract class.','Java tidak membuat objek kosong, melainkan error kompilasi.'],
+['Method abstract hanya deklarasi diakhiri titik koma. Isinya ditulis subclass.','{} sudah dianggap body, sehingga tidak boleh pada method abstract.','return 0 berarti ada body.','Constructor tidak bisa abstract.'],
+['Class boleh ditandai abstract hanya supaya tidak bisa di-new.','Tidak ada aturan yang mewajibkan method abstract di dalamnya.','abstract dan final malah bertentangan: final tidak boleh diwarisi.','static tidak diperlukan untuk aturan ini.'],
+['Dengan x=2, y=3, z=2: printX() menjumlah (7), kali() mengalikan (12).','Urutannya terbalik: printX() dulu (7), baru kali() (12).','kali() mengalikan, bukan menjumlah: 2 x 3 x 2 = 12.','Objek TurunanAbstrakClass boleh dibuat karena sudah konkret.'],
+['Keliling = 4 x 5 = 20, luas = 5 x 5 = 25.','Terbalik: keliling 20, luas 25.','10 itu baru 2 sisi. Persegi punya 4 sisi.','Luas = sisi x sisi = 25, bukan 10.'],
+['super(...) memanggil constructor milik class induk.','this(...) memanggil constructor di class itu sendiri.','parent bukan keyword Java.','extends menyatakan pewarisan, bukan memanggil constructor.']
+],[
+['Variabel interface otomatis konstanta: public, static, dan final.','Anggota interface yang berupa variabel tidak bisa private.','protected tidak diizinkan untuk variabel interface.','Karena final, nilainya tidak bisa diubah.'],
+['Class memakai interface dengan implements.','extends dipakai class ke class, atau interface ke interface.','imports bukan keyword Java (import untuk paket).','inherits bukan keyword Java.'],
+['Sesama interface memakai extends, karena hanya menambah kontrak.','implements berarti mengisi method, dan interface tidak mengisinya.','super untuk mengakses induk, bukan menyatakan pewarisan.','new untuk membuat objek.'],
+['implements adalah janji mengisi semua method abstract. Kalau kurang, compiler menolak.','Java tidak melewati method yang belum diisi.','Ketahuannya sudah saat kompilasi, sebelum program jalan.','Java tidak mengisi method secara otomatis.'],
+['Interface tidak bisa dibuat objeknya, jadi tidak butuh constructor.','Interface tidak boleh punya constructor sama sekali.','Jumlahnya nol, bukan satu.','Akses apa pun tidak membuat constructor diizinkan.'],
+['Satu class boleh implements banyak interface, dipisah koma.','Yang dibatasi satu adalah extends class, bukan implements.','Tidak ada batas dua.','Tidak harus abstract, class biasa juga boleh.']
+]];
+const KODE={
+'0.4':['Nilai apa yang dihasilkan getGajiManager()?','Manager k = new Manager();\nk.setGaji(2500000);\nk.getGajiManager();'],
+'0.5':['Kenapa kode ini gagal dikompilasi?','float x = 7.5f;\n\nint f() {\n    return x;\n}'],
+'1.0':['Method mana yang dipanggil?','Sepeda s = new SepedaAir();\ns.run();'],
+'1.4':['Apa hasil kode ini?','Pet p = new Kucing();\np.suara();'],
+'2.0':['Apa yang terjadi jika baris ini dijalankan?','// AbstrakClass adalah class abstract\nnew AbstrakClass(2,3,4);'],
+'2.3':['Apa hasil printX() lalu kali()?','TurunanAbstrakClass t =\n    new TurunanAbstrakClass(2,3,2);\nt.printX();\nt.kali();']};
+// kartu materi asal tiap soal
+const KARTU=[[0,0,0,2,2,3],[0,1,1,1,2,3],[0,0,0,0,1,0],[0,1,1,0,0,1]];
+function lihat(i,p){learn(i,p);balik(ask,'Kembali ke kuis')}
+let S={xp:0,done:{},wrong:[]},combo=0;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('qpbo')||'{}'))}catch(e){}
+const $=id=>document.getElementById(id),all=B.flatMap((b,i)=>b.q.map((q,j)=>i+'.'+j));
+const get=k=>{const[i,j]=k.split('.');return B[i].q[j]};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function hud(){try{localStorage.setItem('qpbo',JSON.stringify(S))}catch(e){}
+$('lv').textContent='Level '+(1+Math.floor(S.xp/100))+', '+S.xp+' XP';$('st').textContent='Combo 🔥'+combo;$('xp').style.width=S.xp%100+'%'}
+const N=[
+['Oke, gampangnya gini. Datamu itu kayak uang di brankas. Variabelnya kita kunci pakai private. Mau lihat? Pakai getter. Mau ubah? Pakai setter. Beres!',
+'Nah, this itu artinya punya objek ini. Jadi this gaji adalah gaji milik objek, sedangkan gaji saja adalah nilai yang baru dikirim.',
+'Ingat ya, anak pun nggak boleh buka brankas private induknya. Si Manager tetap harus minta lewat get gaji.',
+'Hati-hati, di bukumu ada yang salah. Jam kerja itu angka desimal, jadi tipe kembaliannya float, bukan int.'],
+['Upcasting itu gini. Label bajunya Sepeda, tapi isinya Sepeda Air. Waktu disuruh jalan, yang bergerak tetap si Sepeda Air.',
+'Bedanya simpel. Override, anak menulis ulang method induk dengan bentuk yang sama. Overload, namanya sama tapi parameternya beda.',
+'Kucing dan Anjing sama-sama anak Pet. Perilakunya beda, dan masing-masing punya suara khusus sendiri.',
+'Awas jebakan! Anak nggak boleh bikin akses jadi lebih sempit. Induknya protected, anaknya jangan private.'],
+['Class abstract itu kayak formulir yang belum lengkap. Nggak bisa dipakai langsung. Anaknya wajib mengisi bagian yang kosong.',
+'Untuk latihan, cukup buat tiap bangun jadi anak, lalu isi rumus luas dan kelilingnya. Pakai double, ya.',
+'Di tugas, isi volume dan luas permukaan. Satu jebakan: tulis empat koma nol dibagi tiga, supaya desimalnya nggak hilang.'],
+['Interface itu kontrak kerja. Sudah tanda tangan pakai implements? Semua tugasnya wajib dikerjakan.',
+'Hafalkan ini. Class ke class pakai extends. Class ke interface pakai implements. Interface ke interface pakai extends.',
+'Lampunya punya tiga keadaan: mati, hidup, dan redup. Cek dulu status lama, baru ganti dengan yang baru.']];
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<br>/g,'. ');return d.textContent};
+// tiap kartu: [penjelasan profesional dulu baru istilahnya, ibarat]
+const JELAS=[[
+['Sebuah class sebaiknya melindungi datanya: variabel hanya dapat diakses dari dalam class (<code>private</code>), sedangkan pihak luar membaca atau mengubahnya lewat method <code>public</code>. Prinsip ini disebut <b>encapsulation</b>. Method pembacanya disebut <b>getter</b>, pengubahnya <b>setter</b>.','uang di brankas bank. Nasabah tidak mengambil sendiri, melainkan lewat teller.'],
+['Di dalam method, nama parameter bisa sama dengan nama variabel milik objek. Untuk menunjuk variabel milik objek yang sedang dipakai, digunakan kata kunci <code>this</code>, contohnya <code>this.gaji</code>.','ucapan "tas saya" untuk membedakannya dari tas yang baru diberikan orang lain.'],
+['Data yang dibatasi dengan <code>private</code> hanya dapat diakses oleh class pemiliknya. Class turunan pun tidak bisa mengaksesnya langsung, sehingga tetap harus memakai method <code>public</code> seperti <code>getGaji()</code>.','anak tidak boleh membuka dompet orang tuanya, ia harus meminta.'],
+['Tipe nilai yang dikembalikan sebuah method harus cocok dengan datanya. Di buku tertulis <code>public int jamKerja()</code> padahal nilainya desimal, sehingga terjadi <b>error kompilasi</b>. Gunakan <code>float</code>.','menuang air satu liter ke gelas kecil, tidak muat.']
+],[
+['Objek dari class anak dapat disimpan dalam variabel bertipe class induk. Method yang dijalankan tetap milik objek aslinya, ditentukan saat program berjalan. Teknik ini disebut <b>upcasting</b>.','map berlabel "Sepeda" yang isinya Sepeda Air. Labelnya umum, tetapi perilakunya tetap Sepeda Air.'],
+['Class anak dapat menulis ulang method induk dengan nama dan parameter yang sama, disebut <b>overriding</b> (diputuskan saat runtime). Sebaliknya, beberapa method bernama sama dengan parameter berbeda disebut <b>overloading</b> (diputuskan saat compile).','overriding itu anak memasak resep ibu dengan caranya sendiri. Overloading itu satu tombol "pesan" yang menerima isian berbeda-beda.'],
+['Satu class induk dapat memiliki beberapa class anak yang menjalankan method sama dengan hasil berbeda, serta menambah method khusus. Kemampuan satu perintah menghasilkan banyak perilaku disebut <b>polymorphism</b>.','perintah "bersuara!" yang dijawab kucing dan anjing dengan cara masing-masing.'],
+['Saat menulis ulang method induk, tingkat aksesnya tidak boleh dipersempit. Jika induk <code>protected</code>, anak tidak boleh <code>private</code>. Gambar UML di soal menunjukkan hal itu, jadi tanyakan kepada dosen.','toko cabang tidak boleh menutup layanan yang dijanjikan toko pusat.']
+],[
+['Ada class yang dibuat hanya sebagai dasar, sehingga tidak dapat dibuat objeknya dengan <code>new</code>. Ia boleh memiliki method tanpa isi yang wajib dilengkapi class turunannya yang konkret. Class ini disebut <b>abstract class</b>.','formulir yang belum lengkap, baru bisa dipakai setelah bagian kosongnya diisi.'],
+['Setiap bangun datar punya cara hitung sendiri, jadi tiap class turunan mengisi rumusnya. Persegi panjang: L=p×l, K=2(p+l). Jajar genjang: L=a×t, K=2(a+b). Lingkaran: L=πr², K=2πr. Segitiga: L=½at, K=a+b+c. Gunakan <code>double</code> agar desimal tidak hilang.','satu soal "hitung luas" yang dijawab tiap bentuk dengan rumusnya sendiri.'],
+['Untuk tugas, isi volume dan luas permukaan.<br>Kubus: s³; 6s².<br>Balok: plt; 2(pl+pt+lt).<br>Bola: 4/3πr³; 4πr².<br>Kerucut: ⅓πr²h; πr(r+s).<br>Prisma segitiga: ½at×T; 2×(½at)+(a+b+c)×T.<br>Tulis <code>4.0/3</code>, karena <code>4/3</code> menghasilkan 1.','volume adalah banyaknya isi kotak, luas permukaan adalah kertas untuk membungkusnya.']
+],[
+['Java memiliki bentuk perjanjian berisi daftar method yang wajib disediakan oleh class yang menyetujuinya. Bentuk ini disebut <b>interface</b>. Ia tidak bisa di-<code>new</code>, variabelnya otomatis konstanta, dan method tanpa isinya otomatis <code>public abstract</code>.','kontrak kerja: siapa yang tanda tangan wajib mengerjakan semua tugasnya.'],
+['Untuk mewarisi class dipakai <code>extends</code> (hanya satu). Untuk memenuhi interface dipakai <code>implements</code> (boleh banyak). Antar interface memakai <code>extends</code>.','orang hanya punya satu ayah kandung, tetapi boleh menandatangani banyak kontrak.'],
+['Program lampu perlu memeriksa status lama sebelum menggantinya. Versi di buku menimpa status lebih dulu dan pesannya tertukar, berikut versi yang rapi.','mengecek dulu apakah lampu sudah menyala sebelum menekan sakelar.']
+]];
+JELAS.forEach((bab,i)=>bab.forEach(([d,u],p)=>{
+B[i].m[p][1]=d+'<br><br><b>Ibaratnya:</b> '+u;
+N[i][p]=plain(d.replace(/<br>/g,' '))+' Ibaratnya, '+u}));
+let sound=true,last='',turn=0;
+const TTS=window.speechSynthesis;
+// Robot terbang di sekitar teks yang dijelaskan dan menunjuknya dengan laser
+let sasaran=null,kata=null,ujung=null,gantiKata=0,fase='diam',pos={x:0,y:0},vel={x:0,y:0},titik=null,gantiPada=0,lalu=0,raf=0,tunda=0;
+const hemat=window.matchMedia('(prefers-reduced-motion: reduce)');
+const NS='http://www.w3.org/2000/svg';
+const hp=window.matchMedia('(max-width:700px),(max-height:520px)');
+let tetapY=-999,ucapanAktif=null,jaga=0,manual=false,langkah=null,lastDone;
+const laser=document.createElementNS(NS,'svg');laser.id='laser';laser.setAttribute('aria-hidden','true');
+laser.innerHTML='<rect id="lbingkai" rx="9" fill="none" stroke="#00a8ff" stroke-width="1.5" opacity=".6"/><g id="lsinar" stroke-linecap="round"><line id="l1" stroke="#00a8ff" stroke-width="8" opacity=".3"/><line id="l2" stroke="#00bfff" stroke-width="3"/><line id="l3" stroke="#fff" stroke-width="1"/><line id="lgaris" stroke="#00a8ff" stroke-width="3"/><circle id="ltitik" r="4" fill="#fff" stroke="#00a8ff" stroke-width="3"/></g>';
+$('bot').prepend(laser);
+const atur=(id,o)=>{const e=laser.querySelector('#'+id);for(const k in o)e.setAttribute(k,o[k])};
+const jepit=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
+// cari kata di teks sasaran yang sedang diucapkan
+const UMUM=new Set('yang dan atau itu ini jadi dengan untuk dari pada adalah bisa kalau pakai tidak nggak juga kita kamu lalu baru saja sudah akan ada biar mau nah oke lihat ingat'.split(' '));
+const bersih=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+function kataTeks(el){
+const out=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode;for(const m of n.textContent.matchAll(/[A-Za-z0-9_]+/g))out.push({n,a:m.index,b:m.index+m[0].length,t:bersih(m[0])})}
+return out}
+function cari(ucapan){
+if(!sasaran||!sasaran.isConnected)return null;
+const teks=kataTeks(sasaran),u=ucapan.split(/\s+/).map(bersih).filter(Boolean);
+for(let i=0;i<u.length;i++){
+// "get gaji" diucapkan terpisah, di kode tertulis getGaji
+const gabung=u[i]+(u[i+1]||'');
+let k=teks.find(x=>x.t===gabung);
+if(!k&&u[i].length>2&&!UMUM.has(u[i]))k=teks.find(x=>x.t===u[i])||(u[i].length>3&&teks.find(x=>x.t.includes(u[i])));
+if(k){const r=document.createRange();r.setStart(k.n,k.a);r.setEnd(k.n,k.b);return r}}
+return null}
+function fokus(ucapan,paksa){
+const r=cari(ucapan),kini=performance.now();
+if(r&&(paksa||kini-gantiKata>700)){kata=r;gantiKata=kini}
+if(hp.matches&&sasaran&&sasaran.isConnected){
+const w=kotakKata(),batas=innerHeight-document.querySelector('#bot>div').offsetHeight-24;
+if(w.bottom>batas||w.top<56)scrollBy({top:w.top-Math.max(60,batas*.3),behavior:'smooth'})}}
+function kotakKata(){
+if(kata&&kata.startContainer.isConnected){const r=kata.getBoundingClientRect();if(r.width)return r}
+const w=kataTeks(sasaran)[0];if(!w)return sasaran.getBoundingClientRect();
+const r=document.createRange();r.setStart(w.n,w.a);r.setEnd(w.n,w.b);return r.getBoundingClientRect()}
+// letak gelembung: di sisi robot yang menjauhi teks
+function kotakGelembung(p,k){
+const el=document.querySelector('#bot>div'),w=el.offsetWidth,h=el.offsetHeight;
+if(!h)return null;
+let atas=!k||p.y<k.top+k.height/2;
+if(atas&&p.y-44-h<6)atas=false;else if(!atas&&p.y+44+h>innerHeight-6)atas=true;
+const x=jepit(p.x-w/2,6,innerWidth-w-6),y=jepit(atas?p.y-44-h:p.y+44,6,innerHeight-h-6);
+return{left:x,top:y,right:x+w,bottom:y+h}}
+// robot selalu dekat kata yang ditunjuk: t = jarak dari tengah kata
+function posisi(t,w){
+return{x:jepit(w.left+w.width/2+t.dx,44,innerWidth-44),y:jepit(w.top+w.height/2+t.dy,48,innerHeight-48)}}
+const tindih=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+// luas teks yang tertutup robot dan gelembungnya
+function tertutup(p,k){
+const c=kotakGelembung(p,k);
+return tindih({left:p.x-38,right:p.x+38,top:p.y-38,bottom:p.y+38},k)+(c?tindih(c,k):0)}
+function pilihTitik(k,w){
+let terbaik=null,nilai=1e12;
+for(const dx of [-150,-100,-60,60,100,150])for(const dy of [-95,-70,70,95]){
+const t={dx,dy},p=posisi(t,w);
+const v=tertutup(p,w)*50+tertutup(p,k)+Math.hypot(p.x-w.left-w.width/2,p.y-w.top-w.height/2)*60;
+if(v<nilai){nilai=v;terbaik=t}}
+return terbaik}
+function gerak(ms){
+const r=$('bot'),face=$('face'),balon=r.querySelector(':scope>div');
+if(fase=='diam')return;
+const dt=Math.min((ms-lalu)/1000||.016,.04),t=ms/1000,pelan=hemat.matches;lalu=ms;
+let tujuan,k=null;
+if(hp.matches){
+if(fase!='jelaskan'||!sasaran||!sasaran.isConnected){mendarat();return}
+k=sasaran.getBoundingClientRect();
+const H=Math.max(balon.offsetHeight,76),dasar=innerHeight-44;
+let y=k.bottom+6;
+if(y+H>dasar)y=k.top-H-6>=56?k.top-H-6:dasar-H;
+y=Math.max(56,Math.min(y,dasar-H));
+if(Math.abs(y-tetapY)>16)tetapY=y;
+let yb=pos.y-38+(tetapY-(pos.y-38))*(pelan?1:Math.min(1,dt*8));if(Math.abs(tetapY-yb)<1.5)yb=tetapY;
+pos={x:innerWidth-60,y:yb+38};vel={x:0,y:0};
+face.style.transform=`translate(${pos.x-38}px,${yb}px)`;
+balon.style.transform=`translate(6px,${yb}px)`;
+tembak(k,dt);raf=requestAnimationFrame(gerak);return}
+if(fase=='jelaskan'&&sasaran&&sasaran.isConnected){
+k=sasaran.getBoundingClientRect();
+const w=kotakKata();
+if(!titik||tertutup(posisi(titik,w),w)>0)titik=pilihTitik(k,w);
+tujuan=posisi(titik,w);
+if(!pelan){tujuan.x+=Math.sin(t*1.3)*4;tujuan.y+=Math.sin(t*2)*4}
+}else{fase='pulang';tujuan={x:innerWidth-60,y:innerHeight-52}}
+if(pelan){pos={...tujuan};vel={x:0,y:0}}else{
+for(const a of ['x','y']){vel[a]+=((tujuan[a]-pos[a])*14-vel[a]*7)*dt;pos[a]+=vel[a]*dt}}
+face.style.transform=`translate(${pos.x-38}px,${pos.y-38}px) rotate(${jepit(vel.x*.05,-18,18)}deg)`;
+const c=kotakGelembung(pos,k&&kotakKata());
+if(c)balon.style.transform=`translate(${c.left}px,${c.top}px)`;
+if(fase=='pulang'&&Math.hypot(pos.x-tujuan.x,pos.y-tujuan.y)<6){mendarat();return}
+tembak(k,dt);
+raf=requestAnimationFrame(gerak)}
+function tembak(k,dt){
+const w=k&&kotakKata(),tampak=w&&w.bottom>0&&w.top<innerHeight;
+atur('lbingkai',{display:tampak?'inline':'none'});atur('lsinar',{display:tampak?'inline':'none'});
+['l1','l2','l3','ltitik'].forEach(id=>atur(id,{display:hp.matches?'none':'inline'}));
+if(!tampak){ujung=null;return}
+// ujung laser meluncur sekali ke kata baru, lalu diam
+const x=w.left+w.width/2,y=pos.y<w.top+w.height/2?w.top-3:w.bottom+3,l=hemat.matches?1:Math.min(dt*14,1);
+if(!ujung)ujung={x,y};else{ujung.x+=(x-ujung.x)*l;ujung.y+=(y-ujung.y)*l}
+const dx=ujung.x-pos.x,dy=ujung.y-pos.y,d=Math.hypot(dx,dy)||1,garis={x1:pos.x+dx/d*Math.min(30,d),y1:pos.y+dy/d*Math.min(30,d),x2:ujung.x,y2:ujung.y};
+['l1','l2','l3'].forEach(id=>atur(id,garis));
+atur('lgaris',{x1:w.left,y1:y,x2:w.right,y2:y});
+atur('ltitik',{cx:ujung.x,cy:ujung.y});
+atur('lbingkai',{x:k.left-5,y:k.top-4,width:k.width+10,height:k.height+8})}
+function terbang(){
+clearTimeout(tunda);
+if(document.querySelector('dialog.nb[open]')||!sasaran||!sasaran.isConnected)return;
+if(fase=='diam'){const a=$('face').getBoundingClientRect();pos={x:a.left+a.width/2,y:a.top+a.height/2};vel={x:0,y:0};
+$('bot').classList.add('terbang');ujung=null;lalu=performance.now();raf=requestAnimationFrame(gerak)}
+fase='jelaskan'}
+function mendarat(){cancelAnimationFrame(raf);fase='diam';$('bot').classList.remove('terbang');$('face').style.transform='';$('bot').querySelector(':scope>div').style.transform=''}
+function selesai(id,lama){clearTimeout(tunda);tunda=setTimeout(()=>{if(id==turn&&fase=='jelaskan')fase='pulang'},lama)}
+function dekati(el){sasaran=el;kata=null;titik=null;gantiPada=0;$('bot').classList.remove('mini')}
+function pulang(){sasaran=null;if(fase!='diam')fase='pulang'}
+function say(t,done){
+last=t;lastDone=done;langkah=null;clearInterval(jaga);const id=++turn;$('face').classList.remove('talk');$('say').textContent=t;
+if(TTS)TTS.cancel();
+if(manual){clearTimeout(tunda);sasaran=null;mendarat();return}
+terbang();fokus(t,true);
+if(!TTS||!sound){selesai(id,done?4000+t.length*55:1500+t.length*55);if(done)setTimeout(()=>{if(id==turn)done()},1500+t.length*55);return}
+const parts=t.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+|$)/g)||[t],ids=TTS.getVoices().filter(x=>/^(id|in)([-_]|$)/i.test(x.lang)),v=ids.find(x=>/natural|online/i.test(x.name))||ids.find(x=>/google/i.test(x.name))||ids[0];
+let n=0;
+const berikut=()=>{
+if(id!=turn)return;
+if(n>=parts.length){$('face').classList.remove('talk');selesai(id,1400);if(done)setTimeout(()=>{if(id==turn)done()},500);return}
+const s=parts[n++],u=ucapanAktif=new SpeechSynthesisUtterance(s);u.lang='id-ID';if(v)u.voice=v;u.pitch=1.08;u.rate=1;
+$('say').textContent=s.trim();fokus(s,true);selesai(id,60000);
+let sudah=false;const mulai=Date.now();
+const lanjut=()=>{if(sudah||id!=turn)return;sudah=true;clearInterval(jaga);berikut()};
+u.onstart=()=>{if(id==turn)$('face').classList.add('talk')};
+u.onboundary=e=>{if(id==turn&&!sudah&&e.name!='sentence')fokus(s.slice(e.charIndex).trim().split(/\s+/).slice(0,2).join(' '))};
+u.onend=u.onerror=lanjut;
+// cadangan: di HP kejadian "selesai" kadang tidak pernah datang
+jaga=setInterval(()=>{if(id!=turn)return;const lewat=Date.now()-mulai;
+if(lewat>2000&&!TTS.speaking&&!TTS.pending&&lewat>s.length*75)lanjut();
+else if(lewat>6000+s.length*150){TTS.cancel();lanjut()}},300);
+TTS.speak(u)};
+berikut()}
+function toggle(){sound=!sound;$('snd').textContent=sound?'🔊':'🔇';say(last,lastDone)}
+function modeBaca(){manual=!manual;$('man').setAttribute('aria-pressed',manual);
+document.body.classList.toggle('baca',manual);
+if(manual){turn++;clearInterval(jaga);clearTimeout(tunda);if(TTS)TTS.cancel();$('face').classList.remove('talk');sasaran=null;mendarat()}
+else{const el=document.querySelector('#app .box p');if(el)dekati(el);say(last,lastDone)}}
+function jelas(s){
+let m,c=(s.match(/\/\/\s*(.*)/)||[])[1];s=s.replace(/\/\/.*/,'').trim();
+if(!s)return c?'Ini catatan: '+c:'';
+if(/^[{}\s;]+$/.test(s))return '';
+if(m=s.match(/interface (\w+)/))return 'Kita buat interface bernama '+m[1]+', yaitu kontrak berisi tugas.';
+if(m=s.match(/class (\w+)(?: extends (\w+))?(?: implements (\w+))?/))return (/abstract/.test(s)?'Class abstract ':'Class ')+m[1]+(m[2]?', anak dari '+m[2]:'')+(m[3]?', yang menjalankan kontrak '+m[3]:'')+'.';
+if(/static void main/.test(s))return 'Ini method main, pintu masuk. Program mulai jalan dari sini.';
+if(/@Override/.test(s))return 'Tanda override: method induk ditulis ulang.';
+if(/abstract/.test(s))return 'Method abstract, belum ada isinya. Anaknya yang wajib mengisi.';
+if(/System\.out/.test(s))return 'Baris ini menampilkan tulisan ke layar.';
+if(m=s.match(/(\w+) (\w+) = new (\w+)/))return 'Membuat objek '+m[3]+', disimpan di variabel '+m[2]+' bertipe '+m[1]+(m[1]!=m[3]?'. Ini namanya upcasting.':'.');
+if(m=s.match(/(\w+) (\w+)\s*\(([^)]*)\)\s*\{(.*)/)){const isi=m[4].match(/return ([^;]+)/),set=m[4].match(/(?:this\.)?(\w+) = (\w+)/);
+return 'Method '+m[2]+(m[1]=='void'?', tidak mengembalikan nilai':', mengembalikan tipe '+m[1])+(m[3]?', menerima '+m[3]:'')+'.'+(isi?' Hasilnya '+isi[1]+'.':'')+(set?' Isinya mengubah '+set[1]+'.':'')}
+if(m=s.match(/^(\w+)\s*\(([^)]*)\)\s*\{/))return 'Constructor '+m[1]+(m[2]?', menerima '+m[2]:', tanpa parameter')+'. Dijalankan saat objek dibuat.';
+if(/^(public )?void \w+\(\);/.test(s))return 'Daftar method tanpa isi. Class pemakainya wajib mengisi.';
+if(m=s.match(/(?:(private|public) )?(int|float|double|String) (\w+)(?: = ([^;,]+))?/))return 'Variabel '+m[3]+' bertipe '+m[2]+(m[4]?', nilai awalnya '+m[4]:'')+(m[1]=='private'?'. Private, jadi terkunci dari luar.':'.');
+if(/return /.test(s))return 'Mengembalikan hasil: '+s.replace(/.*return |;.*/g,'')+'.';
+if(m=s.match(/(\w+)\.(\w+)\((.*)\)/))return 'Objek '+m[1]+' menjalankan '+m[2]+(m[3]?' dengan nilai '+m[3].replace(/"/g,''):'')+'.';
+if(m=s.match(/(\w+) = ([^;]+)/))return m[1]+' diisi dengan '+m[2]+'.';
+return 'Perhatikan baris ini: '+s}
+function kode(intro){
+const pre=document.querySelector('#app pre');if(!pre){dekati(document.querySelector('#app .box p'));return say(intro)}
+const L=pre.textContent.split('\n').map(t=>{const e=document.createElement('span');e.textContent=t||' ';return e});
+pre.replaceChildren(...L);
+const jalan=k=>{L.forEach(e=>e.classList.remove('on'));
+while(k<L.length&&!jelas(L[k].textContent))k++;
+if(k>=L.length){dekati(pre);return say('Kodenya selesai. Sekarang buka NetBeans dan ketik sendiri, ya!')}
+const e=L[k];e.classList.add('on');
+dekati(e);scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-innerHeight*.25),behavior:'smooth'});
+say(jelas(e.textContent),()=>jalan(k+1))};
+const b=document.createElement('button');b.textContent='▶ Jelaskan kodenya';b.className='p';b.onclick=()=>jalan(0);pre.after(b);
+latih(pre,b,denganMain(L.map(e=>e.textContent).join('\n')));
+dekati(pre.closest('.box').querySelector('p'));say(intro,()=>jalan(0))}
+function token(s){return s.replace(/[“”]/g,'"').split('\n').flatMap((l,i)=>(l.match(/"(?:[^"\\]|\\.)*"|\/\/.*|\w+|\S/g)||[]).filter(t=>!t.startsWith('//')).map(t=>({t,b:i+1})))}
+// ===== Editor ala NetBeans =====
+const KATA='abstract boolean break byte case catch char class continue default do double else extends final finally float for if implements import instanceof int interface long new package private protected public return short static super switch this throw throws try void while true false null String System out println print printf Math Override Scanner nextInt nextLine length equals main args PI'.split(' ');
+function jarak(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!=b[j-1]));
+if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+// Mengembalikan daftar error: {b:baris, k:kolom, n:panjang, p:pesan, ganti|tambah: perbaikan}
+function periksa(kode,contoh){
+const E=[],asli=kode.split('\n');let komen=false;
+const L=asli.map((s,b)=>{let r='',q='',mulai=0;for(let i=0;i<s.length;i++){const c=s[i],dua=c+s[i+1];
+if(komen){if(dua=='*/'){komen=false;r+='  ';i++}else r+=' ';continue}
+if(q){if(c=='\\'){r+='  ';i++;continue}if(c==q){q='';r+=c}else r+=' ';continue}
+if(dua=='//')break;if(dua=='/*'){komen=true;r+='  ';i++;continue}
+if(c=='"'||c=="'"){q=c;mulai=i}r+=c}
+if(q)E.push({b,k:mulai,n:s.length-mulai,p:'unclosed string literal: tanda kutip belum ditutup'});return r});
+const vocab=new Set([...KATA,...(contoh.match(/\b[A-Za-z_]\w*/g)||[])]);
+const milik=new Set();for(const s of L)for(const m of s.matchAll(/\b(?:class|interface|int|float|double|String|boolean|char|long|[A-Z]\w*)(?:\[\])?\s+([A-Za-z_]\w*)/g))milik.add(m[1]);
+L.forEach((s,b)=>{for(const m of s.matchAll(/\b[A-Za-z_]\w*/g)){const w=m[0];if(vocab.has(w))continue;
+let mirip=[...vocab].find(v=>v.toLowerCase()==w.toLowerCase());
+if(!mirip&&!milik.has(w)&&w.length>3)mirip=[...vocab,...milik].find(v=>v!=w&&v.length>2&&jarak(v,w)==1);
+if(mirip)E.push({b,k:m.index,n:w.length,p:'cannot find symbol: '+w+'. Mungkin maksudmu '+mirip+'?',ganti:mirip})}});
+const tumpuk=[],pasang={')':'(','}':'{',']':'['},tutup={'(':')','{':'}','[':']'};
+L.forEach((s,b)=>{for(let k=0;k<s.length;k++){const c=s[k];if(tutup[c])tumpuk.push({c,b,k});
+else if(pasang[c]){if(tumpuk.length&&tumpuk[tumpuk.length-1].c==pasang[c])tumpuk.pop();else E.push({b,k,n:1,p:"'"+c+"' tidak punya pasangan"})}}
+if(E.some(e=>e.b==b&&e.p.startsWith('unclosed')))while(tumpuk.length&&tumpuk[tumpuk.length-1].b==b&&tumpuk[tumpuk.length-1].c=='(')tumpuk.pop()});
+tumpuk.forEach(t=>E.push({b:t.b,k:t.k,n:1,p:"'"+tutup[t.c]+"' expected: '"+t.c+"' belum ditutup"}));
+L.forEach((s,b)=>{const t=s.trim();if(!t||/[;{}(\[,+\-*\/=&|:.?]$/.test(t)||t[0]=='@')return;
+if(/^(if|for|while|switch|else|do|try|catch|finally)\b/.test(t)&&/(\)|else|do|try|finally)$/.test(t))return;
+if((t.match(/\(/g)||[]).length!=(t.match(/\)/g)||[]).length)return;
+const lanjut=(L.slice(b+1).find(x=>x.trim())||'').trim();if(/^[{.+\-*\/&|?:)=]|^(extends|implements|throws)\b/.test(lanjut))return;
+if(/\b(class|interface)\b/.test(t))return E.push({b,k:s.trimEnd().length-1,n:1,p:"'{' expected",tambah:' {'});
+E.push({b,k:s.trimEnd().length-1,n:1,p:"';' expected: titik koma kurang",tambah:';'})});
+return E.sort((x,y)=>x.b-y.b||x.k-y.k)}
+function netbeans(d,src){
+const q=s=>d.querySelector(s),dlg=q('dialog'),area=q('textarea'),angka=q('.nb-angka'),garis=q('.nb-garis'),strip=q('.nb-strip'),info=q('.nb-info'),status=q('.nb-status');
+let err=[],tunda;
+const aman=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const geser=()=>{garis.style.transform=`translate(${-area.scrollLeft}px,${-area.scrollTop}px)`;angka.style.transform=`translateY(${-area.scrollTop}px)`};
+const nomor=()=>{angka.innerHTML=area.value.split('\n').map((_,i)=>{const x=err.find(e=>e.b==i);return x?`<button type="button" data-b="${i}" title="${aman(x.p).replace(/"/g,'&quot;')}" aria-label="Error baris ${i+1}">💡<i>!</i></button>`:`<span>${i+1}</span>`}).join('');geser()};
+const gambar=()=>{err=periksa(area.value,src);const L=area.value.split('\n');
+garis.innerHTML=L.map((s,i)=>{let h='',p=0;for(const e of err.filter(e=>e.b==i)){if(e.k<p)continue;h+=aman(s.slice(p,e.k))+'<u>'+aman(s.slice(e.k,e.k+e.n))+'</u>';p=e.k+e.n}return h+aman(s.slice(p))}).join('\n')+'\n';
+strip.innerHTML=err.map(e=>`<b style="top:${e.b/L.length*100}%"></b>`).join('');
+status.textContent=err.length?'⛔ '+err.length+' error':'✔ Tidak ada error terdeteksi';status.classList.toggle('ada',!!err.length);info.hidden=true;nomor()};
+area.addEventListener('scroll',geser);
+const ubah=()=>{err=[];garis.textContent='';strip.textContent='';info.hidden=true;nomor();clearTimeout(tunda);tunda=setTimeout(gambar,700)};
+area.addEventListener('input',ubah);area.addEventListener('beforeinput',()=>setTimeout(ubah));area.addEventListener('keydown',e=>{if(e.key=='Tab')setTimeout(ubah)});
+angka.onclick=ev=>{const t=ev.target.closest('button');if(!t)return;info.replaceChildren();info.hidden=false;
+err.filter(e=>e.b==t.dataset.b).forEach(e=>{const p=document.createElement('div');p.textContent='Baris '+(e.b+1)+': '+e.p+' ';
+if(e.ganti||e.tambah){const f=document.createElement('button');f.type='button';f.textContent=e.tambah?'💡 Tambahkan '+e.tambah.trim():'💡 Ganti jadi '+e.ganti;
+f.onclick=()=>{const L=area.value.split('\n'),s=L[e.b];L[e.b]=e.tambah?s.slice(0,e.k+1)+e.tambah+s.slice(e.k+1):s.slice(0,e.k)+e.ganti+s.slice(e.k+e.n);area.value=L.join('\n');gambar()};p.append(f)}info.append(p)})};
+q('.nb-tutup').onclick=()=>dlg.close();
+q('.nb-lihat').onclick=()=>{q('.nb-contoh').hidden=!q('.nb-contoh').hidden};
+q('.nb-contoh').textContent=src;
+let asal;
+dlg.addEventListener('close',()=>{const r=document.getElementById('bot');if(asal&&dlg.contains(r)){asal.replaceWith(r);asal=null}});
+return()=>{const r=document.getElementById('bot');mendarat();asal=document.createComment('robot');r.before(asal);q('.nb-kode').append(r);
+dlg.showModal();gambar();say('Ketik kodenya di sini. Kalau muncul lampu, ketuk untuk lihat errornya.');area.focus()}}
+function latih(pre,sesudah,src,sukses){
+const d=document.createElement('div');
+d.innerHTML='<button class="p">☕ Buka NetBeans</button><dialog class="nb" aria-label="Editor ala NetBeans"><div class="nb-atas"><span class="nb-tab">☕ Main.java</span><button type="button" class="nb-lihat">Lihat contoh</button><button type="button" class="nb-tutup" aria-label="Tutup NetBeans">✕</button></div><pre class="nb-contoh" hidden></pre><div class="nb-edit"><div class="nb-gutter"><div class="nb-angka"></div></div><div class="nb-kode"><div class="nb-garis" aria-hidden="true"></div><textarea data-nomor="1" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Ketik kodemu"></textarea></div><div class="nb-strip" aria-hidden="true"></div></div><div class="nb-info" role="alert" hidden></div><div class="nb-bawah"><span class="nb-status"></span><div class="row"><button type="button" class="p">Cek jawaban</button></div><p class="mut" role="status"></p></div></dialog>';
+sesudah.after(d);
+const buka=d.querySelector('button'),cek=d.querySelector('.row button'),area=d.querySelector('textarea'),hasil=d.querySelector('[role=status]');
+const diam=()=>{turn++;if(TTS)TTS.cancel();$('face').classList.remove('talk');pulang()};
+const bukaNB=netbeans(d,src);
+buka.onclick=()=>{diam();bukaNB()};
+const masuk=t=>area.setRangeText(t,area.selectionStart,area.selectionEnd,'end');
+area.addEventListener('beforeinput',e=>{
+const p=area.selectionStart,v=area.value,kiri=v.slice(v.lastIndexOf('\n',p-1)+1,p),tab=kiri.match(/^\s*/)[0];
+if(e.inputType=='insertLineBreak'||e.inputType=='insertParagraph'){e.preventDefault();
+const buka=/\{\s*$/.test(kiri);masuk('\n'+tab+(buka?'    ':''));
+if(buka&&v.split('{').length>v.split('}').length){const q=area.selectionStart,kanan=area.value.slice(q).split('\n')[0].trim();
+if(!kanan||kanan=='}'){area.setRangeText('\n'+tab+(kanan?'':'}'),q,q,'start')}}}
+else if(e.data=='}'&&/^\s+$/.test(kiri)&&p==area.selectionEnd){e.preventDefault();area.setRangeText(kiri.slice(0,-4)+'}',p-kiri.length,p,'end')}});
+area.addEventListener('keydown',e=>{if(e.key=='Tab'&&!e.shiftKey){e.preventDefault();masuk('    ')}});
+area.onblur=()=>$('bot').classList.remove('mini');
+area.onfocus=()=>{diam();$('bot').classList.add('mini')};
+cek.onclick=()=>{const a=token(area.value),c=token(src);let i=0;while(i<c.length&&a[i]&&a[i].t===c[i].t)i++;
+const ok=i==c.length&&a.length==c.length;let pesan;
+if(ok){pesan='✅ Benar semua! Kodemu sama dengan contoh.';const id=src.length+src.slice(0,30);S.ketik=S.ketik||[];if(!S.ketik.includes(id)){S.ketik.push(id);S.xp+=30;pesan+=' Bonus 30 XP.'}hud()}
+else if(!a.length)pesan='Kotaknya masih kosong. Ketik dulu, ya.';
+else if(!a[i])pesan='❌ Belum lengkap. Sampai sini sudah benar, berikutnya: '+c[i].t;
+else if(!c[i])pesan='❌ Ada kelebihan di baris '+a[i].b+': '+a[i].t;
+else pesan='❌ Salah di baris '+a[i].b+'. Kamu menulis '+a[i].t+', seharusnya '+c[i].t+(a[i].t.toLowerCase()==c[i].t.toLowerCase()?'. Perhatikan huruf besar dan kecil.':'');
+hasil.textContent=pesan;dekati(hasil);hasil.scrollIntoView({block:'center',behavior:'smooth'});hasil.style.color=ok?'#6fd08c':'#ff7b7b';if(sukses)sukses(ok);say(pesan)}}
+// tombol panah di pojok: satu-satunya tombol untuk kembali
+const panah=document.createElement('button');panah.id='balik';panah.textContent='←';panah.hidden=true;document.body.append(panah);
+function balik(aksi,label){panah.hidden=!aksi;panah.onclick=aksi;panah.setAttribute('aria-label',label||'Kembali');panah.title=label||'Kembali';document.querySelector('main').style.paddingTop=aksi?'64px':''}
+function show(h){document.body.classList.remove('mode-peta');balik();turn++;if(TTS)TTS.cancel();$('face').classList.remove('talk');$('bot').classList.remove('mini');pulang();document.querySelector('main').classList.remove('lebar');$('app').innerHTML=h;hud();scrollTo(0,0)}
+const WARNA=['#4733d6','#b82e72','#0b746f','#a64b06'],IKON=['🔐','🎭','🧩','🤝'];
+const warna=i=>$('app').style.setProperty('--c',WARNA[i]||'#4733d6');
+// gambar daratan: garis pantai acak tapi tetap sama setiap dibuka
+function daratan(P,a,b){let s=7+a;const r=()=>(s=s*16807%2147483647)/2147483647;
+const bentuk=(x,y,rx,ry)=>{const d=[];for(let k=0;k<56;k++){const t=k/56*6.283,j=.72+r()*.45+.14*Math.sin(t*5+x);d.push((x+Math.cos(t)*rx*j).toFixed(1)+' '+(y+Math.sin(t)*ry*j).toFixed(1))}return 'M'+d.join('L')+'Z'};
+const d=P.map(p=>bentuk(p[a],p[b],a?13:25,a?22:10)).concat(P.slice(1).map((p,i)=>bentuk((p[a]+P[i][a])/2,(p[b]+P[i][b])/2,a?7:12,a?11:6)));
+const g=P.map(p=>{let h='';for(let k=0;k<5;k++){const x=p[a]+(r()-.5)*(a?16:34),y=p[b]+(a?11:5)+(r()-.5)*5;h+=`M${x-1.6} ${y}l1.6 -2.2l1.6 2.2`}return h}).join('');
+const L=(w,c,f)=>d.map(x=>`<path d="${x}" fill="${f||'none'}" stroke="${c}" stroke-width="${w}"/>`).join('');
+return `<svg class="${a?'datar':'tegak'}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${L(9,'#a8845455')}${L(3.5,'#4a2f17')}${L(0,'none','#e6cf9b')}<path d="${g}" fill="none" stroke="#6b4a27" stroke-width="1.2"/></svg>`}
+const KOMPAS=`<svg class="kompas" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#3a2a10cc" stroke="#d6ad55" stroke-width="4"/><path d="M50 2L58 42L98 50L58 58L50 98L42 58L2 50L42 42Z" fill="#e2bd66"/><path d="M50 2L50 50L42 42ZM98 50L50 50L58 42ZM50 98L50 50L58 58ZM2 50L50 50L42 58Z" fill="#8a6524"/><circle cx="50" cy="50" r="5" fill="#2a1c08"/></svg>`;
+const LILIN=[['left:10px;top:30px'],['left:27px;top:42px;height:30px'],['right:12px;top:34px'],['right:14px;bottom:12px;height:32px']].map(l=>`<i class="lilin" style="${l}"></i>`).join('');
+function home(){
+warna();
+const st=[...B.map((b,i)=>({w:WARNA[i],ik:IKON[i],n:b.n,a:b.a,sk:S.done['s'+i],max:b.q.length,full:S.done[i],
+btn:`<button onclick="learn(${i},0)">📖 Materi</button><button class="p" onclick="quiz(${i})">⚔️ ${S.done['s'+i]==null?'Lawan kuis':'Ulangi kuis'}</button>`})),
+...[[0,'p0','🧱','Proyek gabungan','3 program memakai materi Bab 7 sampai 10.','#b86b12'],[3,'p3','📝','Kuis studi kasus','3 kasus dengan UML, class, dan inheritance.','#127c78']].map(p=>({w:p[5],ik:p[2],n:p[3],a:p[4],buka:S.done[p[1]],
+btn:`<button class="p" onclick="S.done.${p[1]}=1;hud();proyek(${p[0]})">✍️ Kerjakan</button>`})),
+{w:'#8f1d52',ik:'🐲',n:'Boss: ujian campuran',a:'12 soal acak dari semua bab.',buka:S.done.sb,full:S.done.boss,
+btn:`<button class="p" onclick="run(mix(all).slice(0,12),'boss')">Lawan boss</button><button onclick="run(mix(S.wrong),'ulang')" ${S.wrong.length?'':'disabled'}>Ulangi yang salah (${S.wrong.length})</button>`}];
+const pernah=t=>t.full||t.buka||t.sk!=null,kini=st.findIndex(t=>!pernah(t));
+// posisi pulau dalam persen: [tegak x,y], [mendatar x,y]
+const P=[[26,14,10,30],[73,23,23,68],[30,37,37,30],[72,50,50,68],[27,62,63,30],[68,73,76,68],[33,87,89,34]];
+const rute=(a,b)=>`<svg class="${a?'datar':'tegak'}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${P.map(p=>p[a]+' '+p[b]).join(' L')}"/></svg>`;
+show(`<div class="laut"><h1>Peta Quest PBO</h1><div class="kertas" aria-hidden="true">${daratan(P,0,1)}${daratan(P,2,3)}</div>${LILIN}${KOMPAS}${rute(0,1)}${rute(2,3)}${st.map((t,i)=>`<button class="pulau${i==kini?' kini':''}" data-i="${i}" style="--c:${t.w};--x:${P[i][0]};--y:${P[i][1]};--lx:${P[i][2]};--ly:${P[i][3]}"><span class="darat" aria-hidden="true"><i></i>${pernah(t)?'<em>✓</em>':''}</span><b>${t.n}</b></button>`).join('')}<dialog class="info"></dialog></div>`);
+document.body.classList.add('mode-peta');$('bot').classList.add('mini');
+const dlg=$('app').querySelector('dialog.info');
+$('app').querySelectorAll('.pulau').forEach(el=>el.onclick=()=>{const t=st[el.dataset.i];
+dlg.innerHTML=`<h3>${t.ik} ${t.n}</h3><p class="mut">${t.a}</p>${t.max?`<p class="mut">Skor terbaik: ${t.sk||0}/${t.max}</p>`:''}<div class="row">${t.btn}<button class="tutup">Tutup</button></div>`;
+dlg.querySelector('.tutup').onclick=()=>dlg.close();dlg.showModal()})}
+// setiap latihan materi wajib punya class Main
+function denganMain(kode){
+if(/static\s+void\s+main/.test(kode))return kode;
+const data=MAIN[kartuKini];let m=data&&data[0];
+if(m){const n=m.indexOf('public class Main');if(n>0)m=m.slice(n)}
+else m='public class Main { public static void main(String[] args) { System.out.println("Program jalan"); } }';
+return kode+'\n\n'+rapi(m)}
+// pengantar tiap bab: adalah, ibarat, alasan dipakai
+[['Encapsulation','membungkus data dan method dalam satu class, lalu menyembunyikan datanya dengan <b>private</b> agar hanya bisa diakses lewat getter dan setter.','mesin ATM. Kamu tidak bisa mengambil uang langsung dari brankasnya, harus lewat tombol dan PIN.','supaya data tidak diubah sembarangan, nilainya bisa diperiksa dulu di setter, dan isi class bisa diganti tanpa merusak kode lain.'],
+['Polymorphism','kemampuan satu perintah yang sama menghasilkan perilaku berbeda, tergantung objek yang menjalankannya.','perintah "bersuara!". Kucing mengeong, anjing menggonggong, padahal perintahnya sama.','supaya satu kode bisa menangani banyak jenis objek, tanpa banyak if-else, dan mudah ditambah jenis baru.'],
+['Abstract class','class rancangan yang tidak bisa dibuat objeknya langsung. Isinya boleh berupa method yang belum punya isi dan wajib dilengkapi class anak.','denah rumah setengah jadi. Kerangkanya sudah ada, tetapi isi tiap ruangan ditentukan pemiliknya, dan denahnya sendiri tidak bisa ditempati.','supaya kode yang sama cukup ditulis sekali di induk, sementara semua anak dipaksa melengkapi bagiannya masing-masing.'],
+['Interface','daftar method yang wajib dikerjakan oleh class yang memakai <b>implements</b>. Interface menentukan apa yang harus bisa dilakukan, bukan caranya.','colokan listrik. Alat apa pun bisa dipakai asal bentuk stekernya sesuai.','supaya class yang berbeda punya aturan yang sama, mudah diganti-ganti, dan satu class bisa memakai lebih dari satu interface.']]
+.forEach(([n,a,i,k],x)=>{B[x].m[0][1]=`<b>${n} adalah</b> ${a}<br><br><b>Ibarat</b> ${i}<br><br><b>Kenapa dipakai?</b> Alasannya ${k}<br><br><b>Di Java:</b> `+B[x].m[0][1]});
+let kartuKini='';
+function learn(i,p){kartuKini=i+'.'+p;warna(i);const m=B[i].m[p],last=p==B[i].m.length-1;
+show(`<p class="mut">${B[i].n}, kartu ${p+1} dari ${B[i].m.length}</p><div class="box"><h2>${m[0]}</h2><p>${m[1]}</p>${m[2]?'<pre>'+m[2].replace(/</g,'&lt;')+'</pre>':''}</div><p class="mut">Sebelum lanjut, jelaskan kartu ini dengan suaramu sendiri.</p><div class="row"><button class="p" onclick="${last?`quiz(${i})`:`learn(${i},${p+1})`}">${last?'Lawan kuis':'Lanjut'}</button></div>`);
+balik(p?()=>learn(i,p-1):home,p?'Kartu sebelumnya':'Kembali ke peta');kode(N[i][p]);utama(i,p);const kotak=$('app').querySelector('.box');paham(kotak.innerText.replace(/Jelaskan kodenya|Buka NetBeans/g,' '),kotak)}
+function quiz(i){run(B[i].q.map((_,j)=>i+'.'+j).sort((a,b)=>KARTU[i][a.split('.')[1]]-KARTU[i][b.split('.')[1]]),i)}
+let R;
+function run(list,mode){R={list,mode,n:0,s:0};ask()}
+function ask(){
+if(R.n>=R.list.length)return end();
+const q=get(R.list[R.n]);R.o=mix(q.slice(1));warna(R.list[R.n].split('.')[0]);
+show(`<p class="mut">Soal ${R.n+1} dari ${R.list.length}</p><div class="box soal"><p class="topik"></p><h3></h3><pre hidden></pre>${R.o.map((o,k)=>`<button class="opt" onclick="pick(${k})"></button>`).join('')}<div id="fb" aria-live="polite"></div></div>`);
+balik(home,'Kembali ke peta');
+const key=R.list[R.n],[i,j]=key.split('.'),p=KARTU[i][j],c=KODE[key],box=$('app').querySelector('.soal');
+box.querySelector('.topik').textContent=B[i].n+' · Materi: '+B[i].m[p][0];
+box.querySelector('h3').textContent=c?c[0]:q[0];
+if(c){const pre=box.querySelector('pre');pre.textContent=c[1];pre.hidden=false}
+const buka=document.createElement('button');buka.textContent='📖 Intip materinya';buka.onclick=()=>lihat(+i,p);box.after(buka);paham([q[0],c?c[1]:'',...R.o].join(' '),buka);
+document.querySelectorAll('.opt').forEach((b,k)=>b.textContent=R.o[k]);
+dekati(box.querySelector(c?'pre':'h3'));$('bot').classList.add('mini');say(c?c[0]:q[0])}
+function pick(k){
+const key=R.list[R.n],q=get(key),ok=R.o[k]==q[1];
+document.querySelectorAll('.opt').forEach((b,x)=>{b.disabled=true;if(R.o[x]==q[1])b.classList.add('ok');else if(x==k)b.classList.add('no')});
+if(ok){combo++;R.s++;S.xp+=10+Math.min(combo,5)*2;S.wrong=S.wrong.filter(w=>w!=key)}else{combo=0;if(!S.wrong.includes(key))S.wrong.push(key)}
+const[i,j]=key.split('.'),ex=E[i][j],salah=ok?'':ex[q.indexOf(R.o[k])-1];
+$('fb').innerHTML=`<p><b>${ok?'✅ Benar!':'❌ Belum tepat. Soal ini masuk daftar ulang.'}</b></p>${ok?'':'<div class="why no"><b>Kenapa jawabanmu salah</b><p></p></div>'}<div class="why ok"><b></b><p></p></div><button class="p" onclick="R.n++;ask()">Lanjut</button>`;
+const P=$('fb').querySelectorAll('.why p');
+if(!ok)P[0].textContent=salah;
+P[P.length-1].textContent=ex[0];
+$('fb').querySelector('.why.ok b').textContent=ok?'Kenapa ini benar':'Jawaban yang benar: '+q[1];
+hud();
+const tunjuk=(sel,teks,lanjut)=>{const e=$('fb').querySelector(sel);dekati(e);e.scrollIntoView({block:'center',behavior:'smooth'});say(teks,lanjut)};
+if(ok)tunjuk('.why.ok','Yeay, benar! '+ex[0]);
+else tunjuk('.why.no','Belum tepat. '+salah,()=>tunjuk('.why.ok','Jawaban yang benar: '+q[1]+'. '+ex[0]))}
+function end(){
+const pct=Math.round(R.s/R.list.length*100),m=R.mode;
+if(typeof m=='number'){S.done['s'+m]=Math.max(S.done['s'+m]||0,R.s);if(pct==100)S.done[m]=1}
+if(m=='boss'){S.done.sb=1;if(pct==100)S.done.boss=1}
+show(`<div class="box"><h2>Skor ${pct}%</h2><p>${pct==100?'Sempurna! Buka tantangan berikutnya.':'Sedikit lagi. Ulangi soal yang salah, lalu coba lagi.'}</p><div class="row"><button class="p" onclick="home()">Ke peta</button>${S.wrong.length?`<button onclick="run(mix(S.wrong),'ulang')">Ulangi yang salah</button>`:''}</div></div>`);
+say('Skormu '+pct+' persen. '+(pct==100?'Luar biasa! Robot bangga sekali.':'Sedikit lagi. Ayo ulangi, baterai semangatku masih penuh!'))}
+function rapi(s){
+const out=[];let line='',lvl=0,par=0,prev='';
+const push=()=>{if(line.trim())out.push('    '.repeat(Math.max(lvl,0))+line.trim());line=''};
+for(const t of s.replace(/@Override /g,'@Override\n').match(/"(?:[^"\\]|\\.)*"|\/\/[^\n]*|\{\s*\}|[{};()\n\/]|[^"{};()\n\/]+/g)||[]){
+if(t=='{'){line+=t;push();lvl++}
+else if(t=='}'){push();lvl--;line=t;push()}
+else if(t==';'){line+=t;if(!par)push()}
+else if(t=='\n')push();
+else if(t[0]=='{'){line+='{}';push()}
+else if(t.startsWith('//')&&!line.trim()&&prev!='\n'&&out.length)out[out.length-1]+=' '+t;
+else{if(t=='(')par++;if(t==')')par--;line+=t}
+if(t.trim()||t=='\n')prev=t}
+push();return out.join('\n')}
+B.forEach(b=>b.m.forEach(c=>c[2]=rapi(c[2])));
+// contoh main tiap kartu berkode: 'bab.kartu': [kode, keluaran]
+const MAIN={
+'0.0':[`public class Main { public static void main(String[] args) { Karyawan k = new Karyawan(); k.setGaji(2500000); System.out.println("Gaji: " + k.getGaji()); } }`,'Gaji: 2500000.0'],
+'0.2':[`public class Main { public static void main(String[] args) { Manager m = new Manager(); m.setGaji(2500000); m.setJamKerja(8.5f); System.out.println("Gaji manager: " + m.getGajiManager()); System.out.println("Jam kerja: " + m.getJamKerja()); } }`,'Gaji manager: 5000000.0\nJam kerja: 8.5'],
+'1.0':[`class Sepeda { void run() { System.out.println("Sepeda jalan di darat"); } } class SepedaAir extends Sepeda { @Override void run() { System.out.println("Sepeda air jalan di air"); } } public class Main { public static void main(String[] args) { Sepeda s = new SepedaAir(); s.run(); } }`,'Sepeda air jalan di air'],
+'1.1':[`// CustomerData punya variabel: String nama;
+public class Main { public static void main(String[] args) { CustomerData a = new CustomerData(); CustomerData b = new CustomerData("Budi"); System.out.println(a.nama); System.out.println(b.nama); } }`,'null\nBudi'],
+'1.2':['','TOM\nMenyukai Ikan\nMeeooww... Meeooww\nBULL\nMenyukai Daging dan Tulang\nGuk..Guk..Guk..'],
+'2.0':[`public class Main { public static void main(String[] args) { Persegi p = new Persegi(); System.out.println("Luas: " + p.getLuas()); } }`,'Luas: 25'],
+'3.0':[`public class Main { public static void main(String[] args) { Mamalia m = new Mamalia(); m.eat(); m.travel(); } }`,'Mammal eats\nMammal travels'],
+'3.2':[`public class Main { public static void main(String[] args) { Lampu l = new Lampu(); l.hidupkanLampu(); l.hidupkanLampu(); l.redupkanLampu(); l.matikanLampu(); } }`,'Lampu sekarang menyala\nLampu sudah menyala\nLampu sekarang redup\nLampu sekarang mati']};
+// kartu Pet: pisahkan main ke kanan, lengkapi class Pet
+{const c=B[1].m[2],n=c[2].indexOf('public class TestPolymorphism');
+MAIN['1.2'][0]='class Pet { private String nama; void beriNama(String n) { nama = n; } String panggilNama() { return nama; } String perilaku() { return "Hewan Penurut"; } }\n'+c[2].slice(n);c[2]=c[2].slice(0,n)}
+// kamus istilah dasar: [nama, pola, arti, contoh]
+const KAMUS=[
+['Variabel','variabel|float|int|String','Wadah bernama untuk menyimpan nilai. Ibarat toples berlabel: labelnya nama, isinya nilai.','int umur = 20;\n// tipe nama = nilai;'],
+['Tipe data','tipe|float|int|double|String','Jenis isi sebuah variabel.','int     angka bulat: 5\nfloat   desimal: 7.5f\ndouble  desimal lebih teliti: 3.14\nString  teks: "Budi"'],
+['Class','class','Cetakan atau rancangan untuk membuat objek. Seperti cetakan kue.','class Kucing {\n    String nama;\n}'],
+['Objek dan new','objek|new','Objek adalah benda nyata hasil cetakan class. Kata new dipakai untuk membuatnya.','Kucing k = new Kucing();'],
+['Method','method|void|main','Kumpulan perintah bernama, yaitu hal yang bisa dilakukan objek.','void makan() {\n    System.out.println("nyam");\n}'],
+['Parameter','parameter|set\\w+|Kenapa','Nilai yang dikirim ke method, ditulis di dalam kurung.','void sapa(String nama) { }\nsapa("Budi"); // "Budi" dikirim'],
+['return','return|get\\w+','Mengirim hasil dari method kembali ke pemanggilnya.','int dua() {\n    return 2;\n}'],
+['void','void','Tanda bahwa method tidak mengembalikan hasil apa pun.','void halo() { }'],
+['public dan private','public|private|protected|modifier|akses','Aturan siapa yang boleh mengakses.\npublic: siapa saja.\nprotected: class itu, anaknya, dan satu paket.\nprivate: hanya class itu sendiri.','private float gaji;\npublic float getGaji() { return gaji; }'],
+['Getter dan setter','getter|setter|get\\w+|set\\w+','Method public untuk membaca (get) dan mengubah (set) variabel private.','k.setGaji(100); // ubah\nk.getGaji();    // baca'],
+['this','this','Artinya "objek ini". Membedakan variabel objek dari parameter yang namanya sama.','this.gaji = gaji;\n// milik objek = kiriman'],
+['Constructor','constructor|new','Bagian yang otomatis jalan saat objek dibuat. Namanya sama dengan class.','Kucing() { nama = "Tom"; }'],
+['Inheritance dan extends','extends|induk|anak|turunan|inheritance|mewaris','Class anak mewarisi isi class induk.','class Kucing extends Pet { }\n// anak            induk'],
+['super','super','Menunjuk ke class induk, misalnya untuk memanggil constructor induk.','super(2, 3, 4);'],
+['static','static','Milik class, bukan milik tiap objek. Bisa dipakai tanpa new.','Math.sqrt(9);'],
+['final','final','Tidak boleh diubah lagi.','final int HARI = 7;'],
+['abstract','abstract','Belum lengkap. Class abstract tidak bisa di-new, method abstract belum punya isi.','abstract int luas();'],
+['Interface dan implements','interface|implements|kontrak','Daftar tugas yang wajib dikerjakan class yang memakai implements.','class Lampu implements ActivityLampu { }'],
+['Override','override|overriding','Anak menulis ulang method induk, nama dan parameternya sama.','@Override\nString perilaku() { return "Tidur"; }'],
+['Overload','overload|overloading','Nama method sama, parameternya beda.','tambah(int a)\ntambah(int a, int b)'],
+['Referensi dan upcasting','referensi|upcasting','Referensi adalah variabel yang menunjuk ke objek. Upcasting: tipe induk menunjuk objek anak.','Sepeda s = new SepedaAir();'],
+['Compile dan runtime','compile|kompilasi|runtime|Error|JVM','Compile: Java memeriksa dan menerjemahkan kode sebelum dijalankan. Runtime: saat program berjalan. JVM: mesin yang menjalankannya.','int x = "a"; // gagal saat compile'],
+['main','main','Pintu masuk program. Java mulai menjalankan dari sini.','public static void main(String[] args) { }'],
+['System.out.println','System\\.out|println','Perintah menampilkan tulisan ke layar, lalu pindah baris.','System.out.println("Halo");']];
+function paham(teks,setelah){
+const el=document.createElement('div');el.className='box';
+el.innerHTML='<b>Sudah paham semuanya?</b><div class="row"><button>✅ Sudah paham</button><button class="p">🤔 Belum paham</button></div><div hidden><p class="mut"></p><div class="row istilah"></div></div><div class="arti" role="status"></div>';
+setelah.after(el);
+const [ya,belum]=el.querySelectorAll('button'),daftar=el.querySelector('[hidden]'),ket=daftar.querySelector('p'),chips=el.querySelector('.istilah'),arti=el.querySelector('.arti');
+const isi=semua=>{chips.replaceChildren();
+ket.textContent='Istilah mana yang belum kamu pahami?';
+KAMUS.filter(k=>semua||new RegExp('\\b('+k[1]+')\\b','i').test(teks)).forEach(k=>{const b=document.createElement('button');b.textContent=k[0];
+b.onclick=()=>{pulang();arti.innerHTML='<div class="why"><b></b><p></p><pre></pre></div>';arti.querySelector('b').textContent=k[0];arti.querySelector('p').textContent=k[2];arti.querySelector('pre').textContent=k[3];dekati(arti.querySelector('.why'));arti.scrollIntoView({block:'center',behavior:'smooth'});say(k[0]+'. '+k[2])};chips.append(b)});
+if(!semua){const b=document.createElement('button');b.textContent='➕ Istilah lainnya';b.onclick=()=>isi(true);chips.append(b)}};
+belum.onclick=()=>{daftar.hidden=false;isi(false)};
+ya.onclick=()=>{pulang();daftar.hidden=true;arti.textContent='Mantap! Lanjutkan.'}}
+function utama(i,p){
+const data=MAIN[i+'.'+p];if(!data)return;
+const box=$('app').querySelector('.box'),grid=document.createElement('div'),kiri=document.createElement('div'),kanan=document.createElement('div');
+grid.className='dua';kiri.append(...[...box.children].slice(2).filter(x=>x.id!='bot'));
+kanan.innerHTML='<h3>Contoh main</h3><pre></pre><button class="p">▶ Run</button><div class="konsol" role="status" hidden></div>';
+grid.append(kiri,kanan);box.append(grid);document.querySelector('main').classList.add('lebar');
+const pre=kanan.querySelector('pre'),run=kanan.querySelector('button'),out=kanan.querySelector('.konsol');
+pre.textContent=rapi(data[0]);kanan.querySelector('h3').textContent='Contoh main';
+const jalankan=ok=>{out.hidden=!ok;out.textContent='Output:\n'+data[1]};
+run.onclick=()=>{turn++;if(TTS)TTS.cancel();$('face').classList.remove('talk');pulang();$('bot').classList.add('mini');jalankan(true)};
+latih(pre,run,pre.textContent,jalankan);
+const cekKiri=kiri.querySelector('dialog .row button'),lama=cekKiri.onclick;
+cekKiri.onclick=()=>{lama();jalankan(kiri.querySelector('[role=status]').textContent.startsWith('✅'))}}
+// Proyek gabungan: satu program memakai materi Bab 7 sampai 10
+const PROYEK=[
+{n:'Gaji Karyawan',t:'Buat program gaji. Sembunyikan nama (Bab 7), buat class abstract Karyawan (Bab 9), interface Bonus (Bab 10), lalu panggil Manager lewat referensi Karyawan (Bab 8).',o:'Sari: 6000000.0\nBonus: 500000.0',c:`interface Bonus {
+    float getBonus();
+}
+abstract class Karyawan {
+    private String nama;
+    public Karyawan(String nama) {
+        this.nama = nama;
+    }
+    public String getNama() {
+        return nama;
+    }
+    public abstract float getGaji();
+}
+class Manager extends Karyawan implements Bonus {
+    public Manager(String nama) {
+        super(nama);
+    }
+    @Override
+    public float getGaji() {
+        return 6000000f;
+    }
+    @Override
+    public float getBonus() {
+        return 500000f;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Karyawan k = new Manager("Sari");
+        System.out.println(k.getNama() + ": " + k.getGaji());
+        Bonus b = (Bonus) k;
+        System.out.println("Bonus: " + b.getBonus());
+    }
+}`},
+{n:'Kebun Binatang',t:'Buat program hewan. Umur harus private (Bab 7), Hewan abstract (Bab 9), Burung bisa terbang lewat interface (Bab 10), dan tiap hewan bersuara dengan caranya (Bab 8).',o:'Meong, umur 2\nCuit, umur 1\nElang terbang',c:`interface Terbang {
+    void terbang();
+}
+abstract class Hewan {
+    private int umur;
+    public void setUmur(int umur) {
+        this.umur = umur;
+    }
+    public int getUmur() {
+        return umur;
+    }
+    public abstract String suara();
+}
+class Kucing extends Hewan {
+    @Override
+    public String suara() {
+        return "Meong";
+    }
+}
+class Elang extends Hewan implements Terbang {
+    @Override
+    public String suara() {
+        return "Cuit";
+    }
+    @Override
+    public void terbang() {
+        System.out.println("Elang terbang");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Hewan[] daftar = {new Kucing(), new Elang()};
+        daftar[0].setUmur(2);
+        daftar[1].setUmur(1);
+        for (Hewan h : daftar) {
+            System.out.println(h.suara() + ", umur " + h.getUmur());
+        }
+        Terbang t = (Terbang) daftar[1];
+        t.terbang();
+    }
+}`},
+{n:'Bangun Datar',t:'Buat program luas bangun. Ukuran harus private (Bab 7), Bangun abstract (Bab 9), interface Info untuk mencetak (Bab 10), dan satu perulangan untuk semua bangun (Bab 8).',o:'Persegi: 16.0\nSegitiga: 6.0',c:`interface Info {
+    void tampil();
+}
+abstract class Bangun implements Info {
+    public abstract double luas();
+    public abstract String nama();
+    @Override
+    public void tampil() {
+        System.out.println(nama() + ": " + luas());
+    }
+}
+class Persegi extends Bangun {
+    private double sisi;
+    public Persegi(double sisi) {
+        this.sisi = sisi;
+    }
+    @Override
+    public double luas() {
+        return sisi * sisi;
+    }
+    @Override
+    public String nama() {
+        return "Persegi";
+    }
+}
+class Segitiga extends Bangun {
+    private double alas, tinggi;
+    public Segitiga(double alas, double tinggi) {
+        this.alas = alas;
+        this.tinggi = tinggi;
+    }
+    @Override
+    public double luas() {
+        return 0.5 * alas * tinggi;
+    }
+    @Override
+    public String nama() {
+        return "Segitiga";
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Bangun[] daftar = {new Persegi(4), new Segitiga(4, 3)};
+        for (Bangun b : daftar) {
+            b.tampil();
+        }
+    }
+}`}];
+// Kuis studi kasus: pola yang sama, tema berbeda
+function buatKasus(k){const[B,S,M,D]=k.cls,[id,nama,uang,unit]=k.f,[jam,tunj,fas]=k.x,[v1,v2,v3,v4]=k.v;
+const C=s=>s[0].toUpperCase()+s.slice(1),f=x=>x+'.0',tot='total'+B,hit='hitung'+k.bonus;
+const param=`String ${id}, String ${nama}, double ${uang}, String ${unit}`,terus=`${id}, ${nama}, ${uang}, ${unit}`;
+const c=`class ${B} {
+    private String ${id};
+    private String ${nama};
+    protected double ${uang};
+    String ${unit};
+    public static int ${tot} = 0;
+
+    public ${B}() {
+        ${id} = "-";
+        ${nama} = "Tanpa Nama";
+        ${uang} = 0;
+        ${unit} = "Umum";
+        ${tot}++;
+    }
+    public ${B}(${param}) {
+        this.${id} = ${id};
+        this.${nama} = ${nama};
+        this.${uang} = ${uang};
+        this.${unit} = ${unit};
+        ${tot}++;
+    }
+    public void tampilkanInformasi() {
+        System.out.println(${id} + " - " + ${nama} + " - " + ${unit});
+    }
+    public double ${hit}(double persentase) {
+        double total = ${uang} * persentase;
+        return total;
+    }
+}
+class ${S} extends ${B} {
+    private int ${jam};
+
+    public ${S}(${param}, int ${jam}) {
+        super(${terus});
+        this.${jam} = ${jam};
+    }
+    public void tampilkan${S}() {
+        tampilkanInformasi();
+        System.out.println("${C(uang)}: " + ${uang});
+        System.out.println("${C(jam)}: " + ${jam});
+    }
+}
+class ${M} extends ${B} {
+    protected double ${tunj};
+
+    public ${M}() {
+        super();
+        ${tunj} = 0;
+    }
+    public ${M}(${param}, double ${tunj}) {
+        super(${terus});
+        this.${tunj} = ${tunj};
+    }
+}
+class ${D} extends ${M} {
+    String ${fas};
+
+    public ${D}(${param}, double ${tunj}, String ${fas}) {
+        super(${terus}, ${tunj});
+        this.${fas} = ${fas};
+    }
+    public void tampilkan${D}() {
+        tampilkanInformasi();
+        System.out.println("${C(tunj)}: " + ${tunj});
+        System.out.println("Unit: " + ${unit});
+        System.out.println("${C(fas)}: " + ${fas});
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        ${B} a = new ${B}();
+        ${S} b = new ${S}("${v1[0]}", "${v1[1]}", ${v1[2]}, "${v1[3]}", ${v1[4]});
+        ${M} c = new ${M}("${v2[0]}", "${v2[1]}", ${v2[2]}, "${v2[3]}", ${v3});
+        ${D} d = new ${D}("${v4[0]}", "${v4[1]}", ${v4[2]}, "${v4[3]}", ${v4[4]}, "${v4[5]}");
+        a.tampilkanInformasi();
+        b.tampilkan${S}();
+        c.tampilkanInformasi();
+        d.tampilkan${D}();
+        System.out.println("${k.bonus}: " + b.${hit}(0.1));
+        System.out.println("Total objek: " + ${B}.${tot});
+    }
+}`;
+const o=['- - Tanpa Nama - Umum',`${v1[0]} - ${v1[1]} - ${v1[3]}`,`${C(uang)}: ${f(v1[2])}`,`${C(jam)}: ${v1[4]}`,`${v2[0]} - ${v2[1]} - ${v2[3]}`,`${v4[0]} - ${v4[1]} - ${v4[3]}`,`${C(tunj)}: ${f(v4[4])}`,`Unit: ${v4[3]}`,`${C(fas)}: ${v4[5]}`,`${k.bonus}: ${f(v1[2]/10)}`,'Total objek: 4'].join('\n');
+const t=`<b>${k.cerita}</b><br><br><b>Soal 1 (30 poin).</b> Gambar UML, lalu buat class <b>${B}</b>: private ${id} dan ${nama}, protected double ${uang}, default ${unit}, static ${tot}. Lengkapi default constructor, parameterized constructor, tampilkanInformasi(), dan ${hit}(double persentase) dengan variabel lokal.<br><br><b>Soal 2 (40 poin).</b> <b>${S}</b> extends ${B} (private int ${jam}, super, tampilkan${S}()). <b>${M}</b> extends ${B} (protected double ${tunj}, dua constructor). <b>${D}</b> extends ${M} (default String ${fas}, tampilkan${D}()).<br><br><b>Soal 3 (30 poin).</b> Di class <b>Main</b> buat 1 objek tiap class, panggil method informasi dan ${hit}, lalu cetak ${tot}.</p>
+<p><b>UML Class Diagram</b> (- private, ~ default, # protected, + public)</p><div class="uml">${B}
+  - ${id}: String
+  - ${nama}: String
+  # ${uang}: double
+  ~ ${unit}: String
+  + ${tot}: int (static)
+  + ${B}()
+  + ${B}(...)
+  + tampilkanInformasi(): void
+  + ${hit}(persentase): double
+    ▲
+    ├── ${S}   (single)
+    │     - ${jam}: int
+    │     + tampilkan${S}(): void
+    │
+    └── ${M}   (hierarchical)
+          # ${tunj}: double
+          + ${M}()  + ${M}(...)
+            ▲
+            └── ${D}   (multilevel)
+                  ~ ${fas}: String
+                  + tampilkan${D}(): void</div><p>`;
+return{k:1,n:k.n,t,c,o}}
+[
+{n:'Rumah Sakit',cerita:'Kasus: sistem data tenaga medis sebuah rumah sakit.',cls:['Pegawai','Perawat','Dokter','DokterSpesialis'],f:['idPegawai','nama','gaji','poli'],x:['jamJaga','tunjanganMedis','ruangPraktik'],bonus:'Insentif',v:[['P01','Rina',5000000,'IGD',12],['P02','Budi',8000000,'Anak'],2000000,['P03','Sinta',9000000,'Jantung',3000000,'Ruang VIP']]},
+{n:'Universitas',cerita:'Kasus: sistem data pegawai sebuah universitas.',cls:['Civitas','Asisten','Dosen','Dekan'],f:['nomorInduk','nama','honor','fakultas'],x:['jamMengajar','tunjanganFungsional','kendaraanDinas'],bonus:'Bonus',v:[['A01','Dimas',2000000,'Teknik',8],['D01','Wulan',7000000,'Ekonomi'],1500000,['K01','Harto',9000000,'Hukum',4000000,'Mobil']]},
+{n:'Hotel',cerita:'Kasus: sistem data karyawan sebuah hotel.',cls:['Petugas','Resepsionis','Supervisor','GeneralManager'],f:['idPetugas','nama','upah','bagian'],x:['jumlahShift','tunjanganPosisi','rumahDinas'],bonus:'Tip',v:[['R01','Ayu',4000000,'Lobi',20],['S01','Joko',6000000,'Dapur'],1000000,['G01','Maya',9500000,'Pusat',5000000,'Vila']]}
+].forEach(k=>PROYEK.push(buatKasus(k)));
+function proyek(n){const d=PROYEK[n];warna(0);
+// satu class / interface = satu file
+const file=d.c.split(/\n(?=(?:public |abstract )?(?:class|interface) )/).map(c=>({n:c.match(/(?:class|interface) (\w+)/)[1]+'.java',c}));
+show(`<div class="row">${PROYEK.map((x,i)=>!!x.k==!!d.k?`<button class="${i==n?'p':''}" onclick="proyek(${i})">${d.k?'Kasus '+(i-2):'Soal '+(i+1)}</button>`:'').join('')}</div><div class="box"><h2>${d.n}</h2><p>${d.k?'':'<b>Perintah sistem:</b> '}${d.t}</p><p>Buat <b>${file.length} file terpisah</b>, lalu ketik ulang satu per satu.</p></div>`+
+file.map((f,i)=>`<div class="box berkas"><h3>📄 File ${i+1}: ${f.n}</h3><pre></pre><span hidden></span></div>`).join('')+
+`<div class="box"><button class="p">▶ Run</button><p class="mut" id="sisa"></p><div class="konsol" role="status" hidden></div></div>`);
+const kotak=[...$('app').querySelectorAll('.berkas')],out=$('app').querySelector('.konsol'),run=out.parentNode.querySelector('button'),sisa=$('sisa'),lulus=file.map(()=>false);
+const jalankan=ok=>{out.hidden=!ok;out.textContent='Output:\n'+d.o;
+const k=lulus.filter(x=>!x).length;sisa.textContent=ok?'':k?k+' file belum benar.':''};
+run.onclick=()=>jalankan(true);
+file.forEach((f,i)=>{const pre=kotak[i].querySelector('pre'),batas=kotak[i].querySelector('span');
+pre.textContent=f.c;
+latih(pre,batas,f.c,()=>{});
+const lat=batas.nextElementSibling,cek=lat.querySelector('.row button'),area=lat.querySelector('textarea'),lama=cek.onclick;
+area.rows=f.c.split('\n').length+1;area.setAttribute('aria-label','Ketik '+f.n);area.onblur=null;
+lat.querySelector('.nb-tab').textContent='☕ '+f.n;lat.querySelector('button').textContent='☕ Buka NetBeans: '+f.n;
+cek.onclick=()=>{lama();lulus[i]=lat.querySelector('[role=status]').textContent.startsWith('✅');
+if(lulus.every(Boolean))jalankan(true);else{out.hidden=true;sisa.textContent=lulus.filter(x=>!x).length+' file lagi belum benar.'}};});
+$('bot').classList.add('mini');scrollTo(0,0)}
+document.body.append($('alat'));
+home();
+say('Halo! Aku Robi, robot belajarmu. Pilih satu bab, lalu tekan Materi.');
+</script>
+<script>
+// nomor baris di setiap kotak ketik
+function beriNomor(t){t.dataset.nomor=1;t.wrap='off';
+const w=document.createElement('div'),g=document.createElement('pre');w.className='ketik';g.className='nomor';g.setAttribute('aria-hidden','true');
+t.before(w);w.append(g,t);
+const isi=()=>{g.textContent=t.value.split('\n').map((_,i)=>i+1).join('\n');g.style.height=t.offsetHeight+'px';g.scrollTop=t.scrollTop};
+['input','keyup','scroll','focus'].forEach(e=>t.addEventListener(e,isi));
+area_setel(t,isi);new ResizeObserver(isi).observe(t);isi()}
+// Enter otomatis memakai setRangeText yang tidak memicu "input"
+function area_setel(t,isi){t.addEventListener('beforeinput',()=>setTimeout(isi));t.addEventListener('keydown',()=>setTimeout(isi))}
+// nomor baris di setiap kotak contoh kode
+function angkaKode(){document.querySelectorAll('#app pre:not(.nomor)').forEach(c=>{
+if(!c.textContent.trim())return;
+if(!c.firstElementChild)c.replaceChildren(...c.textContent.replace(/\n+$/,'').split('\n').map(t=>{const e=document.createElement('span');e.textContent=t||' ';return e}));
+c.classList.add('angka')})}
+new MutationObserver(angkaKode).observe(document.getElementById('app'),{childList:true,subtree:true});
+angkaKode();
+new MutationObserver(()=>document.querySelectorAll('#app textarea:not([data-nomor])').forEach(beriNomor)).observe(document.getElementById('app'),{childList:true,subtree:true});
+</script>
+</body>
+</html>
