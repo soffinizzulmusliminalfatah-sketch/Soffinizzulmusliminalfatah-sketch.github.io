@@ -433,7 +433,8 @@ function mendarat(){cancelAnimationFrame(raf);fase='diam';$('bot').classList.rem
 function selesai(id,lama){clearTimeout(tunda);tunda=setTimeout(()=>{if(id==turn&&fase=='jelaskan')fase='pulang'},lama)}
 function dekati(el){sasaran=el;kata=null;titik=null;gantiPada=0;$('bot').classList.remove('mini')}
 function pulang(){sasaran=null;if(fase!='diam')fase='pulang'}
-function say(t,done){
+function say(){}
+function sayLama(t,done){
 last=t;lastDone=done;langkah=null;clearInterval(jaga);const id=++turn;$('face').classList.remove('talk');$('say').textContent=t;
 if(TTS)TTS.cancel();
 if(manual){clearTimeout(tunda);sasaran=null;mendarat();return}
@@ -696,7 +697,7 @@ balik(p?()=>learn(i,p-1):home,p?'Kartu sebelumnya':'Kembali ke peta');
 const box=$('app').querySelector('.kartu');
 const teks=[...box.querySelectorAll('h3,h4,p,li')].map(e=>e.textContent.trim()).filter(Boolean).map(t=>/[.!?:]$/.test(t)?t:t+'.').join(' ')||'Perhatikan kartu ini.';
 const cek=el('div',null,'box paham');cek.append(el('b','Sudah paham kartu ini?'));const kunci=i+'.'+p;S.baca=S.baca||{};if(!S.baca[kunci])cek.append(el('span','Selesaikan untuk dapat +5 XP ⭐','mut'));const r=el('div',null,'row');
-r.append(btn('✅ Sudah paham!',()=>{if(!S.baca[kunci]){S.baca[kunci]=1;S.xp+=5;rayakan('+5 XP')}p+1<n?learn(i,p+1):quiz(i)},'p'),btn('🤔 Belum paham',()=>{dekati(box);box.scrollIntoView({behavior:'smooth'});say(teks)}));cek.append(r);
+r.append(btn('✅ Sudah paham!',()=>{if(!S.baca[kunci]){S.baca[kunci]=1;S.xp+=5;rayakan('+5 XP')}p+1<n?learn(i,p+1):quiz(i)},'p'),document.createTextNode(''));cek.append(r);
 const nav=el('div',null,'lanjutan');nav.append(btn('💻 Latihan '+(session(m.n).win?'CMD':'Terminal'),()=>latihan(i)),btn('⚔️ Lawan kuis',()=>quiz(i)));
 $('app').append(cek,nav);dekati(box);say(teks)}
 function latihan(i){const m=D[i];warna(i);show('<h2></h2><div class="box"></div>');$('app').querySelector('h2').textContent='Modul '+m.n+': '+m.t;
@@ -779,5 +780,6 @@ new MutationObserver(()=>document.querySelectorAll('#app textarea:not([data-nomo
 document.getElementById('vbtn').onclick=function(){b.style.display='flex';var p=v.play();if(p)p.catch(function(){})};
 document.getElementById('vclose').onclick=function(){v.pause();b.style.display='none'};})();
 </script>
+<style>#bot,#alat,#laser{display:none!important}</style>
 </body>
 </html>
