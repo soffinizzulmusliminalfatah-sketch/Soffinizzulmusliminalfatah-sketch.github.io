@@ -1642,13 +1642,14 @@ document.getElementById("petBelajarBtn").addEventListener("click",function(){if(
 showMenu();b.classList.add("on");document.documentElement.style.overflow="hidden";history.pushState({bl:1},"");document.getElementById("blClose").focus()});
 function openSO(){f=document.createElement("iframe");f.title="Praktikum Sistem Operasi";f.src="prak-so.html";b.appendChild(f);menu.hidden=true;back.hidden=false;title.textContent="Praktikum SO";back.focus()}
 function openKomdat(){f=document.createElement("iframe");f.title="Komunikasi Data";f.src="komdat.html";f.allowFullscreen=true;b.appendChild(f);menu.hidden=true;back.hidden=false;title.textContent="Komunikasi Data";back.focus()}
+function openAutomata(){f=document.createElement("iframe");f.title="Teori Bahasa dan Automata";f.src="automata.html";f.allowFullscreen=true;b.appendChild(f);menu.hidden=true;back.hidden=false;title.textContent="Teori Bahasa dan Automata";back.focus()}
 function openQuest(){
 f=document.createElement("iframe");f.title="Quest PBO";f.src="prak-pbo.html";
 var v=document.querySelector("meta[name=viewport]");if(v&&/iP(hone|ad|od)/.test(navigator.userAgent)){f.__v=v.content;v.content+=", maximum-scale=1"}b.appendChild(f);menu.hidden=true;back.hidden=false;title.textContent="Praktikum PBO";back.focus()}
-[["Pendidikan Pancasila",""],["Pemrograman Berorientasi Obyek",""],["Sistem Operasi",""],["Teori Bahasa dan Automata",""],["Komunikasi Data","",3],["Metode Numerik",""],["Praktikum Sistem Operasi","",2],["Praktikum Pemrograman Berorientasi Obyek","",1],["Islam dan IPTEKS",""],["Probabilitas dan Statistika",""]].forEach(function(m){
+[["Pendidikan Pancasila",""],["Pemrograman Berorientasi Obyek",""],["Sistem Operasi",""],["Teori Bahasa dan Automata","",4],["Komunikasi Data","",3],["Metode Numerik",""],["Praktikum Sistem Operasi","",2],["Praktikum Pemrograman Berorientasi Obyek","",1],["Islam dan IPTEKS",""],["Probabilitas dan Statistika",""]].forEach(function(m){
 var li=document.createElement("li"),t=document.createElement("button");t.type="button";if(m[2])t.className="ready";var k=list.children.length;t.style.setProperty("--c",["#c0392b","#4733d6","#127c78","#b86b12","#1d6fb8","#b72e72","#2e7d4f","#7b3fb5","#0f766e","#9a3b5c"][k]);
 t.innerHTML="<i aria-hidden=\"true\">"+["🦅","☕","🖥️","🤖","📡","📐","⌨️","🧩","🕌","📊"][k]+"</i><span>"+m[0]+"</span><em>"+(m[2]?"Buka materi →":"Segera")+"</em>";
-t.onclick=function(){history.pushState({bl:2},"");if(m[2]===3)openKomdat();else if(m[2]===2)openSO();else if(m[2])openQuest();else{menu.hidden=true;empty.hidden=false;back.hidden=false;title.textContent=m[0];back.focus()}};li.appendChild(t);list.appendChild(li)});
+t.onclick=function(){history.pushState({bl:2},"");if(m[2]===4)openAutomata();else if(m[2]===3)openKomdat();else if(m[2]===2)openSO();else if(m[2])openQuest();else{menu.hidden=true;empty.hidden=false;back.hidden=false;title.textContent=m[0];back.focus()}};li.appendChild(t);list.appendChild(li)});
 back.addEventListener("click",function(){history.back()});
 document.getElementById("blClose").addEventListener("click",function(){var n=history.state&&history.state.bl;if(n)history.go(-n);else hide()});
 addEventListener("popstate",function(){if(history.state&&history.state.bl===1&&b.classList.contains("on"))showMenu();else hide()})})();</script>
