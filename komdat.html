@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belajar Komunikasi Data</title>
 <style>
-:root{--bg:#0a0a0a;--card:#181818;--line:#ffffff22;--tx:#f8f8f8;--mut:#b4b4b4;--ac:#ef4444;--ok:#22c55e}
+:root{--bg:#030814;--card:#0a1528;--line:#00d4ff40;--tx:#f8f8f8;--mut:#a8c3e0;--ac:#00d4ff;--ok:#22c55e}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,sans-serif}
 main{max-width:760px;margin:auto;padding:20px 16px 60px}h1{font-size:1.7rem}p,.m{color:var(--mut)}
 input,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:11px;font:inherit}
@@ -13,14 +13,32 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;m
 summary{cursor:pointer;font-weight:700}summary span{color:var(--ac);margin-right:8px}
 ul{padding-left:20px;margin:10px 0}li{margin:5px 0}
 .ex{border-left:3px solid var(--ac);background:#ffffff0a;padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
-.q{margin:14px 0}.q button{display:block;width:100%;text-align:left;margin-top:6px}.q .b{border-color:var(--ok);background:#22c55e26}.q .s{border-color:var(--ac);background:#ef444426}
+.q{margin:14px 0}.q button{display:block;width:100%;text-align:left;margin-top:6px}.q .b{border-color:var(--ok);background:#22c55e26}.q .s{border-color:#ef4444;background:#ef444433}
 video{width:100%;max-height:75vh;border-radius:14px;background:#000;margin-top:8px}
 label{display:block;font-size:.9rem;color:var(--mut);margin:8px 0 2px}output{display:block;font-size:1.25rem;font-weight:700;margin-top:10px}
+.map{position:relative;padding:4px 0}.map::before{content:"";position:absolute;left:11px;top:40px;bottom:20px;border-left:3px dashed #00d4ff88}
+.root{position:relative;display:table;margin:0 auto 20px;background:var(--ac);border-radius:999px;padding:10px 22px;font-weight:800;z-index:1}
+.cab{position:relative;margin:0 0 20px 34px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#061022}
+.cab::before{content:"";position:absolute;left:-23px;top:24px;width:22px;border-top:3px dashed #00d4ff88}
+.cab::after{content:"";position:absolute;left:-30px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--ac)}
+.cab h2{font-size:1rem;margin-bottom:8px}.cab button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:8px}
+.cab button i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;font:700 .8rem system-ui}
+.cab button.ok{border-color:var(--ok);background:#22c55e1f}.cab button.ok i{background:var(--ok);border-color:var(--ok);color:#000}
+@media(min-width:680px){.map::before{left:50%;margin-left:-1px}.cab{width:calc(50% - 28px);margin:0 0 4px}.cab:nth-of-type(odd){margin-left:calc(50% + 28px)}.cab::before{left:-29px;width:28px}.cab::after{left:-36px}
+.cab:nth-of-type(even)::before{left:auto;right:-29px}.cab:nth-of-type(even)::after{left:auto;right:-36px}}
+h1{color:#e6fbff;text-shadow:0 0 8px var(--ac),0 0 22px var(--ac)}
+nav .on,.root{color:#021018;font-weight:800;box-shadow:0 0 10px var(--ac),0 0 26px #00d4ff88}
+.cab,details{box-shadow:0 0 14px #00d4ff26}.cab h2{color:var(--ac);text-shadow:0 0 8px #00d4ffaa}
+.cab::after{box-shadow:0 0 10px 2px var(--ac)}.cab button i{box-shadow:0 0 8px #00d4ffaa}
+button:hover:not(:disabled),input:focus{border-color:var(--ac);box-shadow:0 0 10px #00d4ff99;outline:0}
+button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+nav .on:hover:not(:disabled){box-shadow:0 0 14px var(--ac),0 0 30px #00d4ff88}
 </style></head><body><main>
 <h1>Komunikasi Data</h1><p id="uas"></p>
 <progress id="bar" value="0"></progress><div class="m" id="prog"></div>
-<nav><button data-v="materi" class="on">Materi</button><button data-v="hitung">Kalkulator</button><button data-v="video">Video</button></nav>
-<section id="materi"><input id="cari" placeholder="Cari materi, mis. ATM, LTE, TDM"><div id="list"></div></section>
+<nav><button data-v="peta" class="on">Peta</button><button data-v="materi">Materi</button><button data-v="hitung">Kalkulator</button><button data-v="video">Video</button></nav>
+<section id="peta"><p>Ikuti jalur dari atas ke bawah. Ketuk titik untuk membuka materinya; yang sudah selesai berwarna hijau.</p><br><div class="map"><div class="root">Komunikasi Data</div></div></section>
+<section id="materi" hidden><input id="cari" placeholder="Cari materi, mis. ATM, LTE, TDM"><div id="list"></div></section>
 <section id="hitung" hidden></section>
 <section id="video" hidden><p>Letakkan file video satu folder dengan halaman ini.</p></section>
 </main><script>
@@ -41,18 +59,32 @@ const T=[
 ["LTE",["Standar seluler 3GPP mulai Release 8, seluruhnya berbasis IP; suara lewat VoLTE.","UE → eNodeB → EPC (MME, HSS, S-GW, P-GW) → internet.","Downlink OFDMA, uplink SC-FDMA, MIMO. Puncak teoretis Release 8: 300/75 Mbps.","Pemantauan kendaraan: sensor → modem → eNodeB → EPC → server → aplikasi. Tanpa sinyal: simpan lalu kirim ulang."],"LTE dipilih untuk truk karena mendukung handover dan cakupannya luas.",[["Komponen yang mengurus autentikasi dan mobilitas","MME","P-GW","eNodeB"],["Gerbang ke internet dan pemberi alamat IP","P-GW","HSS","UE"]]],
 ["Antena dan Radio",["c = f × λ. AM mengubah amplitudo, FM frekuensi, PM fase.","Band: VHF 30–300 MHz, UHF 300 MHz–3 GHz, SHF 3–30 GHz.","Omnidirectional ke segala arah; directional (Yagi, parabola) ke satu arah.","Dipole setengah gelombang praktis: L ≈ 0,95 × λ/2."],"2,4 GHz: λ = 12,5 cm; panjang dipole ≈ 5,94 cm.",[["Panjang gelombang 100 MHz","3 m","30 m","0,3 m"]]]];
 
+// soal tambahan, urutannya sama dengan T
+const S=[[["Unduhan 100 Mbps paling cepat setara dengan","12,5 MB per detik","100 MB per detik","800 MB per detik"],["Media berikut yang tergolong unguided","Gelombang mikro","Kabel UTP","Serat optik"],["Transmisi dari satelit ke stasiun bumi disebut","Downlink","Uplink","Crosslink"]],[["Konektor yang dipakai pada Ethernet UTP","RJ-45","RJ-11","BNC"],["Kabel untuk menghubungkan dua komputer secara langsung (cara klasik)","Crossover","Straight","Koaksial"],["Contoh interface berupa protokol","TCP/IP","USB","Driver printer"]],[["Data 20 Mb terkirim dalam 4 detik. Throughput-nya","5 Mbps","80 Mbps","24 Mbps"],["B = 4 kHz dan S/N = 15. Kapasitas Shannon adalah","16 kbps","60 kbps","4 kbps"],["Pada NRZI, level sinyal berubah ketika","Bit bernilai 1","Bit bernilai 0","Setiap awal frame saja"]],[["Kelemahan utama circuit switching","Jalur terbuang saat tidak ada data","Delay selalu berubah-ubah","Data selalu tiba tidak berurutan"],["Metode akses media pada Wi-Fi","CSMA/CA","CSMA/CD","Token ring"],["Pada Stop-and-Wait, pengirim mengirim frame berikutnya setelah","Menerima ACK","Mengirim tiga frame","Jalur dilepas"]],[["Bagian paket yang membawa data asli","Payload","Header","Trailer"],["Mode yang menyiapkan rute logis sebelum data dikirim","Virtual circuit","Datagram","Broadcast"],["Metode deteksi galat berbasis pembagian polinomial","CRC","Parity tunggal","TDM"]],[["Bit penanda frame yang boleh dibuang saat macet","DE","FECN","BECN"],["Jangkauan berlakunya DLCI","Lokal pada satu link","Seluruh dunia","Seluruh internet"],["Perangkat pelanggan (DTE) pada Frame Relay umumnya","Router","Switch penyedia","Repeater"]],[["Panjang total satu sel ATM","53 byte","48 byte","64 byte"],["Data 480 byte tanpa overhead AAL memerlukan","10 sel","9 sel","11 sel"],["Lapisan yang melakukan segmentasi dan penyusunan ulang","AAL","Lapisan fisik","Lapisan aplikasi"]],[["Kemacetan terjadi ketika","Beban melebihi kapasitas link atau buffer","Link sedang kosong","Semua paket langsung diteruskan"],["Teknik meratakan laju kirim yang bursty","Traffic shaping","Encoding","Multiplexing frekuensi"],["Variasi waktu tiba antarpaket disebut","Jitter","Throughput","Payload"],["Yang terjadi bila buffer switch penuh","Paket baru dibuang","Bandwidth bertambah","Delay menjadi nol"]],[["Perangkat yang menghubungkan jaringan berbeda berdasarkan alamat IP","Router","Switch layer 2","Access point"],["Switch menerima frame dengan tujuan belum dikenal, maka ia","Melakukan flooding","Membuang frame","Mengirim balik ke pengirim"],["Topologi yang semua node-nya terhubung ke satu pusat","Star","Bus","Ring"],["Perangkat yang melayani klien Wi-Fi","Access point","Repeater koaksial","Modem dial-up"]],[["FDM membagi media berdasarkan","Frekuensi","Waktu","Kode"],["8 kanal masing-masing 64 kbps, synchronous TDM tanpa overhead","512 kbps","64 kbps","128 kbps"],["TDM yang memberi slot sesuai kebutuhan","Statistical TDM","Synchronous TDM","WDM"]],[["Jaringan dengan jangkauan sekitar 10 meter","PAN","MAN","WAN"],["Jaringan yang mencakup satu kota","MAN","LAN","PAN"],["Arsitektur tanpa server pusat, tiap node setara","Peer-to-peer","Client-server","Extranet"],["Fungsi utama VPN","Membuat tunnel terenkripsi lewat jaringan publik","Menambah panjang kabel","Mengubah frekuensi radio"]],[["Standar Wi-Fi","IEEE 802.11","IEEE 802.16","IEEE 802.3"],["Teknologi hemat daya untuk sensor jarak dekat","BLE","WiMAX","Serat optik"],["Jumlah data yang benar-benar berhasil terkirim per detik","Throughput","Latency","Jitter"]],[["Teknik akses downlink LTE","OFDMA","SC-FDMA","CDMA"],["Base station pada LTE disebut","eNodeB","MME","HSS"],["Basis data pelanggan pada EPC","HSS","S-GW","UE"]],[["Antena yang memancar ke satu arah","Yagi","Dipole vertikal","Monopole vertikal"],["Rentang band UHF","300 MHz sampai 3 GHz","30 sampai 300 MHz","3 sampai 30 GHz"],["Modulasi yang mengubah frekuensi pembawa","FM","AM","PM"],["Panjang dipole setengah gelombang praktis pada 150 MHz","Sekitar 0,95 m","Sekitar 2 m","Sekitar 9,5 m"]]];
+S.forEach((s,i)=>T[i][3].push(...s));
+
 const $=s=>document.querySelector(s),el=(t,h,c)=>{const e=document.createElement(t);e.innerHTML=h||'';if(c)e.className=c;return e};
 let done=[];try{done=JSON.parse(localStorage.getItem('komdat'))||[]}catch(e){}
-function prog(){bar.max=T.length;bar.value=done.length;$('#prog').textContent=`${done.length} dari ${T.length} materi selesai`}
+function prog(){document.querySelectorAll('.cab button').forEach(b=>{const ok=done.includes(+b.dataset.i);b.classList.toggle('ok',ok);b.querySelector('i').textContent=ok?'✓':+b.dataset.i+1});bar.max=T.length;bar.value=done.length;$('#prog').textContent=`${done.length} dari ${T.length} materi selesai`}
 T.forEach(([judul,poin,contoh,kuis],i)=>{
  const d=el('details',`<summary><span>${i+1}</span>${judul}</summary><ul>${poin.map(p=>`<li>${p}</li>`).join('')}</ul><div class="ex"><b>Contoh:</b> ${contoh}</div>`);
- kuis.forEach(([s,benar,...salah])=>{const q=el('div',`<b>${s}?</b>`,'q');
-  [benar,...salah].sort(()=>Math.random()-.5).forEach(o=>{const b=el('button',o);b.onclick=()=>{q.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===benar)x.className='b'});if(o!==benar)b.className='s'};q.append(b)});d.append(q)});
+ let jawab=0,betul=0;const skor=el('output'),ulang=el('button','Ulangi soal'),tulis=()=>skor.textContent=`Skor: ${betul} benar dari ${kuis.length} soal (${jawab} dijawab)`;tulis();
+ kuis.forEach(([s,benar,...salah],n)=>{const q=el('div',`<b>${n+1}. ${s}?</b>`,'q');
+  [benar,...salah].sort(()=>Math.random()-.5).forEach(o=>{const b=el('button',o);b.onclick=()=>{q.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===benar)x.className='b'});if(o!==benar)b.className='s';jawab++;if(o===benar)betul++;tulis()};q.append(b)});d.append(q)});
+ ulang.onclick=()=>{jawab=betul=0;tulis();d.querySelectorAll('.q button').forEach(x=>{x.disabled=false;x.className=''})};d.append(skor,ulang,' ');
  const b=el('button'),set=()=>b.textContent=done.includes(i)?'✓ Selesai (batalkan)':'Tandai selesai';
  b.onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];try{localStorage.setItem('komdat',JSON.stringify(done))}catch(e){}set();prog()};
  set();d.append(b);$('#list').append(d)});
 prog();
 $('#cari').oninput=e=>{const k=e.target.value.toLowerCase();document.querySelectorAll('#list details').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(k))};
+
+// peta belajar: [cabang, indeks materi di T]
+[["Dasar Transmisi",[0,1,2]],["Switching",[3,4]],["Jaringan WAN",[5,6,7]],["LAN dan Pembagian Jaringan",[8,9,10]],["Nirkabel",[11,12,13]]].forEach(([nama,isi])=>{
+ const c=el('div',`<h2>${nama}</h2>`,'cab');
+ isi.forEach(i=>{const b=el('button',`<i></i><span>${T[i][0]}</span>`);b.dataset.i=i;
+  b.onclick=()=>{document.querySelector('nav [data-v="materi"]').click();$('#cari').value='';const all=document.querySelectorAll('#list details');all.forEach((d,n)=>{d.hidden=false;d.open=n===i});all[i].style.scrollMarginTop='70px';all[i].scrollIntoView()};c.append(b)});
+ $('.map').append(c)});
+prog();
 
 // kalkulator: [judul, [label, nilai awal], fungsi]
 const f=n=>Number.isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:3}):'-';
@@ -64,8 +96,24 @@ const f=n=>Number.isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:3}
  const ins=inp.map(([l,v])=>{const i=el('input');i.type='number';i.value=v;const lab=el('label',l);lab.append(i);c.append(lab);return i});
  const run=()=>out.textContent=fn(...ins.map(i=>i.value===''?NaN:+i.value));ins.forEach(i=>i.oninput=run);run();c.append(out);$('#hitung').append(c)});
 
-[["Teknologi Nirkabel","video_teknologi_nirkabel"],["Arsitektur LTE","video_lte_bagian2"],["Studi Kasus LTE","video_bagian3_studi_kasus_lte"],["Radio dan Antena","video_bagian4_radio_antena"],["Rangkuman UAS","video_bagian5_rangkuman_uas"]].forEach(([j,n])=>{
- const d=el('details',`<summary>${j}</summary><video controls playsinline preload="none" src="${n}.mp4"></video><p hidden>File ${n}.mp4 belum ditemukan.</p>`);
+[["Transmisi Data","Video_Transmisi_Data"],
+ ["Antarmuka (Interface)","Video_Interface"],
+ ["Data Encoding","video_encoding"],
+ ["Circuit Switching dan DLC","video-komdat-circuit-switching-dlc"],
+ ["Switching","video_switching"],
+ ["Frame Relay","Video_Frame_Relay"],
+ ["ATM Bagian 1","video_atm"],
+ ["ATM Bagian 2","video_atm_bagian2"],
+ ["ATM (file tambahan)","video_atm (1)"],
+ ["Jaringan Wilayah","video-komdat-jaringan-wilayah"],
+ ["Broadband","video_broadband"],
+ ["Teknologi Nirkabel","video_teknologi_nirkabel"],
+ ["Nirkabel dan LTE","video_nirkabel_lte"],
+ ["Arsitektur LTE","video_lte_bagian2"],
+ ["Studi Kasus LTE","video_bagian3_studi_kasus_lte"],
+ ["Radio dan Antena","video_bagian4_radio_antena"],
+ ["Rangkuman UAS","video_bagian5_rangkuman_uas"]].forEach(([j,n])=>{
+ const d=el('details',`<summary>${j}</summary><video controls playsinline preload="none" src="${encodeURI(n)}.mp4"></video><p hidden>File ${n}.mp4 belum ditemukan.</p>`);
  d.querySelector('video').onerror=()=>d.querySelector('p').hidden=false;$('#video').append(d)});
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.v);document.querySelectorAll('video').forEach(v=>v.pause())});
